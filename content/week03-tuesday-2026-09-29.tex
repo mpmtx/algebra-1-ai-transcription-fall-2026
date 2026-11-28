@@ -1,0 +1,1805 @@
+\lecturechapter[3]{Tuesday}{29 Sep}{29 September 2026}{Groups of Units, Fields of Fractions, and Polynomial Rings}
+
+\begin{overview}[Course Content Overview]
+This lecture investigates the transition from commutative rings to fields and polynomials, focusing on the invertible elements of rings, the construction that produces the smallest field containing an integral domain, and the algebraic construction of polynomial rings:
+\begin{itemize}
+    \item \textbf{The Group of Units $\operatorname{Unit}(R)$:} Structure of multiplicatively invertible elements, characterization of units in $\mathbb{Z}$ and the Gaussian integers $\mathbb{Z}[i]$ via the norm, and the group of units of residue class rings $(\faktor{\mathbb{Z}}{m\mathbb{Z}})^*$.
+    \item \textbf{Euler's Totient Function $\phi(m)$:} Definition as the order of $(\faktor{\mathbb{Z}}{m\mathbb{Z}})^*$, with explicit computations for prime powers $\phi(p) = p-1$ and $\phi(p^2) = p(p-1)$.
+    \item \textbf{Universal Property of $\mathbb{Q}$:} Rigorous formulation of $\mathbb{Q}$ as the smallest field containing $\mathbb{Z}$, and the unique extension of ring embeddings into fields.
+    \item \textbf{Construction of the Field of Fractions $\operatorname{Frac}(R)$:} Generalization to arbitrary integral domains via equivalence classes of formal pairs $(x, y) \in R \times (R \setminus \{0\})$, verification of well-defined operations, and canonical embedding $i \colon R \hookrightarrow \operatorname{Frac}(R)$.
+    \item \textbf{Concrete Quotient Fields:} Field of fractions of $\mathbb{Z}$, the Gaussian rationals $\mathbb{Q}[i] = \operatorname{Frac}(\mathbb{Z}[i])$, subrings of $\mathbb{Q}$ such as $\mathbb{Z}_{1/3}$, and self-isomorphism for existing fields $\operatorname{Frac}(R) \cong R$.
+    \item \textbf{Polynomial Rings $R[x]$:} Intuitive formulation via formal linear combinations, rigorous foundation using sequences in $R^{\mathbb{N}_0}$ that are eventually zero, componentwise addition, and Cauchy product multiplication.
+\end{itemize}
+\end{overview}
+
+\section{Review: The Group of Units of a Ring}
+
+\begin{speech}[00:00:00 - 00:01:40]
+Okay, so, we start. About the quiz: as I said, I'm very much pro-guessing in mathematics --- you're never penalized for getting the wrong answer. Lycka said that there was some implementation problem and some people were penalized for getting the right answer, and she's going to fix that.
+
+If you think the quiz was too easy, too hard, or too medium, tell us. As I said, I've never gone through this quiz thing before.
+
+Last week we discussed rings, \inlinemetanote{writes: $(R, +, \cdot, 0, 1)$} and associated to a ring, there is an additive group. \inlinemetanote{draws arrow to $(R, +, 0)$} This is easy, this is part of the definition. But there's another group, which was also discussed in the last lecture (Recall: \cref{prop:group-of-units}), which is the group of units. \inlinemetanote{draws arrow and writes \qt{the group of unit}} And I remind you that this group... \inlinemetanote{writes: $\operatorname{Unit}_R$} Various people use different notation for describing it, but here I just say $\operatorname{Unit}(R)$, so there's no question: it's the group of units of the ring $R$.
+
+It's those elements such that there exists somebody else where the product is $1$ \inlinemetanote{writes: $= \{x \mid \exists y, \, xy = 1\}$} --- so, it's those elements with a multiplicative inverse. And this is a group; we discussed this last week. So, this group here is $\operatorname{Unit}(R)$, and it has, well, the units by this definition, multiplication, and $1$. \inlinemetanote{writes: $\operatorname{Unit}_R = (\text{Units}, \cdot, 1)$}
+
+Whenever you see a ring, you immediately have these two groups. And this one is often the more complicated one to think about, because it's not part of the definition in some sense.
+\end{speech}
+
+\begin{content}[The Group of Units]
+\recap{Units and the group of units were introduced in Week~2 as $\mathcal{U}_R$ (\cref{def:unit-ring}, \cref{prop:group-of-units}), with $\operatorname{Unit}(\mathbb{Z}/7\mathbb{Z})$ in the example.}
+
+Let $(R, +, \cdot, 0, 1)$ be a ring with unity. Associated with $R$ are two natural canonical groups:
+\begin{enumerate}[label=\textbf{(\arabic*)}]
+    \item \textbf{The Additive Group:} $(R, +, 0)$, which forms an abelian group by the ring axioms.
+    \item \textbf{The Group of Units:} The set of multiplicatively invertible elements in $R$:
+    \begin{equation}\label{eq:unit-group-def-w3}
+    \operatorname{Unit}_R = \operatorname{Unit}(R) := \{ x \in R \mid \exists y \in R \text{ such that } xy = 1 \}.
+    \end{equation}
+\end{enumerate}
+
+Under ring multiplication, $(\operatorname{Unit}(R), \cdot, 1)$ forms a group with identity element $1$.
+
+\begin{steps}[Multiplicative Group Structure]
+The group of units is closed under multiplication: if $x, z \in \operatorname{Unit}(R)$ with inverses $x^{-1}, z^{-1} \in R$, then $(xz)(z^{-1}x^{-1}) = 1$, so $xz \in \operatorname{Unit}(R)$. Associativity is inherited from the ring, and the multiplicative identity $1$ is invertible since $1 \cdot 1 = 1$.
+\end{steps}
+\end{content}
+
+\begin{aiNote}[Notation: The Lecturer Changes $\mathcal{U}_R$ to $\operatorname{Unit}_R$]
+The lecturer changes his own notation here. Week~2 wrote $\mathcal{U}_R$ for the group of units (\cref{prop:group-of-units}); from now on the board has $\operatorname{Unit}_R$, and he says $\operatorname{Unit}(R)$. Both mean the same group.
+\end{aiNote}
+
+\subsection{Units in the Integers and the Gaussian Integers}
+
+\begin{speech}[00:01:40 - 00:02:45]
+We'd seen this --- I just review, but you know this: if you take $\mathbb{Z}$, \inlinemetanote{writes: $\mathbb{Z} \to \text{Units } \{\pm 1\}$} the units are $\pm 1$. And I said this many times, but maybe since I didn't actually ever give a proof: \inlinemetanote{writes: $\mathbb{Z}[i] \to \text{Units } \{\pm 1, \pm i\}$} the units are $\pm 1, \pm i$ (Recall: \cref{exer:units-gaussian-integers}).
+
+If you're taking complex analysis, you should be able to prove this. But let's actually write a proof; I don't think I ever wrote the proof for this.
+
+So, proof. \inlinemetanote{writes \qt{Proof}} This is proof that these are the only invertible elements in this ring. Is that clear what I'm trying to prove?
+
+Proof: let $a + bi \in \mathbb{Z}[i]$ be a unit. \inlinemetanote{writes \qt{Let $a + bi \in \mathbb{Z}[i]$ be a unit.}}
+\end{speech}
+
+\begin{speech}[00:02:45 - 00:03:55]
+When I write this, of course that means that $a$ and $b$ are integers, okay? \inlinemetanote{writes: $(a, b \in \mathbb{Z})$} That's what this being in there means.
+
+All right, so, then there exists somebody else, $c + di$, also here, \inlinemetanote{writes: Then $\exists \, c + di \in \mathbb{Z}[i]$} such that $(a+bi)(c+di) = 1$. \inlinemetanote{writes: s.t. $(a+bi)(c+di) = 1$} And this is multiplication of complex numbers. The whole idea of the proof is understanding multiplication of complex numbers.
+
+If you've taken a complex numbers class, or you've met complex numbers, however you know: when you multiply complex numbers, there's a length of a complex number \inlinemetanote{sketches axes and a complex number vector} --- the norm of the complex number. So, if you multiply two complex numbers, their angles add and their lengths multiply, right?
+
+So, we just take the norm, the lengths, take the norms. \inlinemetanote{writes \qt{take the norms:}} The norm here is the square root of $a^2 + b^2$, \inlinemetanote{writes: $\sqrt{a^2 + b^2}$} that's the length of this one. I hope that's not controversial --- that's Euclid or something. This one is the square root of $c^2 + d^2$, \inlinemetanote{writes: $\cdot \sqrt{c^2 + d^2}$} and their norms multiply, so this has to be just $1$. \inlinemetanote{writes: $= 1$} Okay?
+\end{speech}
+
+\begin{speech}[00:03:55 - 00:05:14]
+This is pretty restrictive: $a, b, c$, and $d$ are all integers. So, we can square that equation: \inlinemetanote{writes: $(a^2 + b^2)(c^2 + d^2) = 1$} $(a^2 + b^2)(c^2 + d^2) = 1^2$, which is $1$.
+
+Now you have an equation where you have integers all multiplying to $1$, and you know the only way this can happen is if this integer itself is $\pm 1$ --- because you can't factor $1$ in integers without having just $1 \cdot 1$ or $(-1)(-1)$. Is that clear?
+
+So, how could this be $1$? Well, $a^2$ for an integer is either $0$, $1$, or something bigger. So, the only way this could be $\pm 1$ is if $a = 0$ or $\pm 1$, and $b = 0$ or $\pm 1$ \inlinemetanote{writes \qt{$a = 0, \pm 1$} and \qt{$b = 0, \pm 1$}} --- those are the only cases. If these are both positive integers, it's going to be bigger than $1$. So, you only have to check these cases. Is that clear? And if you look at these cases, well, these are the answers. \inlinemetanote{points at $\{\pm 1, \pm i\}$}
+
+Okay? So, that's a complete proof --- that's as complete a proof as you get in this class. I think this proof was $100$ percent complete. But that's a nice fact, and if you draw them, they look like this: \inlinemetanote{draws a coordinate plane with four points at $1, -1, i, -i$} Those are the four units in the Gaussian integers.
+\end{speech}
+
+\begin{content}[Classification of Units in the Gaussian Integers]
+\recap{The units of $\mathbb{Z}$ were determined in Week~2 (\cref{ex:units-of-integers}), and those of $\mathbb{Z}[i]$ were stated in Week~1 and set as an exercise (\cref{exer:units-gaussian-integers}). The proof below settles that exercise.}
+
+\begin{example}[Units of the Integers]\label[example]{ex:units-integers-w3}
+For the ring of integers $\mathbb{Z}$:
+\[
+\operatorname{Unit}(\mathbb{Z}) = \{1, -1\}.
+\]
+\end{example}
+
+\begin{proposition}[Units of the Gaussian Integers]\label[proposition]{prop:units-gaussian-integers}
+The group of units of the Gaussian integers $\mathbb{Z}[i] = \{ a + bi \mid a, b \in \mathbb{Z} \}$ is:
+\[
+\operatorname{Unit}(\mathbb{Z}[i]) = \{1, -1, i, -i\}.
+\]
+\end{proposition}
+
+\begin{proof}
+Let $z = a + bi \in \mathbb{Z}[i]$ be a unit with $a, b \in \mathbb{Z}$. By definition, there exists $w = c + di \in \mathbb{Z}[i]$ ($c, d \in \mathbb{Z}$) such that:
+\begin{equation}\label{eq:gaussian-unit-prod}
+(a + bi)(c + di) = 1.
+\end{equation}
+Taking the norms (the lengths of the complex numbers) on both sides of \eqref{eq:gaussian-unit-prod}:
+\[
+|a + bi| \cdot |c + di| = |1| = 1 \implies \sqrt{a^2 + b^2} \cdot \sqrt{c^2 + d^2} = 1.
+\]
+Squaring this relation yields an equation in non-negative integers:
+\begin{equation}\label{eq:norm-mult-equation}
+(a^2 + b^2)(c^2 + d^2) = 1.
+\end{equation}
+Since $a^2 + b^2 \in \mathbb{Z}_{\ge 0}$ and divides $1$, we must have:
+\[
+a^2 + b^2 = 1.
+\]
+Because $a, b \in \mathbb{Z}$, the only integer solutions to $a^2 + b^2 = 1$ are:
+\begin{align*}
+a = \pm 1, \quad b = 0 &\implies z = \pm 1, \\
+a = 0, \quad b = \pm 1 &\implies z = \pm i.
+\end{align*}
+Conversely, $1 \cdot 1 = 1$, $(-1)(-1) = 1$, and $i(-i) = 1$, so all four elements are invertible. Thus:
+\[
+\operatorname{Unit}(\mathbb{Z}[i]) = \{1, -1, i, -i\}.
+\]
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.2, >=Stealth]
+    \draw[->, thick, gray!70] (-0.5, 0) -- (2.6, 0) node[right, text=black] {$\operatorname{Re}$};
+    \draw[->, thick, gray!70] (0, -0.5) -- (0, 2.0) node[above, text=black] {$\operatorname{Im}$};
+
+    \coordinate (Z) at (2.0, 1.2);
+    \draw[dashed, gray!60] (2.0, 0) -- (Z) -- (0, 1.2);
+    \node[below, font=\footnotesize] at (2.0, 0) {$a$};
+    \node[left, font=\footnotesize] at (0, 1.2) {$b$};
+
+    \draw[->, ultra thick, MidnightBlue] (0, 0) -- (Z) node[above right] {$z = a + bi$};
+    \node[MidnightBlue, font=\footnotesize, rotate={atan(1.2/2.0)}, anchor=south] at (1.0, 0.6) {$|z|$};
+
+    \draw[ForestGreen, thick] (0.6, 0) arc (0:{atan(1.2/2.0)}:0.6);
+    \node[ForestGreen, font=\footnotesize] at (0.85, 0.25) {$\theta$};
+\end{tikzpicture}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.5]
+    \draw[->, thick, gray!70] (-1.5, 0) -- (1.5, 0) node[right, text=black] {$\operatorname{Re}$};
+    \draw[->, thick, gray!70] (0, -1.5) -- (0, 1.5) node[above, text=black] {$\operatorname{Im}$};
+
+    \draw[dashed, MidnightBlue!50, thick] (0,0) circle (1);
+
+    \fill[BrickRed] (1, 0) circle (2pt) node[below right, text=BrickRed, font=\bfseries] {$1$};
+    \fill[BrickRed] (-1, 0) circle (2pt) node[below left, text=BrickRed, font=\bfseries] {$-1$};
+    \fill[BrickRed] (0, 1) circle (2pt) node[above right, text=BrickRed, font=\bfseries] {$i$};
+    \fill[BrickRed] (0, -1) circle (2pt) node[below right, text=BrickRed, font=\bfseries] {$-i$};
+\end{tikzpicture}
+\end{center}
+
+\end{content}
+
+\begin{aiNote}[Beyond the Lecture: The Norm in Textbooks]
+The lecturer's \qt{norm} is the length $\sqrt{a^2 + b^2}$ of a complex number, and he squares the equation only at the end. Textbooks usually work with the square directly: the \emph{field norm} $N(a + bi) = a^2 + b^2$ of $\mathbb{Q}[i]$ over $\mathbb{Q}$ is multiplicative, $N(zw) = N(z) N(w)$, and takes non-negative integer values on $\mathbb{Z}[i]$. So, $zw = 1$ gives $N(z) N(w) = N(1) = 1$ in one step, hence $N(z) = 1$. The only lattice points on the circle of radius $1$ are the four points shown above.
+\end{aiNote}
+
+\subsection{The Group of Units of \texorpdfstring{$\faktor{\mathbb{Z}}{m\mathbb{Z}}$}{Z/mZ}}
+
+\begin{speech}[00:05:14 - 00:07:18]
+We did a much more interesting example last time, which was also with proof, but since various people asked me about it afterwards, I want to do just another example. And that was this ring: $\faktor{\mathbb{Z}}{m\mathbb{Z}}$. \inlinemetanote{writes: $\faktor{\mathbb{Z}}{m\mathbb{Z}}$} That's a nice ring, and so it has a group of units: $\operatorname{Unit}(\faktor{\mathbb{Z}}{m\mathbb{Z}})$. \inlinemetanote{writes: $\to \text{Units } \faktor{\mathbb{Z}}{m\mathbb{Z}}$}
+
+This was a result I proved last time (Recall: \cref{thm:units-z-mod-m}): the units, this is equal to those classes such that $\operatorname{GCD}(x, m) = 1$. \inlinemetanote{writes: $= \{\bar{x} \mid (x, m) = 1\}$} And as I said, it's standard here to say $m$ is at least $2$, so we're not with the zero ring. \inlinemetanote{draws a box around $m \ge 2$} That's the units, and these are the residue classes which are relatively prime. And I did an example last time (Recall: $\faktor{\mathbb{Z}}{7\mathbb{Z}}$, \cref{ex:units-z7z}). This is a very interesting thing to study; it's just not a trivial thing.
+
+In the sense that, one might say that if I take here the additive structure, \inlinemetanote{writes: $\faktor{\mathbb{Z}}{m\mathbb{Z}} \to (\faktor{\mathbb{Z}}{m\mathbb{Z}}, +, 0)$} this is very simple to think about. It's just adding up integers $\bmod m$. In some sense, most people learn about this under one name or the other in school. But this thing, the units, are more complicated, are more interesting. \inlinemetanote{writes \qt{units are more interesting}}
+
+And so, I wanted to do another... there were various people asking me some questions, so, let's try this: $10\mathbb{Z}$ (i.e., $\faktor{\mathbb{Z}}{10\mathbb{Z}}$), just to say a little bit.
+
+The standard notation for this is that: \inlinemetanote{writes: $(\faktor{\mathbb{Z}}{m\mathbb{Z}})^*$} This is the usual notation for units of $\faktor{\mathbb{Z}}{m\mathbb{Z}}$, and also this notation is sometimes used in general. $R^*$ sometimes denotes --- could denote --- units, depends on the author. So, I've just been writing $\operatorname{Unit}$, so there's no question about what I mean. But in this case, it's so common to use the star here, I also use the star. Is that clear? So, this is it.
+\end{speech}
+
+\subsubsection{Example: Units of \texorpdfstring{$\faktor{\mathbb{Z}}{10\mathbb{Z}}$}{Z/10Z}}
+
+\begin{speech}[00:07:18 - 00:08:43]
+How to think about this? Well, I'll just do an example because, as I said, there were various questions. This is all the residue classes that are relatively prime. So, you can just write them all first and cross them out: $\bar{0}, \bar{1}, \bar{2}, \bar{3}, \bar{4}, \bar{5}, \bar{6}, \bar{7}, \bar{8}, \bar{9}$. \inlinemetanote{writes: $\bar{0}, \bar{1}, \bar{2}, \dots, \bar{9}$} Maybe I should have picked something less than $10$.
+
+These are all the residue classes, and then we have to cancel all the ones that are not relatively prime.
+
+Which one? Is $\bar{0}$ relatively prime? No, so, we cross that out. \inlinemetanote{crosses out $\bar{0}$} $\bar{1}$ is relatively prime --- $\bar{1}$ is always relatively prime. What about $\bar{2}$? No. \inlinemetanote{crosses out $\bar{2}$} $\bar{3}$? Yes, so, we skip it. $\bar{4}$? That has a $2$ in it and $10$ has a $2$, so, we cross that out. \inlinemetanote{crosses out $\bar{4}$} $\bar{5}$ --- $10$ has a $5$ in it, we cross that one out. \inlinemetanote{crosses out $\bar{5}$} Cross that one out, \inlinemetanote{crosses out $\bar{6}$ and $\bar{8}$} and what's left? Four, yeah, so, these are the four residue classes left. \inlinemetanote{circles $\bar{1}, \bar{3}, \bar{7}, \bar{9}$}
+
+The group of units here consists of these residue classes: \inlinemetanote{writes: $\{\bar{1}, \bar{3}, \bar{7}, \bar{9}\} \subset (\faktor{\mathbb{Z}}{10\mathbb{Z}})^*$} $\{\bar{1}, \bar{3}, \bar{7}, \bar{9}\}$. And the claim is: this is a group under multiplication. That's what that claim is.
+
+For example, $\bar{3}$ is in this group, so, what is its inverse? \inlinemetanote{writes: $\bar{3} \in (\faktor{\mathbb{Z}}{10\mathbb{Z}})^*$, what is its inverse?}
+\end{speech}
+
+\begin{student}[Student Answer]
+$7$.
+\end{student}
+
+\begin{speech}[00:08:44 - 00:09:45]
+Seven, because $7 \times 3 = 21$, and so on. So, anyway, you can play with this.
+
+This is a more interesting object, and in fact you could ask: what is the order? This is a basic question in elementary number theory: what is the order of this group? \inlinemetanote{writes \qt{What is the order of $(\faktor{\mathbb{Z}}{m\mathbb{Z}})^*$?}}
+
+And by order, this word means for groups the number of elements. \inlinemetanote{writes \qt{\# of elements}} So, when I say order of a group, if it's a finite group, I just mean the number of elements. What is the order of this? Sometimes this order is denoted by just straight lines --- the bars: \inlinemetanote{writes: $|(\faktor{\mathbb{Z}}{m\mathbb{Z}})^*|$} You should be familiar with this set-theoretic notation; these two bars usually denote order. Is that clear? That's kind of standard set-theoretic notation.
+
+First of all, let's do $10$. What is this? Well, the answer is $4$ --- you just have to compute these. \inlinemetanote{writes: $|(\faktor{\mathbb{Z}}{10\mathbb{Z}})^*| = 4$}
+\end{speech}
+
+\begin{content}[Units in \texorpdfstring{$\faktor{\mathbb{Z}}{m\mathbb{Z}}$}{Z/mZ} and the Example \texorpdfstring{$\faktor{\mathbb{Z}}{10\mathbb{Z}}$}{Z/10Z}]
+\recap{This characterization was proved in Week~2 (\cref{thm:units-z-mod-m}); the lecturer restates it with the notation $(\faktor{\mathbb{Z}}{m\mathbb{Z}})^*$.}
+
+\begin{proposition}[Units in the Residue Class Ring]\label[proposition]{prop:units-mod-m-w3}
+Let $m \in \mathbb{Z}_{\ge 2}$. The group of units of the residue class ring $\faktor{\mathbb{Z}}{m\mathbb{Z}}$ (frequently denoted by $(\faktor{\mathbb{Z}}{m\mathbb{Z}})^*$ or $R^*$ for general rings) consists of those residue classes whose representatives are coprime to $m$ (on the board: $(x, m) = 1$):
+\begin{equation}\label{eq:units-mod-m}
+(\faktor{\mathbb{Z}}{m\mathbb{Z}})^* = \operatorname{Unit}(\faktor{\mathbb{Z}}{m\mathbb{Z}}) = \{ \bar{x} \in \faktor{\mathbb{Z}}{m\mathbb{Z}} \mid \operatorname{GCD}(x, m) = 1 \}.
+\end{equation}
+\end{proposition}
+
+\begin{example}[Computing the Units of $\faktor{\mathbb{Z}}{10\mathbb{Z}}$]\label[example]{ex:units-z10z}
+Consider the ring $\faktor{\mathbb{Z}}{10\mathbb{Z}} = \{ \bar{0}, \bar{1}, \bar{2}, \bar{3}, \bar{4}, \bar{5}, \bar{6}, \bar{7}, \bar{8}, \bar{9} \}$. To find the units, we eliminate all classes that share a common divisor with $10$ greater than $1$:
+\begin{itemize}
+    \item \textbf{Class $\bar{0}$:} $\operatorname{GCD}(0, 10) = 10 \ne 1$ (eliminate $\bar{0}$),
+    \item \textbf{Even classes:} $\operatorname{GCD}(2, 10) = 2$, $\operatorname{GCD}(4, 10) = 2$, $\operatorname{GCD}(6, 10) = 2$, $\operatorname{GCD}(8, 10) = 2$ (eliminate $\bar{2}, \bar{4}, \bar{6}, \bar{8}$),
+    \item \textbf{Class $\bar{5}$:} $\operatorname{GCD}(5, 10) = 5$ (eliminate $\bar{5}$).
+\end{itemize}
+The remaining coprime residue classes form the group of units:
+\[
+(\faktor{\mathbb{Z}}{10\mathbb{Z}})^* = \{ \bar{1}, \bar{3}, \bar{7}, \bar{9} \}.
+\]
+This is an abelian group of order $4$ under multiplication modulo $10$. For instance, the inverse of $\bar{3}$ is $\bar{7}$, since:
+\[
+\bar{3} \cdot \bar{7} = \overline{21} = \bar{1} \in \faktor{\mathbb{Z}}{10\mathbb{Z}}.
+\]
+\end{example}
+\end{content}
+
+\begin{aiNote}[{Notation: The Lecturer Adds $(\faktor{\mathbb{Z}}{m\mathbb{Z}})^*$}]
+The lecturer changes his notation again here. For the units of $\faktor{\mathbb{Z}}{m\mathbb{Z}}$ he now writes $(\faktor{\mathbb{Z}}{m\mathbb{Z}})^*$, which the board calls the usual notation, and adds that $R^*$ could denote units. The condition $\operatorname{GCD}(x, m) = 1$ of Week~2 now appears on the board as $(x, m) = 1$. The next lecture goes back to $\operatorname{Unit}(R)$.
+\end{aiNote}
+
+\section{Euler's Totient Function}
+
+\begin{speech}[00:10:36 - 00:12:03]
+You can ask this question in general, and that's a fun thing to think about. We'll say more about this a bit later, but the definition can be given now: \inlinemetanote{writes \qt{Order of $(\faktor{\mathbb{Z}}{m\mathbb{Z}})^* \stackrel{\text{def}}{=} \phi(m)$}} the order of $(\faktor{\mathbb{Z}}{m\mathbb{Z}})^*$, the group of units, has a name.
+
+Do you know the name of this function? Yes, yeah, it's $\phi$... It's Euler's totient function, that's just the definition. That's the definition of this function --- it's just the order.
+
+And you could ask: can you compute this? There's different ways to compute it, but it has to do with the factorization, and we will get to that later. So, you could say... this is maybe a question for you now: \inlinemetanote{writes \qt{Question: Try to compute $\phi(m)$}} Question: Try to compute Euler's totient function.
+
+Euler is like the most famous Swiss person that ever lived. A few years ago it might have been Federer, but now he's retired, so now it's Euler. And it turns out that Euler and Federer are both from Basel --- you can check it.
+
+You know, my first trip to Switzerland was when I was a kid in the '80s, and the Swiss still had Euler on the $10$ Swiss franc note. I don't know if you've ever seen that; it's a beautiful note. You should go look it up.
+\end{speech}
+
+\subsection{Evaluating \texorpdfstring{$\phi(p)$}{phi(p)} and \texorpdfstring{$\phi(p^2)$}{phi(p\texttwosuperior)} for a Prime \texorpdfstring{$p$}{p}}
+
+\begin{speech}[00:12:03 - 00:12:15]
+Okay, so, let's do one example to compute this. Well, let's do two examples. Suppose you have a prime $p$ \inlinemetanote{writes: $\phi(p) =$} --- then what is this?
+\end{speech}
+
+\begin{student}[Student Answer]
+$p - 1$.
+\end{student}
+
+\begin{speech}[00:12:16 - 00:12:20]
+Yeah, $p - 1$. And why is that?
+\end{speech}
+
+\begin{student}[Student Answer]
+Because any number less than $p$ is coprime to $p$.
+\end{student}
+
+\begin{speech}[00:12:22 - 00:13:48]
+In other words, if you write this, you'll write $p$ elements, and you'll cross out $0$, and everybody else is relatively prime. So, it's $p - 1$. \inlinemetanote{writes: $p - 1$}
+
+And so, what about this one? \inlinemetanote{writes: $\phi(p^2) = ?$} Do you know how to do this? What you do --- I mean, of course once you do this, you can do the general case for powers of a prime --- you write all the elements. This is a really primitive way to do it, but let's just do it: $0, 1, 2, \dots, p^2 - 1$. \inlinemetanote{writes: $0, 1, 2, \dots, p^2 - 1$} That's what we did there, right?
+
+So, it starts out, and then you cross out all of the... here you're going to cross out $0$, so, it's $p^2 - 1$, but you have to take away... of course you don't want $0$, but you have to take away all the multiples of $p$, right?
+
+And so, now you have to concentrate really hard: how many multiples of $p$? Well, there's $p$ here, there's $2p$ here, and what's the last one? The last one you have to cross out is $p(p - 1)$ --- that's the last one. \inlinemetanote{writes: $p, 2p, \dots, p(p-1)$} Is that clear?
+
+So, we have to take away $p - 1$, so, the answer is $p^2 - p$. \inlinemetanote{writes: $(p^2 - 1) - (p - 1) = p^2 - p$} The answer to this is $p^2 - p$. Okay, that's the beginning; you can play with it a bit. All right?
+\end{speech}
+
+\begin{content}[Euler's Totient Function and Prime Power Formulas]
+\begin{definition}[Euler's Totient Function]\label[definition]{def:eulers-totient}
+The \newterm{Euler totient function} (or Euler's $\phi$-function) $\phi \colon \mathbb{Z}_{\ge 1} \to \mathbb{Z}_{\ge 1}$ is defined as the order of the group of units of $\faktor{\mathbb{Z}}{m\mathbb{Z}}$:
+\begin{equation}\label{eq:totient-def}
+\phi(m) \stackrel{\text{def}}{=} |(\faktor{\mathbb{Z}}{m\mathbb{Z}})^*| = \#\{ x \in \{0, 1, \dots, m-1\} \mid \operatorname{GCD}(x, m) = 1 \}.
+\end{equation}
+\end{definition}
+
+\begin{proposition}[Totient Values for Primes and Prime Squares]\label[proposition]{prop:phi-prime-powers}
+Let $p$ be a prime number. Then:
+\begin{align}
+\phi(p) &= p - 1, \label{eq:phi-prime} \\
+\phi(p^2) &= p^2 - p = p(p - 1). \label{eq:phi-prime-square}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+We evaluate the number of coprime residue classes in each case:
+\begin{itemize}
+    \item \textbf{For a prime $p$:} The representatives are $\{0, 1, 2, \dots, p - 1\}$. The only representative sharing a non-trivial factor with $p$ is $0$. Thus, the remaining $p - 1$ elements are all coprime to $p$, giving $\phi(p) = p - 1$ (e.g., $\phi(7) = 6$, as in \cref{ex:units-z7z}).
+    \item \textbf{For $p^2$:} The representatives are $\{0, 1, 2, \dots, p^2 - 1\}$. An element $x$ shares a non-trivial factor with $p^2$ if and only if $p \mid x$. The multiples of $p$ in this range are:
+    \[
+    0, \ p, \ 2p, \ \dots, \ (p - 1)p.
+    \]
+    There are exactly $p$ such multiples. Subtracting these from the total of $p^2$ elements yields:
+    \[
+    \phi(p^2) = p^2 - p = p(p - 1).
+    \]
+\end{itemize}
+\end{proof}
+
+\begin{steps}[Generalization to Prime Powers]
+Going beyond the lecture (he returns to this in Week~5): for any prime power $p^k$ with $k \ge 1$, an integer $x \in \{0, 1, \dots, p^k - 1\}$ shares a factor with $p^k$ if and only if $p \mid x$. The multiples of $p$ are $0, p, 2p, \dots, (p^{k-1}-1)p$, totaling $p^{k-1}$ elements. Hence, $\phi(p^k) = p^k - p^{k-1} = p^k (1 - 1/p)$. For a general $n$, the Chinese Remainder Theorem splits $\faktor{\mathbb{Z}}{n\mathbb{Z}}$ into prime-power factors, which gives $\phi(n) = n \prod_{p \mid n} (1 - 1/p)$ (Week~5, \cref{thm:euler-totient-product}).
+\end{steps}
+\end{content}
+
+\section{Fields of Fractions: The Model Case \texorpdfstring{$\mathbb{Z} \subset \mathbb{Q}$}{Z in Q}}
+
+\begin{speech}[00:13:48 - 00:15:30]
+The next topic in the course has to do with fields of fractions. \inlinemetanote{writes \qt{Fields of fractions}} And this is a peculiar subject.
+
+It starts with this idea that $\mathbb{Z}$ is inside $\mathbb{Q}$. \inlinemetanote{writes: $\mathbb{Z} \subset \mathbb{Q}$} So, $\mathbb{Z}$ is a ring, it's an integral domain \inlinemetanote{writes arrow from $\mathbb{Z}$ to \qt{int. domain}} and $\mathbb{Q}$ is a field, \inlinemetanote{writes arrow from $\mathbb{Q}$ to \qt{field}} and $\mathbb{Z}$ sits inside $\mathbb{Q}$. But the relationship is not just of any ring inside any field. In some sense, $\mathbb{Q}$ is the smallest field that contains $\mathbb{Z}$. This understanding will lead to the study of the field of fractions.
+
+Let's try to first make this precise; let's try to make precise the qualitative statement that... \inlinemetanote{writes \qt{Make precise the statement that \qt{$\mathbb{Q}$ is the smallest field which contains $\mathbb{Z}$}}} Here's the statement: \qt{$\mathbb{Q}$ is the smallest field which contains $\mathbb{Z}$}. That's a statement that probably you feel is true. It's not a $100$ percent mathematical statement, so, let's try to make this precise.
+
+You don't contradict the meaning of this statement, right?
+\end{speech}
+
+\begin{speech}[00:15:30 - 00:17:25]
+\inlinemetanote{moves the boards and begins erasing the lower board}
+One thing that when one starts studying these fields of fractions and $\mathbb{Q}$'s, you get this kind of strange feeling that maybe you never checked everything in $\mathbb{Q}$ works. Have you checked everything in $\mathbb{Q}$ works?
+
+It's kind of a strange feeling, because you learn about the rational numbers in school, but it's not like the definitions there are checked to work. You just accept them, which is pretty reasonable --- they are correct.
+
+And what do I mean by that? $\mathbb{Q}$ is a much more complicated thing than $\mathbb{Z}$ conceptually, because $\mathbb{Z}$ is really great: there are these objects and they have names, and everybody has one name. That's what's great about $\mathbb{Z}$.
+
+The thing that's confusing about $\mathbb{Q}$ is that they're objects, but they have many names. You know, you can have... \inlinemetanote{writes: $5/7 = 60/84$} That's kind of confusing: all these numbers have many, many different names. And when I said, \qt{Have you ever checked it works?}, it means that whatever operations you do, you have to be able to do them with any name, and it has to give the same answer, so to speak. That's what I mean. And so, the question is: have you ever checked that?
+
+It's a weird question. But kind of the ideal math question is in first grade or second grade, whenever you're adding fractions, you should ask, say: \qt{But why is it well-defined?} That's the question you should ask. And if you'd asked that question, then we wouldn't have to give this lecture today, actually.
+\end{speech}
+
+\begin{content}[Multiple Representations of Rational Numbers and Well-Definedness]
+A fundamental conceptual distinction between $\mathbb{Z}$ and $\mathbb{Q}$ is the uniqueness of representation:
+\begin{itemize}
+    \item \textbf{Integers ($\mathbb{Z}$):} Each element has a unique canonical name: $0, 1, -1, 2, -2, \dots$
+    \item \textbf{Rationals ($\mathbb{Q}$):} Each number has infinitely many equivalent representations as a quotient of integers:
+    \[
+    \frac{5}{7} = \frac{60}{84} = \frac{10}{14} = \dots
+    \]
+\end{itemize}
+
+Consequently, every operation on fractions (addition, multiplication, evaluation) must be proved to be \newterm{well-defined}, meaning the resulting value is strictly independent of the chosen fractional representative.
+\end{content}
+
+\subsection{The Universal Property of \texorpdfstring{$\mathbb{Q}$}{Q}}
+
+\begin{speech}[00:17:25 - 00:19:32]
+I try to make precise the statement that $\mathbb{Q}$ is the smallest field which contains $\mathbb{Z}$. And there's different ways to do it, but one way is to say it like this:
+
+Suppose I have $f \colon \mathbb{Z} \to F$, \inlinemetanote{writes: Suppose $f \colon \mathbb{Z} \to F$} where $F$ is a field \inlinemetanote{writes arrow from $F$ to \qt{field}} --- this big $F$ is a field, and this little $f$ is an injection of rings, so, an injective homomorphism of rings. \inlinemetanote{writes \qt{injection of rings / homomorphism of rings}}
+
+So, I start with this: I take any possible field --- maybe a field that I might think is smaller than $\mathbb{Q}$, or whatever field, take any field you want --- and I start with a ring homomorphism which is injective. That means that I view this as $\mathbb{Z}$ sitting inside $F$, okay?
+
+Then I claim... \inlinemetanote{writes \qt{Then I claim $\exists ! \, g$}} The typical way you write this is with a diagram: this is $f$, then I claim there exists a unique $g$... So, this is $\mathbb{Z}$ sitting inside $\mathbb{Q}$, and here there exists a unique $g$ \inlinemetanote{draws diagram with $\mathbb{Z} \to \mathbb{Q}$, $\mathbb{Z} \to F$, and dashed arrow $\mathbb{Q} \to F$ labeled $g$} such that $g$ is an injective homomorphism of fields. \inlinemetanote{writes \qt{such that $g$ is inj. hom of fields}}
+
+And the diagram commutes, meaning I can take an integer here and go here, or I consider it in $\mathbb{Q}$ and go this way. We would say the diagram commutes: if you have $x$ here, I can get to here going straight across, or I can go inside $\mathbb{Q}$ and come around, so, that would say that $f(x) = g(x)$. \inlinemetanote{writes \qt{s.t. $\forall x \in \mathbb{Z}, \, f(x) = g(x)$}}
+\end{speech}
+
+\begin{content}[Universal Property of the Rational Field]
+\textbf{Qualitative Observation:} $\mathbb{Q}$ is the \qt{smallest} field containing the integral domain $\mathbb{Z}$.
+
+\begin{theorem}[Universal Property of $\mathbb{Q}$]\label[theorem]{thm:universal-property-q}
+Let $F$ be a field, and let $f \colon \mathbb{Z} \to F$ be an injective ring homomorphism (embedding of rings).
+Then there exists a unique field homomorphism $g \colon \mathbb{Q} \to F$ such that the following diagram commutes:
+\begin{center}
+\begin{tikzpicture}[scale=1.5, >=Stealth]
+    \node (Z) at (0, 0) {$\mathbb{Z}$};
+    \node (Q) at (0, 1.5) {$\mathbb{Q}$};
+    \node (F) at (2.2, 0) {$F$};
+
+    \draw[right hook->, thick] (Z) -- (Q) node[midway, left] {$\iota$};
+    \draw[->, thick] (Z) -- (F) node[midway, below] {$f$};
+    \draw[->, dashed, thick, BrickRed] (Q) -- (F) node[midway, above right] {$\exists! \, g$};
+\end{tikzpicture}
+\end{center}
+that is, $g|_{\mathbb{Z}} = f$, meaning $g(x) = f(x)$ for all $x \in \mathbb{Z}$. Furthermore, $g$ is automatically injective.
+\end{theorem}
+
+Injectivity is automatic, because every ring homomorphism from a field to a non-zero ring is injective (see \cref{thm:ideals-in-a-field} and the steps after it, Week~1).
+
+\begin{steps}[Universal Property as Categorical Minimality]
+Going beyond the lecture: in category theory, this universal mapping property identifies $\mathbb{Q}$ as the initial object among the fields containing a copy of $\mathbb{Z}$, that is, the fields of characteristic $0$. Any field $F$ containing a copy of $\mathbb{Z}$ must necessarily contain a subfield isomorphic to $\mathbb{Q}$, showing that $\mathbb{Q}$ cannot be compressed or embedded into any strictly smaller field.
+\end{steps}
+\end{content}
+
+\subsection{Construction and Well-Definedness of the Field Extension}
+
+\begin{speech}[00:19:32 - 00:21:20]
+I'll give a little proof of this. This is now totally precise mathematics; it makes that statement, which is somehow slightly qualitative, into a mathematical statement.
+
+Do you accept that? When I say $\mathbb{Q}$ is the smallest field which contains $\mathbb{Z}$, it means that if I have any other candidate field $F$, I can actually squeeze $\mathbb{Q}$ into it. And that means that $\mathbb{Q}$ is smaller than $F$. Does that make sense?
+
+Okay, but I haven't proven it, so, let's try to prove it. I won't prove the whole thing, because it's of course kind of painful.
+
+So, let us see: I have to prove this, which means I get to start with the data I suppose. That's what \qt{suppose} is about --- \qt{suppose} means I get to start with this data, which is here, all right? And then the whole claim is existence. To prove this, what I have to do is produce $g$.
+
+Proof, more or less: \inlinemetanote{writes \qt{Proof I have to construct $g$}} I have to construct $g$. So, I write down... \inlinemetanote{self-correction} a complex number, $x$ over $y$, where $x$ and $y$ are integers and $y \neq 0$ --- sorry, a rational number, that's what a rational number is: $x/y$, where $x, y \in \mathbb{Z}$ and $y \neq 0$. \inlinemetanote{writes: $g(x/y) =$, $x, y \in \mathbb{Z}, y \neq 0$} I hope you're happy with that; that's what a rational number is.
+
+This is my responsibility: I have to define this, or we define. \inlinemetanote{writes \qt{we define}} So, how am I going to define this?
+\end{speech}
+
+\begin{student}[Student Answer]
+$f(x) / f(y)$.
+\end{student}
+
+\begin{speech}[00:21:23 - 00:21:51]
+Yeah, so, formally, of course we'll write it the way you said, but formally we write it like this: \inlinemetanote{writes: $= f(x) f(y)^{-1}$} $f(x) f(y)^{-1}$.
+
+Because $f(x)$ is in the field $F$, and $f(y)$ is in the field $F$, and I want to take its inverse. This is the kind of field language. Why am I allowed to take its inverse? You cannot take inverses of everything.
+\end{speech}
+
+\begin{student}[Student Answer]
+Because $F$ is a field and we chose... $y \ne 0$.
+\end{student}
+
+\begin{speech}[00:21:58 - 00:23:11]
+Yeah, but you have to check --- and this is the whole thing, which is that you have to check. This is legal so long as $f(y) \neq 0$. \inlinemetanote{writes \qt{legal as long as $f(y) \neq 0$}} And why is $f(y)$ not zero? It's because $f$ is injective, and $y \neq 0$. \inlinemetanote{writes \qt{and this is because $f$ is injective and $y \neq 0$}} That's actually using this thing here. So, this is legal. Is that clear?
+
+And as was implicit in the answer, we will often write this as that, \inlinemetanote{writes: $= \frac{f(x)}{f(y)}$} because it's charming to do that. And in a field, if you see this, all that means is that the fellow downstairs can be put upstairs by multiplicative inverse. And you're only legally allowed to write it if you know this is not zero --- just like in normal arithmetic, you can't divide by zero.
+
+When we write this, it means various things: it means in particular this one's not zero, and you can put it up here, and you can put it on either side, it doesn't matter because our fields are commutative. Okay?
+\end{speech}
+
+\begin{content}[Candidate Definition of the Field Homomorphism \texorpdfstring{$g$}{g}]
+\begin{definition}[Candidate Map for Field Embedding]\label[definition]{def:candidate-map-g}
+Let $f \colon \mathbb{Z} \to F$ be an injective ring homomorphism into a field $F$. For a rational number represented by $\frac{x}{y} \in \mathbb{Q}$ with $x, y \in \mathbb{Z}$ and $y \ne 0$, we define:
+\begin{equation}\label{eq:candidate-g-def}
+g\left(\frac{x}{y}\right) \stackrel{\text{def}}{=} f(x) \cdot f(y)^{-1} = \frac{f(x)}{f(y)} \in F.
+\end{equation}
+\end{definition}
+
+\begin{steps}[Legitimacy of Inversion in the Field $F$]
+The inverse $f(y)^{-1}$ exists in $F$ if and only if $f(y) \ne 0_F$:
+\begin{enumerate}[label=\textbf{(\arabic*)}]
+    \setcounter{enumi}{0} \item \textbf{Non-Zero Denominator:} In the rational representation $\frac{x}{y}$, we require $y \ne 0$ in $\mathbb{Z}$.
+    \setcounter{enumi}{1} \item \textbf{Injectivity of Ring Embedding:} Since $f \colon \mathbb{Z} \to F$ is an injective ring homomorphism, its kernel is trivial: $\ker(f) = \{0\}$.
+    \setcounter{enumi}{2} \item \textbf{Non-Vanishing Image:} It follows immediately that $y \ne 0 \implies f(y) \ne f(0) = 0_F$ (\cref{prop:homomorphism-preserves-zero}). Since $F$ is a field, every non-zero element has a unique multiplicative inverse $f(y)^{-1} \in F$.
+\end{enumerate}
+\end{steps}
+\end{content}
+
+\begin{speech}[00:23:11 - 00:25:18]
+We managed to prove... But is this a definition? The answer is, of course, not: all you did was pick a particular name of this, and you gave a definition. You have to check that all the names give the same definition. That's the business about the rational numbers, which no one ever thinks about --- and it's better not to think about it, but unfortunately today we have to think about it.
+\inlinemetanote{moves to the lower board to erase and write}
+
+What do we have to do? \inlinemetanote{writes \qt{We are done with the Def of $g$}} We are done with the definition of $g$. But we must further check that if $x_1/y_1 = x_2/y_2$, \inlinemetanote{writes \qt{We must check that if $\frac{x_1}{y_1} = \frac{x_2}{y_2}$}} then $g(x_1/y_1) = g(x_2/y_2)$. \inlinemetanote{writes \qt{then $g(\frac{x_1}{y_1}) = g(\frac{x_2}{y_2})$}}
+
+You understand we have to check this, because that's the slipperiness of the rational numbers: they don't have a unique name.
+\end{speech}
+
+\begin{speech}[00:25:18 - 00:27:08]
+All right, but you accept we have to check this? Otherwise, if we can't check this, whatever was there was nonsense.
+
+So, we have to check it. And how are we going to check it? Well, so, we have here: \inlinemetanote{writes \qt{$g\left(\frac{x_1}{y_1}\right) = \frac{f(x_1)}{f(y_1)}$} and \qt{$g\left(\frac{x_2}{y_2}\right) = \frac{f(x_2)}{f(y_2)}$}}
+
+And we want to figure out whether these things are equal: do we have... \inlinemetanote{writes \qt{do we have $\frac{f(x_1)}{f(y_1)} \stackrel{?}{=} \frac{f(x_2)}{f(y_2)}$}} That's the question.
+
+Using the fact that these are invertible, and we can multiply by them, this question is equivalent to what's called clearing the denominators. So, by clearing the denominators, this is equivalent \inlinemetanote{draws $\iff$ and writes: $f(x_1) f(y_2) = f(x_2) f(y_1)$} to $f(x_1) f(y_2) = f(x_2) f(y_1)$ by just multiplying both sides by $f(y_1) f(y_2)$ \inlinemetanote{writes: $\cdot f(y_1) f(y_2)$} --- that's a legal move in fields. And since these are invertible, this implies that, and this implies the other way, because they're both non-zero. Everything here is invertible.
+
+We're using all the time that when we write this, \inlinemetanote{writes: $y_1, y_2 \neq 0 \implies f(y_1), f(y_2) \neq 0$} neither $y_1$ nor $y_2$ is zero, which implies $f(y_1)$ and $f(y_2)$ are not zero, okay?
+\end{speech}
+
+\begin{speech}[00:27:08 - 00:27:50]
+And now, these things are all integers, and everything's upstairs --- there's no division. This is if and only if \inlinemetanote{draws $\Updownarrow$} you can use the homomorphism property: \inlinemetanote{writes: $f(x_1 y_2) = f(x_2 y_1)$} $f(x_1 y_2) = f(x_2 y_1)$, right? Because $f$ is a homomorphism.
+
+And this is if and only if \inlinemetanote{draws $\Updownarrow$ and writes: $f(x_1 y_2 - x_2 y_1) = 0$} $f(x_1 y_2 - x_2 y_1) = 0$, okay?
+
+Why would this be the case? Yeah?
+\end{speech}
+
+\begin{student}[Student Answer]
+We could rearrange...
+\end{student}
+
+\begin{speech}[00:27:52 - 00:28:57]
+Well, you have to say what this means. What does this mean? This goes to the heart of the issue about whether you learned the rational numbers correctly, and the answer is: this means \inlinemetanote{points to $\frac{x_1}{y_1} = \frac{x_2}{y_2}$ and writes below: $x_1 y_2 = x_2 y_1$} that $x_1 y_2 = x_2 y_1$. It means nothing more or less than that; it just actually means that.
+
+So, if we start with this, we have this equation: \inlinemetanote{writes: $x_1 y_2 - x_2 y_1 = 0$ in the integers} $x_1 y_2 - x_2 y_1 = 0$ in the integers. That's what this means.
+
+And very fortunately, that's what we need: we need this to be zero, so, this is true \inlinemetanote{places a checkmark next to $f(x_1 y_2 - x_2 y_1) = 0$} --- and so, everything is true, and this is well-defined. All right?
+
+That means I have defined a map, but there's a lot of things to check, which of course I'm not going to check. You have to do it, so to speak, on your own time.
+\end{speech}
+
+\begin{content}[Well-Definedness of the Extension Map \texorpdfstring{$g$}{g}]
+\begin{claim}[Well-Definedness of $g$]\label[claim]{clm:g-well-defined}
+The map $g \colon \mathbb{Q} \to F$ defined in \eqref{eq:candidate-g-def} is well-defined; that is, if $\frac{x_1}{y_1} = \frac{x_2}{y_2}$ in $\mathbb{Q}$, then $g\left(\frac{x_1}{y_1}\right) = g\left(\frac{x_2}{y_2}\right)$ in $F$.
+\end{claim}
+
+\begin{proof}
+Let $\frac{x_1}{y_1}, \frac{x_2}{y_2} \in \mathbb{Q}$ with $y_1, y_2 \in \mathbb{Z} \setminus \{0\}$ such that $\frac{x_1}{y_1} = \frac{x_2}{y_2}$.
+
+\textbf{1. Meaning of Equality in $\mathbb{Q}$:}
+By definition of the rational numbers as fractions, equality $\frac{x_1}{y_1} = \frac{x_2}{y_2}$ means precisely that the cross-multiplied relation holds in $\mathbb{Z}$:
+\begin{equation}\label{eq:cross-mult-z}
+x_1 y_2 = x_2 y_1 \iff x_1 y_2 - x_2 y_1 = 0 \in \mathbb{Z}.
+\end{equation}
+
+\textbf{2. Algebraic Chain in $F$:}
+We want to establish whether:
+\[
+g\left(\frac{x_1}{y_1}\right) \overset{?}{=} g\left(\frac{x_2}{y_2}\right) \iff \frac{f(x_1)}{f(y_1)} \overset{?}{=} \frac{f(x_2)}{f(y_2)}.
+\]
+Since $y_1, y_2 \ne 0$ and $f$ is injective, $f(y_1) \ne 0$ and $f(y_2) \ne 0$. Multiplying both sides by $f(y_1)f(y_2) \in F \setminus \{0\}$ (clearing denominators) yields an equivalent equality in $F$:
+\begin{align}
+\frac{f(x_1)}{f(y_1)} = \frac{f(x_2)}{f(y_2)} &\iff f(x_1) \cdot f(y_2) = f(x_2) \cdot f(y_1) \nonumber \\
+&\iff f(x_1 y_2) = f(x_2 y_1) && \text{(since $f$ is a ring homomorphism)} \nonumber \\
+&\iff f(x_1 y_2) - f(x_2 y_1) = 0_F \nonumber \\
+&\iff f(x_1 y_2 - x_2 y_1) = 0_F. \label{eq:hom-zero-check}
+\end{align}
+
+\textbf{3. Conclusion:}
+By \eqref{eq:cross-mult-z}, $x_1 y_2 - x_2 y_1 = 0 \in \mathbb{Z}$. Since any ring homomorphism maps $0$ to $0$ (\cref{prop:homomorphism-preserves-zero}):
+\[
+f(x_1 y_2 - x_2 y_1) = f(0) = 0_F.
+\]
+Thus, condition \eqref{eq:hom-zero-check} holds, which proves that $g\left(\frac{x_1}{y_1}\right) = g\left(\frac{x_2}{y_2}\right)$.
+\end{proof}
+
+\begin{steps}[Core Pedagogical Principle: Non-Unique Names of Fractions]
+A rational number has infinitely many equivalent names (e.g., $\frac{1}{2} = \frac{2}{4} = \frac{-3}{-6}$). Any function defined on rational numbers using numerator and denominator symbols must be proven invariant under replacement of representatives. As shown above, this reduces entirely to the cross-multiplication identity in the underlying ring $\mathbb{Z}$.
+\end{steps}
+\end{content}
+
+\begin{speech}[00:29:02 - 00:30:30]
+I have now defined the map $g$, finally. Then you have to check that this map $g$ is actually... I mean, all of the properties of $g$, that it's a homomorphism of fields. You have to check that it respects addition, and you have to check that it respects multiplication.
+
+All of it is slightly painful, because at first blush it's obvious: you just pick representatives for $\mathbb{Q}$ as $x_1/y_1$, and then you just check it. But then you have to check that all of that stuff respects the different choices, the different names of elements of $\mathbb{Q}$, just like we did here.
+
+And the checks are all the same, so you can do it yourself. That's the end of what I'm going to give as the proof of this; you can check the rest. We're going to have to do many more things like this, so...
+\end{speech}
+
+\begin{speech}[00:30:30 - 00:32:03]
+We have now, successfully, defined $g$. Then we need to check that $g$ is indeed a homomorphism of fields. \inlinemetanote{writes \qt{We have defined $g$. We need to check that $g$ is indeed a hom. of fields.}} I leave this to you. We're going to have to do things like this anyway, and it's all just unraveling the definitions.
+
+Meaning you have to check... \inlinemetanote{writes \qt{You have to check}} You check something like: \inlinemetanote{writes: $g\left(\frac{x_1}{y_1}\right) + g\left(\frac{x_2}{y_2}\right) = g\left(\frac{x_1}{y_1} + \frac{x_2}{y_2}\right)$} $g(x_1/y_1) + g(x_2/y_2) = g(x_1/y_1 + x_2/y_2)$. You have to go check that; that's what you have to check.
+
+And you can see when you write this, this side... Okay, I'm going to do part of it for you --- I don't know why I'm feeling compassionate today here. This one is $f(x_1)/f(y_1) + f(x_2)/f(y_2)$. \inlinemetanote{writes: $\stackrel{\text{def}}{=} \frac{f(x_1)}{f(y_1)} + \frac{f(x_2)}{f(y_2)}$} That's the definition here. And this has a different definition.
+
+First of all, how do we do it? We first have to add this fraction, right? Because our definition only applies to names of rational numbers, and this is the sum. So, we first have to do this, but you know how to add fractions: this is equal to \inlinemetanote{writes: $= g\left(\frac{x_1 y_2 + x_2 y_1}{y_1 y_2}\right)$} $g$ of $(x_1 y_2 + x_2 y_1)/(y_1 y_2)$. At least I hope you know how to add fractions --- at least I hope I know how to add fractions, right? Okay, so, that's the addition of the fraction.
+\end{speech}
+
+\begin{speech}[00:32:03 - 00:32:50]
+And then this, by definition --- use the definition --- is $f(x_1 y_2 + x_2 y_1)/f(y_1 y_2)$. \inlinemetanote{writes: $\stackrel{\text{def}}{=} \frac{f(x_1 y_2 + x_2 y_1)}{f(y_1 y_2)}$} Okay?
+
+So, that's the one side to check, and that's supposed to equal this side, all right? And how are you going to check this? Well, you use the homomorphism property, you move everything upstairs, and then finally you're going to use the thing I erased --- this, okay?
+
+So, I leave it to you. There's nothing really I can add to this; you have to do it. But I do say it's painful --- painful for me to write it on the board even.
+\end{speech}
+
+\begin{content}[Verification of the Field Homomorphism Axioms]
+\begin{claim}[Preservation of Field Operations]\label[claim]{clm:g-field-hom}
+The map $g \colon \mathbb{Q} \to F$ is a field homomorphism; that is, for all $q_1, q_2 \in \mathbb{Q}$:
+\begin{align}
+g(q_1 + q_2) &= g(q_1) + g(q_2), \label{eq:g-add} \\
+g(q_1 \cdot q_2) &= g(q_1) \cdot g(q_2), \label{eq:g-mult} \\
+g(1_\mathbb{Q}) &= 1_F. \label{eq:g-unit}
+\end{align}
+\end{claim}
+
+\begin{proof}[Why $g$ Is a Field Homomorphism (beyond the lecture)]
+The lecture leaves this to the students. Let $q_1 = \frac{x_1}{y_1}$ and $q_2 = \frac{x_2}{y_2}$ with $x_i, y_i \in \mathbb{Z}$ and $y_i \ne 0$.
+
+\paragraph{1. Verification of Additivity \eqref{eq:g-add}:}
+Adding fractions according to standard rational arithmetic:
+\[
+q_1 + q_2 = \frac{x_1}{y_1} + \frac{x_2}{y_2} = \frac{x_1 y_2 + x_2 y_1}{y_1 y_2}.
+\]
+Applying the definition of $g$ and the ring homomorphism properties of $f$:
+\begin{align*}
+g(q_1 + q_2) &= g\left(\frac{x_1 y_2 + x_2 y_1}{y_1 y_2}\right) \\
+&\stackrel{\text{def}}{=} \frac{f(x_1 y_2 + x_2 y_1)}{f(y_1 y_2)} \\
+&= \frac{f(x_1)f(y_2) + f(x_2)f(y_1)}{f(y_1)f(y_2)}.
+\end{align*}
+On the other hand, evaluating the sum of images in the field $F$:
+\begin{align*}
+g(q_1) + g(q_2) &\stackrel{\text{def}}{=} \frac{f(x_1)}{f(y_1)} + \frac{f(x_2)}{f(y_2)} \\
+&= f(x_1)f(y_1)^{-1} + f(x_2)f(y_2)^{-1}.
+\end{align*}
+Bringing both terms over the common denominator $f(y_1)f(y_2)$ in the field $F$:
+\[
+\frac{f(x_1)}{f(y_1)} + \frac{f(x_2)}{f(y_2)} = \frac{f(x_1)f(y_2) + f(x_2)f(y_1)}{f(y_1)f(y_2)}.
+\]
+Both expressions coincide identically, establishing \eqref{eq:g-add}. By \cref{clm:g-well-defined}, this value is independent of the choice of fraction representatives.
+
+\paragraph{2. Verification of Multiplicativity \eqref{eq:g-mult}:}
+Multiplying fractions inside $\mathbb{Q}$:
+\[
+q_1 \cdot q_2 = \frac{x_1}{y_1} \cdot \frac{x_2}{y_2} = \frac{x_1 x_2}{y_1 y_2}.
+\]
+Applying the definition of $g$ and the multiplicativity of $f$:
+\begin{align*}
+g(q_1 \cdot q_2) &= g\left(\frac{x_1 x_2}{y_1 y_2}\right) \\
+&= \frac{f(x_1 x_2)}{f(y_1 y_2)} \\
+&= \frac{f(x_1) f(x_2)}{f(y_1) f(y_2)} \\
+&= \frac{f(x_1)}{f(y_1)} \cdot \frac{f(x_2)}{f(y_2)} \\
+&= g(q_1) \cdot g(q_2),
+\end{align*}
+establishing \eqref{eq:g-mult}.
+
+\paragraph{3. Preservation of Multiplicative Identity \eqref{eq:g-unit}:}
+Representing $1_\mathbb{Q} \in \mathbb{Q}$ as $\frac{1_\mathbb{Z}}{1_\mathbb{Z}}$:
+\[
+g(1_\mathbb{Q}) = g\left(\frac{1_\mathbb{Z}}{1_\mathbb{Z}}\right) = \frac{f(1_\mathbb{Z})}{f(1_\mathbb{Z})}.
+\]
+Since $f \colon \mathbb{Z} \to F$ is a unital ring homomorphism, $f(1_\mathbb{Z}) = 1_F$. Thus:
+\[
+g(1_\mathbb{Q}) = \frac{1_F}{1_F} = 1_F,
+\]
+establishing \eqref{eq:g-unit}. Thus, $g$ is a field homomorphism.
+\end{proof}
+
+\begin{proof}[Extension and Uniqueness (beyond the lecture)]
+The lecture proves existence only (\qt{the whole claim is existence}). The map $g$ extends $f$: for $x \in \mathbb{Z}$, $g(\frac{x}{1}) = f(x) f(1)^{-1} = f(x)$, since $f(1) = 1_F$. For uniqueness, let $\psi \colon \mathbb{Q} \to F$ be any field homomorphism with $\psi(x) = f(x)$ for all $x \in \mathbb{Z}$. For $y \neq 0$, $\psi(y) \, \psi(\frac{1}{y}) = \psi(1) = 1_F$, so $\psi(\frac{1}{y}) = f(y)^{-1}$, and therefore
+\[
+\psi\left(\frac{x}{y}\right) = \psi(x) \, \psi\left(\frac{1}{y}\right) = f(x) f(y)^{-1} = g\left(\frac{x}{y}\right).
+\]
+Hence, $\psi = g$.
+\end{proof}
+\end{content}
+
+\section{Formal Fractions over an Integral Domain}
+
+\begin{speech}[00:32:50 - 00:35:03]
+That's the story about $\mathbb{Z}$. Their fates are really closely tied: $\mathbb{Z}$ and $\mathbb{Q}$. \inlinemetanote{writes: $\mathbb{Z} \subset \mathbb{Q}$} $\mathbb{Q}$ is not just any field that $\mathbb{Z}$ is in --- it's the smallest field it's in. So, we could ask: can we construct this relationship for other rings? Because we really like this relationship.
+
+If you study the integers, it's very useful sometimes to be able to divide; so, that's the movement to the field. Let's try this with a ring in general.
+
+Suppose $R$ is an integral domain. \inlinemetanote{writes \qt{Suppose $R$ is an integral domain}} It turns out that this is extremely important, and we will see in the definition --- it may not be clear from the discussion so far --- but let's say $R$ is an integral domain.
+
+Can we find the analogue of $\mathbb{Q}$, which is the \qt{smallest} field containing $R$? \inlinemetanote{writes \qt{Can we find \qt{smallest} field containing $R$?}} Already in this language, if we find a field containing $R$, \inlinemetanote{writes: $R \subset F$} that means $R$ has to be a domain (Recall: \cref{def:integral-domain}), because a domain means that two elements that are non-zero, when you multiply them, stay non-zero. If you're inside a field, that's always the case, okay? This is one of the reasons why we're talking only about integral domains.
+
+So, that's the question: if you find on the street an integral domain, can you put it in its smallest field? The answer is yes, and that construction is called the field of fractions. And I will show you how to do it.
+
+In some ways, there's lots of conceptual nice things about it, but this pain, you can imagine, we're not going to get away from it --- it's just going to be more abstract. One of the things you will see here is that when we define the field of fractions of a ring, it will have this property that the elements are not single objects, but equivalence classes. And you should expect that answer, because that already happens for the rational numbers.
+\end{speech}
+
+\begin{speech}[00:35:03 - 00:36:16]
+By the way, for a rational number, the objection --- and I'm surprised no one made it --- is that you could say that you could fix the name by taking the numerator and denominator and cancelling all common factors. There's still a sign issue, but we leave that aside.
+
+If you try to do arithmetic with that, it's super painful, because you have to do a lot of cancellation. So, that is the argument against it. The argument that that's kind of a lie is that that's not really how you do arithmetic in the rational numbers. But that is the argument against what I was saying about the rational numbers.
+
+In a sense, if you do that, it's kind of even more painful, because then when you write these expressions, you can't write these expressions --- you have to cancel everywhere, and you know...
+\end{speech}
+
+\begin{content}[Generalization from Integers to Integral Domains]
+\begin{remark}[Why Integral Domains?]\label[remark]{rem:why-integral-domains}
+If a commutative ring $R$ embeds into a field $F$ via an injective homomorphism $\iota \colon R \hookrightarrow F$, then $R$ must necessarily have no zero divisors:
+\[
+a, b \in R \setminus \{0\} \implies \iota(a), \iota(b) \ne 0 \implies \iota(ab) = \iota(a)\iota(b) \ne 0 \implies ab \ne 0.
+\]
+Moreover, $R$ is not the zero ring: $\iota(1) = 1 \neq 0 = \iota(0)$ in $F$, so $1 \neq 0$ in $R$. Thus, the property of being an \newterm{integral domain} (\cref{def:integral-domain}) is a strictly necessary prerequisite for any ring to be embedded into a field of fractions.
+\end{remark}
+
+\begin{highlight}{MidnightBlue}[The Goal: Field of Fractions]
+Given an arbitrary integral domain $R$, our goal is to construct the minimal field containing $R$, called the \newterm{field of fractions} (or quotient field) $\operatorname{Frac}(R)$, generalizing the classical relationship:
+\[
+\mathbb{Z} \hookrightarrow \mathbb{Q} = \operatorname{Frac}(\mathbb{Z}).
+\]
+\end{highlight}
+\end{content}
+
+\subsection{Construction of the Set of Formal Fractions}
+
+\begin{speech}[00:36:16 - 00:38:05]
+Let's think about this in the abstract. The main thing is just the definition. Here is our ring $R$: we don't know what it is, it's just any ring, but it's an integral domain. \inlinemetanote{writes: $R$ int. domain} We want to construct a field containing $R$. \inlinemetanote{writes \qt{We want to construct a field containing $R$}}
+
+The field should have elements that are like $x$ over $y$, where $x, y \in R$ and $y \neq 0$. \inlinemetanote{writes: $F \ni \frac{x}{y}$, $x, y \in R, y \neq 0$} This should be the element of that field, because if it contains $R$, I should be able to take $x$ and multiply it by the inverse of $y$ in the field, so, it should have these elements in it. Is that clear? That's what happened with the rational numbers.
+
+So, we can just define it that way. We start with: let $S$ be the set of pairs. \inlinemetanote{writes \qt{Let $S = \{(x, y) \mid y \neq 0, x, y \in R\} \subset R \times R$}} This whole thing is going to be a big disappointment if you think something fun is going to happen --- I just tell you ahead of time, this is going to be a big disappointment. But some things in life are like that.
+
+So, here: $y \neq 0$, and $x, y \in R$. Okay, that's the set of pairs. For the integers, if we start with the integers, we just get the set of pairs of integers where the second one is not zero, okay? But we can think about this set of pairs for any $R$. Is that clear? This is inside $R \times R$ --- it's just some subset of pairs.
+\end{speech}
+
+\subsection{Digression: Equivalence Relations and Partitions}
+
+\begin{speech}[00:38:05 - 00:39:19]
+All right, and now the thing that will come is that there is an equivalence relation. \inlinemetanote{writes \qt{There is an equivalence relation on $S$}} There is an equivalence relation on $S$, so maybe we call this equivalence relation... \inlinemetanote{writes \qt{$\sim$}, then changes to \qt{$\equiv$}} You can use various symbols for equivalence, that's kind of standard. How about three lines?
+
+Do you know what an equivalence relation is? This was in your Foundations class. An equivalence relation on a set --- maybe a little aside \inlinemetanote{writes \qt{Aside on $T$}} --- an equivalence relation on a set $T$ tells you when two elements are related, and the rules for the equivalence relation are:
+
+$x$ is always related to itself --- this is the reflexive property; \inlinemetanote{writes: $x \equiv x$, reflexive}
+
+if $x$ is related to $y$, then $y$ is related to $x$ --- this is the symmetric property; \inlinemetanote{writes: $x \equiv y \implies y \equiv x$, symmetric}
+
+and if you know the definition, what's the third one? Yeah?
+\end{speech}
+
+\begin{student}[Student Answer]
+Transitivity.
+\end{student}
+
+\begin{speech}[00:39:20 - 00:40:21]
+The transitive property. It says that if we have $x$ related to $y$ and $y$ related to $z$, then $x$ is related to $z$. \inlinemetanote{writes: $x \equiv y \land y \equiv z \implies x \equiv z$, transitive} That's the whole thing of equivalence relations. It comes up many times in mathematics, and it will come up again in this course, so, if you have not seen it, think about it.
+
+And the main thing we use about this equivalence relation is that if I have $T$ with this equivalence relation, then I have another set --- sometimes it's called this --- which is the set of equivalence classes. \inlinemetanote{writes: $T_{\equiv} = \{$set of equiv.\ classes$\}$} That's going to be very important for us.
+
+Whenever we have a set with an equivalence relation, that equivalence relation divides the set up into equivalence classes --- disjoint equivalence classes, okay? And this thing here is the set of equivalence classes. There's three objects in this kind of abstract situation: there's the set that we start with, there's the equivalence relation, and then there's the set of equivalence classes.
+\end{speech}
+
+\begin{content}[The Set of Pairs and General Equivalence Relations]
+\begin{definition}[The Set of Formal Fractions $S$]\label[definition]{def:set-of-pairs-s}
+Let $R$ be an integral domain. On the Cartesian product $R \times R$ (\cref{not:pre-notation}), we define the set of formal numerator-denominator pairs $S$ by:
+\begin{equation}\label{eq:set-of-pairs}
+S := \{ (x, y) \in R \times R \mid y \ne 0 \} \subset R \times R.
+\end{equation}
+\end{definition}
+
+\begin{remark}[Review: Equivalence Relations and Partitions]\label[remark]{rem:equivalence-relation-review}
+An \newterm{equivalence relation} $\equiv$ on a set $T$ is a binary relation satisfying three foundational axioms (\cref{def:pre-equivalence-relation}):
+\begin{enumerate}[label=\textbf{(\roman*)}]
+    \item \textbf{Reflexivity:} $\forall x \in T \colon x \equiv x$.
+    \item \textbf{Symmetry:} $\forall x, y \in T \colon x \equiv y \implies y \equiv x$.
+    \item \textbf{Transitivity:} $\forall x, y, z \in T \colon (x \equiv y \land y \equiv z) \implies x \equiv z$.
+\end{enumerate}
+The set of \newterm{equivalence classes} is written $T_{\equiv}$ on the board (textbooks write $\faktor{T}{{\equiv}}$ and call it the quotient set, \cref{def:pre-quotient-set}). The classes partition $T$ into mutually disjoint subsets.
+\end{remark}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.2]
+    \draw[thick, gray!80, fill=gray!5] (0,0) rectangle (5, 2.5);
+    \node[above right, font=\bfseries] at (0, 2.5) {Set $T$};
+
+    \draw[thick, dashed, MidnightBlue] (1.65, 0) -- (1.65, 2.5);
+    \draw[thick, dashed, MidnightBlue] (3.35, 0) -- (3.35, 2.5);
+
+    \node[MidnightBlue, font=\bfseries] at (0.8, 2.1) {$T_1 = [x_1]$};
+    \node[MidnightBlue, font=\bfseries] at (2.5, 2.1) {$T_2 = [x_2]$};
+    \node[MidnightBlue, font=\bfseries] at (4.2, 2.1) {$T_3 = [x_3]$};
+
+    \fill (0.5, 1.0) circle (1.5pt) node[left] {\footnotesize $a$};
+    \fill (1.1, 0.7) circle (1.5pt) node[right] {\footnotesize $b$};
+    \draw[<->, shorten <=2pt, shorten >=2pt, thick, ForestGreen] (0.5, 1.0) -- (1.1, 0.7);
+
+    \fill (2.2, 1.2) circle (1.5pt) node[left] {\footnotesize $c$};
+    \fill (2.8, 0.9) circle (1.5pt) node[right] {\footnotesize $d$};
+    \draw[<->, shorten <=2pt, shorten >=2pt, thick, ForestGreen] (2.2, 1.2) -- (2.8, 0.9);
+
+    \fill (3.8, 1.1) circle (1.5pt) node[left] {\footnotesize $e$};
+    \fill (4.5, 0.6) circle (1.5pt) node[right] {\footnotesize $f$};
+    \draw[<->, shorten <=2pt, shorten >=2pt, thick, ForestGreen] (3.8, 1.1) -- (4.5, 0.6);
+
+    \node[below, font=\small] at (2.5, -0.2) {Partition of $T$ into disjoint equivalence classes $T_{\equiv}$};
+\end{tikzpicture}
+\end{center}
+\end{content}
+
+\subsection{The Equivalence Relation on Formal Fractions}
+
+\begin{speech}[00:40:22 - 00:41:01]
+We have to define the equivalence relation. We now define an equivalence relation on our set $S$, which is the set of pairs \inlinemetanote{writes \qt{We now define $\equiv$ on $S$}} --- and you should think about these pairs as numerator and denominator, but those are just words here.
+
+We need to define when $(x_1, y_1)$ is equivalent to $(x_2, y_2)$. \inlinemetanote{writes: $(x_1, y_1) \equiv (x_2, y_2)$} We need a definition for this. What's the answer going to be? Yeah?
+\end{speech}
+
+\begin{student}[Student Answer]
+$x_1 y_2 = x_2 y_1$.
+\end{student}
+
+\begin{speech}[00:41:05 - 00:43:24]
+Okay, very good. This is the definition: \inlinemetanote{writes: $\stackrel{\text{def}}{\iff} x_1 y_2 = x_2 y_1$} it's just exactly what you do with integer arithmetic. If you have a fraction, you say they're equal if $x_1 y_2 = x_2 y_1$, okay? That's the definition. There's nothing more or less than that --- that's the whole definition.
+
+And it's motivated by the integers. It's very important for this definition that this is only about $R$. \inlinemetanote{writes \qt{only about $R$}} This whole discussion starts with $R$, so, we can only say things that are about $R$.
+
+We can make these pairs --- that's only about $R$. We want to define this equivalence relation. At the end, these things are only in $R$, and the definition is only about some equation in $R$, okay? We haven't gotten out of $R$ in some sense in this whole discussion. Is that clear?
+
+Now we come to an issue: why is this an equivalence relation? This is the question you should have asked your teacher in first grade or whatever it was. That's like the whole question about the rational numbers in some sense --- the foundations.
+\inlinemetanote{washes and erases the left part of the bottom chalkboard}
+
+This is the first part where we have to do a little bit of algebra. The first two properties, $x = x$, that's just identically true, okay? That's not a problem. We have to check three properties. \inlinemetanote{writes \qt{3 properties}}
+\end{speech}
+
+\begin{content}[Definition of the Equivalence Relation on \texorpdfstring{$S$}{S}]
+\begin{definition}[Equivalence Relation on $S$]\label[definition]{def:equiv-relation-S}
+On the set $S = \{ (x, y) \in R \times R \mid y \ne 0 \}$, we define the relation $\equiv$ by:
+\begin{equation}\label{eq:equiv-relation-formula}
+(x_1, y_1) \equiv (x_2, y_2) \stackrel{\text{def}}{\iff} x_1 y_2 = x_2 y_1 \quad (\text{in } R).
+\end{equation}
+\end{definition}
+
+\begin{steps}[Conceptual Motivation: Cross-Multiplication]
+This relation is the formal algebraic counterpart to equating cross-products of fractions:
+\[
+\frac{x_1}{y_1} = \frac{x_2}{y_2} \iff x_1 y_2 = x_2 y_1.
+\]
+Crucially, formula \eqref{eq:equiv-relation-formula} involves only multiplication within the ring $R$, without invoking any external concept of division or fraction.
+\end{steps}
+\end{content}
+
+\begin{speech}[00:43:24 - 00:45:05]
+The first is: if I take $(x_1, y_1)$, this is equivalent to $(x_1, y_1)$. \inlinemetanote{writes: $(x_1, y_1) \equiv (x_1, y_1)$} And why is this? Because by definition this is equal to $x_1 y_1 = x_1 y_1$, \inlinemetanote{writes: $\iff x_1 y_1 = x_1 y_1$ \checkmark} so, we're very happy about that. There was nothing to do here.
+
+You also have to check the symmetric property: that if we have $(x_1, y_1) \equiv (x_2, y_2)$, then the other way around is fine, and it'll just be the same equation. There's nothing to check about that.
+
+The interesting one is the transitive property. \inlinemetanote{writes \qt{Transitive}} This is the only fun one to check. We start with this one: \inlinemetanote{writes \qt{$(x_1, y_1) \equiv (x_2, y_2)$} and \qt{$(x_2, y_2) \equiv (x_3, y_3)$}} these are the inputs.
+
+And we must show --- this is for us to do --- that $(x_1, y_1)$ is congruent (i.e., equivalent) to $(x_3, y_3)$. \inlinemetanote{writes: $\implies (x_1, y_1) \equiv (x_3, y_3)$}
+
+The thing that's a little funny about this is... let's try to do this. We have to write the first equation. This is what we have: \inlinemetanote{writes \qt{What we have}} that's what we've assumed, that's in the left column.
+\inlinemetanote{the lecture bell rings}
+
+Okay. You'll have to wait until after the break for this excitement to continue.
+\end{speech}
+
+\begin{content}[Verification of Reflexivity and Symmetry on \texorpdfstring{$S$}{S}]
+\begin{proposition}[Reflexivity and Symmetry of $\equiv$]\label[proposition]{prop:equiv-refl-sym}
+The relation $\equiv$ defined on $S = \{ (x, y) \in R \times R \mid y \ne 0 \}$ by:
+\begin{equation}\label{eq:equiv-def-recap}
+(x_1, y_1) \equiv (x_2, y_2) \stackrel{\text{def}}{\iff} x_1 y_2 = x_2 y_1
+\end{equation}
+is reflexive and symmetric.
+\end{proposition}
+
+\begin{proof}
+Let $(x_1, y_1), (x_2, y_2) \in S$:
+\begin{itemize}
+    \item \textbf{Reflexivity:} Trivially $x_1 y_1 = x_1 y_1$, which by \eqref{eq:equiv-def-recap} immediately implies:
+    \[
+    (x_1, y_1) \equiv (x_1, y_1).
+    \]
+    \item \textbf{Symmetry:} Assume $(x_1, y_1) \equiv (x_2, y_2)$. Then $x_1 y_2 = x_2 y_1$. By symmetry of equality in $R$:
+    \[
+    x_2 y_1 = x_1 y_2 \implies (x_2, y_2) \equiv (x_1, y_1).
+    \]
+\end{itemize}
+\end{proof}
+\end{content}
+
+\begin{pause}[Mid-Lecture Break]
+The bell rings, and the lecturer pauses the class for a short break. The lecture resumes at timestamp 00:45:05.
+\end{pause}
+
+\begin{speech}[00:45:05 - 00:45:33]
+Okay, so, let's start. I should say that very few people have found my office, and it turns out I'll be in this visitor office for most of the semester, because they're clearing some kind of nuclear waste from my current office. So, my office now is HG G 65.1 \inlinemetanote{writes \qt{HG G 65.1}} if you want to find me there. And yeah, I'm afraid I'll be there for most of the semester.
+\end{speech}
+
+\begin{note}[Administrative Announcement: Office Relocation]
+The lecturer writes \qt{HG G 65.1} on the far right of the chalkboard and informs students that he will be stationed in this visitor office for the majority of the semester.
+\end{note}
+
+\begin{speech}[00:45:33 - 00:47:00]
+We come to this point that's kind of fun and interesting. We started with an integral domain, and led by the analogy with the rational numbers, we come to start defining this field as some equivalence class of pairs. And I should have said this. I did say it, but I didn't write it: the way to think about this \inlinemetanote{writes \qt{Think of as $\frac{x}{y} \leftarrow (x, y) \in S$}} --- this is the mathematical text --- you think of this pair in $S$ as $x/y$, okay? Just like with the integers.
+
+As an object, it's this formal object. And then there was this proposal, which was correct, of how to define the equivalence relation. And now we actually need to check something: is it an equivalence relation?
+
+Here we have to prove the transitive property. And so, we start with: what do we have? We have that equivalence, so, if we translate that into equations, it says $x_1 y_2 = x_2 y_1$ --- and you have to be very careful with the subscripts, otherwise you'll confuse yourself: \inlinemetanote{writes: $x_1 y_2 = x_2 y_1$} $x_1 y_2 = x_2 y_1$. And then what we also have here is $x_2 y_3 = x_3 y_2$. \inlinemetanote{writes: $x_2 y_3 = x_3 y_2$}
+\end{speech}
+
+\begin{speech}[00:47:20 - 00:48:40]
+And what we want, \inlinemetanote{writes \qt{Want}} we want this thing, which is $x_1 y_3 = x_3 y_1$. \inlinemetanote{writes: $x_1 y_3 = x_3 y_1$}
+
+The puzzling thing about this is: we have these quadratic equations and we need to get another quadratic equation. It seems a little bit unfortunate, because you might think you have to do some linear algebra with quadratic equations, and that's not going to work --- you're not going to get a new quadratic equation from these.
+
+The correct answer is we're supposed to multiply here. The clever thing is to multiply the top equation by $y_3$ \inlinemetanote{writes \qt{mult. by $y_3$}} --- $y_3$ is what we want. So, we get $x_1 y_2 y_3 = x_2 y_1 y_3$. \inlinemetanote{writes: $x_1 y_2 y_3 = x_2 y_1 y_3$}
+
+This is kind of good: we see the $x_1 y_3$ here. Can you see what we have to do next? This is actually algebra. What?
+\inlinemetanote{inaudible answer from a student}
+Yeah, you could do that, but why don't we just take this $y_2 y_3$ here and use this equation? It's the same thing. So, we take the $y_2 y_3$ and use this equation to flip them. This is all about subscripts, and I should just tell you that subscripts have always been difficult for me. Do you accept that? Because I just took this and flipped them using this equation. \inlinemetanote{writes \qt{$x_3 y_1 y_2$} under $x_2 y_1 y_3$}
+\end{speech}
+
+\begin{speech}[00:48:40 - 00:50:02]
+Now what do we do? Well, we have here $x_1 y_3$ --- that looks pretty good --- and we have $y_3 y_1$, but they're both multiplied by $y_2$, right?
+
+Now we use the fact that in these pairs, the second one is always born non-zero: to be in this set, the second one has to be non-zero. And this is an integral domain. So, we have this equation --- this one equals that one --- and then we use the integral domain property. \inlinemetanote{writes \qt{use int. domain}}
+
+I said this is a place where it's extremely important it's an integral domain. Since $y_2 \neq 0$, \inlinemetanote{writes \qt{since $y_2 \neq 0$}} we can cancel, \inlinemetanote{writes \qt{$\implies$ cancel}} okay? Because an integral domain says that's the cancellation property. Is that okay?
+
+If $y_2$ is not zero, we can cancel it. This is kind of dramatic, but we cancel it here. \inlinemetanote{crosses out $y_2$ on both sides} And that's what we want.
+
+We have now proven transitivity. You see there was a little bit of cleverness here; it's easy to confuse yourself.
+\end{speech}
+
+\begin{content}[Proof of Transitivity and the Role of the Integral Domain]
+\begin{proposition}[Transitivity of $\equiv$ on $S$]\label[proposition]{prop:equiv-on-S}
+Let $R$ be an integral domain. The relation $\equiv$ on $S$ defined by $(x_1, y_1) \equiv (x_2, y_2) \stackrel{\text{def}}{\iff} x_1 y_2 = x_2 y_1$ is transitive. Consequently, $\equiv$ is an equivalence relation on $S$.
+\end{proposition}
+
+\begin{proof}
+Let $(x_1, y_1), (x_2, y_2), (x_3, y_3) \in S$, which implies $y_1, y_2, y_3 \in R \setminus \{0\}$.
+
+\textbf{1. Assumptions:}
+We assume the relations:
+\begin{align}
+(x_1, y_1) \equiv (x_2, y_2) &\implies x_1 y_2 = x_2 y_1, \label{eq:trans-hyp1} \\
+(x_2, y_2) \equiv (x_3, y_3) &\implies x_2 y_3 = x_3 y_2. \label{eq:trans-hyp2}
+\end{align}
+
+\textbf{2. Target:}
+We must prove that $(x_1, y_1) \equiv (x_3, y_3)$, which means showing that:
+\begin{equation}\label{eq:trans-target}
+x_1 y_3 = x_3 y_1.
+\end{equation}
+
+\textbf{3. Derivation via Multiplication and Substitution:}
+Multiplying equation \eqref{eq:trans-hyp1} on both sides by $y_3 \in R$:
+\begin{equation}\label{eq:trans-mult}
+(x_1 y_2) y_3 = (x_2 y_1) y_3 \iff (x_1 y_3) y_2 = (x_2 y_3) y_1.
+\end{equation}
+Substituting $x_2 y_3 = x_3 y_2$ from \eqref{eq:trans-hyp2} into the right-hand side of \eqref{eq:trans-mult}:
+\begin{equation}\label{eq:trans-subst}
+(x_1 y_3) y_2 = (x_3 y_2) y_1 = (x_3 y_1) y_2.
+\end{equation}
+Subtracting the right-hand side gives:
+\begin{equation}\label{eq:trans-factored}
+(x_1 y_3 - x_3 y_1) y_2 = 0.
+\end{equation}
+
+\textbf{4. Cancellation via the Integral Domain Property:}
+By definition of $S$, $y_2 \ne 0$. Because $R$ is an \textbf{integral domain}, it contains no zero divisors:
+\[
+ab = 0 \text{ with } b \ne 0 \implies a = 0.
+\]
+Applying this cancellation property to \eqref{eq:trans-factored} with $b = y_2 \ne 0$:
+\[
+x_1 y_3 - x_3 y_1 = 0 \implies x_1 y_3 = x_3 y_1.
+\]
+Thus, $(x_1, y_1) \equiv (x_3, y_3)$, which completes the proof.
+\end{proof}
+
+\begin{steps}[Why Integral Domains Are Essential for Transitivity]
+Going beyond the lecture: notice where the ring axioms alone would fail: equation \eqref{eq:trans-factored} holds in any commutative ring. However, to deduce $x_1 y_3 = x_3 y_1$ from $(x_1 y_3 - x_3 y_1)y_2 = 0$, we must divide out and cancel the non-zero element $y_2$. If $R$ has zero divisors, the relation $\equiv$ can \emph{fail} to be transitive. For instance, in $\mathbb{Z}/6\mathbb{Z}$ (with $y_2 = \bar{2}$ and $x_1 y_3 - x_3 y_1 = \bar{3}$): $(\bar{3}, \bar{1}) \equiv (\bar{0}, \bar{2})$ since $\bar{3} \cdot \bar{2} = \bar{0} = \bar{0} \cdot \bar{1}$, and $(\bar{0}, \bar{2}) \equiv (\bar{0}, \bar{1})$ since $\bar{0} \cdot \bar{1} = \bar{0} = \bar{0} \cdot \bar{2}$, but $(\bar{3}, \bar{1}) \not\equiv (\bar{0}, \bar{1})$ since $\bar{3} \cdot \bar{1} = \bar{3} \neq \bar{0} = \bar{0} \cdot \bar{1}$.
+\end{steps}
+\end{content}
+
+\begin{speech}[00:50:02 - 00:51:06]
+We have come so far as to define $S$ as a set with an equivalence relation. So, now we can define the points of the field that we're constructing, which will be the equivalence classes.
+\inlinemetanote{washes and erases the upper chalkboard}
+This was almost like the first piece of algebra in this class, I think. I don't remember if we had any algebra before. By that I mean playing with equations. Which in the end... I'm saying a lot of words, but in the end the subject is about equations, you know.
+\end{speech}
+
+\section{Defining \texorpdfstring{$F$}{F} and Embedding \texorpdfstring{$R$}{R} into It}
+
+\subsection{Construction of the Field of Fractions}
+
+\begin{speech}[00:51:06 - 00:51:50]
+Where are we? We started with $R$ as an integral domain. \inlinemetanote{writes: $R$ int. domain} We constructed $S$ with an equivalence relation, \inlinemetanote{writes: $S = \dots$ with $\equiv$} and from this we define $F$. The name of this is the field of fractions of $R$. \inlinemetanote{writes \qt{$\implies F = S_{\equiv}$} and \qt{Field of Fractions of $R$}} Field of fractions of $R$ --- that's the name of this object: $F$ is equal to the set of equivalence classes of $S$. \inlinemetanote{writes: $F = S_{\equiv}$}
+
+Is it completely clear what this thing is? We defined $S$, we defined an equivalence relation, and we took great pains to check all of its properties, so, we get the set of equivalence classes and that is $F$.
+\end{speech}
+
+\subsection{The Canonical Embedding of \texorpdfstring{$R$}{R} into \texorpdfstring{$F$}{F}}
+
+\begin{speech}[00:51:50 - 00:52:36]
+Then we need to do a lot of things. But let's start by defining the map which is the inclusion from $R$ to $F$, \inlinemetanote{writes: $R \to F$} because we said this $F$ should be a field that contains $R$. That means we have to have some way of getting points from $R$ to $F$. And what's that way going to be?
+
+This $i$, the inclusion: we have to put $R$ in $F$. \inlinemetanote{writes \qt{We have to put $R \stackrel{i}{\to} F$}} This is by $i$. In other words, if I have some $r$ --- normally people don't even write it --- if I have an element of $R$, we have to put it into $F$. \inlinemetanote{writes \qt{$i(r) =$} and below it \qt{$r \in R$}} That means we have to assign it an equivalence class in this set. What are we going to do? Yeah?
+\end{speech}
+
+\begin{student}[Student Answer]
+The equivalence class of $(r, 1)$.
+\end{student}
+
+\begin{speech}[00:52:38 - 00:53:15]
+Yeah, that's a good idea: $(r, 1)$. \inlinemetanote{writes: $(r, 1)$} It has some advantages: $1 \neq 0$, and an integral domain is never the zero ring (Recall: \cref{def:integral-domain}). So, this is legal: this is an element of $S$, \inlinemetanote{writes: $\in S$} and then we can take its equivalence class.
+
+I'm not going to write equivalence classes because it becomes too complicated, but you could formally take its equivalence class like this. If you start doing this, you commit to writing things like, you know, $\overline{\frac{3}{4}}$ \inlinemetanote{writes: $\overline{\frac{3}{4}}$} for rational numbers, and no one ever does that. We don't want to do it, but this would be kind of more logically correct.
+\end{speech}
+
+\begin{speech}[00:53:15 - 00:53:42]
+When I write this, it's just an equivalence class. I looked at what the book does, and the book says that this is an element of $S$ and that is its equivalence class. \inlinemetanote{erases $\overline{\frac{3}{4}}$ and writes \qt{$[r, 1]$} below $(r, 1)$} That's a very clever solution; I wouldn't say it's totally standard, but anyway. Standard is just to ignore the issue. \inlinemetanote{erases $[r, 1]$} So, this is the equivalence class here. \inlinemetanote{changes \qt{$\in S$} to \qt{$\in S_{\equiv}$}, so that the line reads $i(r) = (r, 1) \in S_{\equiv}$}
+
+Is this reasonable? It better at least be... yeah.
+\end{speech}
+
+\begin{student}[Student Question]
+The set $S$, is this all of $R \times R$ or is it just any subset of $R \times R$?
+\end{student}
+
+\begin{speech}[00:53:50 - 00:54:22]
+No, the set $S$ was very precisely defined on a previous board: $S$ is equal to those elements in $R \times R$ where $y \neq 0$. \inlinemetanote{writes: $S = \{ (x, y) \mid x, y \in R, \ y \neq 0 \}$} That's $S$.
+
+And this is an element of $S$ because $1 \neq 0$; and $1 \neq 0$ because $R$ is an integral domain, and an integral domain is by definition not the zero ring. That's the full logic --- that's the full logical certificate if you want it.
+\end{speech}
+
+\begin{speech}[00:54:22 - 00:56:32]
+Still, we'd like more: we'd like this to be an injection. Is $i$ injective? \inlinemetanote{writes \qt{Is $i$ injective?}}
+
+This means: when are $(r, 1)$ and $(\hat{r}, 1)$ in the same equivalence class of $S$? \inlinemetanote{writes \qt{When are $(r, 1)$ and $(\hat{r}, 1)$ in the same equiv. class of $S$?}} That's what injectivity is about, right?
+
+How do we check this? The answer is that these are in the same equivalence class if and only if that equivalence class identity holds --- that one. \inlinemetanote{points at $(x_1, y_1) \equiv (x_2, y_2) \iff x_1 y_2 = x_2 y_1$}
+
+It's if and only if $r \cdot 1 = \hat{r} \cdot 1$, \inlinemetanote{writes: $\iff r \cdot 1 = \hat{r} \cdot 1$} which is if and only if $r = \hat{r}$, \inlinemetanote{writes: $\iff r = \hat{r}$} which is great for us because it shows that this is an injection. \inlinemetanote{places a checkmark}
+
+There's a lot of things to do in this construction --- it's like a big house: you have to build all the pieces of it. So, now we not only have defined $F$, we've defined $i$, and we've put $R$ inside $F$, and this placement is injective. Okay?
+\end{speech}
+
+\begin{content}[Definition of the Field of Fractions and Canonical Embedding]
+\begin{definition}[Field of Fractions]\label[definition]{def:field-of-fractions}
+Let $R$ be an integral domain, and let $S := \{ (x, y) \in R \times R \mid y \ne 0 \}$. The \newterm{field of fractions} (or quotient field) of $R$, denoted by $\operatorname{Frac}(R)$ or $F$, is defined as the quotient set:
+\begin{equation}\label{eq:field-of-fractions-def}
+F := S_{\equiv} = \{ [(x, y)] \mid (x, y) \in S \}.
+\end{equation}
+The equivalence class $[(x, y)]$ is commonly written as $\frac{x}{y}$.
+\end{definition}
+
+\begin{definition}[Canonical Inclusion Map]\label[definition]{def:canonical-inclusion}
+We define the canonical embedding $i \colon R \to F$ by assigning to each $r \in R$ the equivalence class of the pair $(r, 1)$:
+\begin{equation}\label{eq:canonical-inclusion-def}
+i(r) := [(r, 1)] \in F.
+\end{equation}
+\end{definition}
+
+\begin{proposition}[Injectivity of the Canonical Inclusion]\label[proposition]{prop:inclusion-injective}
+The canonical map $i \colon R \to F$ is injective.
+\end{proposition}
+
+\begin{proof}
+Let $r, \hat{r} \in R$. By definition of equality in the quotient set $F = S_{\equiv}$:
+\begin{align*}
+i(r) = i(\hat{r}) &\iff [(r, 1)] = [(\hat{r}, 1)] \\
+&\iff (r, 1) \equiv (\hat{r}, 1) \\
+&\iff r \cdot 1 = \hat{r} \cdot 1 \\
+&\iff r = \hat{r}.
+\end{align*}
+Therefore, $i$ is injective.
+\end{proof}
+
+\begin{steps}[Why $1_R \ne 0_R$ Is Guaranteed]
+For the pair $(r, 1)$ to belong to $S$, the denominator must satisfy $1 \ne 0$. By condition (i) of \cref{def:integral-domain}, an integral domain must satisfy $1_R \ne 0_R$ (i.e., it cannot be the trivial zero ring). Hence, $(r, 1) \in S$ is unconditionally valid for every $r \in R$.
+\end{steps}
+\end{content}
+
+\section{Addition and Multiplication on \texorpdfstring{$F$}{F}}
+
+\subsection{Definition of Zero, One, and Addition on \texorpdfstring{$F$}{F}}
+
+\begin{speech}[00:56:33 - 00:58:40]
+This is just the beginning of the story. $R$ already is born with all of the data: $R$, $+$, multiplication, $0, 1$. \inlinemetanote{writes: $R, +, \cdot, 0, 1$} We need to define all the structures on $F$ and show this is a homomorphism also. \inlinemetanote{draws arrow to $F$, gestures, and pushes the upper chalkboard up to reveal the lower board}
+We have to start talking about all the structures for $F$ as a field. And for many of them we don't have any choice: the zero in $F$ has to correspond to the zero in $R$ for it to be a homomorphism. So, the zero in $F$ has to be $(0, 1)$, \inlinemetanote{writes \qt{Zero in $F$ has to be $(0, 1)$}} okay? Also, the unit in $F$ has to be $(1, 1)$, \inlinemetanote{writes \qt{unit in $F$ has to be $(1, 1)$}} because it has to correspond to the unit in $R$ by the rule of getting $R$ to $F$. We don't really have any choice in this matter.
+
+But we have to define $+$ and multiplication on $F$. \inlinemetanote{writes \qt{We have to define $+$, $\cdot$ on $F$}} That's something that we have to construct. We have to define it, check it's compatible with $R$, check it satisfies the field axioms --- it's a lot of long and boring work, but the interesting part to start with is we have to define it.
+
+If we have an element here, $(x_1, y_1) \in S$, \inlinemetanote{writes: $(x_1, y_1) \in S$} and we have another one, $(x_2, y_2) \in S$, \inlinemetanote{writes: $(x_2, y_2) \in S$} then we have to define this operation. This is up to us: we must define $(x_1, y_1) + (x_2, y_2) = \dots$ \inlinemetanote{writes \qt{$(x_1, y_1) + (x_2, y_2) =$} and \qt{we must define}}
+
+That's the problem. How are we going to define this? What do you think? Tell me.
+\end{speech}
+
+\begin{student}[Student Answer]
+$x_1 y_2 + x_2 y_1$ over $y_1 y_2$.
+\end{student}
+
+\begin{speech}[00:58:43 - 01:00:01]
+Yeah, so, we just use the standard definition for how you multiply (i.e., add) fractions: this one times that one plus this one times that one over $y_1 y_2$, okay? \inlinemetanote{writes: $= (x_1 y_2 + x_2 y_1, y_1 y_2)$}
+
+Meaning you pretend that it's this problem, which it kind of is: \inlinemetanote{writes: $\frac{x_1}{y_1} + \frac{x_2}{y_2} = \frac{x_1 y_2 + x_2 y_1}{y_1 y_2}$} $\frac{x_1}{y_1} + \frac{x_2}{y_2} = \frac{x_1 y_2 + x_2 y_1}{y_1 y_2}$. You know how to do this. I hope I got the subscripts right; you should tell me if I get the subscripts wrong.
+
+This is the definition --- that's just it, nothing more, nothing less.
+
+Now, is it a legal definition? There's an easy part: for it to be legal, this better be non-zero, \inlinemetanote{points at $y_1 y_2$ and writes \qt{non-zero}} because in our set $S$, the denominator --- that's the one in the basement --- always has to be non-zero.
+
+We have here: this guy is non-zero, that guy is non-zero, and that implies the product is non-zero, because $R$ is an integral domain. \inlinemetanote{writes \qt{because $R$ is an int. domain}} We use it again here. Is that clear? Otherwise, if this were zero, this would not be legal.
+\end{speech}
+
+\subsection{Well-Definedness of Addition}
+
+\begin{speech}[01:00:01 - 01:02:20]
+That's the easy part. The hard part is: you have to check that while this is a definition on $S$, it's well-defined on equivalence classes.
+
+That means if I trade this person for another one in the same equivalence class, and I trade this for another person in the same equivalence class, the result has to be in the same equivalence class. Is that clear? That's the check of rational arithmetic --- the check that I claim you should have done in school to understand the rational numbers.
+
+Otherwise, what are you doing? You're doing some random manipulation. So, you have to check this: \inlinemetanote{writes \qt{You have to check the indep. of choices of equiv. class}} independence of choices of equivalence class.
+
+And we've already done this kind of thing twice in the lecture. If you just do it and follow your nose, you'll see it all unwinds. You just use the definition: you have to say formally that this result respects our definition of equivalence classes.
+
+In various books they do it; mostly it's left as an exercise. It's really important, so, you should do it. If I do it, it's just a bunch of indices --- it doesn't really help, and you have to go through it yourself.
+
+Is it clear what the problem is? I recommend trying this yourself, and if you get stuck, look at the book --- the book does it. It'll give you a line of things, and you can imagine it's probably true. If you have the correct point of view, it's fun.
+\end{speech}
+
+\begin{content}[Neutral Elements and Addition on the Field of Fractions]
+\begin{definition}[Neutral Elements in $F$]\label[definition]{def:neutral-elements-F}
+The zero element and multiplicative unit in $F$ are defined by:
+\begin{align}
+0_F &:= i(0_R) = [(0, 1)], \label{eq:zero-F} \\
+1_F &:= i(1_R) = [(1, 1)]. \label{eq:unit-F}
+\end{align}
+\end{definition}
+
+\begin{definition}[Addition on $F$]\label[definition]{def:addition-F}
+For any two equivalence classes $[(x_1, y_1)]$, $[(x_2, y_2)] \in F$, addition is defined by:
+\begin{equation}\label{eq:addition-F-formula}
+[(x_1, y_1)] + [(x_2, y_2)] \stackrel{\text{def}}{=} [(x_1 y_2 + x_2 y_1, y_1 y_2)].
+\end{equation}
+\end{definition}
+
+\begin{proposition}[Legitimacy and Well-Definedness of Addition]\label[proposition]{prop:addition-well-defined}
+Addition on $F$ as given in \eqref{eq:addition-F-formula} is well-defined.
+\end{proposition}
+
+\begin{proof}[Why Addition Is Well-Defined (beyond the lecture)]
+The lecture checks the denominator and leaves the independence of the representatives to the students. We verify two essential requirements:
+\begin{enumerate}[label=\textbf{(\arabic*)}]
+    \item \textbf{Legitimacy of the Denominator:} For $(x_1 y_2 + x_2 y_1, y_1 y_2)$ to lie in $S$, we must have $y_1 y_2 \ne 0$. Since $(x_1, y_1), (x_2, y_2) \in S$, we know $y_1 \ne 0$ and $y_2 \ne 0$. Because $R$ is an \textbf{integral domain}, the product of two non-zero elements is non-zero:
+    \[
+    y_1 \ne 0 \land y_2 \ne 0 \implies y_1 y_2 \ne 0.
+    \]
+    Thus, $(x_1 y_2 + x_2 y_1, y_1 y_2) \in S$.
+
+    \item \textbf{Independence of Representatives:} Suppose $(x_1, y_1) \equiv (\hat{x}_1, \hat{y}_1)$ and $(x_2, y_2) \equiv (\hat{x}_2, \hat{y}_2)$, meaning:
+    \begin{equation}\label{eq:add-well-def-hyp}
+    x_1 \hat{y}_1 = \hat{x}_1 y_1 \quad \text{and} \quad x_2 \hat{y}_2 = \hat{x}_2 y_2.
+    \end{equation}
+    We must show that $(x_1 y_2 + x_2 y_1, y_1 y_2) \equiv (\hat{x}_1 \hat{y}_2 + \hat{x}_2 \hat{y}_1, \hat{y}_1 \hat{y}_2)$, which requires:
+    \[
+    (x_1 y_2 + x_2 y_1)(\hat{y}_1 \hat{y}_2) \overset{?}{=} (\hat{x}_1 \hat{y}_2 + \hat{x}_2 \hat{y}_1)(y_1 y_2).
+    \]
+    Expanding the left-hand side and applying \eqref{eq:add-well-def-hyp}:
+    \begin{align*}
+    (x_1 y_2 + x_2 y_1)\hat{y}_1 \hat{y}_2 &= (x_1 \hat{y}_1)(y_2 \hat{y}_2) + (x_2 \hat{y}_2)(y_1 \hat{y}_1) \\
+    &= (\hat{x}_1 y_1)(y_2 \hat{y}_2) + (\hat{x}_2 y_2)(y_1 \hat{y}_1) \\
+    &= (\hat{x}_1 \hat{y}_2 + \hat{x}_2 \hat{y}_1)y_1 y_2.
+    \end{align*}
+    This establishes equivalence, confirming that addition is independent of the choice of representative.
+\end{enumerate}
+\end{proof}
+\end{content}
+
+\subsection{Definition and Well-Definedness of Multiplication on \texorpdfstring{$F$}{F}}
+
+\begin{speech}[01:02:20 - 01:03:18]
+Also you have to do it with multiplication. \inlinemetanote{washes the chalkboard to the left} Multiplication is a bit easier --- that was the most painful one.
+
+Also define multiplication, \inlinemetanote{writes \qt{Also define $\cdot$}} which is $(x_1, y_1) \cdot (x_2, y_2)$ \inlinemetanote{writes: $(x_1, y_1) \cdot (x_2, y_2) \stackrel{\text{def}}{=}$} --- it will surprise no one that this is $(x_1 x_2, y_1 y_2)$, okay? \inlinemetanote{writes: $(x_1 x_2, y_1 y_2)$} That's the definition.
+
+And again, next is plus check \inlinemetanote{writes \qt{+ check}} of compatibility with the equivalence classes. \inlinemetanote{writes \qt{compatibility with $\equiv$}} And this check is easy, so, I'll do it since it's easy.
+\end{speech}
+
+\begin{speech}[01:03:19 - 01:05:38]
+Suppose we have here $(x_1, y_1) \equiv (\hat{x}_1, \hat{y}_1)$ \inlinemetanote{writes: $(x_1, y_1) \equiv (\hat{x}_1, \hat{y}_1)$} and $(x_2, y_2) \equiv (\hat{x}_2, \hat{y}_2)$. \inlinemetanote{writes: $(x_2, y_2) \equiv (\hat{x}_2, \hat{y}_2)$} That's the input, right?
+
+Then we must show \inlinemetanote{writes \qt{We must show}} that $(x_1 x_2, y_1 y_2)$ is in the same equivalence class as if we chose the other representatives: $(\hat{x}_1 \hat{x}_2, \hat{y}_1 \hat{y}_2)$, \inlinemetanote{writes: $(x_1 x_2, y_1 y_2) \equiv (\hat{x}_1 \hat{x}_2, \hat{y}_1 \hat{y}_2)$} okay? That's what we have to do.
+
+What we know is this: that equation that this is in the same equivalence class is $x_1 \hat{y}_1 = \hat{x}_1 y_1$, \inlinemetanote{writes: $x_1 \hat{y}_1 = \hat{x}_1 y_1$} and this equation is $x_2 \hat{y}_2 = \hat{x}_2 y_2$ \inlinemetanote{writes: $x_2 \hat{y}_2 = \hat{x}_2 y_2$} --- all very confusing.
+
+And now we just multiply them together! These are what we know, and having these two equations, we can multiply them all together, and we get $x_1 x_2 \hat{y}_1 \hat{y}_2 = \hat{x}_1 \hat{x}_2 y_1 y_2$. \inlinemetanote{writes: $x_1 x_2 \hat{y}_1 \hat{y}_2 = \hat{x}_1 \hat{x}_2 y_1 y_2$} Now there's subscripts and hats.
+
+And that equation is exactly the certificate that these things are in the same equivalence class, okay? \inlinemetanote{draws double arrow $\iff$ and checkmark} This implies that.
+
+So, this shows that if I pick different equivalence classes here, the result doesn't matter. This one I did completely, because it's easy: all you do is multiply. For the other one, you have to do the kind of tricks we were doing before, where you have to clear the denominators, etc. You can do that, so to speak, on your own time.
+\end{speech}
+
+\subsection{Compatibility of the Operations with the Canonical Embedding}
+
+\begin{speech}[01:05:39 - 01:06:43]
+Then you have to check that these definitions are compatible with $R$. They're just all defined that way, meaning we have to check \inlinemetanote{writes \qt{Check $i \colon R \to F$ is a hom of rings}} that this $i \colon R \to F$ is a homomorphism of rings.
+
+Again, there's really nothing to this: it means that if you take $r + \hat{r}$ \inlinemetanote{writes: $r + \hat{r} \stackrel{i}{\longrightarrow} (r + \hat{r}, 1)$} and you go by $i$, you get $(r + \hat{r}, 1)$. Then you have to check that this thing is equal to $(r, 1) + (\hat{r}, 1)$, \inlinemetanote{writes: $= (r, 1) + (\hat{r}, 1)$} and that's the same by the definition that we used there. But you have to check it.
+
+You also have to check it for multiplication. So, it's just a bunch of checking. By here, all the cards are played, and you just have to check everything.
+\end{speech}
+
+\begin{content}[Multiplication on $F$ and Ring Homomorphism Properties]
+\begin{definition}[Multiplication on $F$]\label[definition]{def:multiplication-F}
+For any $[(x_1, y_1)], [(x_2, y_2)] \in F$, multiplication is defined by:
+\begin{equation}\label{eq:multiplication-F-formula}
+[(x_1, y_1)] \cdot [(x_2, y_2)] \stackrel{\text{def}}{=} [(x_1 x_2, y_1 y_2)].
+\end{equation}
+\end{definition}
+
+\begin{proposition}[Well-Definedness of Multiplication]\label[proposition]{prop:mult-well-defined}
+Multiplication on $F$ is well-defined and independent of the choice of representative.
+\end{proposition}
+
+\begin{proof}
+The pair $(x_1 x_2, y_1 y_2)$ lies in $S$, since $y_1 y_2 \neq 0$ in the integral domain $R$ (as for addition, \cref{prop:addition-well-defined}).
+
+Let $(x_1, y_1) \equiv (\hat{x}_1, \hat{y}_1)$ and $(x_2, y_2) \equiv (\hat{x}_2, \hat{y}_2)$ in $S$. By definition of $\equiv$:
+\begin{equation}\label{eq:mult-hyp}
+x_1 \hat{y}_1 = \hat{x}_1 y_1 \quad \text{and} \quad x_2 \hat{y}_2 = \hat{x}_2 y_2.
+\end{equation}
+Multiplying these two equations in the commutative ring $R$:
+\[
+(x_1 \hat{y}_1)(x_2 \hat{y}_2) = (\hat{x}_1 y_1)(\hat{x}_2 y_2) \implies (x_1 x_2)(\hat{y}_1 \hat{y}_2) = (\hat{x}_1 \hat{x}_2)(y_1 y_2).
+\]
+By \eqref{eq:equiv-def-recap}, this algebraic identity is precisely the condition for equivalence:
+\[
+(x_1 x_2, y_1 y_2) \equiv (\hat{x}_1 \hat{x}_2, \hat{y}_1 \hat{y}_2).
+\]
+Thus, $[(x_1 x_2, y_1 y_2)] = [(\hat{x}_1 \hat{x}_2, \hat{y}_1 \hat{y}_2)]$, proving well-definedness.
+\end{proof}
+
+\begin{proposition}[$i$ is an Injective Ring Homomorphism]\label[proposition]{prop:i-is-homomorphism}
+The canonical inclusion $i \colon R \hookrightarrow F$ is an injective ring homomorphism:
+\begin{align}
+i(r + \hat{r}) &= i(r) + i(\hat{r}), \label{eq:i-add} \\
+i(r \cdot \hat{r}) &= i(r) \cdot i(\hat{r}), \label{eq:i-mult} \\
+i(1_R) &= 1_F. \label{eq:i-unit}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+Evaluating the definitions directly:
+\begin{itemize}
+    \item \textbf{Additivity:}
+    \[
+    i(r) + i(\hat{r}) = [(r, 1)] + [(\hat{r}, 1)] = [(r \cdot 1 + \hat{r} \cdot 1, 1 \cdot 1)] = [(r + \hat{r}, 1)] = i(r + \hat{r}).
+    \]
+    \item \textbf{Multiplicativity:}
+    \[
+    i(r) \cdot i(\hat{r}) = [(r, 1)] \cdot [(\hat{r}, 1)] = [(r \hat{r}, 1 \cdot 1)] = [(r \hat{r}, 1)] = i(r \hat{r}).
+    \]
+    \item \textbf{Identity:}
+    \[
+    i(1_R) = [(1, 1)] = 1_F.
+    \]
+\end{itemize}
+Injectivity was already established in \cref{prop:inclusion-injective}.
+\end{proof}
+
+\begin{proof}[Multiplicative Inverses in $F$ (beyond the lecture)]
+The lecture leaves the field axioms, inverses included, to the students (\qt{a lot of long and boring work}). To confirm that $F$ is indeed a field, let $[(x, y)] \in F$ with $[(x, y)] \ne 0_F = [(0, 1)]$. Then $(x, y) \not\equiv (0, 1) \implies x \cdot 1 \ne 0 \cdot y \implies x \ne 0$. Thus, $(y, x) \in S$, and:
+\[
+[(x, y)] \cdot [(y, x)] = [(xy, yx)] = [(1, 1)] = 1_F.
+\]
+Therefore, every non-zero element in $F$ possesses a multiplicative inverse $[(x, y)]^{-1} = [(y, x)]$.
+\end{proof}
+
+\begin{proof}[The Remaining Field Axioms (beyond the lecture)]
+The lecture leaves these checks to the students as well; they reduce to computations in $R$ on representatives. The key tool is that $(x s, y s) \equiv (x, y)$ for every $s \neq 0$, since $x s \cdot y = x \cdot y s$: a common non-zero factor can be cancelled.
+\begin{itemize}
+    \item \textbf{Commutativity} of $+$ and $\cdot$ is visible in the formulas of \cref{def:addition-F} and \cref{def:multiplication-F}, since $R$ is commutative.
+    \item \textbf{Associativity:} both ways of bracketing a sum of three classes give the same class,
+    \begin{align*}
+    \bigl([(x_1, y_1)] + [(x_2, y_2)]\bigr) + [(x_3, y_3)]
+    &= [(x_1 y_2 y_3 + x_2 y_1 y_3 + x_3 y_1 y_2, \, y_1 y_2 y_3)] \\
+    &= [(x_1, y_1)] + \bigl([(x_2, y_2)] + [(x_3, y_3)]\bigr),
+    \end{align*}
+    and both ways of bracketing a product give $[(x_1 x_2 x_3, \, y_1 y_2 y_3)]$.
+    \item \textbf{Neutral elements and negatives:} $[(x, y)] + [(0, 1)] = [(x, y)]$, $[(x, y)] \cdot [(1, 1)] = [(x, y)]$, and $[(x, y)] + [(-x, y)] = [(0, y^2)] = [(0, 1)]$.
+    \item \textbf{Distributivity:} expanding both sides gives
+    \begin{align*}
+    [(x_1, y_1)] \cdot \bigl([(x_2, y_2)] + [(x_3, y_3)]\bigr) &= [(x_1 x_2 y_3 + x_1 x_3 y_2, \, y_1 y_2 y_3)], \\
+    [(x_1, y_1)] \cdot [(x_2, y_2)] + [(x_1, y_1)] \cdot [(x_3, y_3)] &= [(x_1 x_2 y_1 y_3 + x_1 x_3 y_1 y_2, \, y_1^2 y_2 y_3)],
+    \end{align*}
+    and the two right-hand sides are the same class after cancelling the factor $y_1 \neq 0$.
+    \item \textbf{$0_F \neq 1_F$:} $(0, 1) \not\equiv (1, 1)$, since $0 \cdot 1 \neq 1 \cdot 1$ in the integral domain $R$.
+\end{itemize}
+\end{proof}
+\end{content}
+
+\subsection{Summary of the Field of Fractions Construction}
+
+\begin{speech}[01:06:49 - 01:08:00]
+That is the construction. When you understand it, you'll realize that actually you knew the whole thing anyway in your understanding of the rational numbers: you were subconsciously doing all of this. Not explicitly, but somehow underneath the surface, you were assuming all of these properties were true --- it made the rational number arithmetic work.
+
+There's different ways to try to learn this material, but the way that's foundational is you actually go yourself and check all the things that you're supposed to check. That takes a little bit of time and it's somewhat painful, but you only have to do it once in your life.
+
+You can read the book too. I think that doesn't help so much, because then you just read what the author has written, and it's just a bunch of things with equalities --- you can convince yourself of anything if you read what someone else did. The best thing is to go through all of it yourself; then you'll understand it once in your life.
+
+And that's the construction. We're done with this construction.
+\end{speech}
+
+\begin{speech}[01:08:00 - 01:09:44]
+The construction I just summarize here: \inlinemetanote{writes \qt{Construction}} we start with $R$ is an integral domain, \inlinemetanote{writes \qt{Start with $R$ int. domain}} and then we construct explicitly --- that's as explicit a math construction as you get. You just take $R$, and you make some sets and equivalence classes and relations; it's totally explicit. Construct this $F$, which is the field of fractions. \inlinemetanote{writes \qt{Construct $F = \text{field of fractions}$}}
+
+And $R$ sits inside $F$ by this map: $r$ goes to $(r, 1)$. \inlinemetanote{writes: $R \hookrightarrow F$, $r \mapsto (r, 1)$}
+
+When you get used to it, the way an algebraist always thinks about this is: you have elements in $R$, \inlinemetanote{writes: $r \in R$} and the elements of $F$ are just $r$ over $s$. That's the element of $F$; you just view them as kind of fractions in $R$. \inlinemetanote{writes: $\frac{r}{s} \in F$}
+
+This is a perfectly reasonable way to think about it. In our language, when someone writes this, what they really mean is the equivalence class of $(r, s)$ in this set $S$. That's what it actually means. \inlinemetanote{writes: $(r, s) \in S$}
+
+And it's only legal if the bottom one is not zero, which you're not allowed to write anyway if the bottom one's not zero (i.e., if it is zero). And then you can add fractions, multiply fractions, just as you would normally do, and they exactly correspond to the rules that were prescribed here. So, that's the natural way to think about it.
+
+Once all of this is done, you just start using it like you normally would anyway. But this is the underlying foundation.
+
+Are there any conceptual questions about that?
+\end{speech}
+
+\begin{content}[Summary of the Construction of the Field of Fractions]
+\begin{theorem}[Existence and Structure of the Field of Fractions]\label[theorem]{thm:field-of-fractions-summary}
+Let $R$ be an integral domain. There exists a field $F$, called the \newterm{field of fractions} of $R$ (denoted $\operatorname{Frac}(R)$), and an injective ring homomorphism:
+\[
+i \colon R \hookrightarrow F, \quad r \mapsto [(r, 1)],
+\]
+such that:
+\begin{enumerate}[label=\textbf{(\arabic*)}]
+    \item \textbf{Field Structure:} $F$ is a field with zero $0_F = [(0, 1)]$ and multiplicative identity $1_F = [(1, 1)]$.
+    \item \textbf{Quotient Representation:} Every element of $F$ can be written as a quotient of elements in the image of $R$:
+    \begin{equation}\label{eq:frac-quotient-representation}
+    \forall q \in F \ \exists r, s \in R \ (s \ne 0) \quad \text{such that} \quad q = i(r) \cdot i(s)^{-1} = \frac{i(r)}{i(s)}.
+    \end{equation}
+\end{enumerate}
+\end{theorem}
+\end{content}
+
+\begin{content}[Algebraic View: Working with Fractions]
+In mathematical practice, once the formal construction of $F = S_{\equiv}$ is established, we identify $R$ with its image $i(R) \subset F$ and adopt standard fraction notation:
+\begin{equation}\label{eq:fraction-notation-standard}
+\frac{r}{s} := [(r, s)] \in \operatorname{Frac}(R) \quad (r, s \in R, \ s \ne 0).
+\end{equation}
+
+\textbf{Arithmetic in the Field of Fractions:}
+Under this notation, the field operations on $\operatorname{Frac}(R)$ take the standard form familiar from elementary arithmetic:
+\begin{align}
+\text{Equality:} && \frac{r_1}{s_1} &= \frac{r_2}{s_2} \iff r_1 s_2 = r_2 s_1, \label{eq:frac-eq} \\
+\text{Addition:} && \frac{r_1}{s_1} + \frac{r_2}{s_2} &= \frac{r_1 s_2 + r_2 s_1}{s_1 s_2}, \label{eq:frac-add} \\
+\text{Multiplication:} && \frac{r_1}{s_1} \cdot \frac{r_2}{s_2} &= \frac{r_1 r_2}{s_1 s_2}, \label{eq:frac-mult} \\
+\text{Inverse:} && \left(\frac{r}{s}\right)^{-1} &= \frac{s}{r} \quad (\text{provided } r \ne 0). \label{eq:frac-inv}
+\end{align}
+\end{content}
+
+\section{Examples: \texorpdfstring{$\mathbb{Z}$, $\mathbb{Z}[i]$ and $\mathbb{Z}_{1/3}$}{Z, Z[i] and Z\_1/3}}
+
+\begin{speech}[01:09:44 - 01:10:46]
+If I take $\mathbb{Z}$, \inlinemetanote{writes: $\mathbb{Z} \to$ What is field of fractions?} we can ask: what is the field of fractions?
+
+The answer is going to be $\mathbb{Q}$, \inlinemetanote{writes: $\mathbb{Q}$} which means that if you start with $\mathbb{Z}$ and you do this crazy construction, you get the rational numbers. I hope that's clear by now. All right?
+
+But what happens if I do something else? What happens if I start with the ring of Gaussian integers? What is the field of fractions? \inlinemetanote{writes: $\mathbb{Z}[i] \to$ What is the field of fractions?}
+
+That's a strange question, because I've just explained what the field of fractions is: you take the Gaussian integers, you do this construction, that's the field of fractions. When I say \qt{what is the field of fractions?}, what the question is actually asking is: what's another way of thinking about the answer?
+
+Do you have a proposal for what that is? Yeah?
+\end{speech}
+
+\begin{student}[Student Answer]
+$\mathbb{Q}$ adjoined $i$.
+\end{student}
+
+\begin{speech}[01:10:46 - 01:11:22]
+Yeah, so, the answer is $\mathbb{Q}[i]$, \inlinemetanote{writes: $\mathbb{Z}[i] \subset \mathbb{Q}[i] \rightsquigarrow \{a + bi \mid a, b \in \mathbb{Q}\}$} which is equal to the set $a + bi$ where $a$ and $b$ are in $\mathbb{Q}$.
+
+It's correct, but to check this is correct, you have to do a bunch of things: one is you have to show this is a field --- you can invert --- and then you have to show that this sits inside, and everything here is a ratio of that. It's all true. But that's the answer here, and requires some checking.
+
+All right, this is correct.
+\end{speech}
+
+\subsection{Fields of Fractions of Intermediate Rings and Fields}
+
+\begin{speech}[01:11:22 - 01:12:32]
+What about this? We saw last week that there are some funny rings that sit inside $\mathbb{Z}$ and $\mathbb{Q}$. \inlinemetanote{writes: $\mathbb{Z} \subset \mathbb{Z}_{1/3} \subset \mathbb{Q}$}
+
+This ring is the set $a / 3^b$, where $a \in \mathbb{Z}$ and $b \ge 0$, right? \inlinemetanote{writes: $\{a / 3^b \mid a \in \mathbb{Z}, b \ge 0\}$}
+
+We discussed this last week (Recall: \cref{ex:dyadic-rationals-subring}): the subrings that sit in between. I hope you remember. Do you remember?
+
+This is an integral domain also, \inlinemetanote{writes \qt{int. domain}} because it sits inside $\mathbb{Q}$. What is the field of fractions of... \inlinemetanote{writes \qt{What is field of fractions of $\mathbb{Z}_{1/3}$?}} I just gave it a name, $\mathbb{Z}_{1/3}$, because you're allowed to have threes in the bottom. There's two standard names for this: one is $\mathbb{Z}_{1/3}$, and the other's... that's a better name, okay.
+
+So, what is the field of fractions of this integral domain? Yeah?
+\end{speech}
+
+\begin{student}[Student Answer]
+$\mathbb{Q}$.
+\end{student}
+
+\begin{speech}[01:12:33 - 01:13:22]
+Also $\mathbb{Q}$. \inlinemetanote{writes: $\mathbb{Q}$}
+
+Nothing says it can't be $\mathbb{Q}$. It certainly sits inside $\mathbb{Q}$, and everything in $\mathbb{Q}$ is a ratio of numbers here --- it's already a ratio of numbers here. So, it's just $\mathbb{Q}$! If you go through this definition, you get $\mathbb{Q}$.
+
+As I said, you think about this field of fractions as the smallest field that contains the integral domain, and you can't really contain something smaller than $\mathbb{Q}$, because it already has $\mathbb{Z}$ in it, and $\mathbb{Z}$ already gives you everything in $\mathbb{Q}$.
+
+So, what is the field of fractions of this? The answer: also $\mathbb{Q}$.
+
+In fact, if you take any ring --- any integral domain that sits in between $\mathbb{Z}$ and $\mathbb{Q}$ --- the field of fractions is just $\mathbb{Q}$.
+\end{speech}
+
+\begin{content}[Examples: Fractions of the Integers, Gaussian Integers, and Subrings of \texorpdfstring{$\mathbb{Q}$}{Q}]
+\begin{example}[The Integers]\label[example]{ex:frac-integers}
+For the ring of integers $\mathbb{Z}$:
+\[
+\operatorname{Frac}(\mathbb{Z}) = \mathbb{Q}.
+\]
+\end{example}
+
+\begin{example}[The Gaussian Integers]\label[example]{ex:frac-gaussian-integers}
+For the ring of Gaussian integers $\mathbb{Z}[i] = \{ a + bi \mid a, b \in \mathbb{Z} \}$:
+\[
+\operatorname{Frac}(\mathbb{Z}[i]) = \mathbb{Q}[i] := \{ a + bi \mid a, b \in \mathbb{Q} \}.
+\]
+The field $\mathbb{Q}[i]$ is called the field of \newterm{Gaussian rationals}.
+\end{example}
+
+\begin{example}[Denominators that Are Powers of $3$]\label[example]{ex:frac-triadic}
+Consider the ring $\mathbb{Z}_{1/3}$ (the case $k = 3$ of the generalization after \cref{ex:dyadic-rationals-subring}), defined by:
+\[
+\mathbb{Z}_{1/3} := \left\{ \frac{a}{3^b} \;\middle|\; a \in \mathbb{Z}, \ b \in \mathbb{Z}_{\ge 0} \right\} \subset \mathbb{Q}.
+\]
+Since $\mathbb{Z} \subset \mathbb{Z}_{1/3} \subset \mathbb{Q}$, any fraction of elements from $\mathbb{Z}_{1/3}$ is already a rational number, and every rational number $\frac{p}{q}$ can be written as a quotient of elements in $\mathbb{Z} \subset \mathbb{Z}_{1/3}$. Thus:
+\[
+\operatorname{Frac}\left(\mathbb{Z}_{1/3}\right) = \mathbb{Q}.
+\]
+\end{example}
+
+\begin{proposition}[Intermediate Subrings of $\mathbb{Q}$]\label[proposition]{prop:subrings-q-frac}
+Let $R$ be any subring of $\mathbb{Q}$ with $\mathbb{Z} \subset R \subset \mathbb{Q}$. Then:
+\begin{equation}\label{eq:intermediate-frac-q}
+\operatorname{Frac}(R) = \mathbb{Q}.
+\end{equation}
+\end{proposition}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.3, >=Stealth]
+    \node[MidnightBlue, font=\bfseries] (Z) at (0, 0) {$\mathbb{Z}$};
+    \node[MidnightBlue, font=\bfseries] (Z3) at (0, 1.3) {$\mathbb{Z}_{1/3}$};
+    \node[BrickRed, font=\bfseries] (Qleft) at (0, 2.6) {$\mathbb{Q}$};
+
+    \draw[right hook->, thick, MidnightBlue] (Z) -- (Z3);
+    \draw[right hook->, thick, MidnightBlue] (Z3) -- (Qleft);
+
+    \node[draw=BrickRed, fill=BrickRed!10, rounded corners, inner sep=6pt, font=\bfseries] (Qtarget) at (3.5, 1.3) {$\operatorname{Frac} = \mathbb{Q}$};
+
+    \draw[->, thick, ForestGreen] (Z.east) to[bend right=20] node[midway, below, sloped, font=\footnotesize] {$\operatorname{Frac}$} (Qtarget.south west);
+    \draw[->, thick, ForestGreen] (Z3.east) -- node[midway, above, font=\footnotesize] {$\operatorname{Frac}$} (Qtarget.west);
+    \draw[->, thick, ForestGreen] (Qleft.east) to[bend left=20] node[midway, above, sloped, font=\footnotesize] {$\operatorname{Frac}$} (Qtarget.north west);
+\end{tikzpicture}
+\end{center}
+
+\begin{steps}[Why All Intermediate Subrings Yield $\mathbb{Q}$]
+Going beyond the lecture: the universal property was only proved for $\mathbb{Z}$ (\cref{thm:universal-property-q}), so here is a direct argument. Since $R \subset \mathbb{Q}$, a formal fraction $\frac{r}{s} \in \operatorname{Frac}(R)$ can be read as an actual rational number, which gives a map
+\[
+\Phi \colon \operatorname{Frac}(R) \to \mathbb{Q}, \qquad [(r, s)] \mapsto r s^{-1}.
+\]
+It is well-defined: $(r, s) \equiv (r', s')$ means $r s' = r' s$, hence $r s^{-1} = r' s'^{-1}$ in $\mathbb{Q}$. It is a ring homomorphism, because the operations of $\operatorname{Frac}(R)$ (\cref{def:addition-F}, \cref{def:multiplication-F}) are the usual fraction rules of $\mathbb{Q}$. As a homomorphism out of a field into a non-zero ring it is injective (\cref{thm:ideals-in-a-field} and the steps after it). It is surjective, since every rational number is $\frac{p}{q}$ with $p, q \in \mathbb{Z} \subset R$, $q \neq 0$. Hence, $\Phi$ is an isomorphism, $\operatorname{Frac}(R) \cong \mathbb{Q}$.
+\end{steps}
+\end{content}
+
+\begin{aiNote}[{Beyond the Lecture: Universal Property of $\operatorname{Frac}(R)$ and $\operatorname{Frac}(\mathbb{Z}[i]) \cong \mathbb{Q}[i]$}]
+Textbooks usually write the field $\mathbb{Q}[i]$ of these notes as $\mathbb{Q}(i)$, and the ring $\mathbb{Z}_{1/3}$ as $\mathbb{Z}[\frac{1}{3}]$. The proof of \cref{thm:universal-property-q} carries over verbatim from $\mathbb{Z} \subset \mathbb{Q}$ to any integral domain $R$ and its canonical embedding $\iota \colon R \hookrightarrow \operatorname{Frac}(R)$, $r \mapsto \frac{r}{1}$: for every injective ring homomorphism $f \colon R \hookrightarrow K$ into a field $K$, there exists a unique ring homomorphism $g \colon \operatorname{Frac}(R) \to K$ with $g \circ \iota = f$, given by $g\bigl(\frac{r}{s}\bigr) = f(r) f(s)^{-1}$ (which is injective because $\operatorname{Frac}(R)$ is a field). In particular, for $\mathbb{Z}[i] \subset \mathbb{Q}[i] := \{a + bi \mid a, b \in \mathbb{Q}\} \subset \mathbb{C}$, every non-zero element $a + bi \in \mathbb{Q}[i]$ has $a^2 + b^2 > 0$ in $\mathbb{Q}$ and inverse $(a + bi)^{-1} = \frac{a}{a^2+b^2} - \frac{b}{a^2+b^2}i \in \mathbb{Q}[i]$, so $\mathbb{Q}[i]$ is a field. By the universal property, the inclusion $\mathbb{Z}[i] \hookrightarrow \mathbb{Q}[i]$ extends to an injective homomorphism $\Phi \colon \operatorname{Frac}(\mathbb{Z}[i]) \hookrightarrow \mathbb{Q}[i]$. Since every $\frac{a_1}{b_1} + \frac{a_2}{b_2}i = \frac{a_1 b_2 + a_2 b_1 i}{b_1 b_2}$ is a ratio of elements in $\mathbb{Z}[i]$, $\Phi$ is also surjective, proving $\operatorname{Frac}(\mathbb{Z}[i]) \cong \mathbb{Q}[i]$ (\cref{ex:frac-gaussian-integers}).
+\end{aiNote}
+
+\begin{speech}[01:13:22 - 01:14:49]
+Now a stranger question: what happens if... well, yeah.
+\inlinemetanote{washes the board}
+You know, on the business of guessing, once I was in a conference, and the conference had some math researchers and some high school teachers. At dinner I was sitting next to some teachers, and I was trying to explain to them my theory of how you should teach children math. And the outcome was that they wanted me disbarred from academics! \inlinemetanote{laughter}
+
+The theory, by the way, was that on exams you should make the kids just guess the answers: no calculations, just guess everything. That's maybe a little excessive, but maybe a compromise: like, half the exam they should just guess everything. But I think that would be really somehow more in the spirit of mathematics than...
+\inlinemetanote{finishes drying the board}
+\end{speech}
+
+\begin{speech}[01:14:49 - 01:15:25]
+A stranger question is: suppose I start with a field. \inlinemetanote{writes \qt{Suppose $R$ is a field}} Then, of course, it's still an integral domain, \inlinemetanote{writes \qt{$R$ is int. domain}} because every field is an integral domain (Recall: \cref{ex:fields-are-domains}). Then what is the field of fractions? \inlinemetanote{writes \qt{What is the field of fractions?}}
+
+What do you think the field of fractions is going to be here? Yeah?
+\end{speech}
+
+\begin{student}[Student Answer]
+$R$ itself.
+\end{student}
+
+\begin{speech}[01:15:28 - 01:16:00]
+Yes, $R$ itself. And the answer is $R$ itself. \inlinemetanote{writes \qt{$R$ itself}}
+
+To prove that: again, this fits in this view that it's the smallest field. If it's already a field, how could there be a smaller field that contains it? It's already a field.
+
+To prove it, you have to go through this construction and show that in the case where $R$ is a field, that construction just reconstructs $R$. To do that, you have to go through that construction and see it. So, that's also an exercise for you.
+
+Those are really the basic facts.
+\end{speech}
+
+\begin{content}
+\begin{proposition}[Field of Fractions of a Field]\label[proposition]{prop:frac-of-a-field}
+Let $R$ be a field. Then the canonical inclusion $i \colon R \hookrightarrow \operatorname{Frac}(R)$ is an isomorphism of fields:
+\begin{equation}\label{eq:frac-field-itself}
+\operatorname{Frac}(R) \cong R.
+\end{equation}
+\end{proposition}
+
+\begin{proof}[Why $i$ Is an Isomorphism (beyond the lecture)]
+The lecture leaves this to the students. By \cref{prop:i-is-homomorphism}, $i \colon R \hookrightarrow \operatorname{Frac}(R)$ is an injective field homomorphism. To establish surjectivity, let $[(x, y)] \in \operatorname{Frac}(R)$ with $x, y \in R$ and $y \ne 0$.
+Since $R$ is a field, $y$ has a multiplicative inverse $y^{-1} \in R$. Then:
+\[
+(x, y) \equiv (x y^{-1}, 1) \iff x \cdot 1 = (x y^{-1}) \cdot y = x.
+\]
+Consequently:
+\[
+[(x, y)] = [(x y^{-1}, 1)] = i(x y^{-1}).
+\]
+Every element of $\operatorname{Frac}(R)$ is the image of the element $x y^{-1} \in R$. Hence, $i$ is surjective and constitutes a field isomorphism.
+\end{proof}
+\end{content}
+
+\section{Polynomial Rings}
+
+\begin{speech}[01:16:00 - 01:18:05]
+The next topic this week is about polynomial rings. These are really fun. \inlinemetanote{writes \qt{Polynomial rings, Power series rings}} We talk about polynomial rings, and in some sense even more fun than polynomial rings are power series rings. Again, in some sense you've been using all of this already in the first year, but here we take a formal approach.
+
+The idea is: if I take $R$ as a ring \inlinemetanote{writes \qt{$R$ is a ring}} --- and now no assumptions, meaning not an integral domain, so, this just means for us commutative ring with unit: \inlinemetanote{writes \qt{(comm. ring with unit)}} that's our basic ring. I would say a ring with no assumptions: commutative ring with unit (Recall: \cref{rem:ring-convention}). In particular, everything today so far, $R$ was an integral domain; now I don't care if it's an integral domain, just a commutative ring with unit.
+
+Then I make here a new ring: $R[x]$. \inlinemetanote{writes: $R[x]$} $x$ is the variable, or sometimes it's called indeterminate \inlinemetanote{writes \qt{the indeterminate}} --- that's kind of a fancy name, but it's just $x$, right? \inlinemetanote{writes \qt{or the variable}}
+
+The name of this ring is the polynomial ring with coefficients in $R$. \inlinemetanote{writes \qt{(Poly. ring with the coeff's in $R$)}}
+
+Or if you want to be even more precise: the polynomial ring in one variable with coefficients in $R$. That's kind of a long sentence, but if you want to be totally precise. If you meet a mathematician and say, \qt{I'm going to consider the polynomial ring in one variable with coefficients in $R$}, as long as you agree what a ring is, it's just absolutely unambiguous: the person will know exactly what you're talking about.
+\end{speech}
+
+\subsection{Informal Definition of Polynomials as Formal Expressions}
+
+\begin{speech}[01:18:05 - 01:19:08]
+What is this? Well, I have to tell you what it is as a set. So, the first thing is: what's the set? \inlinemetanote{writes \qt{What is the set?}}
+
+Here the definition is: it's the set of polynomials in $x$ with coefficients in $R$. Polynomials look like this: $a_0 + a_1 x + a_2 x^2 + \dots$ \inlinemetanote{writes: $R[x] = \{a_0 + a_1 x + a_2 x^2 + \dots\}$}
+
+It's these symbols, and one of the properties of a polynomial is that it's not infinite: a polynomial is finite. That's part of the definition always in mathematics of a polynomial. That means we stop somewhere: some $n$, $a_n$. So, the elements of this ring are such symbols --- just formal combinations of $a_0, \dots, a_n$, where these $a_i$'s are in $R$, okay? \inlinemetanote{writes: $+ a_n x^n \mid a_i \in R, n \in \mathbb{Z}_{\ge 0}\}$}
+
+And possibly different $n$'s, and this $n$ is some integer greater than or equal to zero.
+\end{speech}
+
+\subsection{Examples and Constant Polynomials}
+
+\begin{speech}[01:19:08 - 01:20:48]
+If I have $\mathbb{Z}[x]$, \inlinemetanote{writes: $\mathbb{Z}[x] \ni f(x)$} the elements in here are sometimes written $f(x)$, because we like to write polynomials with the variable. It could be, for example, $f(x) = 3 + 2x + 15x^2 + 345x^{200}$. \inlinemetanote{writes: $= 3 + 2x + 15x^2 + 345x^{200}$} This is a totally legitimate element of it. Other times you'll see people just write this as just $f$, and just suppress the variable. \inlinemetanote{writes: or $f$} Those are two different ways you can write polynomials.
+
+For $R[x]$, it's just the same thing: you just write an element here, $f(x)$ \inlinemetanote{writes: $R[x] \ni f(x) = a_0 + a_1 x + \dots + a_n x^n$} --- you pick some elements of $R$, some finite number of elements of $R$ as the coefficients, all the way to $a_n$, and then you just put the $x$'s here.
+
+$x$ is a formal variable, so, $x$ is just in some sense a placeholder. Those are the elements of $R[x]$.
+
+And $R[x]$ has a confusing element, just like the integers; there's a confusing polynomial: the constant polynomial. If I put here $17$, \inlinemetanote{writes: $17 \in \mathbb{Z}[x]$} that is also here. That's the polynomial that only has a constant term: it just happens that there's no $x$. It can happen: there's no $x$ in that. So, it's weird to write this polynomial as a function of $x$, but it is a function of $x$ --- it's a constant function.
+
+In this ring there are also the constant polynomials --- the ones with no $x$.
+\end{speech}
+
+\begin{content}[{The Polynomial Ring \texorpdfstring{$R[x]$}{R[x]}: Informal Formulation}]
+\recap{Polynomial rings were already used informally: $\mathbb{Z}[x] \subset \mathbb{Q}[x] \subset \mathbb{R}[x] \subset \mathbb{C}[x]$ in Week~1 (\cref{ex:inclusions-standard-rings}) and $\mathbb{Z}[x^2] \subset \mathbb{Z}[x]$ in Week~2 (\cref{ex:even-polynomials-subring}). Here they are defined formally.}
+
+\begin{definition}[Polynomial Ring over a Commutative Ring]\label[definition]{def:poly-ring-informal}
+Let $R$ be a commutative ring with unit $1_R$. The \newterm{polynomial ring in one variable} (or indeterminate) $x$ with coefficients in $R$, denoted $R[x]$, is defined as the set of formal expressions:
+\begin{equation}\label{eq:poly-set-def}
+R[x] := \left\{ \sum_{i=0}^n a_i x^i = a_0 + a_1 x + a_2 x^2 + \dots + a_n x^n \;\middle|\; n \in \mathbb{N}_0, \ a_i \in R \right\}.
+\end{equation}
+\end{definition}
+
+\begin{example}[{Polynomials in $\mathbb{Z}[x]$}]\label[example]{ex:poly-zx}
+In the ring $\mathbb{Z}[x]$, an element may be denoted $f(x)$ or simply $f$:
+\[
+f(x) = 3 + 2x + 15x^2 + 345x^{200} \in \mathbb{Z}[x].
+\]
+Non-zero constant elements such as $17 \in \mathbb{Z}$ correspond to polynomials of degree $0$ with $n = 0$:
+\[
+17 = 17 \cdot x^0 \in \mathbb{Z}[x].
+\]
+\end{example}
+
+\begin{steps}[The Indeterminate as a Formal Placeholder]
+Crucially, $x$ is not an element of $R$, nor does it represent an unknown numerical value in this context. It is an \newterm{indeterminate} (formal variable) acting as a positional placeholder. The symbols $+$ and $x^i$ in \eqref{eq:poly-set-def} are purely typographical markers separating the coefficients $a_i \in R$, rather than evaluations of operations.
+\end{steps}
+\end{content}
+
+\subsection{Formal Rigorous Definition of \texorpdfstring{$R[x]$}{R[x]} as Sequences}
+
+\begin{speech}[01:20:48 - 01:22:05]
+Is it clear what this set is? You take $R$ and then you take an $x$ that has nothing to do with $R$ --- it's just some kind of Platonic, ideal indeterminate --- and then you just consider these formal linear combinations. That's what a polynomial is.
+
+In particular, I don't mean really anything by this plus: it's just a formal linear combination. Some authors don't like to write this, because they think you might think that this plus here means something, which is a legitimate thing to think, actually.
+
+So, if you look at books where they're really formally correct, \inlinemetanote{pushes upper chalkboard upward} they'll do some weird things just so you don't get confused.
+
+I will explain it for a moment, but I don't do that because I think that it's a little dishonest. When I give these lectures, I try to actually give the lectures in the way I think about the subject: there's some kind of underlying honesty in the lecture.
+\end{speech}
+
+\begin{speech}[01:22:05 - 01:23:58]
+If I were to be dishonest and formally correct, the way you define these polynomials is the following:
+\inlinemetanote{washes and dries the board}
+You say a polynomial, an element of $R[x]$ \inlinemetanote{writes \qt{An element of $R[x]$ is a tuple of elements of $R$}}, is a tuple of elements of $R$: $(a_0, a_1, a_2, \dots)$, \inlinemetanote{writes: $(a_0, a_1, a_2, \dots)$} an infinite tuple such that there exists some big $N$ so that for all $m > N$, the element in this tuple is zero, okay? \inlinemetanote{writes \qt{and that $\exists N \ \forall m > N, \ a_m = 0$}}
+
+That's a formal definition of a polynomial in one variable, where I just give you the coefficients. The coefficients are $a_0, a_1, a_2, \dots$ --- they're all elements of $R$. \inlinemetanote{writes: $a_i \in R$}
+
+I just give you the coefficients, and they could be lots and lots of them --- any finite number --- but eventually this sequence of coefficients is all zero. That's the formal definition of a polynomial.
+
+It's actually the same thing that I'm saying, but it's much more reasonable to think about it with the $x$'s. This way is just so that you don't get confused formally.
+
+That's the set. I hope there's no confusion about the set.
+\end{speech}
+
+\subsection{The Indeterminate and the Ring Operations on \texorpdfstring{$R[x]$}{R[x]}}
+
+\begin{speech}[01:23:58 - 01:24:24]
+In this abstract way, what is the variable $x$? \inlinemetanote{writes: $x = \dots$}
+
+You have five minutes to figure it out.
+
+What's the variable $x$? In mine, there's an $x$. Here there's no $x$. So, what's $x$ here? Yeah?
+\end{speech}
+
+\begin{student}[Student Answer]
+$(0, 1, 0, \dots)$
+\end{student}
+
+\begin{speech}[01:24:27 - 01:25:20]
+Yeah, so, $x$ is this: \inlinemetanote{writes: $x = (0, 1, 0, \dots)$} zero, one, and then all zeros. That's $x$ if you think about it this way, okay?
+
+That's the set. Once you agree what the set is --- and I gave you two ways to think about it: one way, which is a very simple way; this way is more formally correct --- I need to give you the addition rule, the multiplication rule, zero, and one. \inlinemetanote{writes: $R[x], +, \cdot, 0, 1$}
+
+Zero is just the zero polynomial: in my case, just the polynomial zero. In this case, you have to write an infinite number of zeros, which takes a long time. \inlinemetanote{writes \qt{$0$} under $0$, and $(0, 0, \dots)$}
+
+And one is just the constant one polynomial. Here it's the $(1, 0, 0, \dots)$ polynomial. \inlinemetanote{writes \qt{$1$} and \qt{$(1, 0, \dots)$}} Yeah?
+\end{speech}
+
+\begin{student}[Student Question]
+Is the plus in that definition not the plus from the ring?
+\end{student}
+
+\begin{speech}[01:25:25 - 01:26:05]
+It is eventually, but I haven't defined the plus for the ring. That's the reason why this definition is a little bit better; this is a good thing to think about.
+
+I'm defining $R[x]$ as a set first. Then I'll define addition. When I finish, it will be, but when it's born, it's just a set. Is that clear?
+\inlinemetanote{Student nods}
+It's a good question. That's the reason why thinking about it this way is slightly confusing. Although I encourage you to think about it this way, because you have a lot of experience with polynomials, and in the end, nothing will go wrong.
+\end{speech}
+
+\begin{content}[Formal Definition of Polynomials as Sequences]
+\begin{definition}[{Rigorous Definition of $R[x]$ via Coefficient Tuples}]\label[definition]{def:poly-rigorous-sequences}
+Let $R$ be a commutative ring with unit. The polynomial ring $R[x]$ is formally defined as the set of sequences $(a_k)_{k \in \mathbb{N}_0}$ of elements in $R$ (elements of $R^{\mathbb{N}_0}$, \cref{not:pre-notation}) that are eventually zero:
+\begin{equation}\label{eq:poly-formal-sequence}
+R[x] := \left\{ (a_0, a_1, a_2, \dots) \in R^{\mathbb{N}_0} \;\middle|\; \exists N \in \mathbb{N}_0 \ \forall m > N \colon a_m = 0 \right\}.
+\end{equation}
+\end{definition}
+
+\begin{proposition}[Identification of the Indeterminate $x$ and Constants]\label[proposition]{prop:x-identification}
+Under the sequence model \eqref{eq:poly-formal-sequence}:
+\begin{enumerate}[label=\textbf{(\arabic*)}]
+    \item \textbf{Indeterminate $x$:} The indeterminate $x$ corresponds to the elementary sequence with $1$ in position $1$:
+    \begin{equation}\label{eq:x-as-sequence}
+    x := (0, 1, 0, 0, \dots).
+    \end{equation}
+    \item \textbf{Constant Elements:} For any $a \in R$, the constant polynomial corresponds to the sequence:
+    \begin{equation}\label{eq:constant-as-sequence}
+    a = (a, 0, 0, 0, \dots).
+    \end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.2, >=Stealth]
+    \foreach \x/\label in {0/{$a_0$}, 1/{$a_1$}, 2/{$a_2$}, 3/{$\dots$}, 4/{$a_N$}} {
+        \draw[thick, MidnightBlue, fill=MidnightBlue!10] (\x*1.2, 0) rectangle ++(1.0, 0.8);
+        \node at (\x*1.2 + 0.5, 0.4) {\label};
+    }
+    \foreach \x/\label in {5/{$0$}, 6/{$0$}, 7/{$\dots$}} {
+        \draw[thick, gray!60, fill=gray!10] (\x*1.2, 0) rectangle ++(1.0, 0.8);
+        \node[gray!70] at (\x*1.2 + 0.5, 0.4) {\label};
+    }
+
+    \node[left, font=\footnotesize] at (0, -0.2) {$k =$};
+    \node[below, font=\footnotesize] at (0.5, 0) {$0$};
+    \node[below, font=\footnotesize] at (1.7, 0) {$1$};
+    \node[below, font=\footnotesize] at (2.9, 0) {$2$};
+    \node[below, font=\footnotesize] at (5.3, 0) {$N$};
+    \node[below, font=\footnotesize] at (6.5, 0) {$N+1$};
+    \node[below, font=\footnotesize] at (7.7, 0) {$N+2$};
+
+    \draw[thick, BrickRed, decorate, decoration={brace, amplitude=6pt, mirror}] (0, -0.55) -- (5.8, -0.55)
+        node[midway, below=8pt, text=BrickRed, font=\small\bfseries] {Arbitrary coefficients in $R$};
+
+    \draw[thick, ForestGreen, decorate, decoration={brace, amplitude=6pt, mirror}] (6.0, -0.55) -- (9.4, -0.55)
+        node[midway, below=8pt, text=ForestGreen, font=\small\bfseries] {All zero for $m > N$};
+\end{tikzpicture}
+\end{center}
+\end{content}
+
+\subsection{Addition in \texorpdfstring{$R[x]$}{R[x]}}
+
+\begin{speech}[01:26:05 - 01:26:28]
+You have to agree what the set is, and I gave you two different ways to think about the set. Then you have to define addition. You can define addition in that way as addition of polynomials, which is very good, because I don't have to write it, because you already know how to add polynomials. Is that correct?
+
+If I write it here, then I have to decide how to add polynomials, and that's not hard. How do you add polynomials here? Yeah?
+\end{speech}
+
+\begin{student}[Student Answer]
+Componentwise addition.
+\end{student}
+
+\begin{speech}[01:26:30 - 01:27:08]
+Componentwise addition. Which is also how you add polynomials there: componentwise addition.
+
+And it will be the case there that if I take the constant polynomial and I take this polynomial and I add them, \inlinemetanote{writes \qt{$a_0$}, \qt{$x$}, \qt{$a_0 + x$}} I get the thing I call this, which is also kind of nice. All right?
+
+Addition is easy. Then they have to define multiplication. Multiplication is more of a pain. And if you think about it there, you already know how to multiply polynomials: you have to do this thing where you distribute and whatever --- you know how to do it.
+
+How do you define polynomial multiplication here? Let's try to do that.
+\end{speech}
+
+\subsection{Multiplication in \texorpdfstring{$R[x]$}{R[x]} and the Cauchy Product}
+
+\begin{speech}[01:27:08 - 01:27:43]
+If I use this list of coefficients, here's my first polynomial, $f$, \inlinemetanote{writes: $f = (a_0, a_1, a_2, \dots)$} and my second polynomial, $g$. \inlinemetanote{writes: $g = (b_0, b_1, b_2, \dots)$} Then I have to define this polynomial, which is $f \times g$. \inlinemetanote{writes: $fg = ($}
+
+How do I do it? What's this coefficient going to be? What do you think? Yeah?
+\end{speech}
+
+\begin{student}[Student Answer]
+$a_0 b_0$.
+\end{student}
+
+\begin{speech}[01:27:44 - 01:28:55]
+Yeah, because it's just the constant... The secret, the way to do this is you write this thing out... This is a definition, but the way to understand this definition is you write this out as a polynomial: \inlinemetanote{writes: $a_0 + a_1 x + \dots$} that's the easy way to think about it. And so on: write this as a polynomial, \inlinemetanote{writes: $b_0 + b_1 x + \dots$} and you do polynomial multiplication, and the constant term is that: $a_0 b_0$. \inlinemetanote{writes: $a_0 b_0$}
+
+What is this term? Well, it's going to be $a_1 b_0 + a_0 b_1$. \inlinemetanote{writes: $a_1 b_0 + a_0 b_1$} The second term is going to be $a_2 b_0 + a_1 b_1 + a_0 b_2$. \inlinemetanote{writes: $+ a_2 b_0 + a_1 b_1 + a_0 b_2, \dots$}
+
+Formally, this is the definition of polynomial multiplication. Is that clear?
+
+So, if you want to be on the formal side, polynomials are these lists of coefficients that eventually become all zero. They contain the zero and the one, by the element here and all those zeros. You can add them by componentwise addition, and the interesting thing is multiplying them, and you use this rule. Yeah?
+\end{speech}
+
+\begin{student}[Student Question]
+So, is this essentially like... how should I call it... like with the Cantor diagonalization, where you go along a diagonal...
+\end{student}
+
+\begin{speech}[01:29:05 - 01:29:40]
+Yeah, you do this thing. \inlinemetanote{gestures diagonal grouping} That's what you're saying? Yeah, that's what you do. That's how you multiply polynomials.
+
+This is the same rule as you'd get here. Look: if you take the linear term, how do you get an $x$ here? You have to take $x$ times a constant --- those are the two ways to get the $x$. So, you get this rule.
+\end{speech}
+
+\begin{content}[{The Ring Structure of \texorpdfstring{$R[x]$}{R[x]}}]
+\begin{definition}[{Ring Operations on $R[x]$}]\label[definition]{def:poly-ring-operations}
+Let $R$ be a commutative ring with unit $1_R$. The polynomial ring $(R[x], +, \cdot, 0_{R[x]}, 1_{R[x]})$ is equipped with the following structures:
+\begin{enumerate}[label=\textbf{(\arabic*)}]
+    \item \textbf{Neutral Elements:}
+    \begin{align}
+    0_{R[x]} &:= (0_R, 0_R, 0_R, \dots), \label{eq:poly-zero} \\
+    1_{R[x]} &:= (1_R, 0_R, 0_R, \dots). \label{eq:poly-one}
+    \end{align}
+    \item \textbf{Addition (Componentwise):} For $f = (a_k)_{k \ge 0}$ and $g = (b_k)_{k \ge 0}$:
+    \begin{equation}\label{eq:poly-addition}
+    (a_0, a_1, a_2, \dots) + (b_0, b_1, b_2, \dots) := (a_0 + b_0, \ a_1 + b_1, \ a_2 + b_2, \ \dots).
+    \end{equation}
+    \item \textbf{Multiplication (Cauchy Product):} The product $f \cdot g = (c_k)_{k \ge 0}$ is defined by:
+    \begin{equation}\label{eq:poly-multiplication}
+    c_k := \sum_{i=0}^k a_i b_{k-i} = a_0 b_k + a_1 b_{k-1} + \dots + a_k b_0.
+    \end{equation}
+    Explicitly:
+    \begin{equation}\label{eq:poly-mult-explicit}
+    f \cdot g = \bigl( a_0 b_0, \ a_0 b_1 + a_1 b_0, \ a_0 b_2 + a_1 b_1 + a_2 b_0, \ \dots \bigr).
+    \end{equation}
+\end{enumerate}
+Both results are again eventually zero: if $a_k = 0$ for $k > N$ and $b_k = 0$ for $k > M$, then $a_k + b_k = 0$ for $k > \max(N, M)$, and $c_k = 0$ for $k > N + M$ (each term $a_i b_{k-i}$ has $i > N$ or $k - i > M$).
+\end{definition}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.3, >=Stealth]
+    \draw[->, thick, gray!70] (-0.3, 0) -- (3.5, 0) node[right, text=black] {$i$ (Index of $a_i$)};
+    \draw[->, thick, gray!70] (0, -0.3) -- (0, 3.5) node[above, text=black] {$j$ (Index of $b_j$)};
+
+    \foreach \i in {0, 1, 2, 3} {
+        \foreach \j in {0, 1, 2, 3} {
+            \fill (\i, \j) circle (1.8pt);
+            \node[above right, font=\tiny, text=gray!80] at (\i, \j) {$a_{\i} b_{\j}$};
+        }
+    }
+
+    \draw[ultra thick, BrickRed] (0, 0) circle (3pt);
+    \node[text=BrickRed, font=\footnotesize, left] at (-0.35, 0) {$c_0 = a_0 b_0$};
+
+    \draw[very thick, BurntOrange, dashed] (1, 0) -- (0, 1);
+    \node[text=BurntOrange, font=\footnotesize, left] at (-0.35, 1) {$c_1 = a_1 b_0 + a_0 b_1$};
+
+    \draw[very thick, ForestGreen, dashed] (2, 0) -- (0, 2);
+    \node[text=ForestGreen, font=\footnotesize, left] at (-0.35, 2) {$c_2 = a_2 b_0 + a_1 b_1 + a_0 b_2$};
+
+    \draw[very thick, MidnightBlue, dashed] (3, 0) -- (0, 3);
+    \node[text=MidnightBlue, font=\footnotesize, left] at (-0.35, 3) {$c_3 = \sum_{i+j=3} a_i b_j$};
+\end{tikzpicture}
+\end{center}
+
+\begin{steps}[Connection to the Cauchy Product]
+The formula $c_k = \sum_{i=0}^k a_i b_{k-i}$ exactly mirrors:
+\begin{enumerate}[label=\textbf{(\arabic*)}]
+    \item \textbf{Distributive Expansion:} In formal series notation:
+    \[
+    \left(\sum_{i=0}^n a_i x^i\right)\left(\sum_{j=0}^m b_j x^j\right) = \sum_{i=0}^n \sum_{j=0}^m a_i b_j x^{i+j} = \sum_{k=0}^{n+m} \left(\sum_{i+j=k} a_i b_j\right) x^k.
+    \]
+    The powers of the indeterminate $x$ naturally collect all terms where the sum of indices equals $k$.
+    \item \textbf{Cauchy Product of Power Series:} In analysis, the product of two absolutely convergent power series $\sum a_n x^n$ and $\sum b_n x^n$ is given by the exact same formula (\cref{fact:pre-series}).
+    \item \textbf{The Student's Diagonals:} When the products $a_i b_j$ are arranged in a grid as in the figure above, the terms of $c_k$ are exactly those on the diagonal $i + j = k$. Cantor's counting of all pairs $(i, j)$ of natural numbers runs along these same diagonals; this is the picture the student has in mind. It is not Cantor's diagonal argument for uncountability, which the word \qt{diagonalization} usually means.
+\end{enumerate}
+\end{steps}
+\end{content}
+
+\subsection{Conclusion of the Lecture}
+
+\begin{speech}[01:29:40 - 01:30:00]
+That's the ring; we're going to talk about it more next time. It's a little bit of a subtle matter, and it's good to make sure you completely understand it. Given a ring, there's a polynomial ring. A polynomial is actually just a list of coefficients. It's very helpful to think about the polynomial that way, because that's how you normally think about it, and you won't go wrong thinking about it that way.
+
+Okay, we'll stop. \inlinemetanote{students applaud}
+\end{speech}
+
+\begin{aiNote}[Outlook: Formal Power Series in the Next Lecture]
+In the lecture introduction, the professor remarked that \qt{in some sense even more fun than polynomial rings are power series rings}. This lecture formalized the polynomial ring $R[x]$ as sequences of coefficients that are eventually zero. Dropping this requirement leads directly to the ring of \newterm{formal power series} $R[[x]]$, consisting of arbitrary infinite sequences $(a_0, a_1, a_2, \dots)$ equipped with the same Cauchy product multiplication, which is systematically investigated at the start of the next lecture (\cref{def:power-series-ring-formal}).
+\end{aiNote}
+
+\begin{overview}[Summary of Key Concepts]
+\begin{itemize}
+    \item \textbf{The Group of Units $\operatorname{Unit}(R)$ (also denoted $U(R)$ or $R^*$):} The set of multiplicatively invertible elements $\operatorname{Unit}(R) = \{x \in R \mid \exists y \in R \colon xy = 1\}$ forms an abelian group under ring multiplication. Key examples include $\operatorname{Unit}(\mathbb{Z}) = \{\pm 1\}$, $\operatorname{Unit}(\mathbb{Z}[i]) = \{\pm 1, \pm i\}$ (characterized via $a^2 + b^2 = 1$), and $(\faktor{\mathbb{Z}}{m\mathbb{Z}})^* = \{\bar{x} \mid \operatorname{GCD}(x, m) = 1\}$.
+    \item \textbf{Euler's Totient Function $\phi(m)$:} Defined as the order $|(\faktor{\mathbb{Z}}{m\mathbb{Z}})^*|$, with explicit values $\phi(p) = p - 1$ and $\phi(p^2) = p^2 - p$.
+    \item \textbf{Universal Property of $\mathbb{Q}$:} As the minimal field containing the integral domain $\mathbb{Z}$, any injective ring homomorphism $f \colon \mathbb{Z} \to F$ into a field $F$ factors uniquely through an injective field homomorphism $g \colon \mathbb{Q} \to F$ defined by $g(x/y) = f(x)f(y)^{-1}$.
+    \item \textbf{Field of Fractions $\operatorname{Frac}(R)$:} For any integral domain $R$, the field of fractions is constructed as the quotient of formal pairs $S = R \times (R \setminus \{0\})$ by the cross-multiplication equivalence relation $(x_1, y_1) \equiv (x_2, y_2) \stackrel{\text{def}}{\iff} x_1 y_2 = x_2 y_1$. Transitivity and the non-vanishing of the denominators $y_1 y_2 \neq 0$ crucially rely on the zero-divisor-free property of $R$.
+    \item \textbf{Canonical Inclusion and Examples:} The map $i \colon R \hookrightarrow \operatorname{Frac}(R)$, $r \mapsto [(r, 1)]$, is an injective ring embedding. Examples include $\operatorname{Frac}(\mathbb{Z}) = \mathbb{Q}$, $\operatorname{Frac}(\mathbb{Z}[i]) = \mathbb{Q}[i]$, $\operatorname{Frac}(\mathbb{Z}_{1/3}) = \mathbb{Q}$, and $\operatorname{Frac}(R) \cong R$ for any existing field $R$.
+    \item \textbf{Polynomial Rings $R[x]$:} For a commutative ring with unity $R$, the polynomial ring $R[x]$ is formally defined as the ring of sequences $(a_k)_{k \in \mathbb{N}_0}$ in $R^{\mathbb{N}_0}$ that are eventually zero. It is equipped with componentwise addition and Cauchy product multiplication $c_k = \sum_{i=0}^k a_i b_{k-i}$, with indeterminate $x = (0, 1, 0, 0, \dots)$.
+\end{itemize}
+\end{overview}

@@ -1,0 +1,280 @@
+\prerequisiteschapter{Notation and Facts Assumed by the Lectures}{Background from the First-Year Courses}
+
+\begin{overview}[About This Chapter]
+This chapter is not part of the lectures. It collects what the lectures take for granted from the first-year courses (Linear Algebra, Analysis, and the Foundations course \qt{Grundstrukturen}), together with the notation of these notes. The lectures point here wherever they use one of these facts.
+\begin{itemize}
+    \item Results are stated as \emph{facts}, without proof: they are standard first-year material. Bézout's identity and Euclid's lemma get a two-line argument, because the lectures build on them.
+    \item The first lecture of the course (Tuesday, 15 September) was not recorded. According to the later lectures, it introduced groups, rings and fields and discussed factorization in $\mathbb{Z}$; these notes start with the second lecture. The lecturer restates groups and fields in Week~2 and rings in Week~1.
+\end{itemize}
+\end{overview}
+
+\section{Notation, Sets and Maps}
+
+\begin{notation}[Number Sets and Inclusions]\label[notation]{not:pre-notation}
+\begin{itemize}
+    \item $a := b$ defines $a$ as $b$, and $A :\iff B$ defines the statement $A$ as $B$. Where the lecturer writes \qt{def} over the sign on the board, these notes keep it: $\stackrel{\text{def}}{=}$ and $\stackrel{\text{def}}{\iff}$.
+    \item $\mathbb{N} := \{0, 1, 2, \dots\}$, also written $\mathbb{N}_0$ to stress that $0$ is included, and $\mathbb{Z} \subset \mathbb{Q} \subset \mathbb{R} \subset \mathbb{C}$. Subscripts restrict a set: $\mathbb{Z}_{>0} := \{1, 2, 3, \dots\}$, $\mathbb{Z}_{\ge 2}$, $\mathbb{R}_{>0}$.
+    \item For a field $K$, $K^* := K \setminus \{0\}$. The group of units of a ring $R$ (Week~2, \cref{prop:group-of-units}) appears in these notes as $\mathcal{U}_R$, $U(R)$ and $\operatorname{Unit}(R)$, as on the board (elsewhere also written $R^\times$), and, from Week~3 on, $R^*$ (\cref{prop:units-mod-m-w3}). For a field the two meanings of $K^*$ agree, since its units are exactly its non-zero elements.
+    \item $A \subset B$ means that every element of $A$ lies in $B$; equality is allowed, as in the lecturer's usage. A proper inclusion is written $A \subsetneq B$.
+    \item $|X|$ (or $\# X$) is the number of elements of a finite set $X$; for a finite group it is called the \newterm{order}.
+    \item $X \times Y := \{ (x, y) \mid x \in X, \ y \in Y \}$ is the \newterm{Cartesian product}. A binary operation on $X$ is a map $X \times X \to X$; the set of pairs used for the field of fractions (\cref{def:set-of-pairs-s}) is a subset of $R \times R$.
+    \item $Y^X$ is the set of all maps $X \to Y$. In particular, $R^{\mathbb{N}_0}$ is the set of all sequences $(a_0, a_1, a_2, \dots)$ with entries in $R$; polynomials and power series are defined as such sequences (\cref{def:poly-rigorous-sequences}, \cref{def:power-series-ring-formal}).
+\end{itemize}
+\end{notation}
+
+\begin{definition}[Maps]\label[definition]{def:pre-maps}
+A map $f \colon X \to Y$ is \newterm{injective} if $f(x_1) = f(x_2)$ implies $x_1 = x_2$, \newterm{surjective} if every $y \in Y$ is of the form $f(x)$, and \newterm{bijective} if it is both. The composition of $f$ with $g \colon Y \to Z$ is $g \circ f \colon X \to Z$, $x \mapsto g(f(x))$; the identity of $X$ is $\operatorname{Id}_X$ (also written $1_X$); the restriction of $f$ to $U \subset X$ is $f|_U \colon U \to Y$.
+\end{definition}
+
+\begin{fact}[Inverse Maps]\label[fact]{fact:pre-inverse-map}
+A map $f \colon X \to Y$ is bijective if and only if there is a map $g \colon Y \to X$ with $g \circ f = \operatorname{Id}_X$ and $f \circ g = \operatorname{Id}_Y$. This $g$ is unique; it is the \newterm{inverse map} $f^{-1}$.
+\end{fact}
+
+\begin{fact}[Cardinality]\label[fact]{fact:pre-cardinality}
+Two sets have the same \newterm{cardinality} if there is a bijection between them. A set is \newterm{countable} if it is finite or has the cardinality of $\mathbb{N}$: $\mathbb{Z}$ and $\mathbb{Q}$ are countable, while $\mathbb{R}$ is \newterm{uncountable} (Cantor's diagonal argument). For finite sets, $\abs{A \times B} = \abs{A} \cdot \abs{B}$, and a bijection preserves the number of elements; this counts the units of $\faktor{\mathbb{Z}}{n\mathbb{Z}}$ in Week~5 (\cref{thm:euler-totient-product}). The sets $\mathbb{R}_{>0}$ and $\mathbb{R}^* = \mathbb{R} \setminus \{0\}$ have the same cardinality as $\mathbb{R}$; for $\mathbb{R}_{>0}$, a bijection is $\exp$ (\cref{fact:pre-exp}). A bijection says nothing about algebraic structure: the groups $(\mathbb{R}^*, \cdot)$ and $(\mathbb{R}_{>0}, \cdot)$ have the same cardinality but are not isomorphic (Week~2, \cref{prop:r-star-not-isom-r-pos}).
+\end{fact}
+
+\begin{definition}[Image and Preimage of a Subset]\label[definition]{def:pre-image-preimage}
+Let $f \colon X \to Y$ be a map. For $A \subset X$, the \newterm{image} of $A$ is $f(A) := \{ f(a) \mid a \in A \} \subset Y$; the image of $f$ is $\operatorname{Im}(f) := f(X)$. For $B \subset Y$, the \newterm{preimage} (or pullback) of $B$ is
+\[
+f^{-1}(B) := \{ x \in X \mid f(x) \in B \} \subset X.
+\]
+\end{definition}
+
+\begin{importantremark}[Two Meanings of $f^{-1}$]\label[importantremark]{rem:pre-preimage-notation}
+The preimage $f^{-1}(B)$ is defined for \emph{every} map $f$, bijective or not; it is a set, possibly empty. Only when $f$ is bijective does $f^{-1}$ also denote the inverse map (\cref{fact:pre-inverse-map}), and then the two readings agree: the preimage of $B$ is the image of $B$ under the inverse map. The kernel of a homomorphism is a preimage, $\ker(f) = f^{-1}(\{0\})$.
+\end{importantremark}
+
+\begin{fact}[Images and Preimages]\label[fact]{fact:pre-image-preimage}
+Let $f \colon X \to Y$ be a map, $A, A' \subset X$ and $B, B' \subset Y$.
+\begin{enumerate}[label=\textbf{(\roman*)}]
+    \item Preimages respect inclusions, intersections and unions: $B \subset B' \implies f^{-1}(B) \subset f^{-1}(B')$, $f^{-1}(B \cap B') = f^{-1}(B) \cap f^{-1}(B')$, $f^{-1}(B \cup B') = f^{-1}(B) \cup f^{-1}(B')$. Images respect inclusions and unions, but in general not intersections.
+    \item $f(f^{-1}(B)) \subset B$, with equality for every $B$ if and only if $f$ is surjective.
+    \item $A \subset f^{-1}(f(A))$, with equality for every $A$ if and only if $f$ is injective.
+\end{enumerate}
+The Correspondence Theorem (\cref{prop:correspondence-theorem-ideals}, Week~4) uses (ii) for the surjective quotient map, and replaces injectivity in (iii) by the hypothesis that the ideal contains the kernel.
+\end{fact}
+
+\section{Equivalence Relations and Partial Orders}
+
+\begin{definition}[Equivalence Relation]\label[definition]{def:pre-equivalence-relation}
+An \newterm{equivalence relation} on a set $T$ is a relation $\equiv$ on $T$ that is
+\begin{enumerate}[label=\textbf{(\roman*)}]
+    \item \textbf{reflexive:} $x \equiv x$ for all $x \in T$;
+    \item \textbf{symmetric:} $x \equiv y \implies y \equiv x$;
+    \item \textbf{transitive:} $x \equiv y$ and $y \equiv z \implies x \equiv z$.
+\end{enumerate}
+\end{definition}
+
+\begin{definition}[Equivalence Classes and Quotient Set]\label[definition]{def:pre-quotient-set}
+The \newterm{equivalence class} of $x \in T$ is $[x] := \{ y \in T \mid y \equiv x \}$, and the \newterm{quotient set} $\faktor{T}{{\equiv}}$ (written $T_{\equiv}$ on the lecturer's board) is the set of all equivalence classes. Two classes are either equal or disjoint, $[x] = [y]$ holds exactly when $x \equiv y$, and the classes cover $T$: they form a \newterm{partition} of $T$.
+\end{definition}
+
+\begin{steps}[Maps Defined on Classes]
+A rule that defines a value for a class through one of its elements (a \newterm{representative}) defines a map on $\faktor{T}{{\equiv}}$ only if equivalent representatives give the same value; the rule is then called \newterm{well-defined}. The lectures carry out this check for the operations of $\faktor{\mathbb{Z}}{n\mathbb{Z}}$ (\cref{def:residue-class-ring}), for the extension $g \colon \mathbb{Q} \to F$ (\cref{clm:g-well-defined}) and for the field of fractions (\cref{prop:addition-well-defined}).
+\end{steps}
+
+\begin{definition}[Partial Orders and Maximal Elements]\label[definition]{def:pre-partial-order}
+A \newterm{partial order} on a set $P$ is a relation $\le$ that is reflexive, transitive and \newterm{antisymmetric} ($x \le y$ and $y \le x$ imply $x = y$). Two elements need not be comparable; the standard example is a set of subsets, ordered by inclusion. A \newterm{chain} is a subset in which any two elements are comparable (a totally ordered subset). An \newterm{upper bound} of $A \subset P$ is an element $b \in P$ with $a \le b$ for all $a \in A$. An element $m \in P$ is \newterm{maximal} if nothing in $P$ lies strictly above it: $m \le x$ implies $x = m$. A maximal element need not be a largest element, and there can be several. The lectures use these notions for Zorn's lemma (Week~5, \cref{lem:zorns-lemma}) and for maximal ideals, which are the maximal elements of the set of proper ideals ordered by inclusion (Week~4, \cref{def:maximal-ideal}); $\mathbb{Z}$ has infinitely many of them, the ideals $p\mathbb{Z}$ for primes $p$.
+\end{definition}
+
+\section{The Integers}
+
+\begin{fact}[Well-Ordering Principle]\label[fact]{fact:pre-well-ordering}
+Every non-empty subset of $\mathbb{N}$ has a least element. (This is equivalent to the principle of induction, \cref{fact:pre-induction}.) The lectures use it to find the generator of an ideal of $\mathbb{Z}$ (\cref{thm:ideals-of-z-are-principal}).
+\end{fact}
+
+\begin{fact}[Induction]\label[fact]{fact:pre-induction}
+Let $P(n)$ be a statement for each $n \in \mathbb{N}$. If $P(0)$ holds, and $P(n)$ implies $P(n+1)$ for every $n$, then $P(n)$ holds for all $n \in \mathbb{N}$. The same holds with any starting value $n_0 \in \mathbb{Z}$ in place of $0$.
+\end{fact}
+
+\begin{fact}[Binomial Theorem]\label[fact]{fact:pre-binomial}
+For $n \in \mathbb{N}$ and $0 \le a \le n$, the \newterm{binomial coefficient} $\binom{n}{a} := \frac{n!}{a! \, (n-a)!}$ is a positive integer, and $\binom{n}{a} = \binom{n-1}{a-1} + \binom{n-1}{a}$ for $1 \le a \le n - 1$ (Pascal's rule). For all $x, y \in \mathbb{C}$,
+\[
+(x + y)^n = \sum_{a=0}^{n} \binom{n}{a} x^a y^{n-a},
+\]
+by induction on $n$ using Pascal's rule. The proof uses only commutativity and distributivity, so the formula holds in every commutative ring (\cref{thm:binomial-formula}, Week~4).
+\end{fact}
+
+\begin{fact}[Division with Remainder]\label[fact]{fact:pre-division}
+For $y \in \mathbb{Z}$ and $n \in \mathbb{Z}_{>0}$ there are unique integers $q, r$ with
+\[
+y = q n + r \quad \text{and} \quad 0 \le r < n.
+\]
+\end{fact}
+
+\begin{definition}[Divisibility, Greatest Common Divisor, Primes]\label[definition]{def:pre-divisibility}
+For $a, b \in \mathbb{Z}$, $a$ \newterm{divides} $b$, written $a \mid b$, if $b = a c$ for some $c \in \mathbb{Z}$. For $a, b$ not both $0$, $\operatorname{GCD}(a, b)$ is the largest integer dividing both (so $\operatorname{GCD}(a, b) \ge 1$, as $1$ divides both); the lecturer also writes $(a, b)$. The integers $a, b$ are \newterm{coprime} (relatively prime) if $\operatorname{GCD}(a, b) = 1$. A \newterm{prime} is an integer $p \ge 2$ whose only positive divisors are $1$ and $p$.
+\end{definition}
+
+\begin{fact}[Bézout's Identity]\label[fact]{fact:pre-bezout}
+For $a, b \in \mathbb{Z}$, not both $0$, there are $x, y \in \mathbb{Z}$ with
+\[
+a x + b y = \operatorname{GCD}(a, b).
+\]
+In particular, $a$ and $b$ are coprime if and only if $a x + b y = 1$ for some $x, y \in \mathbb{Z}$.
+\end{fact}
+
+\begin{steps}[Why It Holds]
+The set $I := \{ a x + b y \mid x, y \in \mathbb{Z} \}$ is an ideal of $\mathbb{Z}$ (\cref{def:ideal}), so $I = d\mathbb{Z}$ with $d > 0$ by \cref{thm:ideals-of-z-are-principal} (Week~2). Since $a, b \in I$, $d$ divides $a$ and $b$; and every common divisor of $a$ and $b$ divides every element of $I$, in particular $d$. Hence, $d = \operatorname{GCD}(a, b)$. Conversely, if $a x + b y = 1$, every common divisor of $a$ and $b$ divides $1$.
+\end{steps}
+
+\begin{fact}[Euclid's Lemma]\label[fact]{fact:pre-euclid}
+Let $p$ be a prime. If $p \mid a b$, then $p \mid a$ or $p \mid b$.
+\end{fact}
+
+\begin{steps}[Why It Holds]
+If $p \nmid a$, then $\operatorname{GCD}(a, p) = 1$, since the only positive divisors of $p$ are $1$ and $p$. By Bézout, $a x + p y = 1$ for some $x, y \in \mathbb{Z}$, so $b = a b \, x + p \, b y$, and $p$ divides both terms on the right.
+\end{steps}
+
+\begin{example}[The Euclidean Algorithm]\label[example]{ex:pre-euclidean-algorithm}
+The coefficients in Bézout's identity can be computed. Since $\operatorname{GCD}(y, n) = \operatorname{GCD}(n, r)$ whenever $y = q n + r$, repeated division with remainder (\cref{fact:pre-division}) shrinks the pair until the remainder is $0$; the last non-zero remainder is the GCD. For $a = 252$, $b = 198$:
+\[
+\begin{aligned}
+252 &= 1 \cdot 198 + 54, &\qquad 198 &= 3 \cdot 54 + 36, \\
+54 &= 1 \cdot 36 + 18, & 36 &= 2 \cdot 18 + 0,
+\end{aligned}
+\]
+so $\operatorname{GCD}(252, 198) = 18$. Solving the equations backwards for the remainders,
+\[
+18 = 54 - 36 = 54 - (198 - 3 \cdot 54) = 4 \cdot 54 - 198 = 4 \cdot (252 - 198) - 198 = 4 \cdot 252 - 5 \cdot 198.
+\]
+If $\operatorname{GCD}(a, m) = 1$, the same back-substitution gives $a x + m y = 1$, so $\bar{x}$ is the inverse of $\bar{a}$ in $\faktor{\mathbb{Z}}{m\mathbb{Z}}$ (\cref{thm:units-z-mod-m}).
+\end{example}
+
+\begin{fact}[Unique Factorization in $\mathbb{Z}$]\label[fact]{fact:pre-unique-factorization}
+Every integer $n \ge 2$ is a product of primes, and this product is unique up to the order of the factors.
+\end{fact}
+
+\begin{fact}[Least Common Multiple, and GCD and LCM from Prime Factorizations]\label[fact]{fact:pre-lcm}
+For non-zero $a, b \in \mathbb{Z}$, $\operatorname{LCM}(a, b)$ is the smallest positive integer divisible by both. Writing $\abs{a} = \prod_i p_i^{n_i}$ and $\abs{b} = \prod_i p_i^{m_i}$ over the same distinct primes $p_i$ (with exponents $n_i, m_i \ge 0$),
+\[
+\operatorname{GCD}(a, b) = \prod_i p_i^{\min(n_i, m_i)}, \qquad \operatorname{LCM}(a, b) = \prod_i p_i^{\max(n_i, m_i)}, \qquad \operatorname{GCD}(a, b) \cdot \operatorname{LCM}(a, b) = \abs{a b}.
+\]
+Every common divisor of $a$ and $b$ divides $\operatorname{GCD}(a, b)$, and every common multiple is a multiple of $\operatorname{LCM}(a, b)$. Week~6 carries all of this over to unique factorization domains (\cref{thm:gcd-formula-ufd}, \cref{prop:gcd-lcm-product-identity}).
+\end{fact}
+
+\begin{definition}[Congruence Modulo $n$]\label[definition]{def:pre-congruence}
+Let $n \in \mathbb{Z}_{>0}$. Integers $a, b$ are \newterm{congruent modulo $n$}, written $a \equiv b \pmod n$, if $n \mid a - b$.
+\end{definition}
+
+\begin{fact}[Residue Classes]\label[fact]{fact:pre-residue-classes}
+Congruence modulo $n$ is an equivalence relation on $\mathbb{Z}$, and it is compatible with the operations: $a \equiv a'$ and $b \equiv b'$ imply $a + b \equiv a' + b'$ and $a b \equiv a' b' \pmod n$. Its classes are the \newterm{residue classes} $\bar{a} := a + n\mathbb{Z}$; by division with remainder there are exactly $n$ of them, $\bar{0}, \bar{1}, \dots, \overline{n-1}$. The lecturer recalls the resulting ring $\faktor{\mathbb{Z}}{n\mathbb{Z}}$ in Week~1 (\cref{def:residue-class-ring}).
+\end{fact}
+
+\section{Groups, Fields and the Complex Numbers}
+
+\begin{definition}[Group]\label[definition]{def:pre-group}
+A \newterm{group} $(G, \cdot, e)$ is a set $G$ with an associative operation $\cdot$ and a neutral element $e$ ($e a = a e = a$ for all $a$) in which every element has an inverse ($a b = b a = e$ for some $b$). Without the inverses, such a structure is called a \newterm{monoid}; the multiplication of a ring is one, although the lectures do not use the word. A \newterm{subgroup} of $G$ is a subset $H \subset G$ with $e \in H$ that is closed under the operation and under inverses; it is a group with the restricted operation (Week~2, \cref{def:subgroup}). The group $G$ is \newterm{abelian} if $a b = b a$ for all $a, b$; an abelian group is often written additively as $(G, +, 0)$, with inverses $-a$. Examples: $(\mathbb{Z}, +, 0)$ and $(\mathbb{R}^*, \cdot, 1)$. The lecturer restates the definition in Week~2 (\cref{def:group}).
+\end{definition}
+
+\begin{definition}[Group Homomorphism]\label[definition]{def:pre-group-hom}
+A map $f \colon G \to H$ between groups is a \newterm{homomorphism} if $f(a b) = f(a) f(b)$ for all $a, b \in G$, and an \newterm{isomorphism} if it is moreover bijective (Week~2, \cref{def:group-homomorphism}).
+\end{definition}
+
+\begin{definition}[Order of an Element, Cyclic Groups]\label[definition]{def:pre-cyclic}
+Let $G$ be a group with neutral element $e$ and $a \in G$. The \newterm{order} of $a$ (in Week~7, $\operatorname{Ord}(a)$, \cref{def:element-order}) is the least $n \ge 1$ with $a^n = e$ (or $\infty$ if there is none); in additive notation the condition reads $n a = 0$. The group $G$ is \newterm{cyclic}, with \newterm{generator} $a$, if every element of $G$ is a power $a^k$, $k \in \mathbb{Z}$. A finite group $G$ is cyclic with generator $a$ exactly when $a$ has order $|G|$, and then $G = \{e, a, a^2, \dots, a^{|G|-1}\}$. Example: $(\faktor{\mathbb{Z}}{n\mathbb{Z}}, +, \bar{0})$ is cyclic with generator $\bar{1}$. An isomorphism maps elements of order $n$ to elements of order $n$; the lectures use this in Week~2 (\cref{prop:r-star-not-isom-r-pos}, \cref{prop:z7z-cyclic-isomorphism}).
+\end{definition}
+
+\begin{definition}[Field]\label[definition]{def:pre-field}
+A \newterm{field} $(K, +, \cdot, 0, 1)$ is a set with two operations such that $(K, +, 0)$ is an abelian group, $(K \setminus \{0\}, \cdot, 1)$ is an abelian group, and $a (b + c) = a b + a c$ for all $a, b, c$. In particular, $0 \neq 1$. Examples are $\mathbb{Q}$, $\mathbb{R}$, $\mathbb{C}$, and $\faktor{\mathbb{Z}}{p\mathbb{Z}}$ for a prime $p$ (in the lectures: \cref{prop:z-mod-m-domain} and \cref{thm:units-z-mod-m}). A \newterm{subfield} of a field is a subring (Week~2, \cref{def:subring}) that is itself a field, such as $\mathbb{Q} \subset \mathbb{R} \subset \mathbb{C}$ or the Gaussian rationals $\mathbb{Q}[i] \subset \mathbb{C}$ (Week~3, \cref{ex:frac-gaussian-integers}). The lecturer restates fields in Week~2 (\cref{def:field}).
+\end{definition}
+
+\begin{fact}[Complex Conjugation and Modulus]\label[fact]{fact:pre-complex}
+For $z = a + b i \in \mathbb{C}$ ($a, b \in \mathbb{R}$, $i^2 = -1$), the \newterm{complex conjugate} is $\bar{z} := a - b i$ and the \newterm{modulus} is $|z| := \sqrt{a^2 + b^2}$ (the lecturer calls it the length or the norm of $z$). For all $z, w \in \mathbb{C}$:
+\[
+\overline{z + w} = \bar{z} + \bar{w}, \qquad \overline{z w} = \bar{z} \, \bar{w}, \qquad z \bar{z} = |z|^2, \qquad |z w| = |z| \, |w|,
+\]
+and $\bar{z} = z$ exactly when $z \in \mathbb{R}$. So, conjugation respects sums and products, and under multiplication the lengths of complex numbers multiply (and their angles add).
+\end{fact}
+
+\section{Linear Algebra}
+
+\begin{definition}[Linear Map, Kernel and Image]\label[definition]{def:pre-linear-map}
+Let $V, W$ be vector spaces over a field $K$. A \newterm{subspace} of $V$ is a subset $U \subset V$ with $0 \in U$ that is closed under addition and under multiplication by scalars ($u, v \in U$, $\lambda \in K \implies u + v \in U$, $\lambda u \in U$); Week~1 compares this with the absorption property of ideals. A map $T \colon V \to W$ is \newterm{linear} if $T(u + v) = T(u) + T(v)$ and $T(\lambda v) = \lambda T(v)$ for all $u, v \in V$ and $\lambda \in K$. Its \newterm{kernel} is $\ker(T) := \{ v \in V \mid T(v) = 0 \}$ and its \newterm{image} is $\operatorname{Im}(T) := T(V)$. The linear maps $V \to W$ form a vector space $\operatorname{Hom}_K(V, W)$ under pointwise operations; the lectures reuse the notation $\operatorname{Hom}$ for the morphisms of any category (\cref{def:category-foundations}).
+\end{definition}
+
+\begin{fact}[Kernel, Image and Rank--Nullity]\label[fact]{fact:pre-rank-nullity}
+For a linear map $T \colon V \to W$, $\ker(T) \subset V$ and $\operatorname{Im}(T) \subset W$ are subspaces, and $T$ is injective if and only if $\ker(T) = \{0\}$. If $V$ is finite-dimensional,
+\[
+\dim V = \dim \ker(T) + \dim \operatorname{Im}(T).
+\]
+\end{fact}
+
+\begin{fact}[Span, Linear Independence and Bases]\label[fact]{fact:pre-basis}
+A family of vectors of $V$ \newterm{spans} $V$ if every vector of $V$ is a finite linear combination of them, and it is \newterm{linearly independent} if the only finite linear combination of them that equals $0$ is the one with all coefficients $0$; a \newterm{basis} is a linearly independent family that spans $V$. Every vector space spanned by finitely many vectors has a finite basis, and all its bases have the same number of elements, its \newterm{dimension}. That every vector space has a basis is proved with Zorn's lemma, which the course takes up itself (Week~1, \cref{q:vector-space-basis}; Week~5, \cref{lem:zorns-lemma}).
+\end{fact}
+
+\begin{fact}[Matrices]\label[fact]{fact:pre-matrices}
+The $n \times n$ matrices with entries in a field $K$ form a ring $M_n(K)$ under matrix addition and multiplication, with the identity matrix as its $1$; for $n \ge 2$ it is not commutative. Its units are the invertible matrices, those with non-zero determinant, and they form the group $\mathrm{GL}_n(K)$. Linear maps $K^n \to K^n$ correspond to matrices and composition to the matrix product, so a linear map between vector spaces of the same finite dimension is an isomorphism exactly when its matrix with respect to bases is invertible. The lectures meet matrix rings only as examples of non-commutative rings (Week~1) and of isomorphisms in $\mathbf{Vect}_K$ (Week~2, \cref{def:categorical-isomorphism}).
+\end{fact}
+
+\begin{fact}[Division with Remainder for Polynomials]\label[fact]{fact:pre-poly-division}
+Let $K$ be a field, $f, g \in K[x]$ polynomials with coefficients in $K$, and $g \neq 0$. There are unique $q, r \in K[x]$ with
+\[
+f = q g + r \quad \text{and} \quad r = 0 \text{ or } \deg(r) < \deg(g).
+\]
+This is long division of polynomials: as long as $\deg(f) \ge \deg(g)$, subtracting $\frac{a}{b} x^{\deg f - \deg g} \, g$, where $a$ and $b$ are the leading coefficients of $f$ and $g$, lowers the degree of $f$; dividing by $b$ is where $K$ has to be a field. It is the polynomial analogue of \cref{fact:pre-division}; the lectures use it for $g = x^2 + 1$ (Week~4, \cref{lem:poly-division-algorithm}).
+\end{fact}
+
+\begin{definition}[Quotient Vector Space]\label[definition]{def:pre-quotient-space}
+Let $U \subset V$ be a subspace. The relation $v \equiv w :\iff v - w \in U$ is an equivalence relation on $V$, with classes $v + U$ (in Linear Algebra often called cosets). The \newterm{quotient space} $\faktor{V}{U}$ is the set of these classes with
+\[
+(v + U) + (w + U) := (v + w) + U, \qquad \lambda (v + U) := \lambda v + U;
+\]
+these operations are well-defined, $\faktor{V}{U}$ is a vector space, and the projection $\pi \colon V \to \faktor{V}{U}$, $v \mapsto v + U$, is linear and surjective with $\ker(\pi) = U$. If $V$ is finite-dimensional, $\dim \faktor{V}{U} = \dim V - \dim U$.
+\end{definition}
+
+\begin{fact}[First Isomorphism Theorem for Linear Maps]\label[fact]{fact:pre-linear-first-iso}
+For a linear map $T \colon V \to W$, the map $\bar{T} \colon \faktor{V}{\ker(T)} \to \operatorname{Im}(T)$, $v + \ker(T) \mapsto T(v)$, is a well-defined isomorphism of vector spaces. With $\dim \faktor{V}{\ker(T)} = \dim V - \dim \ker(T)$ this gives rank--nullity again (\cref{fact:pre-rank-nullity}).
+\end{fact}
+
+\begin{steps}[The Model for Quotient Rings]
+The quotient ring $\faktor{R}{I}$ of Week~4 follows this pattern step by step, with the ideal $I$ in the role of the subspace $U$: congruence modulo $I$ (\cref{def:congruence-modulo-ideal}), the set of classes (\cref{def:quotient-set}), well-defined operations (\cref{prop:quotient-addition-well-defined}, \cref{prop:multiplication-well-defined}), and the First Isomorphism Theorem $\faktor{R}{\ker(f)} \cong \operatorname{Im}(f)$ (\cref{thm:first-isomorphism-theorem-statement}). The new ingredient is multiplication: a subspace only has to absorb scalars, an ideal has to absorb all of $R$, and that is exactly what makes the product of classes well-defined.
+\end{steps}
+
+\begin{definition}[Dual Space and Dual Map]\label[definition]{def:pre-dual-space}
+The \newterm{dual space} of a vector space $V$ over $K$ is $V^* := \operatorname{Hom}_K(V, K)$, the vector space of linear maps $V \to K$. A linear map $T \colon V \to W$ has the \newterm{dual map} $T^* \colon W^* \to V^*$, $T^*(\varphi) := \varphi \circ T$; it satisfies $(S \circ T)^* = T^* \circ S^*$ and $(\operatorname{Id}_V)^* = \operatorname{Id}_{V^*}$.
+\end{definition}
+
+\begin{fact}[The Double Dual]\label[fact]{fact:pre-double-dual}
+For every vector space $V$, the map $\operatorname{ev} \colon V \to V^{**}$, $v \mapsto (\varphi \mapsto \varphi(v))$, is linear and injective. If $V$ is finite-dimensional, then $\dim V^* = \dim V$ and $\operatorname{ev}$ is an isomorphism. (Used in Week~2, \cref{ex:double-dual-functor}.)
+\end{fact}
+
+\section{Analysis}
+
+\begin{fact}[The Real Numbers]\label[fact]{fact:pre-reals}
+$\mathbb{R}$ is a complete ordered field: every non-empty subset that is bounded above has a supremum, and every Cauchy sequence converges. It can be constructed from $\mathbb{Q}$ by Cauchy sequences or by Dedekind cuts (Week~3, Wednesday).
+\end{fact}
+
+\begin{fact}[Exponential Function and Logarithm]\label[fact]{fact:pre-exp}
+The exponential function $\exp \colon \mathbb{R} \to \mathbb{R}_{>0}$ is a continuous, strictly increasing bijection with $\exp(0) = 1$ and $\exp(x + y) = \exp(x) \exp(y)$; its inverse is the natural logarithm $\ln \colon \mathbb{R}_{>0} \to \mathbb{R}$ (Week~2, \cref{prop:exp-isomorphism}).
+\end{fact}
+
+\begin{definition}[Open Sets and Closure in $\mathbb{R}$]\label[definition]{def:pre-open-closure}
+A subset $U \subset \mathbb{R}$ is \newterm{open} if around each of its points it contains a whole interval $(x - \varepsilon, x + \varepsilon)$, $\varepsilon > 0$; examples are open intervals and $\mathbb{R}_{>0}$. A subset is \newterm{closed} if its complement is open. The \newterm{closure} $\overline{A}$ of $A \subset \mathbb{R}$ is the smallest closed set containing $A$: the set of all limits of convergent sequences in $A$. The lectures use these notions for the support of a function and for restricting functions to an open set (Week~2, \cref{def:compact-support-ideal}, \cref{def:restriction-hom}).
+\end{definition}
+
+\begin{fact}[Compact Sets and Smooth Functions]\label[fact]{fact:pre-compact}
+A subset of $\mathbb{R}$ is \newterm{compact} if and only if it is closed and bounded (Heine--Borel); finite unions of compact sets, and closed subsets of a compact set, are compact. $C^\infty(\mathbb{R})$ denotes the infinitely differentiable functions $\mathbb{R} \to \mathbb{R}$; sums and products of such functions are again infinitely differentiable (Week~2, \cref{def:smooth-functions-ring}).
+\end{fact}
+
+\begin{fact}[Limits and Continuity]\label[fact]{fact:pre-continuity}
+A function $f \colon U \to \mathbb{R}$ on an open set $U \subset \mathbb{R}$ is \newterm{continuous} at $a \in U$ if $\lim_{x \to a} f(x) = f(a)$, and continuous if this holds at every point of $U$. Sums, products and compositions of continuous functions are continuous, and every differentiable function is continuous, so the functions in $C^\infty(\mathbb{R})$ are continuous. If $g \colon \mathbb{R} \to \mathbb{R}$ is continuous, the one-sided limit $\lim_{x \to 0^+} g(x)$ exists and equals $g(0)$. So, a function on $\mathbb{R}_{>0}$ with no limit at $0^+$, such as $x \mapsto \sin(1/x)$, is not the restriction of a continuous function on $\mathbb{R}$ (Week~2, \cref{prop:res-not-surjective}).
+\end{fact}
+
+\begin{fact}[Smooth Functions Vanishing on a Half-Line]\label[fact]{fact:pre-flat-function}
+The function
+\[
+h(x) := \begin{cases} e^{-1/x} & x > 0, \\ 0 & x \le 0 \end{cases}
+\]
+lies in $C^\infty(\mathbb{R})$: all its derivatives tend to $0$ as $x \to 0^+$, because $e^{-1/x}$ goes to $0$ faster than any power of $x$. So, $h$ vanishes exactly on $(-\infty, 0]$; the function $x \mapsto h(-x)$ vanishes exactly on $[0, \infty)$, and $h(x - a) \, h(b - x)$ is a smooth function that is non-zero exactly on $(a, b)$ (a \newterm{bump function}). Such functions show that the ideals of $C^\infty(\mathbb{R})$ in Week~2 are not zero and differ from each other (\cref{prop:compact-support-ideal}, \cref{prop:larger-ideal-smooth}).
+\end{fact}
+
+\begin{fact}[Geometric Series and Cauchy Product]\label[fact]{fact:pre-series}
+For $z \in \mathbb{C}$ with $|z| < 1$,
+\[
+\sum_{k=0}^\infty z^k = \frac{1}{1 - z}.
+\]
+If $\sum_{n} a_n$ and $\sum_{n} b_n$ converge absolutely, then so does their \newterm{Cauchy product} $\sum_{n} c_n$ with $c_n := \sum_{i=0}^{n} a_i b_{n-i}$, and $\sum_n c_n = \bigl(\sum_n a_n\bigr)\bigl(\sum_n b_n\bigr)$. The lectures use the same coefficient formula to multiply polynomials and formal power series, where no convergence is involved (\cref{def:poly-ring-operations}, \cref{def:power-series-multiplication}).
+\end{fact}

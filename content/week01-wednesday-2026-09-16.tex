@@ -1,0 +1,1169 @@
+\lecturechapter[1]{Wednesday}{16 Sep}{16 September 2026}{Gaussian Integers, Ring Axioms, Ring Homomorphisms, and Ideals}
+
+\begin{overview}[{Course Content Overview:\\[0.25ex] Gaussian Integers, Ring Axioms, Homomorphisms \& Ideals}]
+In this lecture, we bridge arithmetic and abstract algebra by exploring the following core themes:
+\begin{itemize}
+    \item \textbf{Gaussian Integers and Primes:} Comparing factorization and units in $\mathbb{Z}$ and $\mathbb{Z}[i]$, and establishing how the primality of an ordinary integer prime in $\mathbb{Z}[i]$ connects directly to Fermat's two-square theorem (an odd prime $p$ is a sum of two squares $a^2 + b^2$ if and only if $p \equiv 1 \pmod 4$).
+    \item \textbf{Axioms and Elementary Properties of Rings:} Formalizing the ring axioms $(R, +, \cdot, 0, 1)$, deriving fundamental arithmetic identities such as $0 \cdot a = 0$ and $(-1) \cdot a = -a$, analyzing the degenerate zero ring ($1 = 0$), and defining scalar multiples by integers.
+    \item \textbf{Ring Homomorphisms:} Defining structure-preserving maps between rings, explaining why identity preservation ($f(1) = 1$) must be explicitly required while $f(0) = 0$ is automatic, and exploring canonical examples including standard subring inclusions, modular reduction $\mathbb{Z} \to \faktor{\mathbb{Z}}{n\mathbb{Z}}$, and the canonical map $\mathbb{Z} \to R$.
+    \item \textbf{Ideals and Field Structure:} Introducing the kernel $\ker(f)$, defining ideals $I \subset R$ via additive closure and multiplicative absorption, proving that every kernel is an ideal, and classifying the ideals of a field (establishing that fields possess only $\{0\}$ and $F$).
+    \item \textbf{Outlook:} Connecting the existence of bases in infinite-dimensional vector spaces to Zorn's lemma and the Axiom of Choice.
+\end{itemize}
+\end{overview}
+
+\section{Gaussian Integers and Primes}
+\subsection{Units and Primes in \texorpdfstring{$\mathbb{Z}$}{Z} and \texorpdfstring{$\mathbb{Z}[i]$}{Z[i]}}
+
+\begin{speech}[00:00:00 - 00:00:53]
+Okay, so, we'll try to start. Maybe you could sit down.
+
+On the practical aspects, there was some progress: the website is more or less correct now, I think, so you can look for the information on the website.
+
+The second issue is that people asked, and now the lectures will be recorded. You can see yourself --- or maybe you can only see me, but anyway --- the lectures will be recorded, so you can find them later on some website somewhere.
+
+At the beginning, I said that the website is more or less in reasonable form; in particular, the assignment for September 25th is there. Some of the technical parts we're still working on, so we'll get back to you on that, but...
+\end{speech}
+
+\begin{note}[Administrative Opening]
+The lecturer makes brief administrative announcements regarding the course website, the availability of the first homework assignment due on September 25th, and lecture video recordings.
+\end{note}
+
+\begin{speech}[00:00:53 - 00:02:48]
+If you spent last night thinking about the Gaussian integers \inlinemetanote{writes \qt{$\mathbb{Z}[i]$} on the blackboard}, then... well, maybe for the people who didn't spend the whole night thinking about the Gaussian integers, I'll say a few things here.
+
+As I said in the previous lecture, we discussed $\mathbb{Z}$ and its factorization properties. And I said you can discuss the same thing for the Gaussian integers. It will be part of the theory of the course, but it's nice to think about the example.
+
+The first thing is: what are... for $\mathbb{Z}$ \inlinemetanote{writes: $\mathbb{Z}$}, there were the units, that's $\pm 1$ \inlinemetanote{writes: $\{\pm 1\}$}. And those confused our multiplication always, because you could always put in as many $-1$'s and $+1$'s as you want.
+
+So, what's the analogue here? What are the units, what are the invertible elements in here? Well, of course, there's still $\pm 1$, but there's also $\pm i$ \inlinemetanote{writes: $\{\pm 1, \pm i\}$}. These are also invertible, because $i^2 = -1$, and then you can multiply it by $1$ (i.e., $(-i) \cdot i = 1$).
+
+Is that clear that these four objects play in some sense the role of the two there? Is that clear?
+
+So, these are the units. It means if you write down any multiplication, like any unique factorization into primes, before you had to worry about $\pm 1$; now you have to worry about more, okay?
+
+In particular, the notion of prime here was that $p$ is prime \inlinemetanote{writes: $p$ prime} if the factors are $\pm 1$ and $\pm p$ \inlinemetanote{writes: $\{\pm 1, \pm p\}$}. That's on the $\mathbb{Z}$ side. Here, if we have some element --- maybe I call it $q$ is prime \inlinemetanote{writes: $q$ prime} --- then we can consider factorizations here; but now there's a lot more: there's four choices, there could be any one of these. $\pm 1$ and $\pm i$ are factors, and also $\pm q$ and $\pm i q$ \inlinemetanote{writes \qt{$\{\pm 1, \pm q, \pm i, \pm i q\}$} in two rows}. These are all factors. That's the analogous statement.
+
+This is all some kind of nonsense. It's just saying that, you know, this is more confusion with these extra $i$'s.
+\end{speech}
+
+\begin{content}[Units and Primes in the Gaussian Integers]
+\begin{definition}[Gaussian Integers]\label[definition]{def:gaussian-integers}
+The ring of \newterm{Gaussian integers}, denoted by $\mathbb{Z}[i]$, is the subring of the complex numbers $\mathbb{C}$ given by:
+\[
+\mathbb{Z}[i] := \{ a + bi \in \mathbb{C} \mid a, b \in \mathbb{Z} \}, \quad \text{where } i^2 = -1.
+\]
+\end{definition}
+
+\begin{proposition}[Units in $\mathbb{Z}$ and {$\mathbb{Z}[i]$}]\label[proposition]{prop:gaussian-units}
+An element $u$ in a ring is called a \newterm{unit} if it possesses a multiplicative inverse in that ring.
+\begin{itemize}
+    \item \textbf{Units in $\mathbb{Z}$:} The group of units in $\mathbb{Z}$ consists of exactly two elements:
+    \[
+    \mathcal{U}_{\mathbb{Z}} = \{1, -1\} = \{\pm 1\}.
+    \]
+    \item \textbf{Units in {$\mathbb{Z}[i]$}:} The group of units in $\mathbb{Z}[i]$ consists of exactly four elements:
+    \[
+    \mathcal{U}_{\mathbb{Z}[i]} = \{1, -1, i, -i\} = \{\pm 1, \pm i\}.
+    \]
+\end{itemize}
+\end{proposition}
+
+\begin{definition}[Prime Elements and Divisors]\label[definition]{def:primes-associates}
+In an integral domain (\cref{def:integral-domain}, Week~2), a non-zero element that is not a unit is called prime (irreducible) if its only divisors are units or units multiplied by the element itself:
+\begin{itemize}
+    \item \textbf{Primes in $\mathbb{Z}$:} An integer $p \in \mathbb{Z} \setminus \{0, \pm 1\}$ is prime if its only factors are:
+    \[
+    \pm 1 \quad \text{and} \quad \pm p.
+    \]
+    \item \textbf{Primes in {$\mathbb{Z}[i]$}:} An element $q \in \mathbb{Z}[i] \setminus \{0, \pm 1, \pm i\}$ is prime if its only factors are the four units and their associated multiples:
+    \[
+    \pm 1, \quad \pm i, \quad \pm q, \quad \pm i q.
+    \]
+\end{itemize}
+\end{definition}
+
+\begin{steps}[Algebraic Intuition: The Concept of Associates]
+Going beyond the lecture: in a unique factorization domain (such as $\mathbb{Z}$, by \cref{fact:pre-unique-factorization}, or $\mathbb{Z}[i]$, as the course shows later), factorizations into irreducible elements are unique up to multiplication by units and order. Two elements $x, y \in R$ are called \newterm{associates} if $x = u \cdot y$ for some unit $u \in \mathcal{U}_R$.
+\begin{itemize}
+    \item \textbf{Associates in $\mathbb{Z}$:} The only units are $\pm 1$, meaning every prime $p$ has two associates: $p$ and $-p$. (\Cref{def:primes-associates} counts $-p$ as a prime of the ring $\mathbb{Z}$, too; an integer prime without further comment is positive, $p \ge 2$, as in \cref{def:pre-divisibility}.)
+    \item \textbf{Associates in {$\mathbb{Z}[i]$}:} Since $i \cdot (-i) = 1$ (i.e., $(-i) \cdot i = 1$), the imaginary units $i$ and $-i$ are also units. Consequently, every non-zero Gaussian integer $q$ has four associates:
+    \[
+    q, \quad -q, \quad iq, \quad -iq.
+    \]
+\end{itemize}
+\end{steps}
+
+\begin{steps}[Why $\pm 1$ and $\pm i$ Are Invertible]
+The elements $\pm 1, \pm i$ are invertible in $\mathbb{Z}[i]$ since $(\pm 1)^2 = 1$ and $i \cdot (-i) = -i^2 = 1$. That there are no others is proved in Week~3 (\cref{prop:units-gaussian-integers}).
+\end{steps}
+\end{content}
+
+\begin{aiNote}[Beyond the Lecture: Prime vs.\ Irreducible Elements]
+In general commutative algebra, a non-zero non-unit $q$ in an integral domain $R$ whose only divisors are units and associates ($q = xy \implies x \in \mathcal{U}_R$ or $y \in \mathcal{U}_R$) is called \newterm{irreducible}, whereas $q$ is called \newterm{prime} if $q \mid xy \implies q \mid x$ or $q \mid y$. Every prime element is irreducible, but in an arbitrary integral domain the converse can fail. In unique factorization domains such as $\mathbb{Z}$ and $\mathbb{Z}[i]$ (studied later in the course), the two notions coincide, which is why the lecture uses \qt{prime} for both. In Week~6 the two words are separated: what is defined here is an \emph{irreducible} element (\cref{def:irreducible}), while a \emph{prime} element is one whose principal ideal is a prime ideal (\cref{def:prime-element}); see \cref{exer:irred-prime-ufd} and \cref{rem:week1-prime-means-irreducible}.
+\end{aiNote}
+
+\subsection{When Does a Rational Prime Remain Prime in \texorpdfstring{$\mathbb{Z}[i]$}{Z[i]}?}
+
+\begin{speech}[00:02:48 - 00:04:08]
+So, let's do something that's not nonsense. A math question you can ask, which is a very nice question, is: if I take a prime, an actual prime in the integers \inlinemetanote{writes: $p \in \mathbb{Z}$}, and I view that prime, that $p$, as an element of the Gaussian integers \inlinemetanote{writes: and view that $p$ as an element of $\mathbb{Z}[i]$}, which it is --- because remember, the Gaussian integers are the set of integers plus $i$ times an integer \inlinemetanote{writes: $\mathbb{Z}[i] = \{n + im \mid n, m \in \mathbb{Z}\}$}... So, the integers naturally sit inside the Gaussian integers \inlinemetanote{writes: $\mathbb{Z} \subset \mathbb{Z}[i]$} by just an integer going here. Is that clear?
+
+If I take a prime, an honest prime in the integers --- so, this would be, you know, like $2, 3, 5, 7, 11, \dots$ \inlinemetanote{writes: $p = 2, 3, 5, 7, 11, \dots$} and so on --- take one of them, and I consider the Gaussian integers: does it stay prime? Or maybe say: When does $p$ stay prime? \inlinemetanote{writes: When does $p$ stay prime?}
+
+Meaning: it's born prime in the integers; when does it stay prime when I consider it as a Gaussian integer? That's a real question. And we had an example in the class last time.
+\end{speech}
+
+\begin{content}[Embedding of $\mathbb{Z}$ and the Prime Divisibility Question]
+The ring of integers embeds naturally into the Gaussian integers via the inclusion map:
+\[
+\mathbb{Z} \hookrightarrow \mathbb{Z}[i], \quad n \mapsto n + 0i.
+\]
+
+\begin{question}[When Does an Integer Prime Stay Prime in {$\mathbb{Z}[i]$}?]\label[question]{q:prime-permanence}
+Let $p \in \mathbb{Z}$ be an integer prime ($p \in \{2, 3, 5, 7, 11, 13, \dots\}$). When viewed as an element of $\mathbb{Z}[i]$:
+\[
+\text{When does } p \text{ remain prime (irreducible) in } \mathbb{Z}[i]\text{?}
+\]
+\end{question}
+
+\begin{steps}[Why Primes Can Factor in Larger Rings]
+An element that has no non-trivial divisors in $\mathbb{Z}$ might acquire non-trivial divisors in $\mathbb{Z}[i]$ because $\mathbb{Z}[i]$ contains new elements with non-zero imaginary parts. For example, $5$ cannot be factored in $\mathbb{Z}$, but in $\mathbb{Z}[i]$ it factors as $5 = (2 + i)(2 - i)$, where neither factor is a unit.
+\end{steps}
+
+\par\vspace{1ex}\noindent
+To investigate whether $p$ factors non-trivially in $\mathbb{Z}[i]$, suppose $p = z (a + bi)$ with neither factor a unit, so that $a + bi$ is a divisor of $p$ that is neither a unit nor an associate of $p$:
+\begin{equation}\label{eq:gaussian-divisor}
+(a + bi) \mid p \quad \text{in } \mathbb{Z}[i] \quad (a, b \in \mathbb{Z}).
+\end{equation}
+\end{content}
+
+\subsection{Complex Conjugation and the Sum of Two Squares}
+
+\begin{speech}[00:04:08 - 00:05:18]
+But now we try to think about it mathematically. We have $p$, and we have to consider whether it's divisible in the Gaussian integers. So, we think, okay, maybe it's divisible. How do I do that? Well, maybe that means $a + bi$ divides $p$ \inlinemetanote{writes: $(a+bi) \mid p$} in the Gaussian integers. Let's try to think what that means. Now, if $a + bi$ divides $p$, that means $a + bi$ times something equals $p$ --- that's the definition of divisibility. If that happened, I could just complex conjugate the whole thing. So, if this happens --- you have to think about this --- then $a - bi$ also divides $p$ \inlinemetanote{writes \qt{$\Downarrow$} and below it \qt{$(a-bi) \mid p$}}.
+
+Do you believe that statement? This has to do with complex conjugation, and it depends on what your feeling is for the complex numbers. If you don't understand the statement, you should think about it, because what does this mean? This means $p$ is equal to something something something times $a + bi$ \inlinemetanote{writes: $p = \dots (a+bi)$}. That's what divisibility means. And I just take the complex conjugate of everything. But the complex conjugate of $p$ is $p$, and all the something something something gets complex con... I don't care, but at the end, this one becomes that \inlinemetanote{points to $a-bi$ and writes: $p = \overline{\dots}\,(a-bi)$}. So, that means that that also happens, right?
+\end{speech}
+
+\begin{content}[Complex Conjugation of Divisors]
+\begin{proposition}[Conjugate Divisor Property]\label[proposition]{prop:conjugate-divisor}
+Let $p \in \mathbb{Z}$. If $(a + bi) \mid p$ in $\mathbb{Z}[i]$, then:
+\begin{equation}\label{eq:div-conj}
+(a - bi) \mid p \quad \text{in } \mathbb{Z}[i].
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+By definition of divisibility in $\mathbb{Z}[i]$, $(a + bi) \mid p$ means there exists an element $z \in \mathbb{Z}[i]$ such that:
+\[
+p = z \cdot (a + bi).
+\]
+Applying the complex conjugation automorphism (\cref{fact:pre-complex}) to both sides yields:
+\[
+\overline{p} = \overline{z \cdot (a + bi)} = \overline{z} \cdot \overline{(a + bi)}.
+\]
+Since $p \in \mathbb{Z}$ is real, $\overline{p} = p$. Furthermore, $\overline{a + bi} = a - bi$, and $\overline{z} \in \mathbb{Z}[i]$. Thus,
+\[
+p = \overline{z} \cdot (a - bi),
+\]
+which proves that $(a - bi) \mid p$ in $\mathbb{Z}[i]$.
+\end{proof}
+\end{content}
+
+\begin{speech}[00:05:18 - 00:06:08]
+Then you might think --- and this is the kind of thing we will make precise in this class --- that actually then both of them divide \inlinemetanote{draws a curved arrow and writes: $(a+bi)(a-bi) \mid p$}. That already requires some statement about unique factorization. And this is now a nice integer: $a^2 + b^2$ divides $p$ \inlinemetanote{writes \qt{$\Downarrow$} and \qt{$a^2 + b^2 \mid p$}}. If it's an integer, then $p$ has to be of the form $a^2 + b^2$ \inlinemetanote{writes: $p = a^2 + b^2$}. So, it has to be a prime that's a sum of two squares.
+
+This argument will show that if you want $p$ to stay prime... so, if $p$ factors, then it's a sum of two squares. And this now connects to this world of trying to express primes as a sum of two squares, and there's facts about this.
+\end{speech}
+
+\begin{content}[Reduction to the Sum of Two Squares]
+Since $a + bi$ and $a - bi$ both divide $p$, their product divides $p$; this step already needs a statement about unique factorization:
+\[
+(a + bi)(a - bi) \mid p.
+\]
+The product is an ordinary integer:
+\[
+(a + bi)(a - bi) = a^2 + b^2 \in \mathbb{Z}, \qquad \text{so} \qquad a^2 + b^2 \mid p.
+\]
+Since $p$ is prime and $a + bi$ is not a unit, this gives:
+\begin{equation}\label{eq:sum-of-squares-condition}
+p = a^2 + b^2.
+\end{equation}
+
+\begin{steps}[Connection Between Gaussian Primes and Sums of Squares]
+\begin{itemize}
+    \item If an integer prime $p$ factors non-trivially in $\mathbb{Z}[i]$, then $p$ must be a sum of two integer squares: $p = a^2 + b^2$.
+    \item By contrapositive, if $p$ cannot be expressed as the sum of two squares, it cannot factor non-trivially in $\mathbb{Z}[i]$, and hence, $p$ must stay prime in $\mathbb{Z}[i]$.
+    \item Going beyond the lecture: conversely, $p = a^2 + b^2$ gives the factorization $p = (a + bi)(a - bi)$, and neither factor is a unit, since the units $\pm 1, \pm i$ have length $1$ while $|a \pm bi| = \sqrt{p} > 1$. Hence, $p$ stays prime in $\mathbb{Z}[i]$ \emph{if and only if} $p$ is not a sum of two squares.
+\end{itemize}
+\end{steps}
+\end{content}
+
+\begin{aiNote}[Beyond the Lecture: A Proof with the Norm]
+The step from $a + bi \mid p$ and $a - bi \mid p$ to $(a + bi)(a - bi) \mid p$ needs more than unique factorization (\cref{fact:pre-unique-factorization}, or Euclid's lemma, \cref{fact:pre-euclid}): for an irreducible $z = a + bi$, the elements $z$ and $\bar{z}$ must also not be associates. For instance, $3 \mid 3$ and $\bar{3} = 3 \mid 3$, yet $3 \cdot \bar{3} = 9 \nmid 3$. For $p = 2$, the elements $1 + i$ and $1 - i = -i(1 + i)$ are associates, and $(1 + i)(1 - i) = 2 \mid 2$ holds only because $2 = -i(1 + i)^2$.
+
+Textbooks avoid this with the \newterm{field norm} $N(x + yi) := (x + yi)(x - yi) = x^2 + y^2$, which is multiplicative: $N(zw) = N(z) \, N(w)$. The lecturer does not use it. His \qt{norm} is the length $|x + yi| = \sqrt{x^2 + y^2}$ (Week~3, \cref{prop:units-gaussian-integers}), and $N$ is its square. If $p = z (a + bi)$ with non-units $z$ and $a + bi$, taking norms gives
+\[
+p^2 = N(p) = N(z) \, N(a + bi), \qquad N(z) > 1, \quad N(a + bi) > 1.
+\]
+Since $p$ is prime in $\mathbb{Z}$, the only positive divisors of $p^2$ are $1$, $p$ and $p^2$, so $N(a + bi) = a^2 + b^2 = p$. This reaches \eqref{eq:sum-of-squares-condition} directly.
+\end{aiNote}
+
+\subsection{Fermat's Theorem on Sums of Two Squares}
+
+\begin{speech}[00:06:08 - 00:08:12]
+The simple fact is that if $p$ is congruent to $3 \pmod 4$ \inlinemetanote{writes: If $p \equiv 3 \pmod 4$}, this is impossible \inlinemetanote{writes: this is impossible}. You can never write a prime that is $3 \pmod 4$ as a sum of two squares. That's easy to prove; I think it's part of the exercise, I'm not sure.
+
+But the one that's tricky is: if $p$ is congruent to $1 \pmod 4$ \inlinemetanote{writes: If $p \equiv 1 \pmod 4$}, then you can. You can solve $p = a^2 + b^2$ in the integers \inlinemetanote{writes: then you can solve $p = a^2 + b^2$}. This is a theorem that's due to Fermat \inlinemetanote{writes: (Fermat)}. And this is one of the problems on the problem set.
+
+So, the answer to this question finally is that if you have a prime, and you want to know whether it stays prime in the Gaussian integers, the whole thing that matters is whether $p$ is equal to $1$ or $3 \pmod 4$. It's kind of an interesting question.
+
+And as I said, we will return to these matters in the class, but it already shows us that the very naive idea of thinking about how things factor leads to interesting mathematics, and in this case it goes in a number-theoretic direction. That's this question about whether a prime can be expressed as a sum of two squares --- a really basic question.
+
+We had an example yesterday, I remind you; the answer yesterday had to do with $5 = 2^2 + 1^2$ \inlinemetanote{writes: $5 = 2^2 + 1^2$}. So, $5$ is a prime in the integers, $5$ is $1 \pmod 4$, and you can express it as a sum of two squares. The thing that's tricky on the board here is this statement: that if $p$ is equal to $1 \pmod 4$, then you can solve this equation, and that is the exercise on the homework, on the first homework set. There's a way to go through that --- a very clever way to go through that, not the way that Fermat used.
+\end{speech}
+
+\begin{content}[Fermat's Two-Square Theorem and Gaussian Primes]
+\begin{theorem}[Fermat's Two-Square Theorem]\label[theorem]{thm:fermat-two-squares}
+Let $p$ be an odd integer prime ($p > 2$).
+\begin{enumerate}[label=\textbf{(\roman*)}]
+    \item If $p \equiv 3 \pmod 4$, then $p$ cannot be written as the sum of two squares ($p \neq a^2 + b^2$). Consequently, $p$ remains prime in $\mathbb{Z}[i]$.
+    \item If $p \equiv 1 \pmod 4$, then $p$ can be written as the sum of two squares:
+    \[
+    p = a^2 + b^2 = (a + bi)(a - bi) \quad (a, b \in \mathbb{Z}).
+    \]
+    Consequently, $p$ factors in $\mathbb{Z}[i]$ and does not remain prime.
+\end{enumerate}
+\end{theorem}
+
+\begin{example}[{Decomposition of $5$ in $\mathbb{Z}[i]$}]\label[example]{ex:prime-5-gaussian}
+Since $5 \equiv 1 \pmod 4$, we have:
+\[
+5 = 2^2 + 1^2 = (2 + i)(2 - i).
+\]
+Thus, $5$ does not stay prime in $\mathbb{Z}[i]$.
+\end{example}
+
+\begin{proof}[Proof of part (i) (beyond the lecture)]
+The lecture calls part (i) easy and leaves it open. Squares modulo $4$ are only $0$ or $1$ ($0^2 \equiv 0$, $1^2 \equiv 1$, $2^2 \equiv 0$, $3^2 \equiv 1$), so a sum of two squares is $0$, $1$ or $2 \pmod 4$, and a prime $p \equiv 3 \pmod 4$ is not of the form $a^2 + b^2$. By the lecture's argument \eqref{eq:sum-of-squares-condition}, a prime that factors in $\mathbb{Z}[i]$ is a sum of two squares, so $p$ stays prime in $\mathbb{Z}[i]$; for example, $3$ does.
+\end{proof}
+\end{content}
+
+\begin{aiNote}[{Beyond the Lecture: The Three Kinds of Primes in $\mathbb{Z}[i]$}]
+The representation in part (ii) of \cref{thm:fermat-two-squares} is unique up to sign and order.
+
+The even prime is not covered by the theorem. Every integer prime falls into one of three classes in $\mathbb{Z}[i]$:
+\begin{description}
+    \item[Ramified Prime:] \textbf{$p = 2$:} $2 = 1^2 + 1^2 = (1 + i)(1 - i)$, and since $1 - i = -i(1 + i)$, in fact $2 = -i \, (1 + i)^2$.
+    \item[Split Primes:] \textbf{$p \equiv 1 \pmod 4$:} $p = a^2 + b^2 = (a + bi)(a - bi)$ splits into two distinct non-associate Gaussian primes (e.g., $5, 13, 17, 29$).
+    \item[Inert Primes:] \textbf{$p \equiv 3 \pmod 4$:} $p$ cannot be written as $a^2 + b^2$, so $p$ remains prime in $\mathbb{Z}[i]$ (e.g., $3, 7, 11, 19, 23$).
+\end{description}
+\end{aiNote}
+
+\section{The Axioms and Basic Properties of Rings}
+\subsection{Definition of a Ring}
+
+\begin{speech}[00:08:15 - 00:09:45]
+All right. So, then the main direction of the lecture last time was about rings, which we revisit now.
+
+So, we go back to rings and the foundational material. I had defined a ring: $R$ with multiplication, $0$, and $1$ \inlinemetanote{writes: $(R, +, \cdot, 0, 1)$}. This is a ring \inlinemetanote{writes: is a ring}. And the axioms, if we rewrite them now differently: there's the axioms for $+$, and this axiom for $+$, we can say just that $(R, +, 0)$ is an abelian group \inlinemetanote{writes: $+ \implies (R, +, 0)$ abelian group}. This is just the same axioms written differently; those are just the group axioms. Is that clear?
+
+Then there's the axiom for multiplication \inlinemetanote{writes: $\cdot \implies$}, and these were --- now I don't have a more efficient way to say this --- it's associative \inlinemetanote{writes: associative}, and then there's the axiom of the unit \inlinemetanote{writes \qt{$1 \cdot a = a \cdot 1 = 1$}, a slip for $= a$}. And then there's the axioms together \inlinemetanote{writes: $+,\cdot \implies$}, and these are two times the distributive law \inlinemetanote{writes: $\times 2$ Dist}, which I don't write, okay?
+
+This is just the definition which we've seen and you've seen before. And the only thing I've done now is abbreviated the $+$ as saying that if I look at the additive structure, it's an abelian group, because that's what the axioms were.
+\end{speech}
+
+\begin{content}[Axiomatic Definition of a Ring]
+\begin{definition}[Ring]\label[definition]{def:ring}
+A \newterm{ring} is a tuple $(R, +, \cdot, 0, 1)$ consisting of a set $R$, two binary operations $+$ (addition) and $\cdot$ (multiplication), and two distinguished elements $0, 1 \in R$ satisfying the following axioms:
+\begin{enumerate}[label=\textbf{(\arabic*)}]
+    \item \textbf{Additive Abelian Group Axioms:}
+    $(R, +, 0)$ is an abelian group:
+    \begin{itemize}
+        \item \textbf{Associativity:} $\forall a, b, c \in R \colon (a + b) + c = a + (b + c)$.
+        \item \textbf{Identity:} $\forall a \in R \colon a + 0 = 0 + a = a$.
+        \item \textbf{Inverse:} $\forall a \in R \; \exists (-a) \in R \colon a + (-a) = (-a) + a = 0$.
+        \item \textbf{Commutativity:} $\forall a, b \in R \colon a + b = b + a$.
+    \end{itemize}
+
+    \item \textbf{Multiplicative Axioms:}
+    Multiplication is associative and possesses a unit element $1$:
+    \begin{itemize}
+        \item \textbf{Associativity:} $\forall a, b, c \in R \colon (a \cdot b) \cdot c = a \cdot (b \cdot c)$.
+        \item \textbf{Identity (Unit):} $\forall a \in R \colon 1 \cdot a = a \cdot 1 = a$.
+    \end{itemize}
+
+    \item \textbf{Distributivity Axioms:}
+    Multiplication distributes over addition from both the left and the right:
+    \begin{itemize}
+        \item \textbf{Left Distributivity:} $\forall a, b, c \in R \colon a \cdot (b + c) = (a \cdot b) + (a \cdot c)$.
+        \item \textbf{Right Distributivity:} $\forall a, b, c \in R \colon (a + b) \cdot c = (a \cdot c) + (b \cdot c)$.
+    \end{itemize}
+\end{enumerate}
+\end{definition}
+
+\begin{steps}[Structural Synthesis of the Ring Axioms]
+Summarizing the additive structure compactly as an abelian group $(R, +, 0)$ packages four standard axioms (associativity, commutativity, neutral element, and inverses) into a single standard algebraic concept. The distributive laws are the only link between the additive structure and the multiplicative structure.
+
+Going beyond the lecture: two words are easy to mix up. \emph{Abelian} refers to the addition ($a + b = b + a$ is part of the axioms), whereas \emph{commutative ring} refers to the multiplication. The definition above does not require $a \cdot b = b \cdot a$; the standing convention of this course adds it (\cref{rem:ring-convention}). Nor does it require $1 \neq 0$: the case $1 = 0$ is allowed and treated in \cref{prop:zero-ring}.
+\end{steps}
+\end{content}
+
+\subsection{Elementary Property: \texorpdfstring{$0 \cdot a = 0$}{0 * a = 0}}
+
+\begin{speech}[00:09:45 - 00:11:32]
+So, then there's a bunch of things to say at the beginning: some basic properties \inlinemetanote{writes: Basic Properties}. And these are all in the books, but in these axioms, there are lots of things that you're familiar with from the integers and arithmetic that are not in the axioms. Like, one question is: what happens if I take $0 \times a$ \inlinemetanote{writes: $0 \cdot a$}? Because $0$ is an object that lives on the additive side, and I'm multiplying it, so it's on the multiplicative side. You can wonder what this is, and you can imagine what the answer is going to be.
+
+To prove it --- if we're going to formally prove it --- you, of course, have to use the distributive law. The distributive law is the only thing that relates the addition to the multiplication. So, we're going to try to prove this, and to start, we know we have to use the distributive law somewhere. One way to start is we can write this as $(0 + 0) \times a$ \inlinemetanote{writes: $= (0+0) \cdot a$}. We have not used the distributive law yet; this uses the fact that $0 + 0 = 0$, which is the neutral part of the group law. And now we use the distributive law \inlinemetanote{writes: $= (0 \cdot a) + (0 \cdot a)$}: $(0 \cdot a) + (0 \cdot a)$.
+
+Okay. And now we're happy, because we have this equation, and then we go back to using the additive properties, which is the left cancellation --- the additive inverse, okay? So, now we can cancel \inlinemetanote{cancels $0 \cdot a$ on both sides with chalk}, and we happily see that $0 = 0 \times a$ \inlinemetanote{writes \qt{$0 = 0 \cdot a$} and draws a chalk box around it}, which is, of course, the basic law of arithmetic. It's not an axiom, but it follows immediately from the axioms, which is why it's not an axiom. You could actually just put it as an axiom, it wouldn't hurt anybody, but... Okay.
+\end{speech}
+
+\begin{content}[Derivation of Multiplication by Zero]
+\begin{proposition}[Multiplication by Zero]\label[proposition]{prop:mult-by-zero}
+In any ring $R$, for every element $a \in R$:
+\begin{equation}\label{eq:mult-by-zero}
+0 \cdot a = 0 \quad \text{and} \quad a \cdot 0 = 0.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Because $0$ is the additive identity of $(R, +, 0)$, we have $0 + 0 = 0$. Substituting this into $0 \cdot a$:
+\begin{align}
+0 \cdot a &= (0 + 0) \cdot a \nonumber \\
+&= (0 \cdot a) + (0 \cdot a) && \text{(by right distributivity)}. \label{eq:zero-expansion}
+\end{align}
+Because $(R, +, 0)$ is an abelian group, the element $0 \cdot a \in R$ possesses a unique additive inverse $-(0 \cdot a) \in R$. Adding $-(0 \cdot a)$ to both sides of \eqref{eq:zero-expansion}:
+\begin{align*}
+-(0 \cdot a) + (0 \cdot a) &= -(0 \cdot a) + \bigl((0 \cdot a) + (0 \cdot a)\bigr) \\
+0 &= \bigl(-(0 \cdot a) + (0 \cdot a)\bigr) + (0 \cdot a) && \text{(by associativity)} \\
+0 &= 0 + (0 \cdot a) \\
+0 &= 0 \cdot a.
+\end{align*}
+By the exact same argument using left distributivity, $a \cdot 0 = a \cdot (0 + 0) = a \cdot 0 + a \cdot 0$, which upon adding $-(a \cdot 0)$ yields $a \cdot 0 = 0$.
+\end{proof}
+
+\begin{steps}[Why Distributivity is Indispensable]
+The zero element $0$ is defined exclusively through addition ($a + 0 = a$). To deduce its behavior under multiplication ($0 \cdot a = 0$), one must invoke the distributive law, as it provides the only axiomatic connection linking addition to multiplication.
+\end{steps}
+\end{content}
+
+\subsection{The Zero Ring (\texorpdfstring{$1 = 0$}{1 = 0})}
+
+\begin{speech}[00:11:32 - 00:12:43]
+In particular, if $1 = 0$ \inlinemetanote{writes: If $1 = 0$, then} --- because I said for a ring we allow this extremely unpleasant boundary case where $1$ is equal to $0$, the degenerate case... So, if that happens --- if we have a ring where $1 = 0$ --- then we have $a$, for any $a$, is equal to $a \times 1$ \inlinemetanote{writes: $a = a \cdot 1$}, which is the multiplication axiom. And then, if we use $1 = 0$, this is equal to $a \times 0$ \inlinemetanote{writes: $= a \cdot 0$} using $1 = 0$, and then this is $0$ \inlinemetanote{writes: $= 0$}.
+
+So, it's a rather degenerate case: if you have a ring where $1 = 0$, then all elements are equal to $0$. It's not a super exciting ring; there's only one element. If I say this formally: if you have $0 = 1$, this implies your ring as a set consists of just one element \inlinemetanote{writes: If $0 = 1 \implies R = \{0\}$}. Anyway, it's a degenerate case, it's unpleasant to think about, but we carry it around because it fits well in certain statements of theorems.
+\end{speech}
+
+\begin{content}[The Degenerate Zero Ring]
+\begin{proposition}[Characterization of the Zero Ring]\label[proposition]{prop:zero-ring}
+Let $R$ be a ring. If $1 = 0$ in $R$, then $R$ consists of a single element:
+\[
+R = \{0\}.
+\]
+\end{proposition}
+
+\begin{proof}
+Assume $1 = 0$. Let $a \in R$ be an arbitrary element. Using the unit axiom ($a = a \cdot 1$), the hypothesis $1 = 0$, and \cref{prop:mult-by-zero}:
+\[
+a = a \cdot 1 = a \cdot 0 = 0.
+\]
+Because every element $a \in R$ must equal $0$, the set $R$ contains only the zero element:
+\[
+R = \{0\}.
+\]
+\end{proof}
+
+\begin{remark}[The Zero Ring]
+The ring $R = \{0\}$ is called the \newterm{zero ring}. It is a degenerate case, but it stays allowed because it fits well in certain statements of theorems. Definitions that must exclude it say so explicitly, as for integral domains (\cref{def:integral-domain}, Week~2).
+\end{remark}
+\end{content}
+
+\begin{aiNote}[Beyond the Lecture: Where the Zero Ring Fits]
+While fields strictly require $1 \neq 0$, the definition of a ring admits $1 = 0$ so that the category of rings has a terminal object (the zero ring: every ring has exactly one homomorphism to it) and quotient rings $\faktor{R}{I}$ remain rings even when $I = R$.
+\end{aiNote}
+
+\subsection{Additive Inverses and the Element \texorpdfstring{$-a$}{-a}}
+
+\begin{speech}[00:12:43 - 00:15:05]
+Other things that are kind of convention: if you take $-1$... $1$ is in the ring because it's part of the data \inlinemetanote{writes: $1 \in R$}. Because of the additive structure, the group axioms say that there exists an additive inverse. So, by convention, $-1$ is by definition the additive inverse of $1$ \inlinemetanote{writes: $-1$ by def the add. inv. of $1$}, and you can prove that it's unique. Maybe I leave that as an exercise. Given the ring, there's $1$, and there's the additive inverse. Additive inverses are unique, you can prove that. So, that's $-1$.
+
+And then $-a$, for any element, is defined to be $(-1) \times a$ \inlinemetanote{writes: $-a \stackrel{\text{def}}{=} (-1) \cdot a$}; this is not a surprising definition.
+
+And then the little lemma --- maybe it doesn't even get to be called a lemma --- is that $-a$ is the additive inverse of $a$ \inlinemetanote{writes: Lemma: $-a$ is the additive inverse of $a.$}. That's very convenient; it would be really unpleasant if that weren't the case.
+
+The proof of this is: we should start with $0 = (1 + (-1)) \cdot a$ \inlinemetanote{writes: Proof: $0 = (1 + (-1)) \cdot a$}... that's $0$. And we've already proven that that's that (i.e., $0 \cdot a = 0$, \cref{prop:mult-by-zero}), okay? I've used two steps here: here on this side, this thing is $0$, and we've already proved $0 \times a = 0$, so... okay? And then I use the distributive law and distribute this side as $a$, and on this side as plus $(-1) \cdot a$ \inlinemetanote{writes: $= a + (-1) \cdot a$}, and that exhibits this $(-1) \times a$ as the additive inverse of $a$.
+
+So, there's a number of things --- I think we spent enough time on this --- but the way the axioms work, they work so that it fits with your intuition about how multiplication works.
+
+Are you happy with this? You can also look in the book; there'll be a couple of pages of playing around with these. It's not deep, but it's good to be familiar with it.
+\end{speech}
+
+\begin{content}[Additive Inverses and Multiplication by \texorpdfstring{$-1$}{-1}]
+\begin{definition}[The Element $-1$ and the Notation $-a$]\label[definition]{def:negative-elements}
+Let $R$ be a ring.
+\begin{enumerate}[label=\textbf{(\roman*)}]
+    \item We denote by $-1 \in R$ the unique additive inverse (\cref{prop:uniqueness-inverse}, Week~2) of the multiplicative identity $1 \in R$, so that:
+    \[
+    1 + (-1) = 0.
+    \]
+    \item For any element $a \in R$, we define:
+    \begin{equation}\label{eq:def-negative-a}
+    -a \stackrel{\text{def}}{=} (-1) \cdot a.
+    \end{equation}
+\end{enumerate}
+\end{definition}
+
+\begin{lemma}[$-a$ is the Additive Inverse of $a$]\label[lemma]{lem:additive-inverse-product}
+For any element $a \in R$, the element $-a = (-1) \cdot a$ is the additive inverse of $a$, that is:
+\[
+a + (-a) = 0.
+\]
+\end{lemma}
+
+\begin{proof}
+Using \cref{prop:mult-by-zero} ($0 \cdot a = 0$), \cref{def:negative-elements} ($1 + (-1) = 0$), and distributivity:
+\begin{align*}
+0 &= 0 \cdot a \\
+&= \bigl(1 + (-1)\bigr) \cdot a \\
+&= (1 \cdot a) + \bigl((-1) \cdot a\bigr) && \text{(by distributivity)} \\
+&= a + (-a) && \text{(since $1 \cdot a = a$ and $(-1) \cdot a = -a$)}.
+\end{align*}
+Since $a + \bigl((-1) \cdot a\bigr) = 0$, the element $(-1) \cdot a$ satisfies the defining property of the additive inverse of $a$. By uniqueness of inverses in $(R, +, 0)$, this confirms that $-a = (-1) \cdot a$ is indeed the unique additive inverse of $a$.
+\end{proof}
+
+\begin{steps}[Two Meanings of $-a$, One Element]
+Going beyond the lecture: the ring axioms (\cref{def:ring}) already write $-a$ for the additive inverse of $a$ in the group $(R, +, 0)$, while \cref{def:negative-elements} defines $-a$ as $(-1) \cdot a$. There is no circularity: the axioms only assert that an additive inverse exists, and it is unique; the definition of $-1$ uses just that. \Cref{lem:additive-inverse-product} then shows that the product $(-1) \cdot a$ \emph{is} this unique inverse, so the two meanings of $-a$ name the same element.
+\end{steps}
+\end{content}
+
+\subsection{Integer Multiples and the Canonical Map \texorpdfstring{$\mathbb{Z} \to R$}{Z -> R}}
+
+\begin{speech}[00:15:05 - 00:17:10]
+Another convention about a ring is: I said that if I have $a$ as an element of the ring \inlinemetanote{writes: $a \in R$}, $-a$ \inlinemetanote{writes: $-a \in R$} we just write as $-a$, and by definition $-a$ is just $(-1) \times a$, and it's a canonical element of the ring.
+
+There's something else: we can also look at $a + a$ \inlinemetanote{writes: $a + a$}, and this is defined as $2a$ \inlinemetanote{writes: $= 2a$}. You can take $a + a + a$ \inlinemetanote{writes: $a + a + a$} $n$ times \inlinemetanote{draws an underbrace labeled $n$}; this is what this term $na$ is defined to be \inlinemetanote{writes: $= na$}.
+
+So, in any ring, if I have an element $a$ in a ring \inlinemetanote{writes: $a \in R$}, I can take $17$ times that element \inlinemetanote{writes: $17a \in R$}. That is an element of the ring, and I just mean you add $a$ to itself $17$ times. It's well-defined, just using the ring structure. You have no objections?
+
+And I can also do $-17$ times \inlinemetanote{writes: $-17a \in R$}, because I just, you know, either add $-a$ to itself $17$ times, or I add $a$ to itself $17$ times and take the minus, and they're the same. All right?
+
+In particular, there's a map from $\mathbb{Z}$ to the ring \inlinemetanote{writes: $\mathbb{Z} \xrightarrow{\phi} R$}. And this map requires no choices. This map sends $0$ to $0$ \inlinemetanote{writes: $0 \mapsto 0$}, sends $1$ to $1$ \inlinemetanote{writes: $1 \mapsto 1$}, sends $2$ to $1 + 1$ \inlinemetanote{writes: $2 \mapsto 1 + 1$}, sends $3$ to $1 + 1 + 1$ \dots whatever \inlinemetanote{writes: $3 \mapsto 1 + 1 + 1$}, okay? And it sends $-1$ to the additive inverse \inlinemetanote{writes: $-1 \mapsto -1$}.
+
+So, if you give me a ring, I know how to map $\mathbb{Z}$ to that ring. There's nothing going on with this map: I just map $1$ to $1$, and then everything else I just add up.
+
+This is not just any map. It turns out this is what's called a ring homomorphism. So, we have to define this.
+\end{speech}
+
+\begin{content}[Scalar Multiplication by Integers and the Canonical Map $\mathbb{Z} \to R$]
+\begin{definition}[Multiples of Ring Elements by Integers]\label[definition]{def:integer-multiples}
+Let $R$ be a ring and $a \in R$. For any integer $n \in \mathbb{Z}$, the element $n \cdot a \in R$ is defined by
+\[
+n \cdot a := \begin{cases}
+0_R & \text{if } n = 0, \\
+\underbrace{a + a + \dots + a}_{n \text{ times}} & \text{if } n > 0, \\
+\underbrace{(-a) + (-a) + \dots + (-a)}_{|n| \text{ times}} & \text{if } n < 0.
+\end{cases}
+\]
+In particular, for any specific integer such as $n = 17$ or $n = -17$:
+\[
+17a \in R \quad \text{and} \quad -17a = -(17a) \in R.
+\]
+\end{definition}
+
+\begin{remark}[Two Ways to Form $-17 \cdot a$]\label[remark]{rem:negative-multiples}
+The equality $n \cdot (-a) = -(n \cdot a)$ holds for $n > 0$: adding $-a$ to itself $n$ times gives the same element as adding $a$ to itself $n$ times and taking the additive inverse, because $(n \cdot a) + (n \cdot (-a)) = n \cdot \bigl(a + (-a)\bigr) = 0$ by commutativity and associativity of $+$. This is what the lecturer means by \qt{they're the same}.
+\end{remark}
+
+\begin{steps}[A Harmless Clash of Notation]
+Going beyond the lecture: in $n \cdot a$ the factor $n$ is an integer, not an element of $R$, so this dot is not the ring multiplication. The two readings never conflict: $0 \cdot a = 0_R$ holds for the integer $0$ by definition and for the ring element $0$ by \cref{prop:mult-by-zero}, and in general $n \cdot a = (n \cdot 1_R) \cdot a$ by the distributive law.
+\end{steps}
+
+\begin{definition}[Canonical Map from $\mathbb{Z}$ into a Ring]\label[definition]{def:canonical-map-z}
+For every ring $R$, there exists a canonical map $\phi \colon \mathbb{Z} \to R$ given by the integer multiples of the multiplicative unit $1_R$:
+\[
+\phi(n) := n \cdot 1_R.
+\]
+Explicitly, the map sends:
+\begin{align*}
+0 &\mapsto 0_R, \\
+1 &\mapsto 1_R, \\
+2 &\mapsto 1_R + 1_R, \\
+3 &\mapsto 1_R + 1_R + 1_R, \\
+-1 &\mapsto -1_R, \quad \dots
+\end{align*}
+\end{definition}
+
+\begin{steps}[Universal Initial Property of the Integers $\mathbb{Z}$]
+This map $\phi \colon \mathbb{Z} \to R$ requires absolutely no choices: it is entirely determined by the ring structure of $R$. As we will see next (\cref{ex:canonical-hom-z-to-r}), this map is not merely a set-theoretic function, but a ring homomorphism. Going beyond the lecture: it is even the unique ring homomorphism from $\mathbb{Z}$ to $R$ (any such $g$ has $g(1) = 1_R$, and additivity forces $g(n) = n \cdot 1_R$), establishing that $\mathbb{Z}$ is the \newterm{initial object} in the category of rings with unit (categories: \cref{def:category-full}, Week~2).
+\end{steps}
+\end{content}
+
+\section{Ring Homomorphisms}
+\subsection{Standing Convention: Commutativity and Units}
+
+\begin{speech}[00:17:10 - 00:18:44]
+Let $R_1$ and $R_2$ be two rings \inlinemetanote{writes: let $R_1$ and $R_2$ be two rings}.
+
+Now, maybe I'll say a little bit more about these rings. For this class, as I said, if I consider totally abstract rings --- like totally arbitrary rings here \inlinemetanote{points to ring axioms on the upper left board} --- I have not assumed the multiplication is commutative. For a lot of things we don't, and sometimes we do, but when I say \qt{rings} in this class from now on, I will mean a ring that has commutative multiplication \inlinemetanote{writes: Ring: commutative mult.} and always has a unit: $1$ \inlinemetanote{writes: unit $1$}.
+
+If you look in the literature about what the definition of a ring is, of course a ring does not require the multiplication to be commutative, and that's reasonable. If you get off the plane in Tokyo and you meet a mathematician and you say, \qt{I'm working on a ring,} that person will not know whether it's commutative or not; you have to tell them. And also, you can define rings without units. So, the fancy word for this would be a \emph{commutative ring with unit}. That's just telling the person that that's the version of ring you're signing up for. You can study anything you want, but in this class, we will be considering for the most part commutative rings with unit. I just wanted to say that.
+\end{speech}
+
+\begin{content}[Convention: Commutative Rings with Unit]
+\begin{remark}[Standing Convention for Rings in this Course]\label[remark]{rem:ring-convention}
+In the general mathematical literature, rings are not necessarily required to have commutative multiplication, nor are they always required to possess a multiplicative identity $1$.
+
+\par\vspace{1ex}\noindent
+\textbf{Standing Convention:} In this course, unless explicitly stated otherwise, the term \newterm{ring} will always designate a \textbf{commutative ring with unit}: a ring with unit $1$ in the sense of \cref{def:ring} such that $a \cdot b = b \cdot a$ for all $a, b \in R$. The zero ring ($1 = 0$, \cref{prop:zero-ring}) is still allowed.
+\end{remark}
+\end{content}
+
+\begin{aiNote}[Terminology Across the Literature: Rings vs. Commutative Rings]
+Mathematical literature reflects varying conventions:
+\begin{itemize}
+    \item \textbf{Commutative Algebra \& Algebraic Geometry (Atiyah--Macdonald, Eisenbud):} A \qt{ring} implicitly means a commutative ring with multiplicative identity $1$.
+    \item \textbf{General Algebra (Bourbaki, Lang, Artin):} A \qt{ring} possesses a multiplicative identity $1$, but multiplication is not required to be commutative.
+    \item \textbf{Functional Analysis \& Operator Algebras:} Rings often lack a multiplicative identity $1$ (sometimes called \qt{rngs} or pseudo-rings).
+\end{itemize}
+In this course, Prof. Pandharipande adheres to the commutative algebra convention: unless explicitly stated otherwise, all rings are commutative and unital. The zero ring, where $1 = 0$, is allowed (\cref{prop:zero-ring}).
+\end{aiNote}
+
+\begin{aiNote}[Beyond the Lecture: What Changes Without Commutativity]
+Typical non-commutative rings are matrix rings $M_n(K)$ for $n \ge 2$ (\cref{fact:pre-matrices}) and endomorphism rings. Because this course assumes commutativity, the following distinctions never come up in the later lectures:
+\begin{itemize}
+    \item \textbf{Ideals (\cref{def:ideal}):} left ideals ($r \cdot x \in I$), right ideals ($x \cdot r \in I$) and two-sided ideals ($r \cdot x \cdot s \in I$) coincide in a commutative ring. In general they differ, and kernels of ring homomorphisms are always two-sided ideals.
+    \item \textbf{Divisibility (\cref{def:divisibility-ring}, Week~2):} in general one distinguishes left divisibility ($b = a \cdot c$) from right divisibility ($b = c' \cdot a$).
+    \item \textbf{Units (\cref{def:unit-ring}, Week~2):} in general a unit must have a two-sided inverse ($u w = w u = 1$). The units still form a group, with $(u_1 u_2)^{-1} = u_2^{-1} u_1^{-1}$, but it can be non-abelian, e.g., $U(M_n(K)) = \mathrm{GL}_n(K)$ for $n \ge 2$.
+    \item \textbf{Integral domains (\cref{def:integral-domain}, Week~2):} the term presupposes commutativity. A non-commutative ring without zero divisors is just called a \emph{domain}, e.g., the real quaternions $\mathbb{H}$.
+\end{itemize}
+\end{aiNote}
+
+\subsection{Definition of a Ring Homomorphism}
+
+\begin{speech}[00:18:44 - 00:20:03]
+Okay, so, the definition of a homomorphism: a homomorphism $f$ from $R_1$ to $R_2$ \inlinemetanote{writes: A homomorphism $f \colon R_1 \to R_2$} --- maybe I put here: a ring homomorphism \inlinemetanote{writes \qt{Ring} above \qt{homomorphism}} --- is defined to satisfy some properties.
+
+The first is that $f(a + b) = f(a) + f(b)$ \inlinemetanote{writes: (i) $f(a+b) = f(a) + f(b)$}. This is saying that this map respects the linear structure, the additive structure of the two rings. So, this should remind you from linear algebra class: there's the idea of linear homomorphisms of vector spaces, and it has this linear condition --- that's this linear condition.
+
+The second condition is that it respects the multiplication, so you can imagine what's going to be written here \inlinemetanote{writes: (ii) $f(ab) = f(a)f(b)$}, okay? And the third condition is that it respects the identity: $f(1) = 1$ \inlinemetanote{writes: (iii) $f(1) = 1$}.
+
+Those are the three conditions. That's the definition of a homomorphism of rings.
+\end{speech}
+
+\begin{content}[Definition of a Ring Homomorphism]
+\begin{definition}[Ring Homomorphism]\label[definition]{def:ring-homomorphism}
+Let $R_1$ and $R_2$ be rings. A mapping $f \colon R_1 \to R_2$ is called a \newterm{ring homomorphism} if it satisfies the following three conditions for all $a, b \in R_1$:
+\begin{enumerate}[label=\textbf{(\roman*)}]
+    \item \textbf{Additive Compatibility:}
+    \begin{equation}\label{eq:hom-add}
+    f(a + b) = f(a) + f(b).
+    \end{equation}
+    \item \textbf{Multiplicative Compatibility:}
+    \begin{equation}\label{eq:hom-mult}
+    f(a \cdot b) = f(a) \cdot f(b).
+    \end{equation}
+    \item \textbf{Identity Preservation:}
+    \begin{equation}\label{eq:hom-unit}
+    f(1_{R_1}) = 1_{R_2}.
+    \end{equation}
+\end{enumerate}
+\end{definition}
+
+\begin{steps}[Comparison to Linear Algebra and Group Theory]
+Condition \textbf{(i)} asserts that $f$ is a group homomorphism between the additive groups $(R_1, +)$ and $(R_2, +)$, mirroring the linearity condition $T(u + v) = T(u) + T(v)$ from linear algebra. Condition \textbf{(ii)} ensures compatibility with the multiplication. Condition \textbf{(iii)} explicitly guarantees that the multiplicative unit of the domain maps to the multiplicative unit of the codomain.
+\end{steps}
+\end{content}
+
+\subsection{Preservation of the Additive Identity: \texorpdfstring{$f(0) = 0$}{f(0) = 0}}
+
+\begin{speech}[00:20:03 - 00:22:25]
+There are some puzzling aspects about this definition. You could say, \qt{Well, why don't I say it respects the zero?} That's a very reasonable question. So, you could say: what about $f(0)$ \inlinemetanote{writes: What about $f(0)$?}?
+
+Well, we can write $f(0 + 0)$ \inlinemetanote{writes: $f(0+0)$}. I want to use this one (i.e., property \textbf{(i)}): $f(0 + 0) = f(0) + f(0)$ \inlinemetanote{writes: $= f(0) + f(0)$}, right? That's just applying condition \textbf{(i)} of the homomorphism \inlinemetanote{writes \qt{Condition (i) $\implies$} in front of it}. But now, $0 + 0$ is $0$, we know that, because $0$ is the neutral element for addition. So, I can rewrite this as $f(0) = f(0) + f(0)$ \inlinemetanote{writes: $f(0) = f(0) + f(0)$}, okay?
+
+And then I can use left cancellation by taking the inverse. I've said that several times, and I hope you know what I mean by that: if I take such an equation... Let me just do it once formally, because I said it several times. I have one $f(0)$ here and two $f(0)$'s here, and I want to get rid of the $f(0)$ on both sides. So, what I do --- and this is what I mean by left cancellation --- is that there exists some $b \in R_2$ such that $b + f(0) = 0$ \inlinemetanote{writes \qt{$\exists b \in R_2$} and \qt{$b + f(0) = 0$}}. That's the group property on $R_2$.
+
+And then I just add $b$ to both sides of this. So, I get $b + f(0) = b + f(0) + f(0)$ \inlinemetanote{writes: $b + f(0) = b + f(0) + f(0)$}. I use this cancellation, I use the additive inverse of $f(0)$ on both sides, and then, since that equals $0$, this is $0$ \inlinemetanote{writes \qt{$0$} under $b+f(0)$}, that's $0$ \inlinemetanote{writes \qt{$= 0 + f(0)$} under the right side}, and finally I conclude that $f(0) = 0$ \inlinemetanote{writes: $\boxed{f(0) = 0}$}.
+
+So, it is true that $f(0) = 0$ (i.e., $f(0_{R_1}) = 0_{R_2}$), but I don't have to put it here. It's just traditional not to. You could put it here, it wouldn't make any difference.
+\end{speech}
+
+\begin{content}[Automatic Preservation of the Additive Identity]
+\begin{proposition}[Preservation of Zero]\label[proposition]{prop:homomorphism-preserves-zero}
+Let $f \colon R_1 \to R_2$ be a ring homomorphism. Then $f$ automatically preserves the additive identity:
+\begin{equation}\label{eq:hom-preserves-zero}
+f(0_{R_1}) = 0_{R_2}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Because $0_{R_1}$ is the additive identity of $R_1$, we have $0_{R_1} + 0_{R_1} = 0_{R_1}$. Applying property \textbf{(i)} of \cref{def:ring-homomorphism}:
+\begin{equation}\label{eq:fzero-double}
+f(0_{R_1}) = f(0_{R_1} + 0_{R_1}) = f(0_{R_1}) + f(0_{R_1}).
+\end{equation}
+Since $(R_2, +, 0_{R_2})$ is an abelian group, the element $f(0_{R_1}) \in R_2$ possesses an additive inverse $b \in R_2$ such that $b + f(0_{R_1}) = 0_{R_2}$. Adding $b$ to both sides of \eqref{eq:fzero-double} and regrouping the right-hand side by associativity in $R_2$, as on the board:
+\[
+\underbrace{b + f(0_{R_1})}_{=\,0_{R_2}} = \underbrace{b + f(0_{R_1})}_{=\,0_{R_2}} + f(0_{R_1}),
+\]
+that is, $0_{R_2} = 0_{R_2} + f(0_{R_1}) = f(0_{R_1})$. Thus, $f(0_{R_1}) = 0_{R_2}$.
+\end{proof}
+\end{content}
+
+\subsection{Why Identity Preservation Must Be Axiomatized}
+
+\begin{speech}[00:22:25 - 00:24:16]
+Then maybe the question is: \qt{Well, then why do I put $f(1) = 1$?} That's a reasonable question. They're treated not symmetrically.
+
+And the answer to that... \inlinemetanote{erases the cancellation calculation for $f(0)$ on the board}
+
+Yeah, it has to do with the fact that I cannot... I mean, maybe this is what you're hinting at, but I don't have this cancellation property in multiplication. I have this cancellation --- the existence of an additive inverse --- that is an axiom of the ring, so I can use it. But there is not an existence of a multiplicative inverse, so I cannot just follow these steps. So, I have to assume it by hand.
+
+This is about the definitions, and as I said, the strange thing about mathematics is that when it's taught, the definitions are first, but somehow when it's understood, the definitions are last. So, it's somehow a constant difficulty. \inlinemetanote{erases more board space and begins writing}
+
+So, the point is: we don't always have multiplicative inverses in $R$, and so, we can't use this argument \inlinemetanote{writes \qt{We don't have mult. inverses in $R$, so we can't use that argument} and draws an arrow pointing to it} --- the one that's in the corner there (i.e., the cancellation argument for $f(0) = 0$, \cref{prop:homomorphism-preserves-zero}) \inlinemetanote{points at the proof of $f(0)=0$ in the corner of the board}.
+
+So, to fix that, we just say at the beginning: $f(1) = 1$. We don't leave it to chance. You could hope, maybe, that even though we couldn't use this argument, maybe you could find some different argument. You could hope that, but it's not true.
+\end{speech}
+
+\begin{speech}[00:24:16 - 00:25:08]
+For example, I could take a bad example \inlinemetanote{writes: A bad example}: I could take $R$ and map it to this extremely unpleasant zero set (i.e., the zero ring $\{0\}$)... I could map it so that everything goes to zero. So, here's $R_1$, $R_2$ \inlinemetanote{writes: $R_1 \to R_2$}. Say they're both healthy rings --- in fact, they could both be $\mathbb{Z}$ \inlinemetanote{writes \qt{$\mathbb{Z}$} above $R_1$ and \qt{$\mathbb{Z}$} above $R_2$}. I could map every element to zero.
+
+If you map every element to zero, you certainly are not mapping $1$ to $1$. Just map every element to zero. But you won't get a contradiction with every element being zero; all the other properties will be satisfied.
+
+So, it's not a good idea to think about this, but the fact of the matter is: we need to just assume it. \inlinemetanote{crosses out the bad example} Okay.
+\end{speech}
+
+\begin{content}[The Asymmetry Between Addition and Multiplication]
+\textbf{Board State Note:}
+\begin{center}
+\qt{We don't have mult.\ inverses in $R$, so we can't use that argument.}
+\end{center}
+
+\begin{steps}[Why $f(1) = 1$ Does Not Follow from $f(ab) = f(a)f(b)$]
+One might wonder why $f(1) = 1$ is required as an explicit axiom in \cref{def:ring-homomorphism}, whereas $f(0) = 0$ is a provable theorem.
+\begin{itemize}
+    \item \textbf{Additive Case:} In the additive group $(R_2, +)$, every element has an additive inverse. Hence, from $f(0) = f(0) + f(0)$, we can subtract $f(0)$ to obtain $f(0) = 0$.
+    \item \textbf{Multiplicative Case:} Using multiplicativity, we know that $f(1) = f(1 \cdot 1) = f(1) \cdot f(1)$. However, in a general ring $R_2$, $f(1)$ does not necessarily possess a multiplicative inverse! Going beyond the lecture: while $x^2 = x$ in a field implies $x \in \{0, 1\}$, in a general ring there can be non-trivial \emph{idempotents} ($e^2 = e$ with $e \neq 0, 1$), or $f(1)$ could simply equal $0$.
+\end{itemize}
+No cleverer argument can help either: the zero map in \cref{ex:zero-map-non-unital} satisfies the first two conditions but not $f(1) = 1$.
+\end{steps}
+\end{content}
+
+\begin{content}[Counterexample: The Non-Unital Zero Map]
+\begin{example}[The Trivial Zero Map Fails Condition \textbf{(iii)}]\label[example]{ex:zero-map-non-unital}
+Let $R_1 = R_2 = \mathbb{Z}$ (or any non-zero rings). Consider the zero map:
+\[
+f \colon R_1 \to R_2, \quad f(a) := 0 \quad \forall a \in R_1.
+\]
+This map satisfies conditions \textbf{(i)} and \textbf{(ii)}:
+\begin{itemize}
+    \item \textbf{Addition:} $f(a + b) = 0 = 0 + 0 = f(a) + f(b)$,
+    \item \textbf{Multiplication:} $f(a \cdot b) = 0 = 0 \cdot 0 = f(a) \cdot f(b)$.
+\end{itemize}
+However, $f(1_{R_1}) = 0 \neq 1_{R_2}$. Without demanding condition \textbf{(iii)} ($f(1) = 1$), the zero map would be considered a ring homomorphism between non-zero rings.
+
+\par\vspace{1ex}\noindent
+The target has to be a non-zero ring. The lecturer's first idea, to map $R$ to the zero ring $\{0\}$ (\cref{prop:zero-ring}), gives no counterexample: there $1 = 0$, so the map $R \to \{0\}$ does send $1$ to $1$ and is a ring homomorphism. This is why he switches to two \qt{healthy} rings.
+\end{example}
+\end{content}
+
+\subsection{Examples of Ring Homomorphisms: The Canonical Map \texorpdfstring{$\mathbb{Z} \to R$}{Z -> R}}
+
+\begin{speech}[00:25:08 - 00:27:20]
+Then there's lots of examples \inlinemetanote{writes: Examples} of these ring homomorphisms, and it's the main way we compare rings --- by homomorphisms.
+
+For example, the thing I said here (i.e., the canonical map of \cref{def:canonical-map-z}): $\mathbb{Z}$ goes to $R$ \inlinemetanote{writes: $\mathbb{Z} \xrightarrow{\phi} R$}, this basic map $\phi$. This is a ring homomorphism \inlinemetanote{writes: This is a ring hom.}. Not only does $\mathbb{Z}$ map to $R$ by just seeing where $1$ goes, it's actually a homomorphism. And to check it's a homomorphism, you have to do something.
+
+I'm not going to do this for you, you have to do it, because it's some kind of internal tautology about addition... Where does $2$ go? We said $2$ goes to $1 + 1$ \inlinemetanote{writes: $2 \mapsto 1+1$}. Where does $3$ go? $3$ goes to $1 + 1 + 1$ \inlinemetanote{writes: $3 \mapsto 1+1+1$}. So, then we'd have to check that if I add these two, $5$ goes to five $1$'s, which looks pretty good.
+
+And then you'd also have to check: where does $6$ go? $6$ is $2 \times 3$, and this goes to $(1+1) \times (1+1+1)$ \inlinemetanote{writes: $2 \cdot 3 \mapsto (1+1)(1+1+1)$}. And now you'd use the distributive law a lot of times. If you use the distributive law a lot of times, you'll get this to be $1 + 1 + 1 + 1 + 1 + 1$ \inlinemetanote{writes: $= (1+1+1+1+1+1)$}, which is the definition of where $6$ goes. Okay?
+
+So, if you do this, you'll see that there's essentially nothing going on except understanding that the distributive law is making this a homomorphism.
+
+This kind of mathematics that's on this kind of foundational, definitional level, you pretty much have to do for yourself to understand, you know, because it has a certain kind of logical... And I hope this is clear. But there is some content --- there's a very small amount of content: it's about how this definition of $2$ as $1+1$ interacts with the distributive law. I think most people find this not so controversial, but if you want to understand it, you have to go through the mental effort of checking the things yourself. On the board, I could convince you of anything, probably. Okay.
+\end{speech}
+
+\begin{content}[The Canonical Homomorphism \texorpdfstring{$\mathbb{Z} \to R$}{Z -> R}]
+\begin{example}[Canonical Homomorphism from the Integers]\label[example]{ex:canonical-hom-z-to-r}
+For any ring $(R, +, \cdot,\allowbreak 0_R, 1_R)$, the canonical map:
+\[
+\phi \colon \mathbb{Z} \to R, \quad \phi(n) := n \cdot 1_R
+\]
+is a ring homomorphism.
+\end{example}
+
+\textbf{Verification of Homomorphism Axioms:}
+\begin{itemize}
+    \item \textbf{Preservation of Unit:} $\phi(1) = 1 \cdot 1_R = 1_R$.
+    \item \textbf{Additive Compatibility (e.g., $2 + 3 = 5$):}
+    \begin{align*}
+    \phi(2) + \phi(3) &= (1_R + 1_R) + (1_R + 1_R + 1_R) \\
+    &= 1_R + 1_R + 1_R + 1_R + 1_R = \phi(5) = \phi(2 + 3).
+    \end{align*}
+    \item \textbf{Multiplicative Compatibility (e.g., $2 \cdot 3 = 6$):}
+    Using repeated applications of the distributive laws:
+    \begin{align*}
+    \phi(2) \cdot \phi(3) &= (1_R + 1_R)(1_R + 1_R + 1_R) \\
+    &= 1_R(1_R + 1_R + 1_R) + 1_R(1_R + 1_R + 1_R) \\
+    &= (1_R + 1_R + 1_R) + (1_R + 1_R + 1_R) \\
+    &= 1_R + 1_R + 1_R + 1_R + 1_R + 1_R = \phi(6) = \phi(2 \cdot 3).
+    \end{align*}
+\end{itemize}
+
+\begin{proof}[The General Check (beyond the lecture)]
+The lecture works out two examples and leaves the general check to the students. The two computations above are instances of two identities, valid for all $m, n \in \mathbb{Z}$:
+\begin{itemize}
+    \item \textbf{Additivity:} $(m + n) \cdot 1_R = m \cdot 1_R + n \cdot 1_R$. For $m, n \ge 0$ both sides are a sum of $m + n$ copies of $1_R$ (associativity of $+$); the cases with negative $m$ or $n$ follow by adding inverses on both sides (\cref{def:integer-multiples}, \cref{rem:negative-multiples}).
+    \item \textbf{Multiplicativity:} $(m \cdot 1_R)(n \cdot 1_R) = (mn) \cdot 1_R$. Expanding the left side with the distributive laws gives $|mn|$ products $1_R \cdot 1_R = 1_R$, taken with the sign of $mn$, exactly as in the computation for $2 \cdot 3 = 6$.
+\end{itemize}
+Together with $\phi(1) = 1_R$, this proves that $\phi$ is a ring homomorphism.
+\end{proof}
+
+\end{content}
+
+\subsection{Inclusion Homomorphisms and Subrings}
+
+\begin{speech}[00:27:20 - 00:28:24]
+That's a very simple example of a homomorphism, but in fact there's lots of... all the ones we've seen so far: if you take $\mathbb{Z}$ inside $\mathbb{Q}$ \inlinemetanote{writes: $\mathbb{Z} \subset \mathbb{Q}$}, if you view this as a map --- just the embedding map, if you view an integer as a rational number --- then this gives me a homomorphism. And that's a homomorphism inside $\mathbb{R}$ \inlinemetanote{writes: $\subset \mathbb{R}$}, and this is a homomorphism inside $\mathbb{C}$ \inlinemetanote{writes: $\subset \mathbb{C}$}. So, these inclusions are all homomorphisms. And I can also include this inside the ring of polynomials \inlinemetanote{writes \qt{$\cap$} under each ring and below them \qt{$\mathbb{Z}[x] \subset \mathbb{Q}[x] \subset \mathbb{R}[x] \subset \mathbb{C}[x]$}} --- polynomials in one variable.
+
+These are many of the rings that we will study, but if you start at the bottom, $\mathbb{Z}$, they just include, and all these inclusions are homomorphisms. Because they all respect... you know, whenever I include, I'm not changing the definition of addition or multiplication for the smaller object, and $1$ is always going to $1$.
+
+So, this is an example. Let's try some different kinds of examples... \inlinemetanote{draws a vertical line dividing the board}
+\end{speech}
+
+\begin{content}[Inclusion Homomorphisms of Standard Rings]
+\begin{example}[Canonical Inclusions]\label[example]{ex:inclusions-standard-rings}
+The canonical inclusion embeddings of the standard number systems:
+\begin{equation}\label{eq:number-inclusions}
+\mathbb{Z} \hookrightarrow \mathbb{Q} \hookrightarrow \mathbb{R} \hookrightarrow \mathbb{C}
+\end{equation}
+and their single-variable polynomial rings:
+\begin{equation}\label{eq:poly-inclusions}
+\mathbb{Z}[x] \hookrightarrow \mathbb{Q}[x] \hookrightarrow \mathbb{R}[x] \hookrightarrow \mathbb{C}[x]
+\end{equation}
+are all ring homomorphisms: an inclusion does not change addition or multiplication of the smaller ring, and $1$ goes to $1$.
+\end{example}
+\end{content}
+
+\subsection{The Ring of Residue Classes \texorpdfstring{$\faktor{\mathbb{Z}}{n\mathbb{Z}}$}{Z/nZ} and the Projection Homomorphism}
+
+\begin{speech}[00:28:24 - 00:30:48]
+One example is that you've studied this ring $\faktor{\mathbb{Z}}{n\mathbb{Z}}$ \inlinemetanote{writes: $\faktor{\mathbb{Z}}{n\mathbb{Z}}$}... Well, if we haven't, let me at least say what it is, because this also plays a role in the class. So, this ring here, this set here... \inlinemetanote{writes: $(\faktor{\mathbb{Z}}{n\mathbb{Z}}, +, \cdot, \bar{0}, \bar{1})$}. This is a standard name; probably in other courses it's also given other names. But the words are \qt{$\mathbb{Z} \bmod n\mathbb{Z}$}, and this is the set of residue classes $\bmod n$ \inlinemetanote{writes: $= \{\text{set of residue classes mod } n\}$}. If you want to be explicit, this is equal to the set $\bar{0}, \bar{1}, \bar{2}, \dots, \overline{n-1}$ \inlinemetanote{writes: $= \{\bar{0}, \bar{1}, \bar{2}, \dots, \overline{n-1}\}$}, because $n$ is zero. Is this notation reasonable notation? It's kind of semi-standard mathematical notation. There's exactly $n$ elements of this; it's just the residue classes $\bmod n$.
+
+And you can add residue classes, you can multiply them, there's the zero, and there's the one. So, if I take this whole data together, this exactly is a commutative ring with unit \inlinemetanote{writes: Ring!}. So, it's a ring for us. It's a ring of a slightly different nature than the other ones because it has finitely many elements. It's an interesting ring to think about. In some sense, one of the simplest and most confusing ones is this one \inlinemetanote{writes: $\faktor{\mathbb{Z}}{2\mathbb{Z}}$}: this is a ring with two elements \inlinemetanote{writes: $= \{\bar{0}, \bar{1}\}$}, zero and one. That's kind of a fun ring, but it's a full-fledged ring. You know, a ring is a ring no matter how small.
+
+And we get here: $\mathbb{Z}$ goes to $\faktor{\mathbb{Z}}{n\mathbb{Z}}$ \inlinemetanote{writes: $\mathbb{Z} \to \faktor{\mathbb{Z}}{n\mathbb{Z}}$}; this is also a homomorphism \inlinemetanote{writes \qt{$f$} over the arrow}. It's a ring homomorphism where I take $f(a)$ --- for any integer $a$ --- to $\bar{a}$ \inlinemetanote{writes: $f(a) = \bar{a}$}. Okay? So, that's another example.
+\end{speech}
+
+\begin{content}[Residue Class Rings and the Reduction Modulo $n$]
+\begin{definition}[Ring of Residue Classes Modulo $n$]\label[definition]{def:residue-class-ring}
+For any integer $n \ge 1$, the ring of \newterm{residue classes modulo $n$} (denoted $\faktor{\mathbb{Z}}{n\mathbb{Z}}$) is the set:
+\begin{equation}\label{eq:zn-set}
+\faktor{\mathbb{Z}}{n\mathbb{Z}} := \{ \bar{0}, \bar{1}, \bar{2}, \dots, \overline{n-1} \},
+\end{equation}
+equipped with modular addition and multiplication:
+\[
+\bar{a} + \bar{b} := \overline{a + b}, \quad \bar{a} \cdot \bar{b} := \overline{a \cdot b},
+\]
+with additive identity $\bar{0}$ and multiplicative identity $\bar{1}$. Here $\bar{a}$ denotes the residue class of $a \in \mathbb{Z}$, and $\bar{a} = \bar{b}$ if and only if $n \mid (a - b)$ (congruence modulo $n$, \cref{def:pre-congruence,fact:pre-residue-classes}).
+\end{definition}
+
+\begin{proof}[Why the Operations Are Well-Defined (beyond the lecture)]
+The lecture states this without proof. The formulas use representatives $a, b$ of the classes, so they must not depend on that choice. If $\bar{a} = \bar{a}'$ and $\bar{b} = \bar{b}'$, say $a' = a + kn$ and $b' = b + \ell n$, then
+\[
+a' + b' = (a + b) + (k + \ell) n, \qquad a' b' = ab + (a \ell + k b + k \ell n) n,
+\]
+so $\overline{a' + b'} = \overline{a + b}$ and $\overline{a' b'} = \overline{ab}$. The ring axioms are then inherited from $\mathbb{Z}$, and so is commutativity. For $n = 1$ one gets the zero ring $\{\bar{0}\}$.
+\end{proof}
+
+\begin{example}[The Ring $\faktor{\mathbb{Z}}{2\mathbb{Z}}$]\label[example]{ex:z2-ring}
+For $n = 2$, $\faktor{\mathbb{Z}}{2\mathbb{Z}} = \{\bar{0}, \bar{1}\}$ is a ring with two elements, zero and one.
+\end{example}
+
+\begin{steps}[Addition and Multiplication in $\faktor{\mathbb{Z}}{2\mathbb{Z}}$]
+Going beyond the lecture: the two tables are:
+\begin{center}
+\begin{tabular}{c|cc}
+$+$ & $\bar{0}$ & $\bar{1}$ \\ \hline
+$\bar{0}$ & $\bar{0}$ & $\bar{1}$ \\
+$\bar{1}$ & $\bar{1}$ & $\bar{0}$
+\end{tabular}
+\qquad\qquad
+\begin{tabular}{c|cc}
+$\cdot$ & $\bar{0}$ & $\bar{1}$ \\ \hline
+$\bar{0}$ & $\bar{0}$ & $\bar{0}$ \\
+$\bar{1}$ & $\bar{0}$ & $\bar{1}$
+\end{tabular}
+\end{center}
+\end{steps}
+
+\begin{proposition}[Canonical Projection Homomorphism]\label[proposition]{prop:canonical-projection}
+For any integer $n \ge 1$, the reduction map modulo $n$:
+\[
+f \colon \mathbb{Z} \to \faktor{\mathbb{Z}}{n\mathbb{Z}}, \quad f(a) = \bar{a}
+\]
+is a surjective ring homomorphism.
+\end{proposition}
+
+\begin{proof}[Proof (beyond the lecture)]
+The lecture states this without proof. For $a, b \in \mathbb{Z}$, the operations on residue classes give $f(a + b) = \overline{a + b} = \bar{a} + \bar{b} = f(a) + f(b)$ and $f(a \cdot b) = \overline{a \cdot b} = \bar{a} \cdot \bar{b} = f(a) \cdot f(b)$, and $f(1) = \bar{1}$. Every residue class $\bar{k}$ is the image of $k \in \mathbb{Z}$, so $f$ is surjective.
+\end{proof}
+\end{content}
+
+\section{The Kernel of a Ring Homomorphism and Ideals}
+\subsection{Definition of the Kernel}
+
+\begin{speech}[00:30:49 - 00:32:06]
+There are lots of interesting examples; I'm not going to get to them all today. But I want to say that \inlinemetanote{pushes up the lower board} for homomorphisms, like for vector spaces, whenever you have one, you can consider the kernel and the image. \inlinemetanote{erases the board that came down: the definition of a ring homomorphism and the proof of $f(0)=0$} And it turns out, in a maybe surprising way, that for ring theory, the notion of the kernel turns out to be much more important than the notion of the image.
+
+In linear algebra, if you have a homomorphism between two vector spaces --- did you use the word \qt{homomorphism}? You could also say \qt{linear transformation}; both those words are used --- if you have a linear transformation between two vector spaces, there's the notion of its kernel (those are the elements that go to zero) and the notion of its image. And they're both subvector spaces. In linear algebra, these things are kind of on similar footing. But in ring theory, when you have a homomorphism, there's again the kernel and the image. So, we will start with the kernel first; probably next time we'll say a little bit about the image.
+
+So, this is an interesting object. Here we have: let...
+\end{speech}
+
+\begin{speech}[00:32:06 - 00:32:56]
+Let $f$ from $R_1$ to $R_2$ \inlinemetanote{writes: Let $f \colon R_1 \to R_2$} be a homomorphism of rings \inlinemetanote{writes: be a hom. of rings}. Then we define the kernel of $f$: $\ker(f)$ \inlinemetanote{writes: $\ker(f) =$} --- it's those elements in the first ring, because the kernel lives in the first ring \inlinemetanote{writes: $\{a \in R_1 \mid$}, such that $f(a)$ is equal to zero \inlinemetanote{writes: $f(a) = 0\}$}. Okay? I hope this definition is clear: it's everybody that goes to zero.
+
+In particular, you could say: what is the kernel of this? \inlinemetanote{writes: $\ker(f) \subset \mathbb{Z} \xrightarrow{f} \faktor{\mathbb{Z}}{n\mathbb{Z}}$} What is the kernel here?
+\end{speech}
+
+\begin{student}[Student Answer]
+Multiples of $n$.
+\end{student}
+
+\begin{speech}[00:32:57 - 00:33:17]
+Yeah. The kernel here is exactly all multiples of $n$, and this is often denoted $n\mathbb{Z}$ \inlinemetanote{writes \qt{$n\mathbb{Z}$} under $\ker(f)$}. This is equal to the set of multiples of $n$ \inlinemetanote{writes: $\subset$ mults of $n$}. That's the kernel.
+\end{speech}
+
+\begin{content}[Definition of the Kernel of a Ring Homomorphism]
+\begin{definition}[Kernel of a Ring Homomorphism]\label[definition]{def:kernel-ring-hom}
+Let $R_1, R_2$ be rings and let $f \colon R_1 \to R_2$ be a ring homomorphism. The \newterm{kernel} of $f$, denoted by $\ker(f)$, is the pre-image of the zero element $0_{R_2}$:
+\begin{equation}\label{eq:kernel-def}
+\ker(f) := \{ a \in R_1 \mid f(a) = 0_{R_2} \} \subset R_1.
+\end{equation}
+\end{definition}
+
+\begin{example}[Kernel of the Modular Reduction Homomorphism]\label[example]{ex:kernel-of-projection}
+For the homomorphism $f \colon \mathbb{Z} \to \faktor{\mathbb{Z}}{n\mathbb{Z}}$ given by $f(a) = \bar{a}$, an integer $a$ maps to $\bar{0}$ if and only if $a$ is a multiple of $n$. Hence:
+\begin{equation}\label{eq:kernel-zn}
+\ker(f) = n\mathbb{Z} := \{ k \cdot n \mid k \in \mathbb{Z} \}.
+\end{equation}
+\end{example}
+
+\begin{steps}[The Kernel as a Group Kernel]
+Going beyond the lecture: since $f$ respects addition and $f(0_{R_1}) = 0_{R_2}$ (\cref{prop:homomorphism-preserves-zero}), $\ker(f)$ is the kernel of the group homomorphism $f \colon (R_1, +, 0) \to (R_2, +, 0)$ in the sense of Week~2 (\cref{def:kernel}). The multiplication is what makes the ring kernel special, see \cref{prop:properties-of-kernel}.
+\end{steps}
+\end{content}
+
+\begin{insight}[Kernels versus Images in Ring Theory]
+In linear algebra, the kernel and image of a linear map $T \colon V \to W$ are on similar footing: both are vector subspaces. In ring theory, the kernel turns out to be much more important than the image: $\ker(f) \subset R_1$ is an \textbf{ideal} of the domain, closed under addition and absorbing multiplication from the entire ring ($r \cdot a \in \ker(f)$ for all $r \in R_1$ and $a \in \ker(f)$).
+\end{insight}
+
+\begin{aiNote}[Beyond the Lecture: Image and Quotient]
+In linear algebra, the two are connected by the rank-nullity theorem $\dim V = \dim \ker(T) + \dim \operatorname{Im}(T)$ (\cref{fact:pre-rank-nullity}). In ring theory, the image $\operatorname{Im}(f) \subset R_2$ is only a subring of the codomain, while the absorption property of the kernel is what the quotient ring $\faktor{R_1}{\ker(f)}$ and the First Isomorphism Theorem ($\faktor{R_1}{\ker(f)} \cong \operatorname{Im}(f)$, Week~4, \cref{thm:first-isomorphism-theorem-statement}) need.
+\end{aiNote}
+
+\subsection{Properties of the Kernel}
+
+\begin{speech}[00:33:17 - 00:34:49]
+So, the kernel has very specific properties \inlinemetanote{writes: Properties of the $\ker(f)$}. The first property is that it's closed under addition: if we have $a$ and $b$ in the kernel of $f$ \inlinemetanote{writes: $\bullet \ a, b \in \ker(f)$}, this implies $a + b$ is in the kernel \inlinemetanote{writes: $\implies (a+b) \in \ker(f)$}. This is the linear algebra property. All of these things are easy to prove. To check whether $a + b$ is in the kernel, I have to calculate $f(a + b)$ \inlinemetanote{writes: $f(a+b) =$}. Using the definition of homomorphism, this is $f(a) + f(b)$ \inlinemetanote{writes: $= f(a) + f(b)$}. Then, using the fact that $a$ and $b$ are both in the kernel, well, this one is zero \inlinemetanote{writes \qt{$0$} under $f(a)$} and that one is zero \inlinemetanote{writes \qt{$0$} under $f(b)$}, so the whole thing is zero \inlinemetanote{writes: $= 0$} --- and so, it's in the kernel, right? I should have said even earlier: we already know that zero is in the kernel \inlinemetanote{writes: $\bullet \ 0 \in \ker(f)$}.
+
+If $a$ is in the kernel \inlinemetanote{writes: $\bullet$ If $a \in \ker(f)$} and $r$ is any element of the ring \inlinemetanote{writes: $, r \in R$}, then $r \times a$ is in the kernel \inlinemetanote{writes: $\implies ra \in \ker(f)$}.
+\end{speech}
+
+\begin{speech}[00:34:49 - 00:36:11]
+That's a wider property. These are the linear properties --- we'll say more about them in a moment --- but this property is about the multiplication. It says that if I take an element of the kernel, I can then go pick any element of the ring and multiply it, and it'll be in the kernel. So, it's a more interesting property. You can see that here: if you have an element of the kernel, it's $n$ times something. If I multiply it by any integer, it's still $n$ times something.
+
+This is not hard to prove either. We have to calculate $f(r \times a)$ \inlinemetanote{writes: $f(ra) =$}, and then, of course, we use the multiplicative property \inlinemetanote{writes: $= f(r)f(a)$}. And now, this is the point: in the multiplicative property, in order to deduce that this product is zero, we only need one of the factors to be zero. For the addition, we needed both, but for the multiplication, we only need to know that one of the factors is zero, because that'll kill the product. And that's already there because $a$ is in the kernel. So, this is zero \inlinemetanote{writes \qt{$0$} under $f(a)$}, and so, this is zero \inlinemetanote{writes: $= 0$}, okay?
+
+And so, in particular, if $a$ is in the kernel, $-a$ is in the kernel \inlinemetanote{writes: $\bullet \ a \in \ker(f) \implies -a \in \ker(f)$}. That's the additive inverse, because for $-a$, $r$ is equal to $-1$. So, those are all properties enjoyed by the kernel...
+\end{speech}
+
+\begin{content}[Algebraic Properties of the Kernel]
+\begin{proposition}[Axiomatic Properties of the Kernel]\label[proposition]{prop:properties-of-kernel}
+Let $f \colon R_1 \to R_2$ be a ring homomorphism. The kernel $\ker(f) \subset R_1$ satisfies the following properties:
+\begin{enumerate}[label=\textbf{(\arabic*)}]
+    \item \textbf{Containment of Zero:} $0_{R_1} \in \ker(f)$.
+    \item \textbf{Closure under Addition:} $\forall a, b \in \ker(f) \colon a + b \in \ker(f)$.
+    \item \textbf{Closure under Additive Inverses:} $\forall a \in \ker(f) \colon -a \in \ker(f)$.
+    \item \textbf{Multiplicative Absorption (Ideal Property):} $\forall a \in \ker(f), \forall r \in R_1 \colon r \cdot a \in \ker(f)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+We verify each property directly using the axioms of a ring homomorphism:
+\begin{itemize}
+    \item \textbf{Property (1):} By \cref{prop:homomorphism-preserves-zero}, $f(0_{R_1}) = 0_{R_2}$, so $0_{R_1} \in \ker(f)$.
+    \item \textbf{Property (2):} If $a, b \in \ker(f)$, then $f(a) = 0$ and $f(b) = 0$. By additivity:
+    \[
+    f(a + b) = \underbrace{f(a)}_{=\,0} + \underbrace{f(b)}_{=\,0} = 0 \implies a + b \in \ker(f).
+    \]
+    \item \textbf{Property (4):} If $a \in \ker(f)$ and $r \in R_1$, then $f(a) = 0_{R_2}$. By multiplicativity and \cref{prop:mult-by-zero}:
+    \[
+    f(r \cdot a) = f(r) \cdot \underbrace{f(a)}_{=\,0_{R_2}} = 0_{R_2} \implies r \cdot a \in \ker(f).
+    \]
+    \item \textbf{Property (3):} Setting $r = -1_{R_1}$ in Property (4) and using \cref{lem:additive-inverse-product}:
+    \[
+    -a = (-1_{R_1}) \cdot a \in \ker(f).
+    \]
+\end{itemize}
+\end{proof}
+
+\begin{steps}[Why Multiplicative Absorption Works: Additive vs. Multiplicative Absorption]
+In the additive closure proof (Property (2)), both $f(a)$ and $f(b)$ had to be zero: knowing only $f(a) = 0$ would leave the sum $f(a) + f(b) = f(b)$ arbitrary. In contrast, for Property (4), multiplication by zero in a ring is absorbing: as soon as one factor in a product is zero, the entire product vanishes ($f(r) \cdot 0_{R_2} = 0_{R_2}$), regardless of whether $f(r)$ is zero or not. Thus, multiplying an element of $\ker(f)$ by \emph{any} element $r \in R_1$ from the ambient ring keeps the result inside $\ker(f)$. This strong absorption property distinguishes ring kernels from mere subrings (\cref{def:subring}, Week~2).
+\end{steps}
+\end{content}
+
+\subsection{Ideals in a Ring}
+
+\begin{speech}[00:36:11 - 00:38:07]
+Those properties can be said in a more concise way, which is a more natural way to say it, and it comes with a definition: the definition of an ideal. \inlinemetanote{pushes up the board and erases the lower board} This is the definition of an ideal $I$ in $R$ \inlinemetanote{writes: Def: Ideal $I \subset R$}.
+
+The properties are: $0$ must be in $I$ \inlinemetanote{writes: $\bullet \ 0 \in I$}. And the second way to say things is that if I take $I$, and I take the $+$ from $R$, and I take the $0$, this is an abelian group \inlinemetanote{writes: $\bullet \ (I, +, 0)$ abelian group}. Remember, whenever I write $R$, I always mean $R$ with the two operations and this data \inlinemetanote{writes \qt{$= (R, +, \cdot, 0, 1)$} after $I \subset R$}. So, to be an ideal, you have to have zero, and then when I consider this subset with $+$ and $0$, it should be an abelian group. This means it's closed under addition, and it's closed under additive inverses, okay?
+
+And the second thing is that for every $a$ in $I$ and for every $r$ in $R$, $ra$ remains in $I$ \inlinemetanote{writes: $\bullet \ \forall a \in I, \forall r \in R \implies ra \in I$}. Okay? That's the ideal condition.
+
+This is an extremely important definition for the class. It tells you various subsets of $R$ are ideals, and they have this linear property, which is kind of like linear algebra, but then they also have this multiplicative property, which is not like linear algebra. And the role of an ideal will play a little bit like the role of a subspace in linear algebra.
+\end{speech}
+
+\begin{content}[Definition of an Ideal]
+\begin{definition}[Ideal]\label[definition]{def:ideal}
+Let $R = (R, +, \cdot, 0, 1)$ be a commutative ring with unit. A subset $I \subset R$ is called an \newterm{ideal} of $R$ if it satisfies:
+\begin{enumerate}[label=\textbf{(\arabic*)}]
+    \item \textbf{Additive Subgroup:} $(I, +, 0)$ is an abelian subgroup (\cref{def:pre-group}) of $(R, +, 0)$:
+    \begin{itemize}
+        \item $0 \in I$,
+        \item $\forall a, b \in I \colon a + b \in I$,
+        \item $\forall a \in I \colon -a \in I$.
+    \end{itemize}
+    \item \textbf{Multiplicative Absorption (Ideal Condition):}
+    \begin{equation}\label{eq:ideal-absorption}
+    \forall a \in I, \ \forall r \in R \colon r \cdot a \in I.
+    \end{equation}
+\end{enumerate}
+\end{definition}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.3, >=Stealth]
+    \draw[thick, MidnightBlue, fill=MidnightBlue!5] (0,0) ellipse (2.4cm and 1.8cm);
+    \node[MidnightBlue, font=\bfseries] at (-1.55, 1.2) {$R_1$};
+
+    \draw[thick, Fuchsia, fill=Fuchsia!15] (0.2,-0.2) ellipse (1.25cm and 0.95cm);
+    \node[Fuchsia, font=\bfseries] at (0.2, 0.35) {$I = \ker(f)$};
+
+    \coordinate (A) at (0.75, -0.55);
+    \coordinate (RA) at (-0.35, -0.65);
+    \coordinate (Relem) at (-1.65, -0.75);
+    \fill[Fuchsia] (A) circle (1.8pt) node[below right, font=\footnotesize] {$a$};
+    \fill[Fuchsia] (RA) circle (1.8pt) node[below, font=\footnotesize] {$ra$};
+    \fill[MidnightBlue] (Relem) circle (1.8pt) node[above, font=\footnotesize] {$r \in R_1$};
+
+    \draw[->, dashed, thick, Fuchsia] (A) to[bend right=40] node[midway, above, font=\scriptsize] {multiply by $r$} (RA);
+
+    \draw[thick, ForestGreen, fill=ForestGreen!5] (6,0) ellipse (1.8cm and 1.5cm);
+    \node[ForestGreen, font=\bfseries] at (6, 1.0) {$R_2$};
+    \coordinate (Zero) at (6, -0.3);
+    \fill[BrickRed] (Zero) circle (2.2pt) node[right, font=\bfseries] {$0_{R_2}$};
+
+    \draw[->, very thick, RoyalBlue] (2.5, 0.55) to[bend left=20] node[midway, above, font=\small\bfseries] {$f$} (4.25, 0.55);
+    \draw[->, thick, dashed, Fuchsia] (1.45, -0.3) to[bend right=12] node[pos=0.42, below, font=\footnotesize] {$f(I) = \{0_{R_2}\}$} (Zero);
+\end{tikzpicture}
+\end{center}
+
+\begin{steps}[Ideals as the Ring-Theoretic Analogue of Normal Subgroups and Subspaces]
+Going beyond the lecture: in linear algebra, kernels of linear maps are vector subspaces ($T(u + v) = T(u) + T(v)$ and $T(c v) = c T(v)$). A vector subspace $W \subset V$ is closed under vector addition ($w_1 + w_2 \in W$) and scalar multiplication by field scalars ($\lambda \cdot w \in W$ for $\lambda \in k$).
+
+In group theory, kernels of group homomorphisms are normal subgroups ($g N g^{-1} \subset N$).
+
+In ring theory, kernels of ring homomorphisms are \newterm{ideals}: they are closed under addition ($a + b \in I$) and absorb multiplication by \emph{any} element from the entire ambient ring $R$ ($r \cdot a \in I$ for all $r \in R$).
+\end{steps}
+\end{content}
+
+\begin{aiNote}[Notation: Ideals in the Lecture and in Textbooks]
+Many textbooks write $I \trianglelefteq R$ (or $I \lhd R$) for \qt{$I$ is an ideal of $R$}. The lecture does not use this symbol: on the board, the lecturer writes $I \subset R$ and says in words that $I$ is an ideal (\qt{Def: Ideal $I \subset R$}). These notes follow the board. His $\subset$ allows equality, like $\subseteq$; he explains this convention when he defines maximal ideals (Week~4, \cref{def:maximal-ideal,not:subset-board}). Textbooks use the same triangle for normal subgroups, the group counterpart of ideals (Week~8, \cref{def:normal-subgroup}).
+\end{aiNote}
+
+\subsection{The Kernel as an Ideal}
+
+\begin{speech}[00:38:07 - 00:39:13]
+The proposition we've proven with this is:
+
+Proposition \inlinemetanote{writes: Prop:}: The kernel of a homomorphism $f \colon R_1 \to R_2$ \inlinemetanote{writes: The ker of a hom $f \colon R_1 \to R_2$} is an ideal \inlinemetanote{writes: is an ideal} in $R_1$ \inlinemetanote{writes: in $R_1$}.
+
+That's what we've proven on the board up there (\cref{prop:properties-of-kernel}): with the kernel, you always get an ideal. And rings can have... we will do some examples next time, I'm running out of time here, but for $\mathbb{Z}$, if I take inside here $n\mathbb{Z}$ \inlinemetanote{writes: $\mathbb{Z} \supset n\mathbb{Z} = I$}, that's an ideal (Recall: \cref{ex:kernel-of-projection}). Rings can have lots of ideals.
+
+What about a field? I'll just say one more thing about this. Is that clear?
+
+We have lots of examples of rings and lots of examples of ideals, but suppose $F$ is a field \inlinemetanote{writes: $F$ is field}, $(F, +, \cdot, 0, 1)$ \inlinemetanote{writes: $(F, +, \cdot, 0, 1)$}. What are its ideals? \inlinemetanote{writes: What are the ideals?}
+\end{speech}
+
+\begin{content}[The Kernel is an Ideal]
+\begin{proposition}[Kernel as an Ideal]\label[proposition]{prop:kernel-is-ideal}
+Let $f \colon R_1 \to R_2$ be a ring homomorphism. Then $\ker(f)$ is an ideal of $R_1$:
+\[
+\ker(f) \subset R_1 \text{ is an ideal.}
+\]
+\end{proposition}
+
+\begin{proof}
+This is the synthesis of \cref{prop:properties-of-kernel}:
+\begin{enumerate}[label=\textbf{(\arabic*)}]
+    \item $(\ker(f), +, 0)$ is an abelian subgroup of $(R_1, +, 0)$ because $0 \in \ker(f)$, $a + b \in \ker(f)$ for all $a, b \in \ker(f)$, and $-a \in \ker(f)$ for all $a \in \ker(f)$.
+    \item Multiplicative absorption holds because for all $a \in \ker(f)$ and all $r \in R_1$:
+    \[
+    f(r \cdot a) = f(r) \cdot f(a) = f(r) \cdot 0 = 0 \implies r \cdot a \in \ker(f).
+    \]
+\end{enumerate}
+Hence, $\ker(f)$ satisfies all axioms of an ideal.
+\end{proof}
+\end{content}
+
+\subsection{Ideals in a Field}
+
+\begin{speech}[00:39:13 - 00:40:05]
+What are its ideals? What are the ideals of a field? Because a field is a ring, so it has the notion of ideals. Every abstract concept of a ring, we can apply to a field, because a field is a particular type of ring: it's a ring where we have multiplicative inverses for non-zero elements. So, what could be an ideal here? What are the ideals?
+
+I'll start with one simple thing: if I just take $I = \{0\}$ \inlinemetanote{writes: $I = \{0\}$}. Then zero is in $I$. It is an abelian subgroup just by itself, because $0 + 0 = 0$, and everything... you know, zero is sufficient unto itself \inlinemetanote{laughter}, let us say. And it has this multiplicative property, because if I multiply by anybody, it stays zero. So, zero is always an ideal.
+
+So, what else? Yeah? \inlinemetanote{points at student}
+\end{speech}
+
+\begin{student}[Student Answer]
+The whole field?
+\end{student}
+
+\begin{speech}[00:40:07 - 00:40:21]
+The whole field is always an ideal: ideal equals the whole field \inlinemetanote{writes: $I = F$}. And, of course, there can be no doubt about that, because if you take the whole thing, it's an abelian group and you're not going to get out of it by multiplying.
+
+Can there be any more? Why not?
+\end{speech}
+
+\begin{student}[Student Answer]
+Because as soon as you have another element, then you have the additive inverse...
+\end{student}
+
+\begin{speech}[00:40:26 - 00:40:28]
+Multiplicative inverse.
+\end{speech}
+
+\begin{student}[Student Answer, continued]
+...multiplicative inverse, so you have $1$, and with $1$ you can...
+\end{student}
+
+\begin{speech}[00:40:30 - 00:40:37]
+Okay, so, this argument is correct. So, the claim is: for a field, these are the only ideals \inlinemetanote{writes \qt{only ideals!} next to $I = \{0\}$ and $I = F$}.
+\end{speech}
+
+\begin{speech}[00:40:37 - 00:42:20]
+Which is an important thing to always keep in mind. And the reason is the argument he said: suppose that I have an ideal, and suppose this ideal is not this silly zero ideal \inlinemetanote{writes: $I \neq (0)$}. That means there exists somebody in the ideal that's not zero \inlinemetanote{writes: $\exists \ a \in I$, $a \neq 0$}. That somebody, because it's a field, has a multiplicative inverse \inlinemetanote{writes: $\exists \ a^{-1}$ so that}. There exists an $a^{-1}$, so that $a^{-1} \cdot a$ is also in the ideal \inlinemetanote{writes: $a^{-1} a \in I$}, because you're allowed to take anybody and multiply --- this is anybody, and this is somebody in the ideal. So, if we start with $a$ in the ideal, I can multiply by anybody; in particular, I can multiply by its inverse. But then this is one \inlinemetanote{writes \qt{$1 \in I$} above $a^{-1}a$, joined by \qt{$=$}}!
+
+Once I have one in the ideal, then I can easily get anybody in the ideal, because I can just take any $r \times 1$. Okay?
+
+It's an elementary argument, and it's very good to understand. So, fields have very few ideals --- extremely few. But rings can have quite a number of ideals. As I said here, this is the simplest example to see: the ideals in the integers come from multiples of any integer. And ideals in... yeah, we will see some examples of it. But was this argument clear? Sometimes I do these things very quickly, it's just, you know...
+
+The standard thing to say here is that you can view fields as sellouts, because they've lost all their ideals. \inlinemetanote{laughter}
+\end{speech}
+
+\begin{content}[Classification of Ideals in a Field]
+\begin{theorem}[Ideals in a Field]\label[theorem]{thm:ideals-in-a-field}
+Let $F$ be a field. The only ideals of $F$ are the trivial zero ideal $\{0\}$ and the unit ideal $F$:
+\begin{equation}\label{eq:field-ideals}
+I \subset F \text{ an ideal} \implies I = \{0\} \quad \text{or} \quad I = F.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Let $I \subset F$ be an ideal of $F$. Clearly, $I = \{0\}$ and $I = F$ are ideals.
+
+Now, suppose $I \neq \{0\}$. Then there exists a non-zero element:
+\[
+a \in I \quad \text{with } a \neq 0.
+\]
+Since $F$ is a field, every non-zero element has a multiplicative inverse $a^{-1} \in F$. By the multiplicative absorption property of ideals (\cref{def:ideal}), choosing $r = a^{-1} \in F$:
+\[
+a^{-1} \cdot a \in I \implies 1_F \in I.
+\]
+Once the unit $1_F$ lies in $I$, applying absorption once more with any arbitrary element $r \in F$:
+\[
+r = r \cdot 1_F \in I \quad \forall r \in F.
+\]
+Therefore, $F \subset I$, which forces $I = F$.
+\end{proof}
+
+\begin{steps}[Implications for Field Homomorphisms]
+Going beyond the lecture: a direct consequence of this theorem is that every ring homomorphism $f \colon F \to R$ from a field $F$ to a non-zero ring $R$ is automatically \textbf{injective}:
+\[
+\ker(f) \subset F \text{ an ideal} \implies \ker(f) = \{0\} \quad (\text{since } f(1_F) = 1_R \neq 0_R \implies \ker(f) \neq F).
+\]
+The converse also holds: a non-zero commutative ring whose only ideals are $(0)$ and $(1)$ is a field, that is, $R$ is a field if and only if $(0)$ is a maximal ideal (Week~5, \cref{prop:field-zero-maximal}); more generally, $\faktor{R}{M}$ is a field exactly when $M$ is maximal (\cref{prop:quotient-field-maximal}).
+
+Because $\ker(f) = \{0\}$, field homomorphisms into non-zero rings are always embeddings ($f(a) = f(b)$ gives $f(a - b) = 0$, so $a = b$). This is why the extension $g \colon \mathbb{Q} \to F$ in Week~3 is automatically injective (\cref{thm:universal-property-q}).
+\end{steps}
+\end{content}
+
+\begin{insight}[Fields as \qt{Sellouts}]
+The lecturer's humorous pedagogical quip --- that \qt{fields are sellouts because they have lost all their ideals} --- highlights an essential contrast between field theory and ring theory:
+\begin{itemize}
+    \item In a field $F$, the abundance of units ($\mathcal{U}_F = F \setminus \{0\}$) destroys all non-trivial ideals, as any non-zero element $a \in I$ immediately pulls the identity into the ideal: $1 = a^{-1} \cdot a \in I$ (with $r = a^{-1} \in F$ and $a \in I$), forcing $I = F$.
+    \item Rings can have quite a number of ideals. The simplest example are the ideals $n\mathbb{Z} \subset \mathbb{Z}$, which by \cref{thm:ideals-of-z-are-principal} are all the ideals of $\mathbb{Z}$.
+\end{itemize}
+\end{insight}
+
+\section{Outlook: Zorn's Lemma and Vector Space Bases}
+\subsection{Existence of Bases in Infinite-Dimensional Vector Spaces}
+
+\begin{speech}[00:42:20 - 00:43:29]
+For this week, I did some material that was billed to the second week, and I didn't cover Zorn, so I'll say two words about Zorn and then I'll say a little bit more next week.
+
+The first question is about linear algebra, which is this statement which \inlinemetanote{erases the lower left board and prepares it} probably you've seen in the first year, which is a strange statement, but it's about... So, first of all, I will spend some time also next week on Zorn's lemma, so you can read about that in the book \inlinemetanote{writes: Zorn's Lemma}.
+
+And it's related to the statement:
+
+Let $V$ be a vector space over a field $k$ \inlinemetanote{writes: Let $V$ be a vector space over a field $k$}.
+
+Does $V$ have a basis \inlinemetanote{writes: Does $V$ have a basis?}?
+\end{speech}
+
+\begin{content}[Zorn's Lemma and the Existence of Vector Space Bases]
+\begin{question}[Existence of a Basis for Vector Spaces]\label[question]{q:vector-space-basis}
+Let $V$ be a vector space over a field $k$. Does $V$ always have a basis?
+\end{question}
+
+\begin{remark}[Infinite-Dimensional Vector Spaces]\label[remark]{rem:zorns-lemma-basis}
+A finite-dimensional vector space has a basis. For an infinite-dimensional vector space, the traditional way to get a basis is an application of \newterm{Zorn's Lemma}, which is related to the \newterm{axiom of choice} in logic.
+\end{remark}
+\end{content}
+
+\begin{aiNote}[Beyond the Lecture: How Zorn's Lemma Gives a Basis]
+For finite-dimensional vector spaces, a basis comes from extracting a maximal linearly independent subset, for example via Gaussian elimination or the Steinitz exchange lemma (\cref{fact:pre-basis}). For infinite-dimensional spaces such as $C(\mathbb{R}, \mathbb{R})$ or $\mathbb{R}^\mathbb{N}$, the statement that every vector space has a basis (a \newterm{Hamel basis}) cannot be proven constructively in Zermelo--Fraenkel set theory ($\text{ZF}$): it is equivalent to the axiom of choice ($\text{AC}$).
+
+Zorn's lemma says: if $P$ is a non-empty partially ordered set (\cref{def:pre-partial-order}) in which every chain (totally ordered subset) has an upper bound in $P$, then $P$ has a maximal element. For a vector space $V$ over a field $k$:
+\begin{enumerate}[label=\textbf{(\arabic*)}]
+    \item Let $P$ be the set of linearly independent subsets of $V$, ordered by inclusion. It is non-empty, since $\emptyset \in P$.
+    \item The union of a chain in $P$ is again linearly independent: a linear relation involves only finitely many vectors, and these all lie in one member of the chain. So, every chain has an upper bound in $P$.
+    \item Zorn's lemma gives a maximal element $B \in P$. If some $v \in V$ were not in the span of $B$, then $B \cup \{v\}$ would be linearly independent and strictly larger than $B$. Hence, $B$ spans $V$, and $B$ is a basis.
+\end{enumerate}
+Week~5 states Zorn's lemma formally (\cref{lem:zorns-lemma}) and uses the same union-of-a-chain argument (\cref{lem:chains-ideals-bounded}) to prove that every non-zero ring has a maximal ideal (Krull's theorem, \cref{thm:krulls-theorem-maximal-ideals}).
+\end{aiNote}
+
+\begin{speech}[00:43:29 - 00:44:01]
+Did you consider this question in your first year?
+
+Of course, if it's finite-dimensional, it has a basis. And this issue is about whether, if you have some massively infinite-dimensional field (i.e., vector space)... it has a basis. And the traditional way to do this is an implication (application?) of Zorn's lemma, which is related to the axiom of choice in logic --- not my favorite direction to think about, but we will say a little bit about it. But...
+
+Okay, and I think that's it. All right, so... \inlinemetanote{puts down the chalk, unclips the microphone, students applaud, and the lecture concludes}
+\end{speech}
+
+\begin{overview}[Summary of Key Concepts]
+This lecture established core bridges connecting concrete arithmetic with axiomatic ring theory:
+\begin{itemize}
+    \item \textbf{Gaussian Integers $\mathbb{Z}[i]$ and Primes:} The ring $\mathbb{Z}[i] = \{a + bi \mid a, b \in \mathbb{Z}\}$ possesses four units $\{\pm 1, \pm i\}$. An ordinary prime $p \in \mathbb{Z}$ that factors in $\mathbb{Z}[i]$ is a sum of two squares $p = a^2 + b^2$, and what matters is $p$ modulo $4$ (Fermat's two-square theorem): primes $p \equiv 1 \pmod 4$ are sums of two squares, and primes $p \equiv 3 \pmod 4$ remain prime in $\mathbb{Z}[i]$.
+    \item \textbf{Rings and Elementary Arithmetic:} A ring $(R, +, \cdot, 0, 1)$ consists of an additive abelian group $(R, +, 0)$ and an associative multiplication with unit $1$, linked by the distributive laws. Distributivity yields the universal identities $0 \cdot a = 0$ and $(-1) \cdot a = -a$. When $1 = 0$, the ring collapses to the degenerate zero ring $R = \{0\}$.
+    \item \textbf{Canonical Map $\mathbb{Z} \to R$:} Defining integer multiples $n \cdot a$ yields the canonical ring homomorphism $\phi \colon \mathbb{Z} \to R$ with $\phi(n) = n \cdot 1_R$, which requires no choices.
+    \item \textbf{Ring Homomorphisms:} A ring homomorphism preserves addition, multiplication, and the multiplicative identity ($f(1) = 1$). While $f(0) = 0$ is automatic via additive group cancellation, $f(1) = 1$ must be explicitly axiomatized because elements in arbitrary rings generally lack multiplicative inverses.
+    \item \textbf{Ideals and Kernels:} An ideal $I \subset R$ is an additive subgroup that multiplicatively absorbs the entire ambient ring ($r \cdot a \in I$ for all $a \in I, r \in R$). The kernel $\ker(f) = f^{-1}(\{0\})$ of every ring homomorphism is an ideal.
+    \item \textbf{Ideals in Fields:} Because every non-zero element in a field $F$ is invertible, any non-zero ideal contains $1_F$ and equals $F$. Thus, fields have only the ideals $\{0\}$ and $F$.
+    \item \textbf{Outlook on Zorn's Lemma:} Whether every infinite-dimensional vector space has a basis is traditionally settled with Zorn's Lemma, which is related to the axiom of choice.
+\end{itemize}
+\end{overview}

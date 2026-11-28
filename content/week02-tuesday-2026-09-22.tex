@@ -1,0 +1,2187 @@
+\lecturechapter[2]{Tuesday}{22 Sep}{22 September 2026}{Homomorphisms, Substructures, Ideals, and Category Theory}
+
+\begin{overview}[Course Content Overview]
+This lecture explores the foundational algebraic structures of modern mathematics---groups, rings, and fields---and the structure-preserving mappings between them, concluding with an introduction to category theory:
+\begin{itemize}
+    \item \textbf{Groups, Rings, and Fields:} Review of the defining axioms; intrinsic uniqueness of group identities and inverses; the axiomatic hierarchy connecting rings and fields to additive abelian groups.
+    \item \textbf{Homomorphisms and Isomorphisms:} Group homomorphisms and isomorphisms; characterization via two-sided inverse homomorphisms; comparison of the additive and multiplicative groups of real numbers via the exponential map.
+    \item \textbf{Kernels, Images, and Substructures:} Structural properties of kernels and images; formal definition of subgroups ($H \subset G$); ring homomorphisms and subrings ($S \subset R$).
+    \item \textbf{Ideals and Symmetry Breaking:} The breakdown of structural symmetry in rings, where kernels are ideals ($I \subset R$) and images are subrings; classification of ideals in $\mathbb{Z}$ ($I = n\mathbb{Z}$) via the division algorithm; ideals in rings of smooth functions $C^\infty(\mathbb{R})$.
+    \item \textbf{Foundations of Category Theory:} Formal definition of categories (objects, morphisms, composition, unit laws); standard categories ($\mathbf{Grp}$, $\mathbf{Ring}$, $\mathbf{Vect}_{\mathbb{C}}$); categorical formulation of isomorphisms; covariant functors, including the functor from rings to groups and the double dual functor on vector spaces.
+\end{itemize}
+\end{overview}
+
+\section{Administrative Remarks and Course Logistics}
+
+\begin{speech}[00:00:00 - 00:01:48]
+Okay, so, we start, and there has been some progress on the website. There should be instructions there. First of all, you should be able to register for the problem sessions now. The second thing is that there should be instructions on the website about how to upload your homework. And the third thing is about the quiz, and I think there's a link there, too. We'll see if it works on Friday. The rule for the quiz will be that you can take it anytime from $6$ in the morning on Friday to midnight. And if this is not enough freedom, we can also discuss it. It's not so...
+
+Another course hack is that if you look at this Metaphor page: in $2018$ \inlinemetanote{writes \qt{Metaphor 2018} on the board} it was the last time I taught this course. That Metaphor page is there. This course is going to follow roughly the same path. In fact, the topics and homework --- I mean, there's maybe some slight switching order of lectures --- but you can find all the information there. In particular, all the problem sets that Lycka will eventually upload, you can already look at them now if you want to get ahead. And also, there are all the answers to all the problem sets; you can also look at them if you want. But in the modern world, it's easy to find answers to these questions, so, I don't see there's any reason to hide them from you. You can find everything there.
+
+The other thing is that if you want to ask me a question, I'm happy to talk about math with anybody. You have to find me. Normally I have an office, but I was kicked out because of this \qt{Fenstersanierung} (i.e., window renovation). And it's going to last forever. So, I have a secret office on this floor. If you find me, you can talk to me. You'd have to find it --- it's actually pretty hard to find. But if you do, you can knock on the door. Sometimes I'm busy, sometimes I'm not, but I'm happy to talk to anyone. But you have to find the office yourself.
+\end{speech}
+
+\begin{overview}[On the Board]
+\qt{Metaphor 2018}
+\end{overview}
+
+\section{Review of Algebraic Structures}
+
+\subsection{Groups and Uniqueness of Identity and Inverses}
+
+\begin{speech}[00:01:48 - 00:03:20]
+Okay, so, last week we discussed kind of carefully these three objects which are the centerpiece for this course: $G$ is a group. \inlinemetanote{writes \qt{$(G, \cdot, e)$} on the board} And last week I used a star for the product. No one does that. That was purely for didactic purposes, and probably pointless didactic purposes. The standard for a group is dot, but as I said, you can name this anything you want.
+
+So, this is the standard data of the group. And the group --- I won't repeat everything, but it has the three axioms: \inlinemetanote{draws a brace next to $(G, \cdot, e)$} associativity, \inlinemetanote{writes \qt{ass.}} existence of the neutral element, \inlinemetanote{writes \qt{exist. neutral}} and existence of inverses. \inlinemetanote{writes \qt{exist. of inverses}} This is written now in slightly more abstract language than the explicit equations.
+
+And there are many things I didn't say, because they are all in some sense part of the definition. Like, I didn't say explicitly... You could ask yourself: this neutral element, could there be some other element that also has the neutrality property? \inlinemetanote{writes \qt{Could there be another $\hat{e} \in G$?}} Could there be... These are things you should think about yourself. I can't teach you everything; it's not possible.
+
+Could there be another $\hat{e} \in G$ that has the neutrality property? And the answer is no, \inlinemetanote{writes \qt{No!}} because then you could look at $e\hat{e}$. \inlinemetanote{writes \qt{$e\hat{e} = \hat{e}$} and \qt{$e$} below} If I use the fact that $e$ is a neutral element, this equals $\hat{e}$; and if $\hat{e}$ is a pretend neutral element, then this equals $e$, okay? Is that clear?
+\end{speech}
+
+\begin{content}[Group Axioms and Uniqueness of the Neutral Element]
+\begin{definition}[Group]\label[definition]{def:group}
+A \newterm{group} is a triple $(G, \cdot, e)$ consisting of a set $G$, a binary operation $\cdot \colon G \times G \to G$, and a distinguished element $e \in G$ satisfying the following three axioms:
+\begin{enumerate}[label=\textbf{(\roman*)}]
+    \item \textbf{Associativity (ass.):} $\forall a, b, c \in G \colon (a \cdot b) \cdot c = a \cdot (b \cdot c)$.
+    \item \textbf{Existence of Neutral Element (exist. neutral):} $\forall a \in G \colon a \cdot e = e \cdot a = a$.
+    \item \textbf{Existence of Inverses (exist. of inverses):} $\forall a \in G \; \exists b \in G \colon a \cdot b = b \cdot a = e$.
+\end{enumerate}
+\end{definition}
+
+\begin{question}
+Could there be another neutral element $\hat{e} \in G$?
+\end{question}
+
+\begin{answer}
+\textbf{No!}
+\begin{proposition}[Uniqueness of the Neutral Element]\label[proposition]{prop:uniqueness-neutral-element}
+Let $(G, \cdot, e)$ be a group. The neutral element $e \in G$ is unique.
+\end{proposition}
+\begin{proof}
+Suppose $\hat{e} \in G$ also satisfies the neutrality property:
+\[
+a \cdot \hat{e} = \hat{e} \cdot a = a \quad \forall a \in G.
+\]
+Evaluating the product $e \cdot \hat{e}$:
+\begin{align*}
+e \cdot \hat{e} &= \hat{e} && (\text{since } e \text{ is a neutral element}), \\
+e \cdot \hat{e} &= e && (\text{since } \hat{e} \text{ is a neutral element}).
+\end{align*}
+Equating both expressions yields:
+\[
+\hat{e} = e \cdot \hat{e} = e.
+\]
+Hence, the neutral element in any group is strictly unique.
+\end{proof}
+\end{answer}
+
+Groups become the main subject of the course in Week~7, where the lecturer restates these axioms (\cref{def:group-w7tue}) and proves the uniqueness of the neutral element again (\cref{prop:group-unit-unique}).
+\end{content}
+
+\begin{speech}[00:03:20 - 00:05:05]
+And then other questions you could ask: \inlinemetanote{writes \qt{If $x \in G$, $\exists y \colon xy = e$}} if $x$ is an element of the group, then this existence of inverses says that there exists a $y$ such that $xy$ equals the neutral element. You could say: Could there be another $y$, $\hat{y}$, where $x\hat{y} = e$? \inlinemetanote{writes \qt{Could there be another $\hat{y} \colon x\hat{y} = e$?}} And the answer is no again. \inlinemetanote{writes \qt{No!}}
+
+And how do you prove this? Well, you look at this equation and you multiply both sides by the first one: $y(x\hat{y}) = y$. And then this thing is equal, by the original property... The neutral element property is on both sides, so, this thing is equal to $e$, so, this is equal to $\hat{y}$, \inlinemetanote{writes \qt{$\hat{y} = (yx)\hat{y} = y$} and circles $yx$} okay? Is that clear?
+
+All of this is buried, in some sense, in the definitions. You could define a group by saying that there exists a neutral element and it's unique, and there exist inverses and they're unique. You don't have to, but you could do that. That's making the definition bigger.
+
+You can also try to make the definition smaller. There's some kind of strange direction where people think that, well, there's three axioms, but we'd like a group to only have two axioms. And some guy in the '60s found some crazy way to write it with just one axiom, but it's just logically equivalent. You can go look that up if you want. I don't remember; it's some complicated axioms, you can imagine.
+\end{speech}
+
+\begin{content}[Uniqueness of Inverse Elements]
+\begin{question}
+Let $x \in G$ and let $y \in G$ satisfy $xy = e$. Could there be another $\hat{y} \in G$ such that $x\hat{y} = e$?
+\end{question}
+
+\begin{answer}
+\textbf{No!}
+\begin{proposition}[Uniqueness of Inverses]\label[proposition]{prop:uniqueness-inverse}
+Let $(G, \cdot, e)$ be a group, $x \in G$, and $y \in G$ an inverse of $x$ ($xy = yx = e$). If $\hat{y} \in G$ satisfies $x\hat{y} = e$, then $\hat{y} = y$. In particular, the inverse of $x$ is unique.
+\end{proposition}
+\begin{proof}
+Assume there exists $\hat{y} \in G$ such that $x\hat{y} = e$. Since $yx = e$ (circled on the board), associativity gives:
+\[
+\hat{y} = (yx)\hat{y} = y(x\hat{y}) = y \cdot e = y.
+\]
+Thus, for every element $x \in G$, its inverse is uniquely determined; it is denoted $x^{-1}$.
+\end{proof}
+\end{answer}
+
+\begin{steps}[Redundancy in Axiomatic Definitions]
+Axiom sets are often chosen for pedagogical simplicity rather than strict minimal independence:
+\begin{itemize}
+    \item \textbf{Uniqueness is Inherent:} Although we only postulated the \emph{existence} of identities and inverses, uniqueness is an algebraic consequence of associativity.
+    \item \textbf{Axiom Minimization:} The lecturer mentions that groups can also be written with a single axiom, which is logically equivalent. Going beyond the lecture: such an axiom goes back to Higman and Neumann (1952).
+\end{itemize}
+\end{steps}
+\end{content}
+
+\subsection{Rings and Fields}
+
+\begin{speech}[00:05:05 - 00:06:54]
+Okay, so, that's the group, and the other structure we had was this ring (Recall: \cref{def:ring}), \inlinemetanote{writes \qt{$(R, +, \cdot, 0, 1)$} on the board} which I won't repeat all over again. But the way to think about this is that if I look at just the additive part, this is an abelian group, \inlinemetanote{writes: $(R, +, 0)$ abelian group} and then I have some axioms for multiplication, \inlinemetanote{writes \qt{axioms for $\cdot$}} and then two times the distributive law. \inlinemetanote{writes \qt{$2 \times$ Distr}} Those were the axioms for the ring, and we did some examples.
+
+Certainly, one part of this class is really internalizing these axioms. And there's some kind of idea about mathematics which is some kind of asymptotic understanding --- which is not just that you understand it, but the really asymptotic understanding that you hope for, which you never really achieve, is that not only do you understand it, but you cannot imagine the state of not understanding it. That's the thing you should really aim for. And you can only do that asymptotically. You can never really achieve that, but...
+
+This is just at the axiomatic level, and then there was the notion of a field. \inlinemetanote{writes \qt{Field}} The group is by itself an algebraic object; the field is a particular case of a ring, \inlinemetanote{writes \qt{Field is a particular case of a Ring}} meaning a field is a ring with some additional structure, and the additional structure is that non-zero elements have multiplicative inverses. So, you can think about the whole world of rings: some of them are fields. But rings and groups are separate, although they are related by the fact that the additive part of the ring is an abelian group.
+\end{speech}
+
+\begin{content}[Axiomatic Organization of Rings and Fields]
+\recap{The ring axioms were introduced in Week~1 (\cref{def:ring}), together with the standing convention that rings are commutative (\cref{rem:ring-convention}). The lecturer repeats them in the compact form below.}
+
+\begin{definition}[Ring with Identity]\label[definition]{def:ring-w2}
+A \newterm{ring} is a $5$-tuple $(R, +, \cdot, 0, 1)$ such that:
+\begin{enumerate}[label=\textbf{(\roman*)}]
+    \item \textbf{Additive Abelian Group:} $(R, +, 0)$ is an abelian group (associative, commutative, with additive identity $0$ and additive inverses $-a$).
+    \item \textbf{Multiplication:} Multiplication $\cdot$ is associative and possesses a multiplicative identity $1 \in R$:
+    \[
+    (a \cdot b) \cdot c = a \cdot (b \cdot c), \quad 1 \cdot a = a \cdot 1 = a \quad \forall a, b, c \in R.
+    \]
+    \item \textbf{Distributive Laws ($2 \times$ Distr):} Multiplication distributes over addition from both sides:
+    \begin{align*}
+    a \cdot (b + c) &= (a \cdot b) + (a \cdot c), \\
+    (a + b) \cdot c &= (a \cdot c) + (b \cdot c).
+    \end{align*}
+\end{enumerate}
+In this course, the multiplication is moreover commutative (\cref{rem:ring-convention}). The case $1 = 0$ is allowed; it gives the zero ring (\cref{prop:zero-ring}).
+\end{definition}
+
+\begin{definition}[Field]\label[definition]{def:field}
+A \newterm{field} is a commutative ring $(R, +, \cdot, 0, 1)$ with $0 \neq 1$ in which every non-zero element possesses a multiplicative inverse:
+\[
+\forall a \in R \setminus \{0\} \; \exists a^{-1} \in R \colon a \cdot a^{-1} = 1.
+\]
+Equivalently, a field is a ring whose non-zero elements form an abelian group under multiplication:
+\[
+(R \setminus \{0\}, \cdot, 1) \text{ is an abelian group}.
+\]
+\end{definition}
+
+The second form relies on two facts: $0 \cdot a = 0$ (Week~1, \cref{prop:mult-by-zero}), so that $a \cdot a^{-1} = 1 \neq 0$ gives $a^{-1} \neq 0$; and a product of two non-zero elements of a field is not zero (\cref{ex:fields-are-domains}, next lecture), so that the multiplication restricts to $R \setminus \{0\}$.
+\end{content}
+
+\begin{insight}[Asymptotic Understanding in Mathematics]
+The lecturer highlights a profound pedagogical concept: true mathematical mastery is not merely recognizing or memorizing formal axioms, but reaching an \qt{asymptotic understanding} where a conceptual framework becomes so deeply internalized that one can no longer imagine the mental state of not understanding it.
+\end{insight}
+
+\begin{insight}[The Hierarchy of Algebraic Structures]
+Algebra organizes mathematical systems by layering structural axioms:
+\begin{itemize}
+    \item \textbf{Groups $(G, \cdot, e)$:} A single operation with associativity, identity, and inverses.
+    \item \textbf{Rings $(R, +, \cdot, 0, 1)$:} Two operations where $(R, +, 0)$ is an abelian group, multiplication is associative with $1$ (and, in this course, commutative), and the operations are tied together via the distributive laws.
+    \item \textbf{Fields $(F, +, \cdot, 0, 1)$:} Commutative rings where $(F \setminus \{0\}, \cdot, 1)$ is also an abelian group.
+\end{itemize}
+\end{insight}
+
+\section{Group Homomorphisms and Isomorphisms}
+
+\subsection{Definition of a Group Homomorphism}
+
+\begin{speech}[00:07:18 - 00:09:02]
+Okay, so, those were the structures. And in algebra, after you have structures, there's the notion of the maps that respect the structures, which are the homomorphisms. And you've seen this before, and we discussed it a little bit last week, but I want to put them on equal footing here.
+
+If you have two groups, \inlinemetanote{writes: $G \to \hat{G}$} then we want to consider maps that respect the group structure. A map $f$ is called a group homomorphism \inlinemetanote{writes \qt{$f \colon G \to \hat{G}$}, \qt{$f$ is a group homomorphism}} if... That's the definition of this term: \qt{group homomorphism}. If $f(a \cdot b) = f(a) \cdot f(b)$ \inlinemetanote{writes: $f(a \cdot b) = f(a) \cdot f(b)$} for all $a, b \in G$. \inlinemetanote{writes: $\forall a, b \in G$}
+
+Last week, I did something complicated where $G$ was $(G, \star)$ and $\hat{G}$ was $(\hat{G}, \hat{\star})$ to be completely clear about the products being different. I'm never going to do that again; no one ever does that. So, here, when you read this, this multiplication is the operation in the first one, and that's the operation in the second one. Is that clear? They're both just called dot.
+
+And in fact, many people just don't write it at all. It would be kind of normal to look in a book and there'd just be nothing, because that's the standard way you deal with algebra. You don't write $x \text{ times } x$ --- that's a bad example --- you don't write $x \text{ times } y$, you just write $xy$.
+\end{speech}
+
+\begin{content}[Group Homomorphisms]
+\begin{definition}[Group Homomorphism]\label[definition]{def:group-homomorphism}
+Let $(G, \cdot)$ and $(\hat{G}, \cdot)$ be groups. A map $f \colon G \to \hat{G}$ is called a \newterm{group homomorphism} if it respects the group operations:
+\begin{equation}\label{eq:group-homomorphism-def}
+f(a \cdot b) = f(a) \cdot f(b) \quad \forall a, b \in G.
+\end{equation}
+In standard algebraic juxtaposition without explicit multiplication symbols:
+\[
+f(ab) = f(a)f(b) \quad \forall a, b \in G.
+\]
+\end{definition}
+
+\begin{steps}[Operational Interpretation of the Definition]
+In \eqref{eq:group-homomorphism-def}, the operation on the left-hand side ($a \cdot b$) is the group multiplication in the domain $G$, whereas the operation on the right-hand side ($f(a) \cdot f(b)$) is the group multiplication in the codomain $\hat{G}$.
+\end{steps}
+\end{content}
+
+\subsection{Preservation of the Neutral Element}
+
+\begin{speech}[00:09:02 - 00:10:40]
+Okay, so, that's the definition of a group homomorphism. It respects the structure. It says you can multiply here and then go over by $f$, or you can go over separately and multiply. That's what respecting the structure means.
+
+Then you could say: What about the neutral element? Why am I not saying anything about the neutral element? I could. I could add that $f(e)$ is equal to $e$ \inlinemetanote{writes: $f(e) = \hat{e}$} --- or if I want to be clear, $\hat{e}$, the $e$ on that side. I could add that, but I don't have to. Because if I put $e$ here, if I just use this property, I put $f(e \cdot e)$... \inlinemetanote{writes: $f(e \cdot e) = f(e) \cdot f(e)$} There's only one thing you can do always.
+
+So, I just stick $e$ in here. Do you agree? And then I use the neutral property on this side to get $f(e) = f(e) \cdot f(e)$. \inlinemetanote{writes: $f(e) = f(e) \cdot f(e)$} And then I can use the cancellation property of the group: $f(e)$ has some inverse. There exists some $y \in \hat{G}$ such that $y \cdot f(e) = \hat{e}$, \inlinemetanote{writes: $y \in \hat{G} \colon y f(e) = \hat{e}$} right? This is the cancellation property. We've used it many times, and at some point I will stop explaining it, but anyway, here... We multiply by $y$ on both sides, and we get $y \cdot f(e)\dots$ \inlinemetanote{writes \qt{$y f(e) = y f(e) e$}, a slip for $y f(e) = y f(e) f(e)$}
+
+So, then this is $\hat{e} \dots$ \inlinemetanote{writes \qt{$\hat{e} = \hat{e} e$}, carrying the slip along} Then we use the... Sorry, what are we doing here? \inlinemetanote{wipes out the $e$ at the end of both lines and writes $f(e)$ in its place, giving $y f(e) = y f(e) f(e)$ and $\hat{e} = \hat{e} f(e)$} $\hat{e} \cdot f(e)$, and this is $f(e)$. \inlinemetanote{writes: $\hat{e} = f(e)$} So, $f(e) = \hat{e}$, okay? So, I don't have to, but you could put it in there.
+\end{speech}
+
+\begin{content}[Automatic Preservation of Identity]
+\begin{proposition}[Identity Preservation]\label[proposition]{prop:hom-preserves-identity}
+Let $f \colon G \to \hat{G}$ be a group homomorphism, where $e \in G$ and $\hat{e} \in \hat{G}$ denote the respective neutral elements. Then:
+\[
+f(e) = \hat{e}.
+\]
+\end{proposition}
+
+\begin{proof}
+Applying the homomorphism property to $e = e \cdot e \in G$:
+\begin{align}
+f(e \cdot e) &= f(e) \cdot f(e) \nonumber \\
+\implies f(e) &= f(e) \cdot f(e). \label{eq:id-square}
+\end{align}
+Since $f(e) \in \hat{G}$, it possesses an inverse $y \in \hat{G}$ such that $y \cdot f(e) = \hat{e}$. Multiplying both sides of \eqref{eq:id-square} on the left by $y$:
+\begin{align*}
+y \cdot f(e) &= y \cdot \bigl(f(e) \cdot f(e)\bigr) \\
+\hat{e} &= \bigl(y \cdot f(e)\bigr) \cdot f(e) && (\text{associativity in } \hat{G}) \\
+\hat{e} &= \hat{e} \cdot f(e) \\
+\hat{e} &= f(e).
+\end{align*}
+Thus, $f(e) = \hat{e}$.
+\end{proof}
+\end{content}
+
+\subsection{Group Isomorphisms and Characterization}
+
+\begin{speech}[00:10:40 - 00:11:45]
+So, that's for a group. The group is the algebraic structure, and if you have two groups, you compare them with a homomorphism: it's a map that respects the structure. And you could say that the next thing you see... this is following the pattern in analysis, and in linear algebra also: there you have two vector spaces, and the map is a linear transformation. That's the notion of the map that respects the vector space structure on both sides.
+
+And then there are some standard things to say: we say $f$ is a group isomorphism \inlinemetanote{writes \qt{$f$ is a group isomorphism}} if $f$ is a group homomorphism \inlinemetanote{writes \qt{if $f$ is a group hom.}} and $f$ is bijective. \inlinemetanote{writes \qt{and $f$ is bijective}} Okay? This should not surprise you. You've seen these terms in linear algebra, right? Which language did you learn linear algebra in?
+\end{speech}
+
+\begin{student}[Student Answer]
+English.
+\end{student}
+
+\begin{speech}[00:11:49 - 00:12:43]
+English, okay. Well, that's no problem then.
+
+And there's another way to say this: $f$ is a group isomorphism \inlinemetanote{writes \qt{$f$ is group isom.}} if and only if \inlinemetanote{writes: $\iff$} there exists an inverse --- there exists a group homomorphism in the other direction. There exists a group homomorphism \inlinemetanote{writes: $\exists \, g \colon \hat{G} \to G$ is hom.} such that if I do $f$ first and then $g$, I get the identity on the first group; and if I do $g$ first and then $f$, I get the identity on the second group. \inlinemetanote{writes \qt{such that $g \circ f = 1_G$, $f \circ g = 1_{\hat{G}}$}}
+
+These are equivalent, okay? So, if you have the bottom, it's certainly bijective, because you have the forward and backward maps. And if you have the top, since it's bijective, there exists an inverse function, and you have to show that that's a homomorphism, which I leave to you to show. I hope this is clear.
+\end{speech}
+
+\begin{content}[Group Isomorphisms]
+\begin{definition}[Group Isomorphism]\label[definition]{def:group-isomorphism}
+A group homomorphism $f \colon G \to \hat{G}$ is called a \newterm{group isomorphism} if $f$ is bijective. Two groups $G$ and $\hat{G}$ are called \newterm{isomorphic} (written $G \cong \hat{G}$) if there exists a group isomorphism between them.
+\end{definition}
+
+\begin{proposition}[Alternative Characterization of Isomorphism]\label[proposition]{prop:isomorphism-inverse-characterization}
+A map $f \colon G \to \hat{G}$ is a group isomorphism if and only if there exists a group homomorphism $g \colon \hat{G} \to G$ such that:
+\begin{equation}\label{eq:isom-inverses}
+g \circ f = 1_G \quad \text{and} \quad f \circ g = 1_{\hat{G}},
+\end{equation}
+where $1_G = \operatorname{Id}_G$ denotes the identity map of $G$. (For maps of sets, this is the characterization of bijections in \cref{fact:pre-inverse-map}; the new point is that $g$ is again a homomorphism.)
+\end{proposition}
+
+\begin{proof}
+\textbf{Direction ($\Leftarrow$):} If homomorphisms $f$ and $g$ satisfy \eqref{eq:isom-inverses}, then $g$ serves as a set-theoretic two-sided inverse of $f$. Hence, $f$ is a bijection, and since it is given as a homomorphism, it is an isomorphism.
+
+\textbf{Direction ($\Rightarrow$):} Suppose $f$ is a bijective group homomorphism. As a bijection, there exists a unique set-theoretic inverse map $g = f^{-1} \colon \hat{G} \to G$ satisfying \eqref{eq:isom-inverses}. That $g$ is a homomorphism is left to the students.
+\end{proof}
+
+\begin{proof}[Why the Inverse Is a Homomorphism (beyond the lecture)]
+The lecture leaves this to the students. Let $\hat{a}, \hat{b} \in \hat{G}$, and let $a = g(\hat{a})$, $b = g(\hat{b}) \in G$. Then $f(a) = \hat{a}$ and $f(b) = \hat{b}$. Since $f$ is a homomorphism:
+\[
+f(ab) = f(a)f(b) = \hat{a}\hat{b}.
+\]
+Applying $g = f^{-1}$ to both sides:
+\[
+g(\hat{a}\hat{b}) = ab = g(\hat{a})g(\hat{b}).
+\]
+Thus, $g$ is a group homomorphism.
+\end{proof}
+\end{content}
+
+\subsection{Examples: Isomorphisms of the Real Numbers}
+
+\begin{speech}[00:12:43 - 00:14:43]
+All right, so, maybe an example.
+
+If I take the real numbers, one group is the real numbers with addition and zero: \inlinemetanote{writes: $(\mathbb{R}, +, 0)$}. This is a rather basic group: real numbers, zero, and you can add them.
+
+Another group, which you maybe don't think about as much, is that you could take the non-zero real numbers, multiplication, and one: \inlinemetanote{writes: $(\mathbb{R}^*, \cdot, 1)$}. Here, I just remind you --- this is pretty standard --- when you have a field and you put a star, \inlinemetanote{writes: note: $\mathbb{R}^* = \mathbb{R} \setminus \{0\}$} this usually, but not always, means you take the field and throw out zero. Is that clear? So, this is the non-zero real numbers with multiplication and one. That is also a group. Are you happy with that? Because you can invert non-zero numbers.
+
+And there's another one here: I can take the non-zero ones, but there's kind of two ways to be non-zero: you can be positive, or you can be negative. So, I could take the positive ones: \inlinemetanote{writes: $(\mathbb{R}^*_{>0}, \cdot, 1)$}. That's still a group. Is that clear? If I try to take the negative ones, I kind of get in trouble, because if I multiply negative ones, I get positive, and one is not there. So, anyway, there are these three groups.
+
+Which of these are isomorphic, or which ones are not isomorphic? Do you know this? Well, maybe I will write the question: Which are isomorphic? \inlinemetanote{writes \qt{Which are isomorphic?}} Which means: For which ones can I find an isomorphism?
+\end{speech}
+
+\begin{content}[Three Real Number Groups]
+Consider the following three groups based on subsets of $\mathbb{R}$:
+\begin{enumerate}[label=\textbf{(\arabic*)}]
+    \item The additive group of real numbers:
+    \[
+    (\mathbb{R}, +, 0).
+    \]
+    \item The multiplicative group of non-zero real numbers:
+    \[
+    (\mathbb{R}^*, \cdot, 1), \quad \text{where } \mathbb{R}^* := \mathbb{R} \setminus \{0\}.
+    \]
+    \item The multiplicative group of strictly positive real numbers:
+    \[
+    (\mathbb{R}^*_{>0}, \cdot, 1), \quad \text{where } \mathbb{R}^*_{>0} := \{ x \in \mathbb{R} \mid x > 0 \}.
+    \]
+\end{enumerate}
+
+\begin{question}
+Which of these three groups are isomorphic to each other?
+\end{question}
+\end{content}
+
+\begin{speech}[00:15:26 - 00:16:21]
+Let's start with this --- this is maybe the more confusing one. If I take the non-zero real numbers, multiplication, and $1$, \inlinemetanote{writes: $(\mathbb{R}^*, \cdot, 1)$} and I take the positive ones, multiplication, and $1$, \inlinemetanote{writes: $(\mathbb{R}^*_{>0}, \cdot, 1)$} could these be isomorphic? \inlinemetanote{writes \qt{Could these be isom.?}}
+
+It's kind of strange, because if you draw the picture, one of them is kind of both sides, and the other one is just one side. \inlinemetanote{sketches real lines for $\mathbb{R}^*$ and $\mathbb{R}^*_{>0}$} So, it seems kind of unlikely, although there are still bijections that do this. So, the question is: Is there a bijection which respects... You know, there are set-theoretic bijections, because both sets are just uncountable sets; they have the same cardinality.
+
+What do you think? Yeah?
+\end{speech}
+
+\begin{student}[Student Answer]
+No, because we run into a problem for $-1$, because if we had $f(-1)$...
+\end{student}
+
+\begin{speech}[00:16:31 - 00:16:33]
+Which way is $f$ going?
+\end{speech}
+
+\begin{student}[Student Answer, continued]
+So, $f$ goes from $\mathbb{R}^*$ to $\mathbb{R}^*_{>0}$.
+\end{student}
+
+\begin{speech}[00:16:36 - 00:16:40]
+Yeah. \inlinemetanote{writes: $f \colon \mathbb{R}^* \to \mathbb{R}^*_{>0}$}
+\end{speech}
+
+\begin{student}[Student Answer, continued]
+And then $f$ of minus $f(1)$...
+\end{student}
+
+\begin{speech}[00:16:42 - 00:16:45]
+Has to be $1$, that's the... \inlinemetanote{writes: $f(1) = 1$}
+\end{speech}
+
+\begin{student}[Student Answer, continued]
+Yeah, that's $1$. But that's also $f(-1)$...
+\end{student}
+
+\begin{speech}[00:16:47 - 00:16:50]
+Yeah, so, $f(-1)$ equals what? That's a good... \inlinemetanote{writes: $f(-1) = {?}$}
+\end{speech}
+
+\begin{student}[Student Answer, continued]
+$f(-1) \cdot f(-1)$ will be $1$, so the only positive number such that it times itself is $1$ would be $1$. So, $f(-1)$ has to be $1$. So, $f(1) = f(-1)$, and then it's not bijective.
+\end{student}
+
+\begin{speech}[00:17:10 - 00:18:00]
+Yeah, this is all correct. The simplest way to say it is that $f(-1)$ has to be a square root of $1$, \inlinemetanote{writes: $f(-1) \cdot f(-1) = f((-1) \cdot (-1)) = f(1) = 1$} by this law. And there's only one square root of $1$ in the positive numbers, and that's already taken by $1$. So, it violates bijectivity.
+
+Do you understand this statement? This was maybe not said as clearly as possible, but the point is that $1$ has two elements in here --- there are two elements which, when you multiply them by themselves, you get $1$: $+1$ and $-1$. And those two elements have to go to two different elements here, because it's a bijection. If there were a bijection, they would have to go to two different elements. But here, there's only one element whose square is $1$. So, it's impossible that there is a bijection, okay? This is a solid argument; this is the standard argument.
+\end{speech}
+
+\begin{content}[Non-Isomorphism of $(\mathbb{R}^*, \cdot, 1)$ and $(\mathbb{R}^*_{>0}, \cdot, 1)$]
+\begin{center}
+\begin{tikzpicture}[scale=1.3, >=Stealth]
+    \draw[thick, ->, gray!70] (-2.6, 1.0) -- (2.6, 1.0) node[right, text=black] {$\mathbb{R}^*$};
+    \draw[fill=white, draw=gray!70, thick] (0, 1.0) circle (2pt);
+    \fill[MidnightBlue] (-1, 1.0) circle (2pt) node[above, font=\footnotesize] {$-1$};
+    \fill[MidnightBlue] (1, 1.0) circle (2pt) node[above, font=\footnotesize] {$1$};
+
+    \draw[thick, ->, gray!70] (0, 0.0) -- (2.6, 0.0) node[right, text=black] {$\mathbb{R}^*_{>0}$};
+    \draw[fill=white, draw=gray!70, thick] (0, 0.0) circle (2pt);
+    \fill[ForestGreen] (1, 0.0) circle (2pt) node[above, font=\footnotesize] {$1$};
+
+    \draw[dashed, gray!40] (0, -0.2) -- (0, 1.2);
+    \node[anchor=east, font=\footnotesize, text=gray] at (-0.04, 0.62) {$0$};
+\end{tikzpicture}
+\end{center}
+
+\begin{proposition}[Non-Isomorphism of $\mathbb{R}^*$ and $\mathbb{R}^*_{>0}$]\label[proposition]{prop:r-star-not-isom-r-pos}
+The groups $(\mathbb{R}^*, \cdot, 1)$ and $(\mathbb{R}^*_{>0}, \cdot, 1)$ are not isomorphic:
+\[
+(\mathbb{R}^*, \cdot, 1) \not\cong (\mathbb{R}^*_{>0}, \cdot, 1).
+\]
+\end{proposition}
+
+\begin{proof}
+Suppose for contradiction there exists an isomorphism $f \colon \mathbb{R}^* \to \mathbb{R}^*_{>0}$.
+By \cref{prop:hom-preserves-identity}, any homomorphism must map the identity element to the identity element:
+\[
+f(1) = 1.
+\]
+Now consider the element $-1 \in \mathbb{R}^*$. Since $(-1) \cdot (-1) = 1$, the homomorphism property implies:
+\[
+f(-1)^2 = f(-1) \cdot f(-1) = f\bigl((-1) \cdot (-1)\bigr) = f(1) = 1.
+\]
+Thus, $f(-1)$ must be a solution to the equation $y^2 = 1$ in the codomain $\mathbb{R}^*_{>0}$. However, in $\mathbb{R}^*_{>0}$, all elements are strictly positive, and the only positive real number satisfying $y^2 = 1$ is $y = 1$:
+\[
+f(-1) = 1.
+\]
+This implies $f(-1) = f(1) = 1$. Since $-1 \neq 1$, $f$ cannot be injective, contradicting the assumption that $f$ is an isomorphism.
+\end{proof}
+
+\begin{steps}[Algebraic Invariants: Elements of Order $2$]
+Going beyond the lecture: the proof uses an \emph{algebraic invariant}, a property preserved by every isomorphism. In $(\mathbb{R}^*, \cdot, 1)$, the element $-1$ has order $2$ ($x \neq e$ with $x^2 = e$, \cref{def:pre-cyclic}), while $(\mathbb{R}^*_{>0}, \cdot, 1)$ has no element of order $2$. An isomorphism maps elements of order $2$ to elements of order $2$, so the two groups are not isomorphic, although as sets they have the same cardinality (\cref{fact:pre-cardinality}).
+\end{steps}
+\end{content}
+
+\begin{speech}[00:18:00 - 00:18:23]
+Now, what about this one? \inlinemetanote{writes \qt{$(\mathbb{R}, +, 0)$} and \qt{$(\mathbb{R}^*_{>0}, \cdot, 1)$}}
+$(\mathbb{R}, +, 0)$,
+$(\mathbb{R}^*_{>0}, \cdot, 1)$.
+If I make any mistakes on the board, you have to tell me, all right?
+
+So, what about this? Could these be isomorphic? Yeah?
+\end{speech}
+
+\begin{student}[Student Answer]
+I think it could. We can take, like, $f$ from the first one, from $\mathbb{R}, +$ to $\mathbb{R}^*_{>0}$ by the function $e$ to the power of $x$.
+\end{student}
+
+\begin{speech}[00:18:32 - 00:19:27]
+Yeah, yeah. This is like the most famous function in mathematics, and this is its purpose, actually. This is by $\exp$: \inlinemetanote{writes \qt{$\exp$} and draws an arrow} $\exp(x)$. So, $f(x) = \exp(x)$. \inlinemetanote{writes: $f(x) = \exp(x)$} You take a number, and you get a positive number. If you take $0$, you get $1$.
+
+And the main property of $\exp$ is that it intertwines the addition here with the multiplication there. So, it's actually the most famous function in mathematics, basically. And this is its role: it gives you an isomorphism. I mean, $\exp$ is developed more and more depending on where you study mathematics, but the basic role is that it gives an isomorphism --- a group isomorphism between the additive structure and the multiplicative structure.
+
+So, that's a kind of weird thing. It's saying that, from the point of view of the group, the group doesn't see the difference between the additive structure and the multiplicative structure of the reals.
+\end{speech}
+
+\begin{content}[Isomorphism via the Exponential Map]
+\begin{proposition}[Isomorphism via the Exponential Map]\label[proposition]{prop:exp-isomorphism}
+The additive group of real numbers is isomorphic to the multiplicative group of positive real numbers:
+\[
+(\mathbb{R}, +, 0) \cong (\mathbb{R}^*_{>0}, \cdot, 1).
+\]
+\end{proposition}
+
+\begin{proof}
+Define the map $f \colon \mathbb{R} \to \mathbb{R}^*_{>0}$ by the natural exponential function:
+\[
+f(x) := \exp(x) = e^x.
+\]
+We verify that $f$ is a group isomorphism:
+\begin{enumerate}[label=\textbf{(\roman*)}]
+    \item \textbf{Homomorphism Property:} For any $x, y \in \mathbb{R}$, by the fundamental exponent law (\cref{fact:pre-exp}):
+    \[
+    f(x + y) = \exp(x + y) = \exp(x) \cdot \exp(y) = f(x) \cdot f(y).
+    \]
+    Thus, $f$ converts addition in $(\mathbb{R}, +)$ into multiplication in $(\mathbb{R}^*_{>0}, \cdot)$.
+    \item \textbf{Identity Preservation:}
+    \[
+    f(0) = \exp(0) = 1.
+    \]
+    \item \textbf{Bijectivity:} The exponential function $\exp \colon \mathbb{R} \to \mathbb{R}^*_{>0}$ is strictly monotonically increasing and continuous, with image $(0, \infty) = \mathbb{R}^*_{>0}$. It possesses a two-sided inverse given by the natural logarithm:
+    \[
+    g \colon \mathbb{R}^*_{>0} \to \mathbb{R}, \quad g(y) := \ln(y),
+    \]
+    satisfying $g(f(x)) = \ln(e^x) = x$ and $f(g(y)) = e^{\ln(y)} = y$.
+\end{enumerate}
+Therefore, $f = \exp$ is a bijective group homomorphism, establishing $(\mathbb{R}, +, 0) \cong (\mathbb{R}^*_{>0}, \cdot, 1)$.
+\end{proof}
+\end{content}
+
+\begin{insight}[The Fundamental Role of the Exponential Function]
+From an algebraic perspective, the exponential function $x \mapsto e^x$ is not merely an analytic power series or a solution to $y' = y$; its primary algebraic purpose is to establish an exact equivalence (\newterm{group isomorphism}) between the continuous additive world $(\mathbb{R}, +)$ and the continuous positive multiplicative world $(\mathbb{R}^*_{>0}, \cdot)$.
+\end{insight}
+
+\section{Kernels and Subgroups}
+
+\subsection{The Kernel of a Group Homomorphism}
+
+\begin{speech}[00:19:27 - 00:20:55]
+Okay, so, maybe I'll say two more things about it.
+
+There's a notion of a subgroup. We did this for the ring (Recall: \cref{def:kernel-ring-hom}, \cref{prop:properties-of-kernel}); I'm going to repeat it all for the ring in one second. If you have this map, $f \colon G \to \hat{G}$... and I'm not going to keep saying \qt{group homomorphism}; the standard is to say \qt{homomorphism}. It is a homomorphism, which is abbreviated $\operatorname{hom}$, \inlinemetanote{writes \qt{is a hom}} and you're supposed to understand, since I'm talking about groups, that it's a group homomorphism. All right?
+
+If $f$ is a group homomorphism, then in the spirit of linear algebra --- which is the algebra you're supposed to be most familiar with --- if you have a linear transformation between two vector spaces, the thing you immediately study is the kernel and the image of that linear transformation. We can do that also with groups: we can consider the kernel and the image. \inlinemetanote{writes \qt{Then we can consider $\operatorname{ker}$, $\operatorname{Im}$}} Let's start with the kernel. What properties does this kernel enjoy?
+
+The kernel of a group homomorphism is defined to be those people in $G$ such that when I apply $f$, I get the neutral element on the second side: \inlinemetanote{writes: $\operatorname{ker}(f) = \{ x \in G \mid f(x) = \hat{e} \}$}. In the linear algebra language, that's things that went to zero. Now it's the elements that go to the neutral element. Is that clear?
+\end{speech}
+
+\begin{content}[Definition of the Kernel]
+\begin{definition}[Kernel]\label[definition]{def:kernel}
+Let $f \colon G \to \hat{G}$ be a group homomorphism, with $\hat{e} \in \hat{G}$ the neutral element of $\hat{G}$. The \newterm{kernel} of $f$, denoted $\operatorname{ker}(f)$, is defined as the preimage of the neutral element:
+\begin{equation}\label{eq:kernel-def-w2}
+\operatorname{ker}(f) := \{ x \in G \mid f(x) = \hat{e} \}.
+\end{equation}
+For a ring homomorphism, viewed as a homomorphism of the additive groups, this is the kernel of Week~1 (\cref{def:kernel-ring-hom}).
+\end{definition}
+
+\begin{steps}[Analogy with Linear Algebra]
+In linear algebra, the kernel of a linear map $T \colon V \to W$ consists of all vectors mapped to the additive identity $\mathbf{0}_W$: $\ker(T) = \{ v \in V \mid T(v) = \mathbf{0}_W \}$. In group theory, $\operatorname{ker}(f)$ similarly collects all elements mapped to the neutral element $\hat{e}$ of the target group.
+\end{steps}
+\end{content}
+
+\subsection{Properties of the Kernel}
+
+\begin{speech}[00:20:55 - 00:22:06]
+Let's try to look at properties of this. Well, the neutral element itself is in here: \inlinemetanote{writes: $e \in \operatorname{ker}(f)$}. That's one property, because it's one of the properties of the homomorphism: the homomorphism takes the neutral element here to the neutral element there. So, that's there, right?
+
+The second property: suppose $a$ and $b$ are in the kernel of $f$. \inlinemetanote{writes \qt{suppose $a, b \in \operatorname{ker}(f)$, then}} What can we say? We can consider what happens to $f(ab)$. There's only one thing we can do here. These proofs at this level are kind of strong proofs, meaning that there's only one thing you can do at every stage, and you just have to do it.
+
+This is $f(a)f(b)$. \inlinemetanote{writes: $f(ab) = f(a)f(b)$} And now, the assumption is that they're both in the kernel, so, these are both $\hat{e}$, \inlinemetanote{writes: $= \hat{e} \cdot \hat{e}$} and then we use the identity property: that's $\hat{e}$. \inlinemetanote{writes: $= \hat{e}$} What have we learned here? That says that if $a$ and $b$ are in the kernel, we have proven that $a \cdot b$ is in the kernel, \inlinemetanote{writes: $ab \in \operatorname{ker}(f)$} okay?
+\end{speech}
+
+\begin{content}[Kernel Properties: Identity and Closure Under Products]
+\textbf{Property 1 (Identity):} The neutral element $e \in G$ always belongs to the kernel:
+\begin{equation}\label{eq:ker-prop-1}
+e \in \operatorname{ker}(f) \quad (\text{since } f(e) = \hat{e} \text{ by \cref{prop:hom-preserves-identity}}).
+\end{equation}
+
+\textbf{Property 2 (Closure under Multiplication):} If $a, b \in \operatorname{ker}(f)$, then their product $ab$ is also in the kernel:
+\begin{align}
+f(ab) &= f(a) \cdot f(b) && (\text{homomorphism property}) \nonumber \\
+&= \hat{e} \cdot \hat{e} && (\text{since } a, b \in \operatorname{ker}(f)) \nonumber \\
+&= \hat{e}. \label{eq:ker-prop-2}
+\end{align}
+Thus, $ab \in \operatorname{ker}(f)$.
+\end{content}
+
+\begin{speech}[00:22:06 - 00:23:03]
+So, we're looking at properties of the kernel, and we have discovered that the neutral element is in the kernel, and the kernel is closed under the group law, the product.
+
+We might be curious now whether the inverses are there also. That's the third property of the kernel.
+\end{speech}
+
+\begin{speech}[00:23:03 - 00:25:05]
+The third property of the kernel is that if $x$ is in the kernel of $f$, \inlinemetanote{writes \qt{if $x \in \operatorname{ker}(f)$}} then the inverse... I should make this comment that very often the inverse for the group law is denoted $x$ inverse: \inlinemetanote{writes \qt{inverse for the group law is denoted $x^{-1}$}}. That's just the name of it. The axioms say there exists an inverse; this is very often the name that's given to it.
+
+This kind of presupposes that the product you're calling dot. If the product that you're calling is plus, then you usually use the minus sign here. But this is just notation. You could call it anything you want --- you could call it Fred or an elephant, anything. We're calling it this, okay?
+
+Then the inverse is also in the kernel: \inlinemetanote{writes \qt{then $x^{-1} \in \operatorname{ker}(f)$}}.
+
+And how are we going to prove this? I'm not going to go through this proof, but you have to start out like this: \inlinemetanote{writes: $f(x \cdot x^{-1})$} $f(x \cdot x^{-1})$. That's the one thing you know. On the one hand, this is $f(e)$, and that's $\hat{e}$. \inlinemetanote{writes: $= f(e) = \hat{e}$} On the other hand, this is $f(x) \cdot f(x^{-1})$, \inlinemetanote{writes: $= f(x) \cdot f(x^{-1})$} and $x$ is assumed to be in the kernel, so, this is equal to... Actually, I'm finishing it now, unfortunately. \inlinemetanote{writes: $= \hat{e} \cdot f(x^{-1}) = f(x^{-1})$}
+
+So, we get that the neutral element is equal to the neutral element times that, so, that must be the neutral element, okay? This implies that $x^{-1} \in \operatorname{ker}(f)$. \inlinemetanote{writes: $\implies f(x^{-1}) = \hat{e}$} Is that clear? We have the neutral element, we do all this chain of things, and we get that the neutral element is the neutral element times this. We could go one more if we want to be really explicit: then we have the full chain, the neutral element is equal to that.
+
+So, the kernel enjoys these three properties: it contains the neutral element of $G$, the source group; it's closed under the group product; and it's closed under inverses.
+\end{speech}
+
+\begin{content}[Consolidated Properties of the Kernel]
+\begin{proposition}[Properties of the Kernel]\label[proposition]{prop:kernel-properties}
+Let $f \colon G \to \hat{G}$ be a group homomorphism. The kernel $\operatorname{ker}(f) \subset G$ satisfies the following three fundamental structural properties:
+\begin{enumerate}[label=\textbf{(\arabic*)}]
+    \item \textbf{Contains the Identity:} $e \in \operatorname{ker}(f)$.
+    \item \textbf{Closure under Products:} $\forall a, b \in \operatorname{ker}(f) \colon ab \in \operatorname{ker}(f)$.
+    \item \textbf{Closure under Inverses:} $\forall x \in \operatorname{ker}(f) \colon x^{-1} \in \operatorname{ker}(f)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}[Proof of Property (3)]
+Let $x \in \operatorname{ker}(f)$, so that $f(x) = \hat{e}$. Consider the evaluation of $f(x \cdot x^{-1})$:
+\begin{align*}
+f(x \cdot x^{-1}) &= f(e) = \hat{e} && (\text{by \cref{prop:hom-preserves-identity}}).
+\end{align*}
+On the other hand, by the homomorphism property:
+\begin{align*}
+f(x \cdot x^{-1}) &= f(x) \cdot f(x^{-1}) \\
+&= \hat{e} \cdot f(x^{-1}) && (\text{since } x \in \operatorname{ker}(f)) \\
+&= f(x^{-1}).
+\end{align*}
+Equating both expressions yields:
+\[
+f(x^{-1}) = \hat{e} \implies x^{-1} \in \operatorname{ker}(f).
+\]
+This completes the proof of all three properties.
+\end{proof}
+\end{content}
+
+\subsection{Definition of a Subgroup}
+
+\begin{speech}[00:25:18 - 00:26:29]
+This is the definition of a subgroup. We will come back to this in a second.
+
+Definition: \inlinemetanote{writes \qt{Def:}} If $H$ is a subset of $G$, \inlinemetanote{writes: $H \subset G$} then $H$ is a subgroup \inlinemetanote{writes \qt{then $H$ is a subgroup}} if zero is in $H$ (i.e., $e$ is in $H$) \inlinemetanote{writes \qt{if $0 \in H$}} --- as we've shown --- $H$ is closed under the product, \inlinemetanote{writes \qt{$H$ is closed under the product}} and $H$ is closed under inverses, \inlinemetanote{writes \qt{and $H$ is closed under inverse}} meaning if an element is in $H$, then its inverse is also in $H$, okay?
+
+In particular, this implies that... That's the definition of a subgroup. This implies that if I take $H$, and I take the group law --- which makes sense on $H$ because $H$ is closed under it --- and I take the zero, which also makes sense because zero is in $H$, then this is a group (i.e., $(H, \cdot, e)$): \inlinemetanote{writes: $(H, \cdot, 0)$ is group}. Which is a very nice thing: a subgroup is a group. It would be terrible if it weren't, right?
+
+That's the definition of a subgroup.
+\end{speech}
+
+\begin{content}[Definition of a Subgroup]
+\begin{definition}[Subgroup]\label[definition]{def:subgroup}
+Let $(G, \cdot, e)$ be a group. A subset $H \subset G$ is called a \newterm{subgroup} of $G$ if it satisfies the following three conditions:
+\begin{enumerate}[label=\textbf{(\arabic*)}]
+    \item \textbf{Contains the Identity:} $e \in H$ (often denoted $0 \in H$ in additive notation).
+    \item \textbf{Closure under Multiplication:} $\forall a, b \in H \colon a \cdot b \in H$.
+    \item \textbf{Closure under Inverses:} $\forall x \in H \colon x^{-1} \in H$.
+\end{enumerate}
+In particular, the restriction of the group law to $H$ endows $(H, \cdot, e)$ with the structure of a group in its own right.
+\end{definition}
+
+\begin{steps}[Inherited Axioms]
+Associativity holds automatically for elements in $H$ because it holds for all elements in the ambient group $G$. Therefore, checking identity and closures under products and inverses is necessary and sufficient for $H$ to form a group.
+\end{steps}
+\end{content}
+
+\begin{aiNote}[Notation: Subgroups]
+The lecturer writes $H \subset G$ and says in words that $H$ is a subgroup; these notes follow the board, in the boxes too. Many textbooks write $H \le G$ for subgroups. His $\subset$ allows equality, like $\subseteq$ (the same convention as for ideals in Week~1; he explains it in Week~4, \cref{not:subset-board}). Subgroups return in Week~7 with the same notation (\cref{def:subgroup-w7tue}), where they lead to Lagrange's Theorem: the order of a subgroup of a finite group divides the order of the group (\cref{thm:lagrange}).
+\end{aiNote}
+
+\subsection{Kernel and Image as Subgroups}
+
+\begin{speech}[00:26:29 - 00:28:05]
+And now we've proven a little lemma here --- proposition, or however you want to call it: The kernel of $f$ is a subgroup of $G$: \inlinemetanote{writes \qt{Prop The $\operatorname{ker}(f)$ is subgroup of $G$}}. Is that clear?
+
+That's the investigation of the kernel and the notion of a subgroup, but there's also the image. And so, proposition --- and I leave this for you, you can prove it: The image of $f$ is a subgroup of $\hat{G}$, \inlinemetanote{writes \qt{Prop The $\operatorname{Im}(f)$ is subgroup of $\hat{G}$}} okay?
+
+How do you prove this? You just check that the image contains the neutral element. It has to, because the neutral element from the first group goes to the neutral element of the second group, so, the image has to contain the neutral element. And then you have to check that if you have two elements in the image, when you apply the group law for $\hat{G}$, they stay in the image; and the same for inverses. The proofs are all just the same: you just follow your nose. There's only one thing you can do, and you can do it.
+\end{speech}
+
+\begin{content}[The Kernel and Image are Subgroups]
+\begin{proposition}[Kernel as a Subgroup]\label[proposition]{prop:kernel-is-subgroup}
+Let $f \colon G \to \hat{G}$ be a group homomorphism. Then the kernel $\operatorname{ker}(f) \subset G$ is a subgroup of the domain $G$.
+\end{proposition}
+
+\begin{proposition}[Image as a Subgroup]\label[proposition]{prop:image-is-subgroup}
+Let $f \colon G \to \hat{G}$ be a group homomorphism. Then the image of $f$, defined as
+\[
+\operatorname{Im}(f) := f(G) = \{ f(x) \in \hat{G} \mid x \in G \},
+\]
+is a subgroup of the codomain $\hat{G}$.
+\end{proposition}
+
+\begin{proof}[Why the Image Is a Subgroup (beyond the lecture)]
+This lecture leaves this to the students; the lecturer proves it in Week~8 (\cref{prop:image-subgroup}). We verify the three subgroup axioms for $\operatorname{Im}(f) \subset \hat{G}$:
+\begin{enumerate}[label=\textbf{(\arabic*)}]
+    \item \textbf{Identity:} By \cref{prop:hom-preserves-identity}, $f(e) = \hat{e}$. Since $e \in G$, $\hat{e} \in \operatorname{Im}(f)$.
+    \item \textbf{Closure under Multiplication:} Let $\hat{a}, \hat{b} \in \operatorname{Im}(f)$. Then there exist $a, b \in G$ such that $f(a) = \hat{a}$ and $f(b) = \hat{b}$. Since $G$ is a group, $ab \in G$, and by the homomorphism property:
+    \[
+    \hat{a} \cdot \hat{b} = f(a) \cdot f(b) = f(ab) \in \operatorname{Im}(f).
+    \]
+    \item \textbf{Closure under Inverses:} Let $\hat{x} \in \operatorname{Im}(f)$ with $\hat{x} = f(x)$ for some $x \in G$. Since $x^{-1} \in G$:
+    \[
+    \hat{x} \cdot f(x^{-1}) = f(x) \cdot f(x^{-1}) = f(x \cdot x^{-1}) = f(e) = \hat{e}.
+    \]
+    By uniqueness of inverses in $\hat{G}$, $(\hat{x})^{-1} = f(x^{-1}) \in \operatorname{Im}(f)$.
+\end{enumerate}
+Thus, $\operatorname{Im}(f)$ is a subgroup of $\hat{G}$.
+\end{proof}
+\end{content}
+
+\subsection{Pedagogical Aside: Mathematical Reading and Textbooks}
+
+\begin{speech}[00:28:05 - 00:29:38]
+This is a nice situation for groups: the understanding of the group is given by these very simple axioms. There are lots of examples --- in fact, part of this class is the examples for groups, which will come later. But anyway, there's the notion of a homomorphism, which respects the group structure; and whenever you have one, there's the kernel and the image.
+
+This one I leave to you. You can look in the books, too, but it's not worth looking in the books. Because if you read a book... Actually, I'm very much for reading books; this is maybe the wrong way to order the discussion. You should read the books --- I take it back! But the problem with reading such a simple thing in a book is that you have to learn what notation the author is using and all that. It's much simpler just to write the proof of this yourself.
+
+Actually, I'm a big fan of books. That's one way to understand this kind of classical history of mathematics: read a lot of math books. And I know that somehow in the modern world this is less popular, but in my generation we read a lot of math books.
+
+And on the topic of books: there's the book for the course, which was picked a while ago --- not by me even --- and it has the advantage that it's freely available on the ETH website, so, you can just click it. Then there are some other references I gave, which are, I think, a little bit better books: they're more advanced in perspective, they're written better. But I think they're not freely available on the webpage, so, it wasn't chosen for this class. But it's a good idea to read books; you'll learn something.
+\end{speech}
+
+\begin{note}[Textbook Study and Literature Recommendations]
+The lecturer reflects on the pedagogical value of reading mathematical literature: while textbooks are invaluable for developing deep perspective, elementary verifications (such as checking subgroup axioms for the image) are best proven independently by the student to avoid the cognitive overhead of unfamiliar author-specific notations.
+\end{note}
+
+\section{Ring Homomorphisms, Ideals, and Subrings}
+
+\subsection{Definition of a Ring Homomorphism}
+
+\begin{speech}[00:29:39 - 00:31:07]
+Okay, so, for the ring, \inlinemetanote{writes: $(R, +, \cdot, 0, 1)$} we had also defined what a homomorphism is (Recall: \cref{def:ring-homomorphism}) --- a ring homomorphism. If I have two rings, \inlinemetanote{writes: $R \to \hat{R}$} then we had defined that $f$ is a... This is from last week: a ring hom, \inlinemetanote{writes \qt{is a ring hom}} which, as I said, I will just say \qt{hom}, and you're supposed to understand they're rings. And the axioms that a ring hom has to satisfy, if you remember: the first one is this one: $f(a + b) = f(a) + f(b)$ \inlinemetanote{writes: $f(a+b) = f(a) + f(b)$}.
+
+The interpretation of this is: the additive part of this is a group, and the additive part of that is a group, and the ring hom should be a group hom for those parts. Is that clear? In words, additively, $f$ is a group hom for the plus part, okay? \inlinemetanote{writes \qt{additively $f$ is group hom for $+$}}
+
+Of course, we also have that it respects multiplication: $f(ab) = f(a)f(b)$, \inlinemetanote{writes: $f(ab) = f(a)f(b)$} and then we also have that the identity has to be respected: $f(1) = 1$ \inlinemetanote{writes: $f(1) = 1$}.
+
+Those are the notions of a ring homomorphism from last time. I just write it here.
+\end{speech}
+
+\begin{content}[Definition of a Ring Homomorphism]
+\recap{Ring homomorphisms were defined in Week~1 (\cref{def:ring-homomorphism}), where it was also shown that $f(0) = 0$ follows from additivity (\cref{prop:homomorphism-preserves-zero}) while $f(1) = 1$ must be required (\cref{ex:zero-map-non-unital}). The lecturer repeats the definition and now phrases it with the group notions of this lecture.}
+
+\begin{definition}[Ring Homomorphism]\label[definition]{def:ring-homomorphism-w2}
+Let $(R, +, \cdot, 0, 1)$ and $(\hat{R}, +, \cdot, \hat{0}, \hat{1})$ be rings. A map $f \colon R \to \hat{R}$ is called a \newterm{ring homomorphism} if it satisfies:
+\begin{enumerate}[label=\textbf{(\roman*)}]
+    \item \textbf{Additivity:} $f(a + b) = f(a) + f(b)$ for all $a, b \in R$ (i.e., $f \colon (R, +, 0) \to (\hat{R}, +, \hat{0})$ is a group homomorphism of additive groups).
+    \item \textbf{Multiplicativity:} $f(a \cdot b) = f(a) \cdot f(b)$ for all $a, b \in R$.
+    \item \textbf{Identity Preservation:} $f(1) = \hat{1}$.
+\end{enumerate}
+\end{definition}
+
+\begin{steps}[Why Must $f(1) = \hat{1}$ Be Explicitly Required?]
+For group homomorphisms, identity preservation $f(e) = \hat{e}$ is automatic from cancellation in a group (\cref{prop:hom-preserves-identity}). In a ring, multiplicative inverses are generally not available; hence $f(1) \cdot f(1) = f(1)$ does not imply $f(1) = \hat{1}$ (for instance, the zero map $f(x) = \hat{0}$ preserves addition and multiplication, but sends $1 \mapsto \hat{0}$). Therefore, identity preservation $f(1) = \hat{1}$ must be postulated as an explicit axiom for rings with identity.
+\end{steps}
+\end{content}
+
+\subsection{Ring Isomorphisms and Symmetry Breaking}
+
+\begin{speech}[00:31:07 - 00:32:57]
+That's the notion of a ring homomorphism. And again, we can think about ring isomorphisms: a ring isom is a bijective ring hom. \inlinemetanote{writes \qt{Ring isom is a bijective ring hom.}} I won't write it, but the same thing is true: another way to think about it is that if there's an isomorphism between two rings, that means that the inverse is a ring homomorphism in the other direction, just as I said with groups.
+
+Then we can do the parallel study: if $f \colon R \to \hat{R}$ is a ring homomorphism, \inlinemetanote{writes: $f \colon R \to \hat{R}$ is ring hom.} there are two things I can study as before: the kernel of $f$ and the image of $f$. \inlinemetanote{writes: $\operatorname{ker}(f), \operatorname{Im}(f)$}
+
+We studied the kernel last week (Recall: \cref{def:kernel-ring-hom}), if you remember. And now the matter is different. For groups, there was the notion of a subgroup, and it happened that both the kernel and the image were subgroups: the former was a subgroup of the source group, and the latter was a subgroup of the target group.
+
+But for rings, the symmetry is broken. So, one has to concentrate a bit here. And by the way, that's also true for vector spaces: for vector spaces, you have a linear map between two vector spaces, the kernel is a subspace of the first one, and the image is a subspace of the second one. From the point of view of the group, that's a very familiar structure. For rings, something different happens, so, it requires some concentration.
+\end{speech}
+
+\begin{content}[Ring Isomorphisms and Symmetry Breaking]
+\begin{definition}[Ring Isomorphism]\label[definition]{def:ring-isomorphism}
+A ring homomorphism $f \colon R \to \hat{R}$ is called a \newterm{ring isomorphism} if $f$ is bijective. Equivalently, $f$ is an isomorphism if and only if there exists a ring homomorphism $g \colon \hat{R} \to R$ such that $g \circ f = \operatorname{Id}_R$ and $f \circ g = \operatorname{Id}_{\hat{R}}$ (as for groups, \cref{prop:isomorphism-inverse-characterization}).
+\end{definition}
+
+\begin{steps}[Symmetry Breaking: Groups and Vector Spaces vs. Rings]
+In groups and vector spaces, kernel and image share the exact same algebraic classification:
+\begin{itemize}
+    \item \textbf{Groups:} $\operatorname{ker}(f) \subset G$ and $\operatorname{Im}(f) \subset \hat{G}$ are subgroups.
+    \item \textbf{Vector Spaces:} $\ker(T) \subset V$ and $\operatorname{Im}(T) \subset W$ are subspaces.
+    \item \textbf{Rings (Symmetry Broken!):} The image $\operatorname{Im}(f)$ is a \textbf{subring} of $\hat{R}$, but the kernel $\operatorname{ker}(f)$ is \textbf{not} a subring (unless $\hat{R} = \{0\}$, since $1 \notin \operatorname{ker}(f)$ because $f(1) = \hat{1} \neq \hat{0}$). Instead, the kernel is an \textbf{ideal}!
+\end{itemize}
+Week~8 returns to the group side: the kernel of a group homomorphism is even a \emph{normal} subgroup (\cref{def:normal-subgroup,prop:kernel-normal}), and conversely every normal subgroup is the kernel of a homomorphism, the quotient map onto the quotient group (\cref{thm:quotient-group}). So, normal subgroups play for groups the role that ideals play for rings.
+\end{steps}
+\end{content}
+
+\subsection{Ideals in Rings and the Kernel}
+
+\begin{speech}[00:32:57 - 00:35:06]
+And for the kernel of $f$, we had proven last week --- I think this is on the videotape even, in the second lecture last week --- that the kernel of $f$ is an ideal (Recall: \cref{def:ideal}, \cref{prop:kernel-is-ideal}). \inlinemetanote{writes \qt{for the $\operatorname{ker}(f)$, we had proven last week that $\operatorname{ker}(f)$ is an ideal}} We proved that.
+
+An ideal --- and this is an extremely important concept --- \inlinemetanote{writes \qt{Ideal $I \subset R$ satisfies}} an ideal $I$ of a ring satisfies the following. We defined it last time; I'll just repeat it. It satisfies one condition on the additive structure: if I take $(I, +, 0)$ inside $(R, +, 0)$, this is a subgroup: \inlinemetanote{writes: $(I, +, 0) \subset (R, +, 0)$ subgroup}. That's the additive structure.
+
+We wrote the axioms differently last time, but we interpret it now. For an ideal, there are kind of two pieces: one is how it works additively, and it must be a subgroup. That is not a surprise, because we already said that $f$ on the additive structures is a group homomorphism, and we already know that the kernel from the point of view of the group homomorphism is an additive subgroup, so, it should be an additive subgroup. This is logically the same as what I explained last week.
+
+And the second condition has to do with the multiplicative part. You can see that it's going to be different now, because we have these constraints here. The kernel satisfies this property: if I take any element of the ring and any element of the ideal, then $r \cdot x$ is in the ideal: \inlinemetanote{writes: $\forall r \in R, x \in I \implies rx \in I$}.
+
+These are the two conditions that define an ideal. And the proposition last week was: the kernel is an ideal. All right? That's just review.
+\end{speech}
+
+\begin{content}[Definition of an Ideal]
+\recap{Ideals were defined in Week~1 (\cref{def:ideal}), and the kernel of a ring homomorphism was shown to be one (\cref{prop:kernel-is-ideal}). The lecturer restates both; with the group notions of this lecture, the additive half of the proof becomes a one-liner.}
+
+\begin{definition}[Ideal of a Ring]\label[definition]{def:ideal-w2}
+Let $(R, +, \cdot, 0, 1)$ be a commutative ring. A subset $I \subset R$ is called an \newterm{ideal} if it satisfies:
+\begin{enumerate}[label=\textbf{(\arabic*)}]
+    \item \textbf{Additive Subgroup:} $(I, +, 0) \subset (R, +, 0)$ is a subgroup, meaning:
+    \[
+    0 \in I, \quad \forall x, y \in I \colon x + y \in I, \quad \text{and} \quad \forall x \in I \colon -x \in I.
+    \]
+    \item \textbf{Absorption of Multiplication:}
+    \begin{equation}\label{eq:ideal-absorption-w2}
+    \forall r \in R, \; \forall x \in I \colon r \cdot x \in I.
+    \end{equation}
+\end{enumerate}
+\end{definition}
+
+\begin{proposition}[The Kernel of a Ring Homomorphism is an Ideal]\label[proposition]{prop:kernel-is-ideal-w2}
+Let $f \colon R \to \hat{R}$ be a ring homomorphism. Then:
+\[
+\operatorname{ker}(f) := \{ x \in R \mid f(x) = \hat{0} \}
+\]
+is an ideal of $R$.
+\end{proposition}
+
+\begin{proof}
+Since $f$ is a group homomorphism between the additive groups $(R, +, 0)$ and $(\hat{R}, +, \hat{0})$, by \cref{prop:kernel-is-subgroup}, $(\operatorname{ker}(f), +, 0)$ is an additive subgroup.
+
+To verify multiplicative absorption, let $r \in R$ and $x \in \operatorname{ker}(f)$ (so $f(x) = \hat{0}$). By the multiplicativity of $f$:
+\[
+f(r \cdot x) = f(r) \cdot f(x) = f(r) \cdot \hat{0} = \hat{0}.
+\]
+Hence, $r \cdot x \in \operatorname{ker}(f)$. Thus, $\operatorname{ker}(f)$ is an ideal of $R$.
+\end{proof}
+\end{content}
+
+\begin{speech}[00:35:06 - 00:36:04]
+What about the image? Is the image an ideal? What is the image? The answer is: that's not true.
+
+The ideal is the notion for the kernel. The image is something else: the image is a subring.
+\end{speech}
+
+\subsection{Definition of a Subring}
+
+\begin{speech}[00:36:04 - 00:38:17]
+So, what is a subring?
+
+Let $R$ be a ring: \inlinemetanote{writes \qt{Let $R$ be a ring $(R, +, \cdot, 0, 1)$}}. Whenever I say \qt{let $R$ be a ring}, that means I have in mind all the data. In this class, when I say \qt{let $R$ be a ring}, it means I have in mind the whole data --- you can ask me about it, or maybe we share the idea of which ring it is in common --- but when you say \qt{let $R$ be a ring}, it means the whole thing.
+
+A subring $S$ of $R$ satisfies the following properties --- this is the definition: \inlinemetanote{writes \qt{A subring $S \subset R$ satisfies:}}. And it shouldn't be surprising to you. The first property is that $0$ and $1$ should be in the subring: \inlinemetanote{writes \qt{(i) $0, 1 \in S$}}. Just like in a group, you should start with the neutral elements.
+
+The second is that $S$ is closed under the two operations: \inlinemetanote{writes \qt{(ii) $S$ is closed under $+, \cdot$}}. That means whenever I have elements of the subring, I can either add them or multiply them, and they stay in the subring, okay?
+
+And the third is that $(S, +, \cdot, 0, 1)$ is a ring: \inlinemetanote{writes \qt{(iii) $(S, +, \cdot, 0, 1)$ is a ring}}. Now it makes sense to ask this thing to be a ring.
+
+You can say it in different ways, but that's what a subring is. A subring inside here has $0$ and $1$, it's closed under the operations, and together it's a ring. This means it has additive inverses and things like that, okay?
+
+And so, the proposition here is: \inlinemetanote{writes \qt{Prop:}} if I have a ring homomorphism $f \colon R \to \hat{R}$, \inlinemetanote{writes: $f \colon R \to \hat{R}$ is ring hom.} then the image of $f$ in the second one is a subring: \inlinemetanote{writes: $\operatorname{Im}(f) \subset \hat{R}$ is a subring}.
+
+As I said, the kernel is an ideal, and the image is a subring.
+\end{speech}
+
+\begin{content}[Definition of a Subring and Image Property]
+\begin{definition}[Subring]\label[definition]{def:subring}
+Let $(R, +, \cdot, 0, 1)$ be a ring. A subset $S \subset R$ is called a \newterm{subring} of $R$ if:
+\begin{enumerate}[label=\textbf{(\roman*)}]
+    \item \textbf{Neutral Elements:} $0 \in S$ and $1 \in S$.
+    \item \textbf{Closure under Operations:} For all $x, y \in S$, $x + y \in S$ and $x \cdot y \in S$.
+    \item \textbf{Ring Structure:} $(S, +, \cdot, 0, 1)$ forms a ring with the operations restricted from $R$ (in particular, $S$ contains additive inverses: $\forall x \in S \colon -x \in S$).
+\end{enumerate}
+\end{definition}
+
+\begin{proposition}[Image as a Subring]\label[proposition]{prop:image-ring-hom-subring}
+Let $f \colon R \to \hat{R}$ be a ring homomorphism. Then the image $\operatorname{Im}(f) \subset \hat{R}$ is a subring of $\hat{R}$.
+\end{proposition}
+\end{content}
+
+\subsection{Verification of the Subring Property for the Image}
+
+\begin{speech}[00:38:20 - 00:39:53]
+Formally, we should prove this. But this is again a strong proof: you get on this road and there are just no turns, you just have to go on it. So, I'm not really going to give you this proof; you should think about it. But you have to check... \inlinemetanote{writes \qt{Check:}}
+
+Let's just start --- I'm definitely not going to finish it. You just have to check that the image satisfies these properties. Does the image have $0$? The answer is yes, because on the additive structure it's a homomorphism of groups, and $0$ goes to $0$. So, the image has $0$; that's correct: \inlinemetanote{writes: $\operatorname{Im}(f) \ni \hat{0}$ (grp hom)}.
+
+Does the image have $1$? \inlinemetanote{writes: $\operatorname{Im}(f) \ni \hat{1}$} Well, that's part of the definition of a homomorphism, so, it has $1$. \inlinemetanote{writes: \checkmark}
+
+That's kind of a start. Then you have to check whether it's closed under plus and dot, and you would just check that by writing out the equations if you have two elements here. I leave this for you. And whether this is a ring: then you have to check whether it has additive inverses, but that's also clear. So, I leave this as an exercise: \inlinemetanote{writes \qt{left as an exercise}}.
+
+Formally, you just have to take this, start checking everything, and use the definitions. That's the only thing you could do.
+\end{speech}
+
+\begin{content}[Verification of the Subring Axioms for the Image]
+\begin{proof}[Why the Image Is a Subring (beyond the lecture)]
+The lecture checks $\hat{0}$ and $\hat{1}$ and leaves the rest to the students. We verify conditions (i)--(iii) of \cref{def:subring} for $\operatorname{Im}(f) \subset \hat{R}$:
+\begin{enumerate}[label=\textbf{(\roman*)}]
+    \item \textbf{Neutral Elements:}
+    \begin{itemize}
+        \item Since $f \colon (R, +, 0) \to (\hat{R}, +, \hat{0})$ is a group homomorphism, $f(0) = \hat{0}$, so $\hat{0} \in \operatorname{Im}(f)$.
+        \item By condition (iii) of \cref{def:ring-homomorphism}, $f(1) = \hat{1}$, so $\hat{1} \in \operatorname{Im}(f)$.
+    \end{itemize}
+    \item \textbf{Closure under Addition and Multiplication:} Let $\hat{x}, \hat{y} \in \operatorname{Im}(f)$ with $\hat{x} = f(x)$ and $\hat{y} = f(y)$ for some $x, y \in R$. Then:
+    \begin{align*}
+    \hat{x} + \hat{y} &= f(x) + f(y) = f(x + y) \in \operatorname{Im}(f), \\
+    \hat{x} \cdot \hat{y} &= f(x) \cdot f(y) = f(x \cdot y) \in \operatorname{Im}(f).
+    \end{align*}
+    \item \textbf{Additive Inverses:} For $\hat{x} = f(x) \in \operatorname{Im}(f)$, we have $-\hat{x} = -f(x) = f(-x) \in \operatorname{Im}(f)$; here $f(-x) = -f(x)$ because group homomorphisms preserve inverses (shown in the proof of \cref{prop:image-is-subgroup}). Associativity, commutativity and distributivity hold identically as they are inherited from $\hat{R}$.
+\end{enumerate}
+Therefore, $\operatorname{Im}(f)$ is a subring of $\hat{R}$.
+\end{proof}
+\end{content}
+
+\begin{insight}[Broken Symmetry: Subrings vs. Ideals]
+In group theory and linear algebra, substructures are uniform: the kernel and image of a homomorphism are both subgroups (or vector subspaces). In ring theory, this symmetry is broken:
+\begin{itemize}
+    \item The \textbf{kernel} $\operatorname{ker}(f)$ is an \textbf{ideal} (it absorbs multiplication from the entire ring, but does not contain $1$ unless $\hat{R} = \{0\}$).
+    \item The \textbf{image} $\operatorname{Im}(f)$ is a \textbf{subring} (it contains the identity $1$, but in general does not absorb multiplication from outside the image).
+\end{itemize}
+\end{insight}
+
+\section{Examples of Subrings and Ideals}
+
+\subsection{Even Integers in the Ring of Integers}
+
+\begin{speech}[00:39:53 - 00:40:57]
+It's good to have these ideas extremely clear in your head: you have the group, you have the ring, there's a notion of group hom, there's a notion of ring hom, and there's kernel and image in both cases. That's four different cases to keep in your head. For the group, the kernel and image are subgroups. For the ring, something different happens: the image is a subring, but the kernel is an ideal.
+
+Now we should do some examples. Let's try here: \inlinemetanote{writes: $2\mathbb{Z} \subset \mathbb{Z}$}.
+
+$2\mathbb{Z}$ inside $\mathbb{Z}$. $\mathbb{Z}$ is a ring: \inlinemetanote{writes \qt{$\mathbb{Z}$ ring}}. I can take the even integers: \inlinemetanote{writes \qt{$2\mathbb{Z}$ even integers}}. Even integers --- that's kind of standard notation for the even integers.
+
+What is this inside that? Is it an ideal? Is it a subring? What's the answer? Yeah?
+\end{speech}
+
+\begin{student}[Student Answer]
+I think it is an ideal.
+\end{student}
+
+\begin{speech}[00:40:59 - 00:41:32]
+It's an ideal, so, claim: this is an ideal: \inlinemetanote{writes \qt{claim: $2\mathbb{Z}$ ideal}}. Why is it an ideal? We have to check that additively it's a subgroup, and that's just saying that if you add two even numbers, you get an even number; zero is an even number; and if you have an even number, the negative of it is an even number. So, you're totally solid on the subgroup.
+
+Then you have to check that if you take any other element of the integers and multiply by an even number, you stay even. That looks pretty good. The answer is yes: \inlinemetanote{writes \qt{YES}}.
+
+What about a subring? Is it a subring? Yeah?
+\end{speech}
+
+\begin{student}[Student Answer]
+No, because we don't have the $1$.
+\end{student}
+
+\begin{speech}[00:41:37 - 00:41:44]
+Yeah, so, it's not a subring. Ideal: yes; subring: no: \inlinemetanote{writes \qt{subring no}}.
+\end{speech}
+
+\begin{content}[The Even Integers: Ideal vs. Subring]
+\begin{example}[The Even Integers $2\mathbb{Z} \subset \mathbb{Z}$]\label[example]{ex:even-integers-ideal}
+Consider the set of even integers $2\mathbb{Z} := \{ 2k \mid k \in \mathbb{Z} \}$ as a subset of the ring $(\mathbb{Z}, +, \cdot, 0, 1)$.
+\begin{itemize}
+    \item \textbf{$2\mathbb{Z}$ is an ideal of $\mathbb{Z}$ (\textcolor{ForestGreen}{YES}):}
+    \begin{enumerate}[label=\textbf{(\alph*)}]
+        \item Additively, $2\mathbb{Z} \subset \mathbb{Z}$ is a subgroup, since $0 \in 2\mathbb{Z}$, the sum of two evens is even ($2k + 2\ell = 2(k+\ell)$), and the negative of an even is even ($-(2k) = 2(-k)$).
+        \item Multiplicatively, $2\mathbb{Z}$ absorbs products from all of $\mathbb{Z}$: for any $r \in \mathbb{Z}$ and $2k \in 2\mathbb{Z}$, we have $r \cdot (2k) = 2(rk) \in 2\mathbb{Z}$.
+    \end{enumerate}
+    \item \textbf{$2\mathbb{Z}$ is not a subring of $\mathbb{Z}$ (\textcolor{BrickRed}{NO}):}
+    By \cref{def:subring}, a subring must contain the multiplicative identity of the ambient ring ($1 \in \mathbb{Z}$). Since $1$ is odd, $1 \notin 2\mathbb{Z}$.
+\end{itemize}
+\end{example}
+\end{content}
+
+\subsection{Intermediate Subrings between \texorpdfstring{$\mathbb{Z}$}{Z} and \texorpdfstring{$\mathbb{Q}$}{Q}}
+
+\begin{speech}[00:41:44 - 00:42:37]
+Let's try something else: \inlinemetanote{writes: $\mathbb{Z} \subset \mathbb{Q}$}.
+
+This is maybe a trickier question. Certainly $\mathbb{Z}$ is a subring of $\mathbb{Q}$: \inlinemetanote{writes: $\mathbb{Z} \subset S \subset \mathbb{Q}$}. I hope that's not controversial. You accept that $\mathbb{Z}$ is a subring of $\mathbb{Q}$?
+
+Can you find a subring that's in between $\mathbb{Z}$ and $\mathbb{Q}$? Does there exist a subring in between? \inlinemetanote{writes \qt{Does there exist a subring in between?}}
+
+That means that these are strictly not equal: \inlinemetanote{writes: $\mathbb{Z} \subsetneq S \subsetneq \mathbb{Q}$}.
+
+How about that? Can you do that? You have three minutes.
+\end{speech}
+
+\begin{student}[Student Proposal]
+Look at pairs of integers, and the denominator is just powers of two.
+\end{student}
+
+\begin{speech}[00:42:43 - 00:44:07]
+Okay, that's good. He is saying that we let $S$ be the set of rational numbers of this form: \inlinemetanote{writes: $S = \{ \frac{a}{2^n} \mid a \in \mathbb{Z}, n \ge 0 \}$} where $a$ is an integer and $n$ is also an integer. Is this exactly what you're saying?
+
+That's a proposal. One thing that's good about this proposal is that this set $S$ is certainly more than $\mathbb{Z}$ because it has $3/2$ in it, and it's certainly less than $\mathbb{Q}$ because it doesn't have $2/3$ in it. So, that part is solid.
+
+Then the claim is that you have to check that this satisfies all these properties. What are the properties? Having $0$ and $1$ --- basically the answer is yes, it's going to satisfy them, because you need to know how to add fractions, which I don't teach you. I've never taught anyone how to add fractions; I'm not going to teach you! But when you think about the rule for adding fractions, you keep $2^n$ in the bottom; that's the main thing here. When you add fractions, the denominator doesn't give you things that you didn't put in. And so, the answer is yes, this is true: \inlinemetanote{writes \qt{YES}}.
+
+That's an example, and that's a very important one. Of course, $2$ is not important here: you could have put $17$ here, and it would be fine: \inlinemetanote{writes: $17^n$}. That's another example. And in fact, being prime is not that important either.
+\end{speech}
+
+\begin{content}[A Subring between $\mathbb{Z}$ and $\mathbb{Q}$]
+\begin{example}[{Denominators that Are Powers of $2$}]\label[example]{ex:dyadic-rationals-subring}
+There exists a strict intermediate subring $\mathbb{Z} \subsetneq S \subsetneq \mathbb{Q}$. Consider the set of rational numbers whose denominator is a power of $2$:
+\begin{equation}\label{eq:dyadic-def}
+S := \left\{ \frac{a}{2^n} \;\middle|\; a \in \mathbb{Z}, \ n \in \mathbb{Z}_{\ge 0} \right\} = \mathbb{Z}\left[\frac{1}{2}\right].
+\end{equation}
+\begin{itemize}
+    \item \textbf{Proper Inclusions:}
+    \begin{itemize}
+        \item For $n = 0$, $\frac{a}{2^0} = a \in S$, so $\mathbb{Z} \subset S$. Moreover, $\frac{1}{2} = \frac{1}{2^1} \in S \setminus \mathbb{Z}$, so $\mathbb{Z} \subsetneq S$.
+        \item Clearly $S \subset \mathbb{Q}$. Moreover, $\frac{1}{3} \in \mathbb{Q} \setminus S$ (since $3 \nmid 2^n$ for any $n \ge 0$), so $S \subsetneq \mathbb{Q}$.
+    \end{itemize}
+    \item \textbf{Subring Axioms:}
+    \begin{enumerate}[label=\textbf{(\roman*)}]
+        \item $0 = \frac{0}{2^0} \in S$ and $1 = \frac{1}{2^0} \in S$.
+        \item Closed under addition: For $\frac{a}{2^n}, \frac{b}{2^m} \in S$ with $n \le m$:
+        \[
+        \frac{a}{2^n} + \frac{b}{2^m} = \frac{a \cdot 2^{m-n} + b}{2^m} \in S.
+        \]
+        \item Closed under multiplication:
+        \[
+        \frac{a}{2^n} \cdot \frac{b}{2^m} = \frac{a \cdot b}{2^{n+m}} \in S.
+        \]
+        \item Closed under additive inverses: $-\left(\frac{a}{2^n}\right) = \frac{-a}{2^n} \in S$.
+    \end{enumerate}
+\end{itemize}
+\end{example}
+
+\begin{steps}[Generalization: Other Denominators]
+As observed by the lecturer, the prime $2$ can be replaced by any integer $k \ge 2$ (e.g., $17$):
+\[
+\mathbb{Z}\left[\frac{1}{k}\right] := \left\{ \frac{a}{k^n} \;\middle|\; a \in \mathbb{Z}, \ n \ge 0 \right\}
+\]
+forms a valid intermediate subring between $\mathbb{Z}$ and $\mathbb{Q}$. Going beyond the lecture: the numbers with denominator a power of $2$ are called \emph{dyadic rationals}, and this construction is the simplest instance of the \emph{localization} of a commutative ring at a multiplicative set, here $\{1, k, k^2, \dots\}$: the elements of that set are made invertible. The case $k = 3$ returns in Week~3 (\cref{ex:frac-triadic}).
+\end{steps}
+\end{content}
+
+\subsection{Polynomial Rings: \texorpdfstring{$\mathbb{Z}[x^2] \subset \mathbb{Z}[x]$}{Z[x\texttwosuperior] in Z[x]}}
+
+\begin{speech}[00:44:07 - 00:45:04]
+Another example --- I should have maybe not... Do we get a bell? I don't remember. Do I get to go to the bell, or do I have to stop?
+
+Let's try one more example before the bell, hopefully. If I look at polynomials here, these are polynomials in the variable $x$ --- that's a ring: \inlinemetanote{writes: $\mathbb{Z}[x]$}. Inside it are polynomials in the variable $x^2$: \inlinemetanote{writes: $\mathbb{Z}[x^2] \subset \mathbb{Z}[x]$}.
+
+Every polynomial in the variable $x^2$ is a polynomial in $x$, so, this is a subset. I hope that's clear. Is this an ideal, or a subring, or both, or neither, or what?
+
+You ran out of time. Okay, we take a break; you can think about it.
+\end{speech}
+
+\begin{content}[Polynomial Ring Example Question]
+\begin{question}
+Let $\mathbb{Z}[x]$ denote the ring of polynomials with integer coefficients in the indeterminate $x$. Consider the subset of polynomials in $x^2$:
+\[
+\mathbb{Z}[x^2] := \left\{ a_0 + a_1 x^2 + a_2 x^4 + \dots + a_m x^{2m} \;\middle|\; m \ge 0, \ a_i \in \mathbb{Z} \right\} \subset \mathbb{Z}[x].
+\]
+Is $\mathbb{Z}[x^2]$ an ideal, a subring, both, or neither in $\mathbb{Z}[x]$?
+\end{question}
+\end{content}
+
+\begin{pause}[Mid-Lecture Break]
+The lecturer announces a short pause for the students to consider whether $\mathbb{Z}[x^2] \subset \mathbb{Z}[x]$ is an ideal or a subring. The lecture resumes at timestamp 00:45:05.
+\end{pause}
+
+\begin{speech}[00:45:05 - 00:45:20]
+Okay, so, maybe we start. Or is it a minute? I don't know whether we get a bell; I don't remember, but anyway. What's the answer to this question?
+\end{speech}
+
+\begin{student}[Student Answer]
+I think it's a subring, but not an ideal.
+\end{student}
+
+\begin{speech}[00:45:24 - 00:45:44]
+Yeah, so, subring: yes; ideal: no: \inlinemetanote{writes \qt{Subring YES}, \qt{Ideal no}}.
+
+For the subring, again, you just have to check that everything's there, and if you look at it, well... Oh, we do get a bell! \inlinemetanote{bell rings in background}
+
+Why is it not an ideal? Yeah?
+\end{speech}
+
+\begin{student}[Student Answer]
+Take $x^2$, and multiply by $x$.
+\end{student}
+
+\begin{speech}[00:45:48 - 00:46:21]
+$x^2$ is in this, \inlinemetanote{writes: $x^2 \in \mathbb{Z}[x^2]$} and if it were an ideal, then I should be able to take any $r$ in the ring and multiply it by this $x^2$. So, if I take any $r$ in the ring and multiply by $x^2$, it should stay in here if it were an ideal: \inlinemetanote{writes: $r \in \mathbb{Z}[x] \implies r \cdot x^2 \in \mathbb{Z}[x^2]$}.
+
+I could take $r$ to be $x$, and then this would be odd and wouldn't be in there, okay? You can check for yourself.
+
+These are not supposed to be hard questions; it's just about whether you have absorbed the definitions. Which, as I said, is not an easy task.
+\end{speech}
+
+\begin{content}[Resolution: Subring vs. Ideal for $\mathbb{Z}[x^2]$]
+\begin{example}[{Polynomials in $x^2$: $\mathbb{Z}[x^2] \subset \mathbb{Z}[x]$}]\label[example]{ex:even-polynomials-subring}
+\begin{itemize}
+    \item \textbf{$\mathbb{Z}[x^2]$ is a subring of $\mathbb{Z}[x]$ (\textcolor{ForestGreen}{YES}):}
+    \begin{enumerate}[label=\textbf{(\alph*)}]
+        \item Contains $0 = 0 \cdot x^0$ and $1 = 1 \cdot x^0$.
+        \item Closed under addition: The sum of two polynomials with only even powers of $x$ again has only even powers of $x$.
+        \item Closed under multiplication: The product of two even powers is an even power: $x^{2k} \cdot x^{2\ell} = x^{2(k+\ell)}$.
+        \item Closed under additive inverses: Negating coefficients preserves even powers.
+    \end{enumerate}
+    \item \textbf{$\mathbb{Z}[x^2]$ is not an ideal of $\mathbb{Z}[x]$ (\textcolor{BrickRed}{NO}):}
+    It fails the absorption property \eqref{eq:ideal-absorption-w2}: for $x^2 \in \mathbb{Z}[x^2]$, an ideal would need $r \in \mathbb{Z}[x] \implies r \cdot x^2 \in \mathbb{Z}[x^2]$. Taking $r = x$:
+    \[
+    x \cdot x^2 = x^3 \notin \mathbb{Z}[x^2],
+    \]
+    because $x^3$ has an odd degree.
+\end{itemize}
+\end{example}
+\end{content}
+
+\subsection{Subrings of the Integers \texorpdfstring{$\mathbb{Z}$}{Z}}
+
+\begin{speech}[00:46:22 - 00:46:52]
+Okay, so, let's go to the integers: \inlinemetanote{writes: $\mathbb{Z}$}. What are the subrings? \inlinemetanote{writes \qt{What are the subrings?}}
+
+We've seen that the rational numbers have lots of interesting subrings, because we found some: there are the integers, and you could invert $2$, invert $3$, $17$. But what are the subrings of $\mathbb{Z}$? Yeah?
+\end{speech}
+
+\begin{student}[Student Answer]
+Just $\mathbb{Z}$.
+\end{student}
+
+\begin{speech}[00:46:53 - 00:47:40]
+Yeah. There are no real interesting subrings: only $\mathbb{Z}$ in $\mathbb{Z}$. \inlinemetanote{writes \qt{Only $\mathbb{Z} \subset \mathbb{Z}$}} That's the only subring.
+
+The whole ring is always a subring, just by definition. And this is the only one. Why is that? Because the subring would have to contain $1$. Once it contains $1$, it contains every positive number. But the subring also is a subgroup, so, it has to contain the negative ones, too.
+
+So, there's nothing you can do.
+\end{speech}
+
+\begin{content}[Subrings of $\mathbb{Z}$]
+\begin{proposition}[Uniqueness of the Subring of $\mathbb{Z}$]\label[proposition]{prop:subrings-of-z}
+The only subring of $(\mathbb{Z}, +, \cdot, 0, 1)$ is $\mathbb{Z}$ itself.
+\end{proposition}
+
+\begin{proof}
+Let $S \subset \mathbb{Z}$ be a subring.
+\begin{enumerate}[label=\textbf{(\arabic*)}]
+    \item By condition (i) of \cref{def:subring}, $1 \in S$.
+    \item Since $S$ is closed under addition, by induction $n = \underbrace{1 + 1 + \dots + 1}_{n \text{ times}} \in S$ for all positive integers $n \in \mathbb{N}_{>0}$.
+    \item Since $0 \in S$ and $S$ contains additive inverses (condition (iii)), $-n \in S$ for all $n \in \mathbb{N}_{>0}$.
+\end{enumerate}
+Thus, $S$ contains all integers: $S = \mathbb{Z}$.
+\end{proof}
+
+\begin{steps}[Contrast: Ideals vs. Subrings in $\mathbb{Z}$]
+This result highlights the sharp contrast between subrings and ideals in the ring of integers $\mathbb{Z}$:
+\begin{itemize}
+    \item \textbf{Subrings of $\mathbb{Z}$:} There is only \textbf{one} subring, namely $\mathbb{Z}$ itself (because a subring must contain $1$, which generates all of $\mathbb{Z}$ additively).
+    \item \textbf{Ideals of $\mathbb{Z}$:} There are \textbf{infinitely many} distinct ideals of $\mathbb{Z}$, each of the form $n\mathbb{Z}$ for $n \in \mathbb{N}_{\ge 0}$ (because an ideal does not need to contain $1$; see \cref{thm:ideals-of-z-are-principal} below).
+\end{itemize}
+\end{steps}
+\end{content}
+
+\section{Ideals in the Ring of Integers}
+
+\subsection{Classification of Ideals in \texorpdfstring{$\mathbb{Z}$}{Z}}
+
+\begin{speech}[00:47:40 - 00:47:46]
+So, what are the ideals? \inlinemetanote{writes \qt{What are the ideals of $\mathbb{Z}$?}} What would you guess the answer to this question is? Yeah?
+\end{speech}
+
+\begin{student}[Student Answer]
+The set of multiples...
+\end{student}
+
+\begin{speech}[00:47:48 - 00:49:02]
+Yeah, so, you pick some $n$, \inlinemetanote{writes: $n \in \mathbb{Z}$} you pick some integer, and you look at the multiples of $n$: \inlinemetanote{writes: $n\mathbb{Z} \subset \mathbb{Z}$}.
+
+The first comment is: this is certainly an ideal. \inlinemetanote{points at $n\mathbb{Z} \subset \mathbb{Z}$} That's the standard notation: $n$ times $\mathbb{Z}$ are the multiples. If $n = 2$, it's the even numbers; when $n = 3$, it's the numbers divisible by $3$, and so on. So, various comments on this: \inlinemetanote{writes \qt{Comment 1. Certainly an ideal}}
+
+\textbf{1.} This is certainly an ideal. Just because of the way we checked carefully that $2$, the even ones, were an ideal; it's the same argument, okay? I hope you understand that.
+
+And the second is that it's not sensitive to whether you put $+n$ or $-n$ here, because inside $\mathbb{Z}$ is $-1$, so, if you put $+7$ or $-7$, it's the same set. Is that also clear? \inlinemetanote{writes: $\bullet \ \pm n$}
+
+So, this doesn't matter. Typically, when you write $n\mathbb{Z}$, \inlinemetanote{writes: $n \ge 0$} you should take $n \ge 0$. You don't have to, but that's the convention. In the literature, you'll never see minus... It's just a weird thing to do. I guess you could do it, but it's just a weird thing to do; there's no reason.
+\end{speech}
+
+\begin{content}[Ideals Generated by Multiples of Integers]
+\recap{The set $n\mathbb{Z}$ first appeared in Week~1 as the kernel of the reduction map $\mathbb{Z} \to \faktor{\mathbb{Z}}{n\mathbb{Z}}$ (\cref{ex:kernel-of-projection}).}
+
+\begin{definition}[Principal Ideal Generated by an Integer]\label[definition]{def:principal-ideals-z}
+For any integer $n \in \mathbb{Z}$, the set of all multiples of $n$ is denoted:
+\begin{equation}\label{eq:n-z-def}
+n\mathbb{Z} := \{ n \cdot k \mid k \in \mathbb{Z} \} \subset \mathbb{Z}.
+\end{equation}
+\end{definition}
+
+\begin{remark}[Properties and Conventional Normalization of $n\mathbb{Z}$]\label[remark]{rem:ideals-z-convention}
+\begin{itemize}
+    \item \textbf{$n\mathbb{Z}$ is an ideal:} For any $n \in \mathbb{Z}$, $n\mathbb{Z}$ is an additive subgroup of $\mathbb{Z}$ and absorbs multiplication: for any $r \in \mathbb{Z}$ and $nk \in n\mathbb{Z}$, $r \cdot (nk) = n(rk) \in n\mathbb{Z}$.
+    \item \textbf{Sign Invariance:} Since $-1 \in \mathbb{Z}$ is an invertible unit, $n\mathbb{Z} = (-n)\mathbb{Z}$ for every $n \in \mathbb{Z}$.
+    \item \textbf{Non-negative Normalization:} Typically, one writes $n\mathbb{Z}$ with $n \ge 0$.
+\end{itemize}
+\end{remark}
+\end{content}
+
+\subsection{Historical Context: Ideal Numbers and Hilbert's Epitaph}
+
+\begin{speech}[00:49:02 - 00:49:48]
+We're going to prove these are all the ideals, but this is an important example because of the word \qt{ideal}: Where does it come from? The idea is that it's an idealized number, an idealized integer. For the integers, the ideals are the integers; but when you think about other rings, the ideals are some kind of idea of a number. Maybe this is a slightly old-fashioned point of view, but...
+
+In some sense, the origin of this word \qt{ideal} here is \qt{ideal number}. This terminology goes back to about $1900$, and there were lots of people around, but certainly one person who played a role was the great David Hilbert, who was a mathematician in Göttingen. A piece of math culture: Does anyone know what the epitaph on the grave of David Hilbert is?
+\end{speech}
+
+\begin{speech}[00:49:48 - 00:49:52]
+Not one person? Yeah?
+\end{speech}
+
+\begin{student}[Student Question]
+What is an epitaph?
+\end{student}
+
+\begin{speech}[00:49:52 - 00:50:20]
+Ah, epitaph! Very good. You have a gravestone, \inlinemetanote{draws a gravestone shape on the board with name and motto lines} and what's written here: there's the person's name, and then there's like a little motto or slogan. That's the epitaph. What's the word for that in German?
+
+This is a real piece of math culture: What's the epitaph on David Hilbert's grave? These are the kinds of things you learn to be a mathematician, you know; it's part of being in the culture. Yeah, do you know it?
+\end{speech}
+
+\begin{student}[Student Answer]
+Wir müssen wissen, wir werden wissen.
+\end{student}
+
+\begin{speech}[00:50:20 - 00:50:43]
+Yeah! \qt{Wir müssen wissen, wir werden wissen.} Two lines. It's in Göttingen. \inlinemetanote{erases the gravestone drawing}
+
+I have to teach you some culture, too, you know! Okay, but that's the origin of this name. So, we have to prove something.
+\end{speech}
+
+\begin{content}[Mathematical Culture: David Hilbert's Gravestone]
+\begin{center}
+\begin{tikzpicture}[scale=1.2]
+    \draw[thick, fill=gray!10] (-1.6, 0) -- (-1.6, 2.0) arc (180:0:1.6 and 1.0) -- (1.6, 0) -- cycle;
+    \draw[thick] (-1.8, 0) -- (1.8, 0);
+
+    \node[font=\bfseries\small, text=black] at (0, 2.1) {David Hilbert};
+    \node[font=\scriptsize\itshape, text=gray!80] at (0, 1.7) {1862--1943};
+    \draw[gray!40, thin] (-0.8, 1.45) -- (0.8, 1.45);
+    \node[font=\small\bfseries, text=MidnightBlue] at (0, 1.1) {\qt{Wir müssen wissen,}};
+    \node[font=\small\bfseries, text=MidnightBlue] at (0, 0.7) {\qt{wir werden wissen.}};
+\end{tikzpicture}
+\end{center}
+\end{content}
+
+\begin{aiNote}[Beyond the Lecture: Where the Word \qt{Ideal} Comes From]
+The lecturer places the term around $1900$ and names Hilbert. The history goes further back: Ernst Kummer introduced \emph{ideal numbers} in the 1840s to restore unique prime factorization in cyclotomic integer rings, and Richard Dedekind formalized them as ideals. For the integers $\mathbb{Z}$, every ideal is simply the set of multiples $n\mathbb{Z}$ of an actual integer. In more general rings where unique factorization fails, ideals serve as the generalized, \qt{idealized} numbers that recover unique prime decomposition.
+\end{aiNote}
+
+\subsection{Proof: Every Ideal of \texorpdfstring{$\mathbb{Z}$}{Z} is Principal}
+
+\begin{content}[Classification Theorem for Ideals in $\mathbb{Z}$]
+\begin{theorem}[Ideals of $\mathbb{Z}$ are Principal]\label[theorem]{thm:ideals-of-z-are-principal}
+Every ideal $I \subset \mathbb{Z}$ is of the form:
+\[
+I = n\mathbb{Z}
+\]
+for a unique integer $n \ge 0$.
+\end{theorem}
+\end{content}
+
+\begin{proofWrapper}[Proof of \cref{thm:ideals-of-z-are-principal}]
+
+\begin{speech}[00:50:43 - 00:52:00]
+\inlinemetanote{writes \qt{Proof:}} What do we have to prove? Let $I$ be an ideal in $\mathbb{Z}$: \inlinemetanote{writes \qt{Let $I \subset \mathbb{Z}$ be an ideal.}}.
+
+I want to prove it's this. What am I going to do here? Maybe you prove it.
+
+I don't like proofs that much, you know. Actually, about math, what I like is truth: proof is good, but truth is better. And this stuff is true, so, you know... But anyway, we should prove it; it's a math course.
+
+If you want to prove it, you have to think: well, okay, Case $1$... \inlinemetanote{writes \qt{Case (i) $I = (0) \implies 0\mathbb{Z}$}}
+
+Case $1$ is that $I$ could be just the zero set. That's fine. And this means it's $0$ times $\mathbb{Z}$. It's kind of a degenerate case, but that's possible. And that's an ideal: zero is an ideal.
+
+Case $2$ is that $I$ has some non-zero element. \inlinemetanote{writes \qt{Case (ii) $I$ has some non-zero element}} It has to have zero, because $I$ is an additive subgroup. If it has only zero, you're in this case. If you're not in this case, you have to have some non-zero element. Let's call that element $x$: \inlinemetanote{writes: $x \in I$, $x \in \mathbb{Z}$}.
+\end{speech}
+
+\begin{content}[Case Analysis: Zero vs. Non-Zero Ideal]
+\textbf{Case (i) ($I = (0)$):}
+If $I$ contains only $0$, then $I = (0) \implies I = 0\mathbb{Z}$, which corresponds to $n = 0$.
+
+\textbf{Case (ii) ($I$ has some non-zero element):}
+There exists $x \in I$ with $x \neq 0$.
+\end{content}
+
+\begin{speech}[00:52:00 - 00:53:05]
+Now, $x$ is an integer. It has a non-zero element, so, $x$ is an integer; then we can multiply by $\pm 1$ and get a positive integer: \inlinemetanote{writes: $\to \pm 1$, get $\pm x \in \mathbb{Z}_{>0}$}. One of these is a positive integer.
+
+So, if it has a non-zero element, then $I$ has a positive integer: \inlinemetanote{writes \qt{$I$ has positive integer}}. I hope that's clear.
+\end{speech}
+
+\begin{content}[Existence of Positive Elements in $I$]
+Since $(I, +, 0)$ is an additive subgroup of $\mathbb{Z}$, for any $x \in I$, its additive inverse $-x = (-1) \cdot x$ is also in $I$. Since $x \neq 0$, exactly one of $x$ or $-x$ is strictly positive:
+\[
+x \in I \setminus \{0\} \implies |x| \in I \cap \mathbb{Z}_{>0}.
+\]
+Therefore, the subset of positive integers in $I$ is non-empty:
+\[
+I \cap \mathbb{Z}_{>0} \neq \emptyset.
+\]
+\end{content}
+
+\begin{speech}[00:53:05 - 00:53:19]
+And if it has a positive integer, what am I going to say now? This is where you pretend to be like an LLM: What am I going to say?
+
+Yeah?
+\end{speech}
+
+\begin{student}[Student Answer]
+It has a minimum.
+\end{student}
+
+\begin{speech}[00:53:19 - 00:53:46]
+Yeah, it has a least positive integer. That's the next line: \inlinemetanote{moves to the lower left board and writes: $I$ has a least positive integer}. As I said, for basically every property of the integers, at some point you have to use this principle. Once it has a least positive integer, let's call that one $n$. So, $n$ is equal to the least positive integer of $I$: \inlinemetanote{writes: $n =$ least pos. int. of $I$}.
+\end{speech}
+
+\begin{content}[The Least Positive Element of $I$]
+Every non-empty subset of positive integers has a least element (\cref{fact:pre-well-ordering}), so the non-empty set $I \cap \mathbb{Z}_{>0}$ contains a unique minimum element:
+\begin{equation}\label{eq:n-minimal-pos}
+n := \min(I \cap \mathbb{Z}_{>0}).
+\end{equation}
+\end{content}
+
+\begin{speech}[00:53:46 - 00:54:50]
+Now what we have to show is that $I$ is actually $n\mathbb{Z}$. That's what we want to show, all right? \inlinemetanote{writes \qt{We have now to show $I = n\mathbb{Z}$}}
+
+Suppose not: \inlinemetanote{writes \qt{Suppose not}}. Then there's some element $y \in I$ that's not a multiple. Well, maybe I don't want to suppose not --- you can do it two different ways. You look at $y$: $y$ is some element of $I$: \inlinemetanote{writes: $y \in I$}.
+
+There's only one thing you can do now, which is the division algorithm. The division algorithm says $y$ is equal to some multiple of $n$ plus a remainder term, right? \inlinemetanote{writes: $y = qn + r$ by division} That's long division.
+
+And the important part of this remainder term is that $0 \le r < n$: \inlinemetanote{writes \qt{$0 < r < n$}, a slip for $0 \le r < n$}.
+\end{speech}
+
+\begin{content}[Division Algorithm Setup]
+We show $I = n\mathbb{Z}$:
+\begin{itemize}
+    \item \textbf{Inclusion $n\mathbb{Z} \subset I$:} Since $n \in I$ and $I$ is an ideal, by multiplicative absorption $\forall k \in \mathbb{Z} \colon kn \in I$, so $n\mathbb{Z} \subset I$.
+    \item \textbf{Inclusion $I \subset n\mathbb{Z}$:} Let $y \in I$ be arbitrary. By the \newterm{division algorithm} (\cref{fact:pre-division}), there exist unique quotient and remainder integers $q, r \in \mathbb{Z}$ such that:
+    \begin{equation}\label{eq:division-remainder}
+    y = q \cdot n + r \quad \text{with} \quad 0 \le r < n.
+    \end{equation}
+\end{itemize}
+\end{content}
+
+\begin{speech}[00:54:50 - 00:56:10]
+Consider this element $y \in I$. Suppose it's not in $n\mathbb{Z}$: that means that it's not divisible, so, there is a remainder term. But this remainder term is equal to $y - qn$, and so, the remainder term is also in $I$. Because $y$ is in $I$, and $n$ is in $I$, so, $qn$ is in $I$; and since $I$ is an additive subgroup, this is also in $I$: \inlinemetanote{writes: $r = y - qn \in I$}.
+
+It's not here, so, we can't have zero, because otherwise it would be divisible, right? So, this $r$ is strictly between zero and $n$. That's the logic: we say \qt{suppose not}, and we use the division algorithm. It can't be zero, because otherwise it would divide. So, long division says $r$ is between zero and $n$. But then $r$ is a lesser positive integer in $I$, which is a contradiction: \inlinemetanote{writes \qt{but $r$ is a less pos. int. in $I$ (contradiction)}}.
+
+I don't know what the symbol for contradiction is. Anyway. Okay, that's the proof.
+\end{speech}
+
+\begin{speech}[00:56:10 - 00:56:31]
+We used what you have to use for integers: you use this fact that non-empty subsets of positive integers have a least element. Once you have that least element, you know what you're trying to prove, and then you use the long division algorithm and the remainder. This is what you always do with these kinds of elementary properties of integers.
+
+That proves this claim. \inlinemetanote{draws a separating line on the board}
+\end{speech}
+
+\begin{content}[Consolidated Proof: Ideals of $\mathbb{Z}$]
+\begin{proof}[Complete Derivation of \cref{thm:ideals-of-z-are-principal}]
+Let $I \subset \mathbb{Z}$ be an ideal.
+\begin{description}
+    \item[Case 1:] \textbf{$I = \{0\}$:} Then $I = 0\mathbb{Z}$, and $n = 0$ is unique.
+    \item[Case 2:] \textbf{$I \neq \{0\}$:} Choose any non-zero $x \in I$. Since $I$ is an additive subgroup, $-x = (-1) \cdot x \in I$. Thus, $|x| \in I \cap \mathbb{Z}_{>0} \neq \emptyset$.
+
+    The non-empty set of positive elements in $I$ has a least element:
+    \[
+    n := \min(I \cap \mathbb{Z}_{>0}) > 0.
+    \]
+    We show that $I = n\mathbb{Z}$:
+    \begin{itemize}
+        \item Since $n \in I$ and $I$ is an ideal, $k \cdot n \in I$ for all $k \in \mathbb{Z}$, whence $n\mathbb{Z} \subset I$.
+        \item Conversely, let $y \in I$ be arbitrary. Applying the division algorithm to divide $y$ by $n$:
+        \[
+        y = q \cdot n + r \quad \text{with} \quad 0 \le r < n.
+        \]
+        Rearranging for the remainder yields:
+        \[
+        r = y - q \cdot n.
+        \]
+        Since $y \in I$ and $n \in I$ (which implies $q \cdot n \in I$), closure under subtraction implies $r \in I$.
+
+        If $r > 0$, then $r \in I \cap \mathbb{Z}_{>0}$ is a strictly positive element of $I$ satisfying $r < n$, directly contradicting the minimality of $n = \min(I \cap \mathbb{Z}_{>0})$.
+
+        Therefore, we must have $r = 0$, which gives $y = q \cdot n \in n\mathbb{Z}$.
+    \end{itemize}
+    Hence, $I = n\mathbb{Z}$. Uniqueness follows because distinct non-negative integers generate distinct sets of positive multiples ($n = \min(n\mathbb{Z} \cap \mathbb{Z}_{>0})$ for $n > 0$).
+\end{description}
+\end{proof}
+\end{content}
+
+\end{proofWrapper}
+
+\subsection{Trivial Ideals and Comparison with Fields}
+
+\begin{speech}[00:56:31 - 00:57:05]
+That's the most basic property of ideals in the integers. For any ring $R$, we've seen before that we have: zero is an ideal, and the whole ring is an ideal: \inlinemetanote{writes: $R \to (0)$ is ideal, $R$ is ideal}.
+
+We haven't discussed fields at all today, but we discussed last time that if you have a field, these are the only two ideals (Recall: \cref{thm:ideals-in-a-field}). But the integers have a lot of ideals: all these $n\mathbb{Z}$'s are ideals. These are all ideals.
+\end{speech}
+
+\begin{content}[Trivial Ideals in Rings and Fields]
+\recap{That a field has only these two ideals was shown in Week~1 (\cref{thm:ideals-in-a-field}).}
+
+\begin{proposition}[Trivial Ideals]\label[proposition]{prop:trivial-ideals}
+For any ring $(R, +, \cdot, 0, 1)$, the zero ideal $\{0\} = (0)$ and the entire ring $R = (1)$ are always ideals (called \newterm{trivial ideals}). Here $(a) := aR = \{ra \mid r \in R\}$ denotes the ideal generated by $a$, defined in Week~4 (\cref{def:ideal-generated-by-elements}).
+\end{proposition}
+
+\begin{proposition}[Ideals in a Field]\label[proposition]{prop:field-ideals}
+If $F$ is a field, its only ideals are $(0)$ and $F$.
+\end{proposition}
+
+\begin{proof}
+The lecturer recalls this from the previous lecture, where the argument is given (\cref{thm:ideals-in-a-field}).
+\end{proof}
+\end{content}
+
+\begin{aiNote}[Beyond the Lecture: PID vs. Field Structure]
+An integral domain (\cref{def:integral-domain}) in which every ideal is generated by a single element (i.e., $I = aR$) is called a \emph{principal ideal domain} (\emph{PID}), a name the lecture introduces later. By \cref{thm:ideals-of-z-are-principal}, $\mathbb{Z}$ is a PID, but not a field, because it contains infinitely many non-trivial proper ideals $n\mathbb{Z}$ for $n \ge 2$. In contrast, in a field $F$, every non-zero element is invertible, instantly forcing any non-zero ideal to absorb $1$ and expand to the entire ring.
+\end{aiNote}
+
+\section{Ideals in Rings of Smooth Functions}
+
+\subsection{The Ring \texorpdfstring{$C^\infty(\mathbb{R})$}{C-infinity(R)} and Compactly Supported Functions}
+
+\begin{speech}[00:57:05 - 00:58:27]
+Let's try another example. As I said, this course has several purposes, but one of them is to give you some way of looking at objects you know in mathematics and thinking about them in terms of algebra. An object you certainly know in mathematics, if I take the real numbers --- I think there's a whole class on real numbers --- is that you can take $C^\infty$ functions: \inlinemetanote{writes: $\mathbb{R} \to C^\infty(\mathbb{R})$}.
+
+Are you happy with this? You don't have to take $C^\infty$; you could take $17$ times differentiable functions, but we'll just go to infinity. These are infinitely differentiable functions: \inlinemetanote{writes \qt{$C^\infty(\mathbb{R})$ $\infty$ diff. functions}}.
+
+Are you happy with this terminology? Is it what you use? It's standard. An element here is some function $f \colon \mathbb{R} \to \mathbb{R}$, which I can differentiate as many times as I want, so, it has a nice graph. I can graph it like this: \inlinemetanote{draws a wave curve}. There it is.
+
+And this beautiful object is a ring, \inlinemetanote{writes: $(C^\infty(\mathbb{R}), +, \cdot, 0, 1)$} because why? You can add functions, you can multiply functions, zero is just the constant function zero, and one is the constant function one. Is that clear? It's a ring: \inlinemetanote{writes \qt{Ring}}.
+
+Yeah?
+\end{speech}
+
+\begin{student}[Student Question]
+What is written after $C^\infty(\mathbb{R})$?
+\end{student}
+
+\begin{speech}[00:58:27 - 00:58:45]
+Here? Which board?
+
+Here? Infinitely differentiable functions.
+
+Yeah, sorry, good. My handwriting's not good: functions. And it's not because I have this wrist injury --- it's not because of that! I just have bad handwriting.
+\end{speech}
+
+\begin{speech}[00:58:45 - 00:59:33]
+And I don't even know how I got this wrist injury. It's not like I'm an MMA fighter or anything like that. It just started hurting at one point.
+
+I thought it was going to be a career-ending injury, but it turns out that if I wear this thing, it's fine.
+\end{speech}
+
+\begin{content}[The Ring of Smooth Functions]
+\begin{definition}[Ring of Smooth Functions $C^\infty(\mathbb{R})$]\label[definition]{def:smooth-functions-ring}
+The set of infinitely differentiable real-valued functions on $\mathbb{R}$,
+\[
+C^\infty(\mathbb{R}) := \{ f \colon \mathbb{R} \to \mathbb{R} \mid f \text{ is smooth} \},
+\]
+forms a commutative ring $(C^\infty(\mathbb{R}), +, \cdot, 0, 1)$ under pointwise operations:
+\begin{align*}
+(f + g)(x) &:= f(x) + g(x), \\
+(f \cdot g)(x) &:= f(x) \cdot g(x),
+\end{align*}
+with additive identity $0(x) \equiv 0$ and multiplicative identity $1(x) \equiv 1$. Sums and products of smooth functions are smooth (\cref{fact:pre-compact}), so the operations stay inside $C^\infty(\mathbb{R})$.
+\end{definition}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.2]
+    \draw[->, thick, gray!70] (-3.0, 0) -- (3.5, 0) node[right, text=black] {$x$};
+    \draw[->, thick, gray!70] (0, -1.2) -- (0, 2.0) node[above, text=black] {$y$};
+
+    \draw[ultra thick, MidnightBlue] (-2.8, -0.5)
+        .. controls (-2.0, 1.8) and (-1.0, 0.2) .. (0.0, 1.4)
+        .. controls (1.0, 2.2) and (2.0, -1.0) .. (3.0, 0.8)
+        node[right] {$f \in C^\infty(\mathbb{R})$};
+\end{tikzpicture}
+\end{center}
+\end{content}
+
+\subsection{The Ideal of Compactly Supported Smooth Functions}
+
+\begin{speech}[00:59:33 - 01:01:30]
+There are a lot of things to say about this ring. This class is not primarily about such rings of differentiable functions --- that's some other class --- but I can show you something interesting in it.
+
+There's an interesting ideal inside $C^\infty(\mathbb{R})$: \inlinemetanote{writes: $I \subset C^\infty(\mathbb{R})$} functions with compact support: \inlinemetanote{writes \qt{functions with compact support}}.
+
+First, you have to understand what this is as a set: it's the set of functions with compact support. A general function can do whatever it wants, totally unconstrained. But a function with compact support means that... Are you happy with this analysis terminology: \qt{compact support}? It means that its entire life happens somewhere compact. It has to be zero here, and then suddenly it comes to life, and then it goes to zero. It's like these hat functions that look like that, okay? \inlinemetanote{draws a bump function graph on the board} That's a function with compact support.
+
+Is this an ideal? You have to ask: Who's in here? To be an ideal, it has to be the case that zero is there; and very fortunately, zero has compact support. What does not have compact support is the constant one function; that does not have compact support. So, whatever it is, it's surely not a subring, because it does not have the constant one function.
+
+Then you have to check that if you add compactly supported things, they have compact support; that's true. And the interesting thing is: if I take a function of compact support and multiply it by any function, it still has compact support. Because once this function is zero, it just cannot be brought back to life, no matter how much you multiply. That's an example.
+\end{speech}
+
+\begin{content}[Compactly Supported Smooth Functions as an Ideal]
+\begin{definition}[Compactly Supported Smooth Functions]\label[definition]{def:compact-support-ideal}
+The \newterm{support} of a function $f \colon \mathbb{R} \to \mathbb{R}$ is the topological closure (\cref{def:pre-open-closure}) of the set where $f$ does not vanish:
+\[
+\operatorname{supp}(f) := \overline{\{ x \in \mathbb{R} \mid f(x) \neq 0 \}}.
+\]
+The set of smooth functions with compact support is denoted:
+\[
+I := \{ f \in C^\infty(\mathbb{R}) \mid \operatorname{supp}(f) \text{ is compact in } \mathbb{R} \}.
+\]
+By Heine--Borel, $\operatorname{supp}(f)$ is compact if and only if it is bounded (\cref{fact:pre-compact}).
+\end{definition}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.4]
+    \draw[->, thick, gray!70] (-2.8, 0) -- (2.8, 0) node[right, text=black] {$x$};
+
+    \draw[thick, gray] (-1.5, 0.08) -- (-1.5, -0.08);
+    \draw[thick, gray] (1.5, 0.08) -- (1.5, -0.08);
+
+    \draw[thick, ForestGreen, |-|] (-1.5, -0.35) -- (1.5, -0.35) node[midway, below, font=\footnotesize] {$\operatorname{supp}(f) \subset [a, b]$};
+    \node[anchor=east, font=\footnotesize] at (-1.56, -0.35) {$a$};
+    \node[anchor=west, font=\footnotesize] at (1.56, -0.35) {$b$};
+
+    \draw[ultra thick, MidnightBlue] (-2.6, 0) -- (-1.5, 0)
+        .. controls (-1.2, 0) and (-1.0, 0.9) .. (-0.6, 1.1)
+        .. controls (-0.3, 1.25) and (-0.1, 0.8) .. (0.2, 0.95)
+        .. controls (0.5, 1.15) and (0.8, 1.2) .. (1.0, 0.8)
+        .. controls (1.2, 0.3) and (1.3, 0) .. (1.5, 0) -- (2.6, 0);
+
+    \node[MidnightBlue, font=\bfseries] at (-0.2, 1.4) {$f \in I$};
+    \node[font=\footnotesize, gray!80] at (-2.1, 0.3) {$f(x) = 0$};
+    \node[font=\footnotesize, gray!80] at (2.1, 0.3) {$f(x) = 0$};
+\end{tikzpicture}
+\end{center}
+
+\begin{proposition}[$I$ is an Ideal, but not a Subring]\label[proposition]{prop:compact-support-ideal}
+The set $I \subset C^\infty(\mathbb{R})$ of compactly supported smooth functions is an ideal of $C^\infty(\mathbb{R})$, but is not a subring.
+\end{proposition}
+
+\begin{proof}
+We check the ideal properties:
+\begin{enumerate}[label=\textbf{(\arabic*)}]
+    \item \textbf{Additive Subgroup:} The zero function has $\operatorname{supp}(0) = \emptyset$, which is compact, so $0 \in I$. For $f, g \in I$, $\operatorname{supp}(f + g) \subset \operatorname{supp}(f) \cup \operatorname{supp}(g)$. The union of two compact sets is compact, so $f + g \in I$ and $-f \in I$.
+    \item \textbf{Multiplicative Absorption:} Let $g \in C^\infty(\mathbb{R})$ be an \emph{arbitrary} smooth function, and let $f \in I$. Since $(g \cdot f)(x) = 0$ whenever $f(x) = 0$, we have:
+    \[
+    \operatorname{supp}(g \cdot f) \subset \operatorname{supp}(f).
+    \]
+    As a closed subset of the compact set $\operatorname{supp}(f)$, $\operatorname{supp}(g \cdot f)$ is compact. Thus, $g \cdot f \in I$.
+\end{enumerate}
+However, the multiplicative identity $1(x) \equiv 1$ has support $\operatorname{supp}(1) = \mathbb{R}$, which is not compact. Hence, $1 \notin I$, so $I$ is not a subring.
+\end{proof}
+
+The lecturer returns to this ideal in Week~5 and shows that it is not a prime ideal (\cref{ex:compact-support-not-prime-p4}).
+\end{content}
+
+\begin{aiNote}[Notation: Compactly Supported Functions]
+Many textbooks write $C_c^\infty(\mathbb{R})$ for this ideal. The lecturer calls it $I$. Smooth functions of the shape in the picture are usually called \newterm{bump functions} (\cref{fact:pre-flat-function}); in analysis, \qt{hat function} mostly means the piecewise linear tent function.
+\end{aiNote}
+
+\subsection{A Strictly Larger Ideal: Functions Vanishing on a Right Half-Line}
+
+\begin{speech}[01:01:30 - 01:03:45]
+You can ask other questions in analysis about this. I'm not going to talk about that so much, but this is a kind of interesting ideal.
+
+Maybe I'll ask you a question: Is there some ideal $J$ that's bigger? \inlinemetanote{writes: $I \subsetneq J \neq C^\infty(\mathbb{R})$} Can you find an ideal that's bigger than this, and not the whole ring, of course? Because that's always an ideal that's bigger.
+
+One of the strange things about the way math is taught is that we take all these subjects and divide them. The traditional vision of classical education in mathematics --- which has changed over the years --- is that there's an algebra direction, an analysis direction, and a geometry direction. But actually, it doesn't really make sense to separate them all: it's all just one way of looking at numbers. I don't know why I said that, but can you think of a way to make this ideal bigger?
+
+We used the fact that it's zero on both sides here, but that's not necessary, right? Can't we just say: functions that eventually go to zero on the right? Those are more, and it satisfies the same thing. So, here you can say $J$ --- I'll write it colloquially: functions that become zero for all sufficiently large $x$: \inlinemetanote{writes: $J = \{ f \text{ that become } 0 \text{ for all suff.\ large } x \}$}.
+
+Those are functions that look like... They do whatever they want, and then eventually they become zero: \inlinemetanote{draws a second graph: function wiggles on the left then becomes identically zero on the right}. These functions are certainly inside there, but there are more of them! As these drawings perfectly prove, there are more of these functions. And these things are also an ideal, because if you multiply by something that's zero here, it's going to stay zero. You might wonder: Are there bigger and bigger ideals? These are kind of interesting questions we're not going to address now, unfortunately.
+\end{speech}
+
+\begin{content}[Construction of a Strictly Larger Proper Ideal]
+\begin{center}
+\begin{tikzpicture}[scale=1.4]
+    \draw[->, thick, gray!70] (-2.6, 0) -- (2.6, 0) node[right, text=black] {$x$};
+    \draw[thick, gray] (0.8, 0.08) -- (0.8, -0.08) node[below, font=\footnotesize, text=black] {$M$};
+
+    \draw[ultra thick, BurntOrange] (-2.4, 0.5)
+        .. controls (-2.1, 1.4) and (-1.8, -0.2) .. (-1.5, 0.8)
+        .. controls (-1.2, 1.5) and (-0.8, 0.2) .. (-0.5, 1.2)
+        .. controls (-0.2, 1.4) and (0.1, 0.6) .. (0.4, 0.7)
+        .. controls (0.6, 0.3) and (0.7, 0) .. (0.8, 0) -- (2.4, 0);
+
+    \node[BurntOrange, font=\bfseries] at (-0.8, 1.5) {$f \in J$};
+    \node[font=\footnotesize, ForestGreen, anchor=west] at (0.95, 0.4) {$f(x) = 0 \quad \forall x \ge M$};
+\end{tikzpicture}
+\end{center}
+
+\begin{proposition}[A Strictly Larger Proper Ideal]\label[proposition]{prop:larger-ideal-smooth}
+Let $J$ be the set of smooth functions that vanish identically on some right ray $[M, \infty)$:
+\begin{equation}\label{eq:j-ideal-def}
+J := \{ f \in C^\infty(\mathbb{R}) \mid \exists M \in \mathbb{R} \text{ such that } f(x) = 0 \text{ for all } x \ge M \}.
+\end{equation}
+Then $J$ is an ideal of $C^\infty(\mathbb{R})$, and with the ideal $I$ of \cref{def:compact-support-ideal}:
+\[
+I \subsetneq J \neq C^\infty(\mathbb{R}).
+\]
+\end{proposition}
+
+\begin{proof}
+\begin{itemize}
+    \item \textbf{$J$ is an ideal:} If $f(x) = 0$ for $x \ge M_1$ and $g(x) = 0$ for $x \ge M_2$, then $(f+g)(x) = 0$ for $x \ge \max(M_1, M_2)$; also $0 \in J$ and $-f = (-1) \cdot f \in J$. Furthermore, for any $h \in C^\infty(\mathbb{R})$, $(h \cdot f)(x) = h(x) \cdot 0 = 0$ for all $x \ge M_1$.
+    \item \textbf{Proper inclusions:} If $f \in I$, its support is bounded, so it vanishes for large positive $x$, whence $I \subset J$. A smooth function that is zero for $x \ge 0$ but non-zero on all of $(-\infty, 0)$, such as $x \mapsto e^{1/x}$ for $x < 0$ and $0$ for $x \ge 0$ (\cref{fact:pre-flat-function}), belongs to $J$ but not to $I$, so $I \subsetneq J$. Finally, the constant function $1 \notin J$, so $J \subsetneq C^\infty(\mathbb{R})$.
+\end{itemize}
+\end{proof}
+\end{content}
+
+\subsection{The Restriction Homomorphism on Function Spaces}
+
+\begin{speech}[01:03:45 - 01:05:45]
+Maybe I'll say one more thing, just for fun. If I look at $C^\infty$ functions on $\mathbb{R}$, \inlinemetanote{writes: $C^\infty(\mathbb{R})$} there's a ring homomorphism to $C^\infty$ functions on $\mathbb{R}_{>0}$: \inlinemetanote{writes: $\to C^\infty(\mathbb{R}_{>0})$}.
+
+This is a good example of a homomorphism, and this is called restriction; maybe I'll call it $\operatorname{Res}$: \inlinemetanote{writes \qt{Res} over the arrow}.
+
+If I have a $C^\infty$ function here, it's a function from all of $\mathbb{R}$ to $\mathbb{R}$: \inlinemetanote{writes: $f \colon \mathbb{R} \to \mathbb{R}$}. And if I have one, I can restrict it: $f|_{\mathbb{R}_{>0}} \colon \mathbb{R}_{>0} \to \mathbb{R}$: \inlinemetanote{writes: $f_{\operatorname{Res}} \colon \mathbb{R}_{>0} \to \mathbb{R}$}.
+
+Is that clear? I can restrict a function. I have a function here; this is a ring. Every element here I can just restrict, and that gives me a map. First, it's a map on sets, and then you have to show it respects zero --- of course, the zero function restricts to the zero function; and if I restrict a function that is constant one, it's the function here that is constant one. Also, addition and multiplication behave well under restriction. So, this is a legitimate ring homomorphism: \inlinemetanote{writes \qt{Ring hom}}.
+
+For function spaces, restriction is a very useful way of making ring homomorphisms.
+
+Okay, now your analysis question: Is this surjective? That's properly a question in your analysis class. You can think about that. If you understood all the examples in your analysis class, you should be able to tell me the answer.
+\end{speech}
+
+\begin{speech}[01:05:45 - 01:06:13]
+It's just been a long time since I taught analysis --- like $25$ years, I think.
+\inlinemetanote{begins cleaning the center and left chalkboards} Are you prepared to tell me?
+
+Okay, you can think about it.
+\end{speech}
+
+\begin{content}[The Restriction Homomorphism]
+\begin{definition}[Restriction Homomorphism]\label[definition]{def:restriction-hom}
+The \newterm{restriction map}
+\[
+C^\infty(\mathbb{R}) \xrightarrow{\operatorname{Res}} C^\infty(\mathbb{R}_{>0}), \qquad (f \colon \mathbb{R} \to \mathbb{R}) \longmapsto (f_{\operatorname{Res}} := f|_{\mathbb{R}_{>0}} \colon \mathbb{R}_{>0} \to \mathbb{R}),
+\]
+is a ring homomorphism:
+\begin{enumerate}[label=\textbf{(\roman*)}]
+    \item $\operatorname{Res}(f + g) = (f + g)|_{\mathbb{R}_{>0}} = f|_{\mathbb{R}_{>0}} + g|_{\mathbb{R}_{>0}} = \operatorname{Res}(f) + \operatorname{Res}(g)$.
+    \item $\operatorname{Res}(f \cdot g) = (f \cdot g)|_{\mathbb{R}_{>0}} = f|_{\mathbb{R}_{>0}} \cdot g|_{\mathbb{R}_{>0}} = \operatorname{Res}(f) \cdot \operatorname{Res}(g)$.
+    \item $\operatorname{Res}(1_{\mathbb{R}}) = 1_{\mathbb{R}_{>0}}$.
+\end{enumerate}
+\end{definition}
+
+\begin{question}
+Is the restriction homomorphism $\operatorname{Res} \colon C^\infty(\mathbb{R}) \to C^\infty(\mathbb{R}_{>0})$ surjective? (The lecturer leaves this to the students; the answer follows in \cref{prop:res-not-surjective}.)
+\end{question}
+\end{content}
+
+\section{Introduction to Category Theory}
+
+\subsection{Definition of a Category}
+
+\begin{speech}[01:06:13 - 01:07:09]
+All right, so, there's a topic that's in some of the reading. There are two foundational topics which I've avoided discussing, but I think I'll discuss now, and it has to do with category theory and Zorn's lemma.
+
+You had this foundations, this Grundstrukturen class. Did you discuss categories there?
+
+You can say no.
+\end{speech}
+
+\begin{student}[Student Answer]
+No.
+\end{student}
+
+\begin{speech}[01:07:09 - 01:07:57]
+Okay, so, category. We discuss categories: \inlinemetanote{writes \qt{Category}}.
+
+A category consists of objects and homs \inlinemetanote{writes: Category consists of Objects and Homs}.
+
+Homs are sometimes called morphisms, \inlinemetanote{writes: $\begin{cases} \text{morphisms} \\ \text{arrows} \end{cases}$} so, the language differs. Different authors take a different choice of language: sometimes homs are called morphisms; sometimes they're called arrows. The first thing to know about a category: it has objects and it has homs.
+
+More specifically, given two objects in the category, \inlinemetanote{writes \qt{Given $A, B$ objects in Category,}} given $A$ and $B$ objects in the category, there is a set of homs, and this set has a name: $\operatorname{Hom}(A, B)$: \inlinemetanote{writes: $\operatorname{Hom}(A, B)$}.
+\end{speech}
+
+\begin{content}[Definition of a Category]
+\begin{definition}[Category]\label[definition]{def:category-foundations}
+A \newterm{category} $\operatorname{Cat}$ consists of the following data:
+\begin{enumerate}[label=\textbf{(\arabic*)}]
+    \item A collection of \newterm{objects}, denoted $\operatorname{Obj}(\operatorname{Cat})$.
+    \item For every pair of objects $A, B \in \operatorname{Obj}(\operatorname{Cat})$, a set of \newterm{morphisms} (also called \newterm{homs} or \newterm{arrows}), denoted:
+    \[
+    \operatorname{Hom}(A, B).
+    \]
+\end{enumerate}
+\end{definition}
+
+\begin{steps}[Terminology Across Literature]
+In modern mathematical literature:
+\begin{itemize}
+    \item \textbf{Objects:} The structural spaces (e.g., sets, groups, rings, vector spaces, topological spaces).
+    \item \textbf{Homs / Morphisms / Arrows:} The structure-preserving mappings between objects ($f \colon A \to B$).
+\end{itemize}
+\end{steps}
+\end{content}
+
+\begin{aiNote}[Notation: Categories]
+The lecturer writes $\operatorname{Cat}$ for any category and $\widehat{\operatorname{Cat}}$ for a second one, and these notes follow him. Textbooks write $\mathcal{C}$ and $\mathcal{D}$, and they keep $\mathbf{Cat}$ for one particular category, that of all small categories.
+\end{aiNote}
+
+\subsection{The Category of Groups}
+
+\begin{speech}[01:07:57 - 01:09:08]
+Of course, there are some conditions this has to satisfy, but before I give you the conditions, I will give you the model: for example, the category of groups: \inlinemetanote{writes \qt{category of Groups}}.
+
+The category of groups is a category. This category has objects, \inlinemetanote{writes \qt{Objects $\leftarrow$ are}} and the objects are groups: \inlinemetanote{writes: $(G, \cdot, e)$}.
+
+An object is a group; that means it's a group with an operation and a neutral element. Those are the objects. When you think about the category of groups, somehow you think about this world where all these groups are: they're all over the place, lots of different groups; every possible group is in here. That's in the category.
+
+And what are the arrows going to be? The homs: if I have two particular groups, \inlinemetanote{writes: $\operatorname{Hom}(G, \hat{G})$} then this is going to be the set of group homomorphisms \inlinemetanote{writes \qt{$= \text{set of group homomorphisms}$}} from $G$ to $\hat{G}$: \inlinemetanote{writes \qt{from $G$ to $\hat{G}$}}.
+\end{speech}
+
+\begin{content}[The Category of Groups \texorpdfstring{$\mathbf{Grp}$}{Grp}]
+\begin{example}[The Category of Groups]\label[example]{ex:cat-groups}
+In the category of groups, standardly denoted $\mathbf{Grp}$:
+\begin{itemize}
+    \item \textbf{Objects:} All groups $(G, \cdot, e)$.
+    \item \textbf{Morphisms:} For any two groups $G, \hat{G}$, the set of morphisms from $G$ to $\hat{G}$ is the set of all group homomorphisms:
+    \begin{equation}\label{eq:hom-groups-def}
+    \operatorname{Hom}_{\mathbf{Grp}}(G, \hat{G}) := \{ f \colon G \to \hat{G} \mid f \text{ is a group homomorphism} \}.
+    \end{equation}
+\end{itemize}
+\end{example}
+\end{content}
+
+\subsection{Categories of Rings and Vector Spaces}
+
+\begin{speech}[01:09:10 - 01:10:24]
+Okay, that's the model. Is that clear?
+
+The idea of a category is that we want to think about groups and their relationships abstractly. We can think about the category of groups, we think of all groups, and if I pick two groups in that world of all groups, I get the set of homs, okay?
+
+As I said, there are going to be some conditions. But another example is the category of rings: \inlinemetanote{writes \qt{Category of Rings}}. That's also fine.
+
+There, the objects are rings, as we've defined in this class, meaning the objects are rings with the full data: \inlinemetanote{writes: $(R, +, \cdot, 0, 1)$}.
+
+And the homs, which will not surprise you, are ring homomorphisms: \inlinemetanote{writes \qt{are ring homs}}.
+
+From last year, you could consider the category of vector spaces over whatever field you want --- say, vector spaces over the complex numbers: \inlinemetanote{writes \qt{Category of Vector Spaces/$\mathbb{C}$}}. In the category of vector spaces over the complex numbers, the objects are vector spaces over the complex numbers, and the homs are linear maps.
+
+Those are all examples of categories.
+\end{speech}
+
+\begin{content}[Categories of Rings and Vector Spaces]
+\begin{example}[The Category of Rings \texorpdfstring{$\mathbf{Ring}$}{Ring}]\label[example]{ex:cat-rings}
+In the category of rings, standardly denoted $\mathbf{Ring}$:
+\begin{itemize}
+    \item \textbf{Objects:} Rings $(R, +, \cdot, 0, 1)$, as defined in this class.
+    \item \textbf{Morphisms:} Ring homomorphisms $f \colon R \to \hat{R}$ (satisfying additivity, multiplicativity, and $f(1) = \hat{1}$).
+\end{itemize}
+\end{example}
+
+\begin{example}[The Category of Complex Vector Spaces \texorpdfstring{$\mathbf{Vect}_{\mathbb{C}}$}{VectC}]\label[example]{ex:cat-vect}
+In the category of complex vector spaces, denoted $\mathbf{Vect}_{\mathbb{C}}$:
+\begin{itemize}
+    \item \textbf{Objects:} Vector spaces $V$ over the field $\mathbb{C}$.
+    \item \textbf{Morphisms:} $\mathbb{C}$-linear transformations $T \colon V \to W$.
+\end{itemize}
+\end{example}
+\end{content}
+
+\subsection{Interlude: Non-Surjectivity of the Restriction Map}
+
+\begin{speech}[01:10:24 - 01:10:54]
+Then, of course, I have to give you the conditions. To be a category, if I want to tell you what a category is, I have to tell you what the objects are; given two objects, I have to tell you what the homs are; and the resulting structure has to have some properties.
+
+All of these will have that property.
+\end{speech}
+
+\begin{speech}[01:10:54 - 01:11:01]
+\inlinemetanote{points at the restriction map equation on the right board} Did you figure this out?
+
+Yeah?
+\end{speech}
+
+\begin{student}[Student Answer]
+I think $\sin(1/x)$...
+\end{student}
+
+\begin{speech}[01:11:01 - 01:11:29]
+Yeah, so, the answer is no, it's not surjective.
+
+I'll draw the picture. A picture is worth a thousand words!
+
+The picture is: you have an element here that's not there. This is zero, and this is this element --- that one: \inlinemetanote{draws a sketch of $\sin(1/x)$ oscillating wildly as $x \to 0^+$}.
+
+You should recognize that from your analysis class, I would think. Maybe not drawn with such enthusiasm!
+
+You know this function, right?
+\end{speech}
+
+\begin{content}[Resolution: The Restriction Map is Not Surjective]
+\begin{proposition}[Non-Surjectivity of Smooth Restriction]\label[proposition]{prop:res-not-surjective}
+The restriction homomorphism $\operatorname{Res} \colon C^\infty(\mathbb{R}) \to C^\infty(\mathbb{R}_{>0})$ is not surjective.
+\end{proposition}
+
+\begin{proof}
+Consider the function $f \colon \mathbb{R}_{>0} \to \mathbb{R}$ defined by:
+\[
+f(x) := \sin\left(\frac{1}{x}\right).
+\]
+By standard calculus rules, $f$ is infinitely differentiable on $(0, \infty)$, so $f \in C^\infty(\mathbb{R}_{>0})$. However, as $x \to 0^+$, $f(x)$ oscillates infinitely often between $-1$ and $1$, so $\lim_{x \to 0^+} f(x)$ does not exist. Consequently, $f$ cannot even be extended continuously to $x = 0$ (\cref{fact:pre-continuity}), let alone smoothly to all of $\mathbb{R}$. Thus, $f \notin \operatorname{Im}(\operatorname{Res})$.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.5]
+    \draw[->, thick, gray!70] (-0.3, 0) -- (3.2, 0) node[right, text=black] {$x$};
+    \draw[->, thick, gray!70] (0, -1.3) -- (0, 1.4) node[above, text=black] {$y$};
+    \node[below left, font=\footnotesize] at (0,0) {$0$};
+
+    \draw[dashed, gray!40] (0, 1) -- (3.0, 1);
+    \draw[dashed, gray!40] (0, -1) -- (3.0, -1);
+    \node[left, font=\footnotesize, gray!70] at (0, 1) {$1$};
+    \node[left, font=\footnotesize, gray!70] at (0, -1) {$-1$};
+
+    \draw[thick, MidnightBlue, samples=300, domain=0.08:3.0, smooth]
+        plot (\x, {sin((1/\x)*180/pi)});
+
+    \foreach \t in {0.02, 0.035, 0.05, 0.065} {
+        \draw[MidnightBlue!60, thin] (\t, -1) -- (\t, 1);
+    }
+
+    \node[MidnightBlue, font=\bfseries] at (1.8, 1.25) {$f(x) = \sin\left(\frac{1}{x}\right)$};
+\end{tikzpicture}
+\end{center}
+\end{content}
+
+\begin{speech}[01:11:29 - 01:12:07]
+\inlinemetanote{erases the graph of $\sin(1/x)$ and thoroughly cleans the lower blackboard to prepare for the category axioms}
+\end{speech}
+
+\subsection{Axioms of a Category: Homs, Composition, and Identity}
+
+\begin{speech}[01:12:07 - 01:14:06]
+Okay, so, the properties that the homs have to satisfy for a category are very simple properties.
+
+The first property, as I said, is that $\operatorname{Hom}(A, B)$ is a set: \inlinemetanote{writes \qt{$\bullet \operatorname{Hom}(A, B)$ is a set}}. That's almost a ridiculous property, and we're not going to think about it too much, but it's...
+
+The second is that there is composition: \inlinemetanote{writes \qt{$\bullet$ Composition}}.
+
+Composition means that if I have three objects, $A$, $B$, and $C$, \inlinemetanote{writes: $A \quad B \quad C$} then here I have the set of homs from $A$ to $B$, \inlinemetanote{writes: $\operatorname{Hom}(A, B)$} and I also have homs from $B$ to $C$: \inlinemetanote{writes: $\times \operatorname{Hom}(B, C)$}. This composition means that if I'm giving you the category, I have to tell you the composition rule. Whenever I have this diagram: $A$, $B$, and $C$, there has to be a rule, which is called composition, that tells you how, if you have a hom from $A$ to $B$ and a hom from $B$ to $C$, this gives me a hom from $A$ to $C$: \inlinemetanote{writes: $\to \operatorname{Hom}(A, C)$}.
+
+That is part of the data of the category. If I'm telling you a category, it's up to me to tell you how to compose homs. And in all examples, you just compose them, okay?
+
+So, what's the content? For groups, of course, if I have a hom from $G$ to $\hat{G}$ and another one from $\hat{G}$ to $\hat{\hat{G}}$, you can compose them as functions --- you can always compose functions --- but then you have to show that the composition is a group hom, all right? Which I leave to you to check.
+
+That's the content of this: to say that this category of groups is a category, there are groups, there are homs, and there's a natural composition of homs; and it's very important that when I have a group hom here and a group hom here, when I compose them, I get a group hom. Okay?
+\end{speech}
+
+\begin{content}[Axioms of a Category: Hom-Sets and Composition]
+\textbf{Axiom 1 (Hom-Sets):} For any two objects $A, B \in \operatorname{Obj}(\operatorname{Cat})$, the collection $\operatorname{Hom}(A, B)$ is a well-defined set.
+
+\textbf{Axiom 2 (Composition Law):} For any three objects $A, B, C \in \operatorname{Obj}(\operatorname{Cat})$, there is a composition mapping:
+\begin{align*}
+\circ \colon \operatorname{Hom}(A, B) \times \operatorname{Hom}(B, C) &\longrightarrow \operatorname{Hom}(A, C) \\
+(f, g) &\longmapsto g \circ f.
+\end{align*}
+\end{content}
+
+\begin{speech}[01:14:06 - 01:16:30]
+And there's one more: inside $\operatorname{Hom}(A, A)$ --- \inlinemetanote{writes: $\bullet \operatorname{Hom}(A, A) \ni \operatorname{Id}_A$} which is legal to do; I said you pick two objects of the category, and they could be the same object --- there is a distinguished element called the identity. That's part of the data, okay?
+
+There's one more condition, which is how the identity relates to composition, which is not going to be a surprise to you.
+
+If we go back to this example of groups: objects are groups, homs are group homs, composition is composition of functions --- and we're lucky that composition of functions takes group homs to group homs --- and there is an identity: if you take the group and you do nothing, that is definitely a group hom. So, that's here.
+
+And then there's the final property: if you take the identity on $A$ --- we take here $A$, $A$, and $B$ \inlinemetanote{writes: $A \quad A \quad B$} --- then I can take the identity here, \inlinemetanote{writes: $\operatorname{Id}_A \in \operatorname{Hom}(A, A)$} and I can take any element $f$ here, \inlinemetanote{writes: $f \in \operatorname{Hom}(A, B)$} and I can compose it, because composition is given data. I do the identity first and then I do $f$: $f \circ \operatorname{Id}_A$. \inlinemetanote{writes: $f \circ \operatorname{Id}_A$} This has to be an element of $\operatorname{Hom}(A, B)$. \inlinemetanote{writes: $\operatorname{Hom}(A, B)$} And what do you think the axiom is going to say?
+
+What do you think the axiom is going to say here? If I do the identity first, and then I do $f$, what do you think this should be equal to?
+
+Yeah: $f$! \inlinemetanote{writes: $= f$} That's the identity axiom. This is an axiom of the category.
+
+And also the other way: you can also have $A$, $B$, and $B$. \inlinemetanote{writes: $A \quad B \quad B$} If I put $f$ here and I put $\operatorname{Id}_B$, \inlinemetanote{writes: $A \xrightarrow{f} B \xrightarrow{\operatorname{Id}_B} B$} then if you do $f$ first and then $\operatorname{Id}_B$, this should just be $f$, okay? \inlinemetanote{writes: $\operatorname{Id}_B \circ f = f$} That's actually the full category stuff.
+\end{speech}
+
+\begin{content}[Axioms of a Category: Identity and Unit Laws]
+\textbf{Axiom 3 (Identity Morphisms):} For every object $A \in \operatorname{Obj}(\operatorname{Cat})$, there exists a distinguished morphism, called the \newterm{identity morphism}:
+\[
+\operatorname{Id}_A \in \operatorname{Hom}(A, A).
+\]
+
+\textbf{Axiom 4 (Identity Laws / Unit Axioms):}
+For every morphism $f \in \operatorname{Hom}(A, B)$:
+\begin{align}
+f \circ \operatorname{Id}_A &= f \in \operatorname{Hom}(A, B), \label{eq:left-id} \\
+\operatorname{Id}_B \circ f &= f \in \operatorname{Hom}(A, B). \label{eq:right-id}
+\end{align}
+\end{content}
+
+\begin{speech}[01:16:30 - 01:17:26]
+The data of this category is supposed to capture what happens when we think about these algebraic objects.
+
+Of course, it can be applied to many other settings. But if you think about groups, what is the abstract structure of the group? We have objects, we have homs, the homs compose, there is an identity hom, and they satisfy these identity properties.
+
+It's the same for rings, and for vector spaces.
+
+And then there's a whole development which most people find kind of dull, but anyway...
+
+Is there a question about what the definition of a category is?
+
+I'll just say it again: a category has objects, it has homs, the homs have to be endowed with a composition rule, there is an identity element, and we have this property. Okay?
+\end{speech}
+
+\begin{content}[Consolidated Definition of a Category]
+\begin{definition}[Formal Category]\label[definition]{def:category-full}
+A \newterm{category} $\operatorname{Cat}$ consists of:
+\begin{enumerate}[label=\textbf{(\arabic*)}]
+    \item A collection of objects $\operatorname{Obj}(\operatorname{Cat})$.
+    \item A set of morphisms $\operatorname{Hom}(A, B)$ for every pair $A, B \in \operatorname{Obj}(\operatorname{Cat})$.
+    \item A composition operation:
+    \[
+    \circ \colon \operatorname{Hom}(A, B) \times \operatorname{Hom}(B, C) \longrightarrow \operatorname{Hom}(A, C), \quad (f, g) \longmapsto g \circ f,
+    \]
+    \item For each object $A \in \operatorname{Obj}(\operatorname{Cat})$, an identity morphism $\operatorname{Id}_A \in \operatorname{Hom}(A, A)$ satisfying the \textbf{unit laws}:
+    \[
+    f \circ \operatorname{Id}_A = f \quad \text{and} \quad \operatorname{Id}_B \circ f = f \quad \forall f \in \operatorname{Hom}(A, B).
+    \]
+\end{enumerate}
+\end{definition}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.3]
+    \node (A) at (0,0) [circle, draw, fill=MidnightBlue!10, thick, font=\bfseries] {$A$};
+    \node (B) at (3.5,0) [circle, draw, fill=MidnightBlue!10, thick, font=\bfseries] {$B$};
+    \node (C) at (1.75,2.2) [circle, draw, fill=MidnightBlue!10, thick, font=\bfseries] {$C$};
+
+    \draw[->, thick, RoyalBlue] (A) -- node[below] {$f$} (B);
+    \draw[->, thick, RoyalBlue] (B) -- node[above right] {$g$} (C);
+    \draw[->, thick, ForestGreen] (A) -- node[above left] {$g \circ f$} (C);
+
+    \draw[->, thick, BurntOrange] (A) to[out=150, in=210, looseness=4] node[left] {$\operatorname{Id}_A$} (A);
+    \draw[->, thick, BurntOrange] (B) to[out=30, in=-30, looseness=4] node[right] {$\operatorname{Id}_B$} (B);
+    \draw[->, thick, BurntOrange] (C) to[out=60, in=120, looseness=4] node[above] {$\operatorname{Id}_C$} (C);
+\end{tikzpicture}
+\end{center}
+
+\end{content}
+
+\begin{aiNote}[Beyond the Lecture: Associativity of Composition]
+The board lists Hom-sets, composition, identity morphisms and the two unit laws, and not associativity: $h \circ (g \circ f) = (h \circ g) \circ f$ for all $f \in \operatorname{Hom}(A, B)$, $g \in \operatorname{Hom}(B, C)$, $h \in \operatorname{Hom}(C, D)$. The lecturer adds this axiom the next day (\cref{ax:category-axioms-w2wed}). It holds in all of the examples above, since composition of maps is associative.
+\end{aiNote}
+
+\subsection{Categorical Definition of Isomorphism}
+
+\begin{speech}[01:17:26 - 01:19:18]
+I just assert that all these things --- groups, rings, fields, vector spaces... \inlinemetanote{writes \qt{Groups, Rings, Fields, Vector spaces...}} and many other structures --- give you categories.
+
+If you have a category, built into the category is a notion of isomorphic objects.
+
+Suppose we have a category: $\operatorname{Cat}$ is a category \inlinemetanote{writes: Suppose $\operatorname{Cat}$ is a category}. I want to define the notion of isomorphism purely in categorical terms \inlinemetanote{writes: I want to define the notion of isomorphism purely in categorical terms.}.
+
+There is a very straightforward way to do this. That's why I say just \qt{$\operatorname{Cat}$ is a category} --- that means you don't know anything about it. All you know is that there are some objects, they have homs, and they satisfy these principles.
+
+Suppose I have a category, and I take two objects. I want to know: Is there a notion of isomorphism in that category? Which is to say: Is there a purely arrow-theoretic notion of isomorphism? Category-theoretic.
+
+Sorry... \inlinemetanote{adjusts microphone wire} Oh, here we go.
+
+And the answer is yes, and I will explain this.
+\end{speech}
+
+\begin{speech}[01:19:18 - 01:20:08]
+In the reading section, there are a few pages on the definition of these categories --- the reading for this week.
+
+Are the readings for this week already on the website? No? Maybe they are. In any case, as I said, if you ever want to know what's on the website, you can go to $2018$; it's all there. You don't have to wait.
+\end{speech}
+
+\begin{note}[Course Literature and Reading Assignments]
+The lecturer reminds students that reading assignments detailing category theory are provided in the syllabus materials, which are also archived on the $2018$ course website.
+\end{note}
+
+\begin{speech}[01:20:08 - 01:21:17]
+I was in the middle of trying to explain the categorical definition of isomorphism.
+
+I have this category $\operatorname{Cat}$, \inlinemetanote{writes: $\operatorname{Cat}$} and I have two objects: $A$ and $B$ are in the objects of my $\operatorname{Cat}$: \inlinemetanote{writes: $A, B \in \operatorname{Obj}(\operatorname{Cat})$}. Definition: \inlinemetanote{writes \qt{Def:}} if I have $f \in \operatorname{Hom}(A, B)$ --- that means if I have an arrow here: \inlinemetanote{writes \qt{$f \in \operatorname{Hom}(A, B)$}, draws $A \xrightarrow{f} B$} --- then $f$ is an isomorphism (this is a definition, not a theorem) \inlinemetanote{writes \qt{then $f$ is an isomorphism}} if... \inlinemetanote{writes \qt{if}}
+
+Now you're supposed to complete this for me: What would you do here?
+
+What do you normally need for an isomorphism? You need a map the other way. If there exists a $g$, which is an arrow in the other direction, \inlinemetanote{writes: $\exists \, g \in \operatorname{Hom}(B, A)$} --- that means there exists a $g$ going in the other direction: \inlinemetanote{draws $B \xrightarrow{g} A$} --- such that what?
+
+Yeah?
+\end{speech}
+
+\begin{student}[Student Answer]
+The two compositions are the identity.
+\end{student}
+
+\begin{speech}[01:21:21 - 01:21:46]
+Yeah, the two compositions give the identity. There exists a $g$ in the other direction such that \inlinemetanote{writes \qt{such that}} if I do $g$ first, then $f$ --- then you have to concentrate: this is the identity on $B$: \inlinemetanote{writes: $f \circ g = \operatorname{Id}_B$} --- and if I do $f$ first, then $g$, this is the identity on $A$: \inlinemetanote{writes: $g \circ f = \operatorname{Id}_A$}.
+
+That's the definition! That's a purely category-theoretic definition of isomorphism.
+
+Is that confusing or clear?
+\end{speech}
+
+\begin{content}[Categorical Definition of Isomorphism]
+\begin{definition}[Isomorphism in a Category]\label[definition]{def:categorical-isomorphism}
+Let $\operatorname{Cat}$ be a category, and let $A, B \in \operatorname{Obj}(\operatorname{Cat})$. A morphism $f \in \operatorname{Hom}(A, B)$ (denoted $f \colon A \to B$) is called an \newterm{isomorphism} if there exists a morphism $g \in \operatorname{Hom}(B, A)$ (denoted $g \colon B \to A$) such that:
+\begin{equation}\label{eq:isomorphism-conditions}
+f \circ g = \operatorname{Id}_B \quad \text{and} \quad g \circ f = \operatorname{Id}_A.
+\end{equation}
+Two objects $A$ and $B$ are called \newterm{isomorphic} (written $A \cong B$) if there exists an isomorphism between them.
+\end{definition}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.4, >=Stealth]
+    \node[circle, draw=MidnightBlue, fill=MidnightBlue!10, thick, font=\bfseries] (A) at (0,0) {$A$};
+    \node[circle, draw=ForestGreen, fill=ForestGreen!10, thick, font=\bfseries] (B) at (3.5,0) {$B$};
+
+    \draw[->, thick, MidnightBlue] (A) to[bend left=25] node[midway, above] {$f$} (B);
+    \draw[->, thick, ForestGreen] (B) to[bend left=25] node[midway, below] {$g$} (A);
+\end{tikzpicture}
+\end{center}
+
+\begin{steps}[Arrow-Theoretic vs. Element-Theoretic Isomorphism]
+Going beyond the lecture: in standard concrete algebra, an isomorphism is typically introduced as a \emph{bijective homomorphism}. In abstract category theory, where objects may not have \qt{elements} and morphisms are not necessarily \qt{functions}, bijectivity cannot even be formulated. Instead, category theory characterizes isomorphisms purely through arrows via the existence of a two-sided inverse morphism $g$. In concrete categories this recovers the familiar notions:
+\begin{itemize}
+    \item In $\mathbf{Grp}$, categorical isomorphisms are precisely bijective group homomorphisms (\cref{prop:isomorphism-inverse-characterization}).
+    \item In $\mathbf{Ring}$, categorical isomorphisms are bijective ring homomorphisms (\cref{def:ring-isomorphism}).
+    \item In $\mathbf{Vect}_K$, categorical isomorphisms are bijective linear transformations (invertible matrices in finite dimension, \cref{fact:pre-matrices}).
+\end{itemize}
+\end{steps}
+\end{content}
+
+\begin{speech}[01:21:46 - 01:22:27]
+In particular, once I tell you the categories of groups or rings, I tell you the homs, the identity, and this property, that already tells you what the notion of isomorphism is. I told you anyway what the notion of isomorphism is, but in some sense I didn't have to: it was just this categorical notion of isomorphism.
+
+And there's one more thing that I hope I'll finish before this ends, because this is kind of boring and dry, this category stuff. But it's kind of an organizational way to think about these structures.
+
+There's nothing deep happening here, really nothing. It's just language.
+\end{speech}
+
+\subsection{Definition of a Functor}
+
+\begin{speech}[01:22:27 - 01:23:55]
+There's the notion of a functor: \inlinemetanote{writes \qt{Functor}}.
+
+This is maybe cooler: \inlinemetanote{writes \qt{Functor}}.
+
+A functor is kind of a notion of a map from one category to another. A category is a thing, and you might have two categories, and you want to compare them --- just like we have groups, and we might want to compare groups. Functors, in some sense, compare two different categories \inlinemetanote{writes \qt{Functor Compare categories}} --- or it could be the same category: compare categories.
+
+The idea of a functor is: if I have some category here, and I have another category, $\widehat{\operatorname{Cat}}$, \inlinemetanote{writes: $\operatorname{Cat} \xrightarrow{F} \widehat{\operatorname{Cat}}$} then the functor $F$ is written as a map from one category to the other.
+
+And what's the data of the functor? \inlinemetanote{writes \qt{Data:}}
+
+If I'm giving you the functor, then it's on me to provide all this data. The data is that for every object $A$ in the first category, \inlinemetanote{writes \qt{for $A$ object in $\operatorname{Cat}$,}} I have to give you an object in the second category: $F(A) \in \widehat{\operatorname{Cat}}$: \inlinemetanote{writes: $F(A) \in \widehat{\operatorname{Cat}}$}.
+
+That's part of the data of the functor. This is like, you know, if I give you a function, it's my responsibility to tell you where every point goes; that's totally on me if I'm giving you the function. Here, if I'm giving you a functor, I have to tell you, whenever I have an object on one side, how to get the object on the other side. But that's not enough.
+\end{speech}
+
+\begin{speech}[01:23:55 - 01:25:22]
+\inlinemetanote{cleans a section of the right chalkboard} I have to tell you whenever I have a hom for $\operatorname{Cat}$, the first one: \inlinemetanote{writes: $\operatorname{Hom}(A, B)$ for $\operatorname{Cat}$}. If I have $A$ and I have an arrow here --- \inlinemetanote{writes: $A \xrightarrow{f} B$} that's on the $\operatorname{Cat}$ side --- I've already told you what these objects are, \inlinemetanote{writes: $F(A) \quad F(B)$} but I also have to tell you how this hom goes to a hom between these on the other side: \inlinemetanote{writes: $F(A) \xrightarrow{F(f)} F(B)$}.
+
+That's, again, on me to do that. So, it's a lot of things I have to tell you.
+
+And it can't just be anything: it has to respect all of the structure, which means this rule must take the identity to the identity, and it must respect composition --- which I don't write, but it's kind of clear what it is: \inlinemetanote{writes \qt{must respect identity, composition}}.
+
+You can look that up, and I will give you an example. Let me just say it: it must respect identity and composition. You can look in the book, or you can imagine it yourself: there's only one thing you can do here.
+
+That's the notion of a functor.
+\end{speech}
+
+\begin{content}[Definition of a Functor]
+\begin{definition}[Covariant Functor]\label[definition]{def:functor}
+Let $\operatorname{Cat}$ and $\widehat{\operatorname{Cat}}$ be categories. A \newterm{functor} (or \newterm{covariant functor}) $F \colon \operatorname{Cat} \to \widehat{\operatorname{Cat}}$ consists of the following data:
+\begin{enumerate}[label=\textbf{(\arabic*)}]
+    \item \textbf{Object Assignment:} To every object $A \in \operatorname{Obj}(\operatorname{Cat})$, an object $F(A) \in \operatorname{Obj}(\widehat{\operatorname{Cat}})$.
+    \item \textbf{Morphism Assignment:} To every morphism $f \in \operatorname{Hom}(A, B)$ of $\operatorname{Cat}$, a morphism of $\widehat{\operatorname{Cat}}$:
+    \[
+    F(f) \in \operatorname{Hom}\bigl(F(A), F(B)\bigr),
+    \]
+\end{enumerate}
+satisfying the following structural compatibility axioms:
+\begin{enumerate}[label=\textbf{(\roman*)}]
+    \item \textbf{Preservation of Identity:} For every object $A \in \operatorname{Obj}(\operatorname{Cat})$:
+    \[
+    F(\operatorname{Id}_A) = \operatorname{Id}_{F(A)}.
+    \]
+    \item \textbf{Preservation of Composition:} For all morphisms $f \in \operatorname{Hom}(A, B)$ and $g \in \operatorname{Hom}(B, C)$:
+    \[
+    F(g \circ f) = F(g) \circ F(f).
+    \]
+\end{enumerate}
+\end{definition}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.3, >=Stealth]
+    \node[font=\bfseries, text=MidnightBlue] at (1.35, 1.4) {$\operatorname{Cat}$};
+    \draw[thick, dashed, MidnightBlue!40, rounded corners=8pt] (0, -0.2) rectangle (2.7, 1.7);
+    \node (A) at (0.6, 0.5) {$A$};
+    \node (B) at (2.1, 0.5) {$B$};
+    \draw[->, thick, MidnightBlue] (A) -- node[above, font=\footnotesize] {$f$} (B);
+
+    \draw[->, ultra thick, BurntOrange] (3.0, 0.75) -- node[above, font=\bfseries] {$F$} (4.4, 0.75);
+
+    \node[font=\bfseries, text=ForestGreen] at (6.35, 1.4) {$\widehat{\operatorname{Cat}}$};
+    \draw[thick, dashed, ForestGreen!40, rounded corners=8pt] (5.0, -0.2) rectangle (7.7, 1.7);
+    \node (FA) at (5.6, 0.5) {$F(A)$};
+    \node (FB) at (7.1, 0.5) {$F(B)$};
+    \draw[->, thick, ForestGreen] (FA) -- node[above, font=\footnotesize] {$F(f)$} (FB);
+\end{tikzpicture}
+\end{center}
+\end{content}
+
+\subsection{Examples of Functors: From Rings to Groups}
+
+\begin{speech}[01:25:22 - 01:27:44]
+And what's an example of a functor? \inlinemetanote{erases the middle chalkboard}
+
+There's one that's been staring us in the face the whole time: if I take the category of rings, there's a way to get to the category of groups. This is going to be totally underwhelming, but it's just taking the additive structure of the ring. That's a rule to go from rings to groups, and that is a functor. I'll write it.
+
+You can criticize this whole discussion, this lecture, as being basically nonsensical, and that's basically the correct point of view, I think. But it's kind of useful eventually. Maybe I should say: it's not an incorrect point of view; let's put it like that.
+
+The first example of a functor --- this whole direction is not really the point of this class --- I take the category of rings: \inlinemetanote{writes: $\underline{\text{Ring}}$}. Sometimes people take terminology like $\operatorname{Ring}$ to denote the category of rings, \inlinemetanote{underlines $\underline{\text{Ring}}$} and $\operatorname{Grp}$ to denote the category of groups: \inlinemetanote{writes: $\underline{\text{Group}}$}. There's a functor $F$: \inlinemetanote{writes: $\underline{\text{Ring}} \xrightarrow{F} \underline{\text{Group}}$}. This functor is defined by: if I take a ring, which is all of this data, $(R, +, \cdot, 0, 1)$, \inlinemetanote{writes: $F(R, +, \cdot, 0, 1)$} I need to make a group out of it. And so, I could just do this: $(R, +, 0)$: \inlinemetanote{writes: $= (R, +, 0)$}. Totally underwhelming, but anyway, that's definitely a group.
+
+This functor associates the ring to a group, so, it gives an object here to an object there. And then you have to check that it does all the things that you want. I have to also tell you: if I have a hom on the ring side, how do I get a hom on the group side? Well, the hom on the ring side is just a way to get from elements from one ring to the other; it also gives you an additive homomorphism here.
+
+Again, almost nothing is happening; it's just reinterpretation. But that's an example, kind of a dumb example.
+\end{speech}
+
+\begin{content}[The Functor from Rings to Groups]
+\begin{example}[The Additive Functor $F \colon \mathbf{Ring} \to \mathbf{Grp}$]\label[example]{ex:forgetful-functor-rings-groups}
+There is a canonical functor:
+\[
+F \colon \mathbf{Ring} \longrightarrow \mathbf{Grp}
+\]
+defined by forgetting the multiplicative structure:
+\begin{itemize}
+    \item \textbf{On Objects:} For every ring $(R, +, \cdot, 0, 1) \in \operatorname{Obj}(\mathbf{Ring})$:
+    \[
+    F(R, +, \cdot, 0, 1) := (R, +, 0) \in \operatorname{Obj}(\mathbf{Grp}).
+    \]
+    \item \textbf{On Morphisms:} For any ring homomorphism $f \colon R \to \hat{R}$, $F(f)$ is the same underlying mapping regarded as an additive group homomorphism:
+    \[
+    F(f) := f \colon (R, +, 0) \longrightarrow (\hat{R}, +, \hat{0}).
+    \]
+\end{itemize}
+Since ring homomorphisms satisfy $f(a + b) = f(a) + f(b)$ and $f(0) = \hat{0}$, $F(f)$ is a group homomorphism. Furthermore, $F(\operatorname{Id}_R) = \operatorname{Id}_{(R, +)}$ and $F(g \circ f) = F(g) \circ F(f)$, verifying all functor axioms.
+\end{example}
+
+\begin{steps}[Forgetful Functors in Algebra]
+Going beyond the lecture: this construction is the standard prototype of a \emph{forgetful functor}: it strips away (forgets) a layer of algebraic structure (the multiplication $\cdot$ and unit $1$), leaving only the underlying additive group $(R, +, 0)$.
+\end{steps}
+\end{content}
+
+\subsection{The Double Dual Functor on Vector Spaces}
+
+\begin{speech}[01:27:44 - 01:30:03]
+A more interesting one you know --- this is actually a much more interesting example that you learned, but probably...
+
+If I take vector spaces... I can do anything I want, but let's just take complex vector spaces, because I like the complex numbers: \inlinemetanote{writes \qt{VectorSpace/$\mathbb{C}$}}. Is that clear? This is the category of complex vector spaces: the objects are complex vector spaces, and the homs are linear maps. You should be totally happy to think about this category; in some sense, your whole linear algebra class was about this category.
+
+There's a very nice functor here to itself: \inlinemetanote{writes \qt{VectorSpace/$\mathbb{C}$ $\xrightarrow{F}$ VectorSpace/$\mathbb{C}$}}. There's no reason you can't have a functor from the category to itself.
+
+This functor takes $V$: \inlinemetanote{writes: $V$}. What can you do with $V$? One thing you can do is take its dual: \inlinemetanote{writes: $V^*$}. If you take its dual, it reverses the arrows. Technically, what I've defined is a covariant functor, which means that the composition goes forward. The dual switches the arrows; it's confusing. But something that doesn't switch the arrows is the double dual: \inlinemetanote{writes: $(V^*)^*$}.
+
+That's a really beautiful thing you can do: take a vector space to its double dual. To every vector space, you can associate its double dual. And the claim is that this is a functor: \inlinemetanote{writes \qt{is a functor}}.
+
+It takes an object here and canonically associates an object here, and also the maps. In linear algebra, if you have a map between vector spaces \inlinemetanote{writes: $V \xrightarrow{f} W$}, that gives you a map the other way \inlinemetanote{writes: $W^* \xrightarrow{f^*} V^*$}. You get a map this way, the dual, and then if you do it again, you get a map in the correct direction \inlinemetanote{writes: $(V^*)^* \xrightarrow{f^{**}} (W^*)^*$}.
+
+This is to say that this functor takes arrows to the, you know, $f$ double dual arrow: \inlinemetanote{writes: $F(f) = f^{**}$}. You can think about it.
+\end{speech}
+
+\begin{student}[Student Question]
+Is the dimension of vector spaces also only finite or can it also be infinite?
+\end{student}
+
+\begin{speech}[01:30:08 - 01:30:50]
+Well, I didn't say anything.
+
+You could, if you want, say you want the category of finite-dimensional vector spaces. That's a nice category inside, but the way I said it, it's anything.
+
+For finite-dimensional vector spaces, it happens that the double dual is isomorphic. I'm not saying any of that; I'm just saying there's a motion (notion?) giving a vector space another one, and that's the double dual, and it's functorial in this sense.
+
+You've seen this double dual business, right? Usually, in linear algebra, you spend all your time dualing and double dualing.
+
+Okay, good, that's it. \inlinemetanote{students applaud}
+\end{speech}
+
+\begin{content}[The Double Dual Functor on Vector Spaces]
+\begin{example}[The Double Dual Functor]\label[example]{ex:double-dual-functor}
+Let $\mathbf{Vect}_{\mathbb{C}}$ denote the category of complex vector spaces and $\mathbb{C}$-linear maps. The double dual construction defines a functor from this category to itself:
+\[
+F \colon \mathbf{Vect}_{\mathbb{C}} \longrightarrow \mathbf{Vect}_{\mathbb{C}}
+\]
+defined by:
+\begin{itemize}
+    \item \textbf{On Objects:} For every vector space $V \in \operatorname{Obj}(\mathbf{Vect}_{\mathbb{C}})$:
+    \[
+    V \longmapsto V^{**} := (V^*)^*, \quad \text{where } V^* := \operatorname{Hom}_{\mathbb{C}}(V, \mathbb{C}).
+    \]
+    \item \textbf{On Morphisms:} For any linear map $f \colon V \to W$, the dual map $f^* \colon W^* \to V^*$ (\cref{def:pre-dual-space}) reverses direction:
+    \[
+    f^*(\varphi) := \varphi \circ f \quad \forall \varphi \in W^*.
+    \]
+    Applying the dual operation a second time reverses the arrow direction once more, restoring covariance:
+    \[
+    f^{**} \colon V^{**} \longrightarrow W^{**}, \quad (f^{**}(\psi))(\varphi) := \psi(f^*(\varphi)) = \psi(\varphi \circ f) \quad \forall \psi \in V^{**}.
+    \]
+\end{itemize}
+\end{example}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.3, >=Stealth]
+    \node (V) at (0, 2.0) {$V$};
+    \node (W) at (3.5, 2.0) {$W$};
+    \draw[->, thick, MidnightBlue] (V) -- node[above] {$f$} (W);
+
+    \node (Ws) at (3.5, 1.0) {$W^*$};
+    \node (Vs) at (0, 1.0) {$V^*$};
+    \draw[->, thick, BrickRed] (Ws) -- node[above] {$f^*$} (Vs);
+
+    \node (Vss) at (0, 0.0) {$V^{**}$};
+    \node (Wss) at (3.5, 0.0) {$W^{**}$};
+    \draw[->, thick, ForestGreen] (Vss) -- node[above] {$f^{**} = (f^*)^*$} (Wss);
+\end{tikzpicture}
+\end{center}
+
+\begin{steps}[Covariance, Contravariance, and Canonical Isomorphism]
+Going beyond the lecture:
+\begin{itemize}
+    \item \textbf{Single Dual is Contravariant:} The mapping $V \mapsto V^*$ and $f \mapsto f^*$ reverses arrow directions ($f \colon V \to W \implies f^* \colon W^* \to V^*$), making the dual functor a \newterm{contravariant functor}.
+    \item \textbf{Functoriality:} $(\operatorname{Id}_V)^{**} = (\operatorname{Id}_{V^*})^* = \operatorname{Id}_{V^{**}}$, and for $U \xrightarrow{g} V \xrightarrow{f} W$ the dual satisfies $(f \circ g)^* = g^* \circ f^*$, so
+    \[
+    (f \circ g)^{**} = (g^* \circ f^*)^* = f^{**} \circ g^{**}.
+    \]
+    \item \textbf{Double Dual is Covariant:} Dualizing twice reverses the arrows twice, so $F$ preserves morphism directions ($f \colon V \to W \implies f^{**} \colon V^{**} \to W^{**}$), forming a valid covariant functor.
+    \item \textbf{Finite vs.\ Infinite Dimensions:} For finite-dimensional vector spaces, the evaluation mapping $\operatorname{ev} \colon V \to V^{**}$, $v \mapsto (\varphi \mapsto \varphi(v))$, is a canonical isomorphism ($V \cong V^{**}$, \cref{fact:pre-double-dual}). For infinite-dimensional spaces, $\operatorname{ev}$ remains an injective linear map, but is generally not surjective. The functorial construction $V \mapsto V^{**}$, however, is universally defined across all vector spaces regardless of dimension.
+\end{itemize}
+\end{steps}
+\end{content}
+
+\begin{overview}[Summary of Key Concepts]
+This lecture established the following central algebraic and categorical foundations:
+\begin{itemize}
+    \item \textbf{Uniqueness of Identity and Inverses:} In any group $(G, \cdot, e)$, associativity inherently guarantees that both the identity element and inverse elements are strictly unique.
+    \item \textbf{Homomorphisms and Isomorphisms:} Group homomorphisms preserve products and automatically map identities to identities ($f(e) = \hat{e}$). Two groups are isomorphic if and only if there exists a two-sided inverse homomorphism. Notably, the exponential function establishes an isomorphism between the additive reals $(\mathbb{R}, +, 0)$ and the strictly positive multiplicative reals $(\mathbb{R}^*_{>0}, \cdot, 1)$.
+    \item \textbf{Subgroups and Symmetry Breaking in Rings:} For group homomorphisms, both the kernel $\operatorname{ker}(f) \subset G$ and image $\operatorname{Im}(f) \subset \hat{G}$ are subgroups. In ring theory, this symmetry breaks: the image $\operatorname{Im}(f) \subset \hat{R}$ is a subring, whereas the kernel $\operatorname{ker}(f) \subset R$ is an ideal absorbing ring multiplication.
+    \item \textbf{Ideals of $\mathbb{Z}$ and $C^\infty(\mathbb{R})$:} Every ideal of $\mathbb{Z}$ is principal ($I = n\mathbb{Z}$ with $n \ge 0$), proven via the least positive element of an ideal and the division algorithm. In the ring of smooth functions $C^\infty(\mathbb{R})$, the compactly supported functions form an ideal $I$ that is strictly contained within larger proper ideals, such as functions vanishing on a right half-line $[M, \infty)$.
+    \item \textbf{Categories and Functors:} A category $\operatorname{Cat}$ formalizes collections of objects and morphism sets with composition, identity morphisms and unit laws. Isomorphisms are characterized purely arrow-theoretically by two-sided inverses. Functors formalize structure-preserving maps between categories, exemplified by the functor $\mathbf{Ring} \to \mathbf{Grp}$ and the covariant double dual functor $(-)^{**} \colon \mathbf{Vect}_{\mathbb{C}} \to \mathbf{Vect}_{\mathbb{C}}$.
+\end{itemize}
+\end{overview}

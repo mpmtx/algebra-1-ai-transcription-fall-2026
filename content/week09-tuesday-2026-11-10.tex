@@ -1,0 +1,2161 @@
+\lecturechapter[9]{Tuesday}{10 Nov}{10 November 2026}{Cosets, Quotient Groups, Symmetries, Group Actions, and Cayley's Theorem}
+
+\begin{overview}[Course Content Overview]
+This lecture begins by reviewing cosets, quotient groups, and subgroup theorems, then explores symmetry groups of polyhedra and polygons, compares infinite groups up to isomorphism, and introduces group actions. It covers the following topics:
+\begin{itemize}
+    \item \textbf{Cosets and Quotient Groups:} Left versus right cosets, equality of left and right cosets for normal subgroups, and notation conventions for subgroups and normal subgroups.
+    \item \textbf{Index-$2$ Subgroups, the Correspondence Theorem, and Prime-Order Groups:} Normality of subgroups of index $2$, the Correspondence Theorem for groups (in parallel with rings), and the proof that every group of prime order is cyclic.
+    \item \textbf{Symmetries of Polyhedra and Polygons:} Duality and rotation groups of the Platonic solids ($A_4$, $S_4$, $A_5$), and planar symmetries of regular $n$-gons defining the dihedral groups $D_{2n}$ (including $D_6 \cong S_3$ and $D_8$).
+    \item \textbf{Comparing Infinite Groups Up to Isomorphism:} Non-isomorphism tests via divisibility, single generators, order-$2$ elements, and quotients modulo $2$ ($(\mathbb{Q},+,0) \not\cong (\mathbb{Z},+,0)$, $(\mathbb{Q}^*,\cdot,1) \not\cong (\mathbb{Z},+,0)$, $\mathbb{Z} \not\cong \mathbb{Z} \oplus \mathbb{Z}$, $\mathbb{Z}^{17} \not\cong \mathbb{Z}^{691}$), contrasted with $(\mathbb{R},+,0) \cong (\mathbb{C},+,0)$ as additive groups (via $\mathbb{Q}$-vector space bases) and the exercise $(\mathbb{Q}^*,\cdot,1) \cong \faktor{\mathbb{Z}}{2\mathbb{Z}} \oplus \mathbb{Z}^\infty$.
+    \item \textbf{Group Actions:} Axioms of a group action, induced bijections in $\operatorname{Sym}(T)$, geometric and algebraic examples ($S_n$, tetrahedron symmetries, $\operatorname{GL}_n(\mathbb{C})$, $\operatorname{U}(1)$), equivalence with homomorphisms $G \to \operatorname{Sym}(T)$, embedding every finite group of order $n$ into $S_n$ via the left multiplication action, and the conjugation action (including its triviality for abelian groups).
+\end{itemize}
+\end{overview}
+
+\section{Cosets and Quotient Groups}
+
+\subsection{Review: Lagrange's Equivalence Relation and Quotient Sets}
+
+\begin{speech}[00:00:02 - 00:01:04]
+Okay, so, for the past week or two we've been thinking about groups. So, $G$ is a group, and the idea of a subgroup \inlinemetanote{writes \qt{$G$ is group} and \qt{$H \subset G$ subgroup}}.
+
+So, I wanted to say some things --- some things we've said before and also some things maybe said now slightly differently.
+
+$H$ is a subgroup. We proved this theorem of Lagrange, that in the case where everything is finite, the order of the subgroup divides the order of the group. And in the proof, there was a construction that's very important. So, in the proof of Lagrange, we defined an equivalence relation, which had to do with $H$, and this was if there exists an $h$ in $H$ such that this holds \inlinemetanote{writes \qt{in the proof of Lagrange:}, \qt{$x \sim_H y$}, and \qt{$\stackrel{\text{def}}{\iff} xh = y \ \exists\, h \in H$}}.
+\end{speech}
+
+\begin{content}[Group, Subgroup, and Lagrange's Equivalence Relation]
+\recap{The equivalence relation $\sim_H$ was introduced in Week~7 to prove Lagrange's Theorem (\cref{prop:equiv-relation-subgroup,thm:lagrange}), and used again in Week~8 to define the quotient group $\faktor{G}{N}$ when $N$ is normal (\cref{def:coset-set,thm:quotient-group}).}
+
+Let $G$ be a group and let $H \subset G$ be a subgroup. In the proof of Lagrange's theorem, we defined an equivalence relation $\sim_H$ on $G$ associated with $H$ by:
+\[
+x \sim_H y \stackrel{\text{def}}{\iff} xh = y \quad (\exists\, h \in H).
+\]
+\end{content}
+
+\begin{speech}[00:01:04 - 00:01:51]
+And if you remember, the outcome of this equivalence relation was that it divided the set $G$ into equivalence classes. So, $G$ into equivalence classes for this equivalence relation, and actually all of those equivalence classes had a size which was in bijective correspondence to $H$ \inlinemetanote{writes: $G$ into eq.\ classes}.
+
+So, the part I want to just say here is that here we have $G$; it's very common to use this symbol --- which is a quotient symbol, it's a little unfortunate, but it's very common --- to use this symbol for the set of equivalence classes of our equivalence relation \inlinemetanote{writes \qt{$\faktor{G}{H}$}, draws $\leftarrow$, and writes \qt{set of equiv.\ classes of $x \sim_H y$}}.
+\end{speech}
+
+\begin{content}[Partition into Equivalence Classes and Quotient Notation]
+The equivalence relation $\sim_H$ partitions $G$ into equivalence classes, each of which stands in bijective correspondence with $H$ (and thus has the same cardinality as $H$). The set of equivalence classes of $x \sim_H y$ is commonly denoted by:
+\[
+\faktor{G}{H} \quad \text{(set of equivalence classes of } x \sim_H y\text{)}.
+\]
+\end{content}
+
+\begin{speech}[00:01:51 - 00:02:53]
+And there's two unfortunate things about this notation. One is because later we defined a group structure on the set of equivalence classes, but not in the context of a subgroup, but in the context of a normal subgroup. So, as I said, there's two drawbacks for this notation.
+
+First is: if $H$ is a normal subgroup of $G$, then we proved that this set of equivalence classes carries a product and a neutral element, and this is the quotient subgroup --- quotient group, sorry \inlinemetanote{writes \qt{$\bullet$ If $H$ is normal subgp of $G$,}, \qt{then we proved}, and \qt{$(\faktor{G}{N}, \cdot, \bar{e}) \longleftarrow \text{quotient group}$}, writing $N$ for $H$}.
+
+So, when it happens that $H$ is normal, the set of equivalence classes has this additional structure of being a group. If $H$ is not normal, we can still think about this set of equivalence classes, but it's not necessarily a group. So, this is a little confusing. Is this more or less okay?
+\end{speech}
+
+\begin{content}[First Drawback: Group Structure Requires Normality]
+Although the notation $\faktor{G}{H}$ looks like a quotient object, it does not carry a natural group structure for an arbitrary subgroup $H \subset G$:
+\begin{itemize}
+    \item If $H$ is a \emph{normal subgroup} of $G$, then the set of equivalence classes inherits a well-defined multiplication and a neutral element, forming the \newterm{quotient group}
+    \[
+    \left(\faktor{G}{H}, \cdot, \bar{e}\right).
+    \]
+    \item If $H$ is \emph{not} normal, the quotient set $\faktor{G}{H}$ of equivalence classes still exists as a set, but it is not in general a group.
+\end{itemize}
+\end{content}
+
+\subsection{Left Cosets vs. Right Cosets}
+
+\begin{speech}[00:02:53 - 00:03:38]
+And there's another level of confusion, which is going to come today, which is that why did we define the set of equivalence classes this way \inlinemetanote{points at $x \sim y \stackrel{\text{def}}{\iff} xh = y$ on the upper-left board}?
+
+So, here, the way we defined it is $G \bmod H$ ($\faktor{G}{H}$) is the set of equivalence classes, and there are these what are called the \newterm{left cosets}. They're the sets $xH$, because the way the equivalence relation works is $y$ is equivalent to $x$ if it differs by a multiplication by $h$ on the right \inlinemetanote{writes: $\faktor{G}{H} = \{ \text{Left cosets},\ xH \}$}. So, this is called a left coset because $x$ sits on the left, okay? Is that clear?
+\end{speech}
+
+\begin{content}
+Under the equivalence relation $x \sim_H y \stackrel{\text{def}}{\iff} xh = y \ (\exists\, h \in H)$, an element $y$ is equivalent to $x$ precisely when $y$ differs from $x$ by right-multiplication by some $h \in H$.
+
+\begin{definition}[Left Coset]\label[definition]{def:left-coset}
+For any $x \in G$, the equivalence class of $x$ under $\sim_H$ is the \newterm{left coset} $xH := \{ xh \mid h \in H \}$. Hence, as $x$ ranges over $G$,
+\[
+\faktor{G}{H} = \{ \text{Left cosets},\ xH \}.
+\]
+\end{definition}
+\end{content}
+
+\begin{speech}[00:03:38 - 00:05:36]
+But we could have defined another equivalence relation \inlinemetanote{writes: We could have defined}. So, and now we go back and say that... be very clear that this was about the left cosets \inlinemetanote{points at the upper-left board}. We could define another equivalence relation, and maybe I put a hat here or something like this to show it's a different equivalence relation \inlinemetanote{writes: $x \hat{\sim}_H y \stackrel{\text{def}}{\iff}$}. It's now just the same equation, but you put $h$ on the other side, which in group theory is always a different thing, in general. So, this is where $h$ is on this side \inlinemetanote{writes: $hx = y$}.
+
+So, we could have just started the whole thing --- and if you did that, you would prove Lagrange's theorem, just the way we did, because it was left to right --- doesn't matter that much, just stay all on the other side. You would get a different proof of Lagrange's theorem, but you'd have a different notion of these cosets.
+
+This is a definition, and if we use this, we get a different notion of cosets \inlinemetanote{writes: $\hat{\sim}$ diff't notion of cosets.}. And you can imagine that these are called \newterm{right cosets}.
+
+The equivalence classes here are the set of right cosets that look not like this \inlinemetanote{points to $xH$}, but where the element is on the right ($Hx$). So, this is like $G \bmod H$, and now maybe it's nice to somehow indicate that the theory we're doing is left cosets, and you can do now $G \bmod H$ with right cosets: this is the set of right cosets \inlinemetanote{writes \qt{$\faktor{G}{H}$}, adds subscript $L$ to the earlier $\faktor{G}{H}$ as \qt{$(\faktor{G}{H})_L$}, and adds subscript $R$ as \qt{$(\faktor{G}{H})_R = \{ \text{Right cosets},\ Hx \}$}}.
+
+Okay? So, we could have just proven Lagrange's theorem using right cosets. There's nothing particularly important about left or right, okay?
+
+This is an essentially confusing discussion that's not telling you any more math; it's just confusing you.
+\end{speech}
+
+\begin{content}[Right Cosets and Disambiguated Quotient Notation]
+Alternatively, we could have defined a second equivalence relation $\hat{\sim}_H$ on $G$ by multiplying by $h \in H$ on the left instead of on the right:
+\[
+x \hat{\sim}_H y \stackrel{\text{def}}{\iff} hx = y \quad (\exists\, h \in H).
+\]
+
+\begin{definition}[Right Coset]\label[definition]{def:right-coset}
+The relation $\hat{\sim}$ yields a different notion of cosets, namely the \newterm{right cosets} $Hx := \{ hx \mid h \in H \}$, where the group element $x \in G$ sits on the right.
+\end{definition}
+
+To distinguish the two quotient sets (as $x$ ranges over $G$), we write:
+\begin{align*}
+\left(\faktor{G}{H}\right)_L &= \{ \text{Left cosets},\ xH \}, \\
+\left(\faktor{G}{H}\right)_R &= \{ \text{Right cosets},\ Hx \}.
+\end{align*}
+Using right cosets throughout would yield an equally valid proof of Lagrange's theorem.
+\end{content}
+
+\begin{speech}[00:05:36 - 00:06:39]
+So, then we come to some kind of new perspectives on that. As I said, the way to think about it is if you have a subgroup of a group, you can consider this equivalence relation on the left, the equivalence relation on the right; you get left cosets, right cosets.
+
+If it happens you're so lucky as your group (i.e., subgroup) is normal, then you get a group structure on the set of cosets, and you could say, well, do you get a group structure on the right cosets or left cosets? That's a good question. And what do you think the answer to that is?
+
+It's a strange question. So, the answer is that it's a very good answer. If $H$ is a normal subgroup, then the set of left cosets equals the set of right cosets \inlinemetanote{writes: If $H$ is a normal subgp of $G$,}. That's the right answer. Is that what you were going to say? \inlinemetanote{inaudible student response} What?
+\end{speech}
+
+\begin{student}[Student Remark]
+You already gave the answer.
+\end{student}
+
+\begin{speech}[00:06:41 - 00:07:03]
+I just gave it now, if you were too late.
+
+So, if $H$ is a normal subgroup, then we're going to get that the left cosets are the same as right cosets \inlinemetanote{writes: the lefts are same as right cosets}.
+
+This is very philosophically comforting, because it says that you could have taken either of these paths, and you're going to get the same group at the end.
+\end{speech}
+
+\begin{content}
+\begin{proposition}[Equality of Left and Right Cosets for Normal Subgroups]
+\label[proposition]{prop:normal-left-right-cosets}
+If $H \subset G$ is a normal subgroup of $G$, then the left cosets are the same as the right cosets; specifically, $xH = Hx$ for every $x \in G$, and therefore
+\[
+\left(\faktor{G}{H}\right)_L = \left(\faktor{G}{H}\right)_R.
+\]
+\end{proposition}
+\end{content}
+
+\begin{proofWrapper}[Proof of \cref{prop:normal-left-right-cosets}]
+
+\begin{speech}[00:07:03 - 00:08:20]
+And what's the proof of that? So, let's have the proof \inlinemetanote{writes: Proof.}.
+
+Suppose we have here $H$ inside $G$ is normal, and I take an $x$ in $G$, then I consider this left coset \inlinemetanote{writes \qt{$H \subset G$ is normal}, \qt{$x \in G$, then I cons.}, and \qt{$xH$}}.\ I consider this left coset, and I want to show that it's the right coset. So, what's an element in here? An element in here is something $xh$, all right \inlinemetanote{writes: $\ni xh$}?
+
+But then I know since $H$ is normal, this implies that $x h x^{-1}$ is in $H$ \inlinemetanote{writes \qt{$H$ is normal $\implies$} and \qt{$x h x^{-1} \in H$}}. That's the definition of normal, right?
+
+So, this means that $x h x^{-1}$ is equal to somebody else in $H$, $\hat{h}$ \inlinemetanote{writes: $x h x^{-1} = \hat{h}$}. And if I rewrite this, it's $xh$ is equal to... if I right-multiply by $x^{-1}$ (i.e., by $x$), I get this \inlinemetanote{writes: $xh = \hat{h}x$}.
+
+This means that this element ($xh$), which was in the left coset, is actually also in the right coset \inlinemetanote{circles $xh$ in $xH \ni xh$ and writes: $xh \in Hx$}.
+
+Okay? And then you can do it the other way around too, the symmetry.
+\end{speech}
+
+\begin{content}
+\begin{proof}[Proof of \cref{prop:normal-left-right-cosets}]
+Assume $H \subset G$ is normal, and let $x \in G$ be arbitrary. Consider the left coset $xH$.
+
+\textbf{Inclusion $xH \subset Hx$:} Take any element $xh \in xH$ (with $h \in H$), i.e., $xH \ni xh$. Since $H$ is normal in $G$, conjugation preserves $H$:
+\[
+x h x^{-1} \in H.
+\]
+Hence, there exists some element $\hat{h} \in H$ such that
+\[
+x h x^{-1} = \hat{h}.
+\]
+Multiplying both sides on the right by $x$ yields
+\[
+xh = \hat{h}x.
+\]
+Since $\hat{h} \in H$, the right-hand side belongs to $Hx$, so $xh \in Hx$. As $xh \in xH$ was arbitrary, we have $xH \subset Hx$.
+
+\textbf{Reverse inclusion $Hx \subset xH$:} By symmetry, starting with any $hx \in Hx$ and applying normality with $x^{-1}$ (i.e., $x^{-1} h x = \tilde{h} \in H$, so $hx = x \tilde{h} \in xH$) yields $Hx \subset xH$.
+
+Combining both inclusions gives $xH = Hx$ for every $x \in G$, so the left cosets coincide with the right cosets.
+\end{proof}
+
+\begin{steps}[Why We Multiply by $x$ on the Right]
+In the audio, the lecturer briefly says \qt{if I right-multiply by $x^{-1}$}. Algebraically, to cancel the trailing $x^{-1}$ on the left-hand side of $x h x^{-1} = \hat{h}$, we multiply both sides on the right by $x$ itself:
+\[
+(x h x^{-1}) x = \hat{h} x \implies x h (x^{-1} x) = \hat{h} x \implies x h = \hat{h} x.
+\]
+\end{steps}
+\end{content}
+
+\begin{aiNote}[Verbal Slip on Right-Multiplication]
+At 00:08:04, the lecturer says \qt{right-multiply by $x^{-1}$} while writing $xh = \hat{h}x$ from $x h x^{-1} = \hat{h}$. The actual operation used to isolate $xh$ is right-multiplication by $x$.
+\end{aiNote}
+
+\end{proofWrapper}
+
+\begin{speech}[00:08:20 - 00:08:45]
+So, there's something that's kind of satisfying about that: there are these two paths, you can go left or right, but if you're normal, the left cosets, they're just the same as the right cosets. And so, there's not like two different ideas of quotient groups. There's only one idea of a quotient group. Okay? This was a kind of pedantic point, but it's important.
+\end{speech}
+
+\begin{insight}[Why Quotient Groups Do Not Depend on Handedness]
+Although Lagrange's theorem can be proved identically using either left cosets $xH$ or right cosets $Hx$, these two partitions of $G$ generally differ when $H$ is an arbitrary subgroup. Requiring $H$ to be normal forces $xH = Hx$ for all $x \in G$, which resolves the apparent ambiguity: there is only one quotient group $\faktor{G}{H}$, regardless of whether one starts from the left or from the right.
+\end{insight}
+
+\subsection{Subgroup Notation Conventions}
+
+\begin{speech}[00:08:45 - 00:09:50]
+\inlinemetanote{draws a vertical dividing line on the lower board} And I would say that some other things about language are that if someone writes $H$ is a subgroup of $G$, then you have to decide whether this person means a normal subgroup or any subgroup, and it's a very different way of thinking about groups \inlinemetanote{writes: $H \subset G$ subgroup}.
+
+I mean, the subgroup --- whether it's normal or not --- is extremely important. So, when you meet a subgroup, you should decide whether it's normal, or maybe it's a hard question, you don't know the answer, but you should at least consider it, because it changes the way you think about it.
+
+If someone writes $N$ is a subgroup of $G$, this is a strong indication that that person means it's normal, but it doesn't always \inlinemetanote{writes: $N \subset G$}. So, I'd say that's kind of a convention. And then there's other... So, this usually means normal, but you should ask \inlinemetanote{writes: $\longleftarrow \text{usually means normal}$}.
+
+And then, often there's some notation with triangles and everything, but, you know, the best is when you meet a subgroup, then you should investigate yourself whether the person means it's normal or not \inlinemetanote{draws a vertical dividing line to the right}.
+\end{speech}
+
+\begin{content}
+\begin{notation}[Subgroup and Normal Subgroup Conventions]
+\label[notation]{not:subgroup-conventions}
+In group theory literature, notation and naming conventions carry informal hints about normality, though they must always be verified from context:
+\begin{itemize}
+    \item \textbf{General subgroup:} Writing $H \subset G$ and calling $H$ a subgroup says that $H$ is a subgroup of $G$; one must still check whether $H$ is normal or arbitrary.
+    \item \textbf{Suggested normality:} Naming a subgroup $N$ (as in $N \subset G$) usually indicates that $N$ is assumed to be normal, though this is only an informal convention and not guaranteed.
+\end{itemize}
+\end{notation}
+\end{content}
+
+\begin{aiNote}[Notation: Subgroup Symbols on the Board]
+On the board, the lecturer writes $H \subset G$ for a subgroup and $N \subset G$ for a subgroup that is meant to be normal, and says which one he means in words; these notes follow him. Many textbooks write $H \le G$ for subgroups and $N \trianglelefteq G$ or $N \triangleleft G$ (the \qt{notation with triangles} mentioned in speech) specifically for normal subgroups.
+\end{aiNote}
+
+\section{Subgroups of Index \texorpdfstring{$2$}{2}}
+
+\begin{speech}[00:09:50 - 00:11:05]
+Okay, and now if you really understood this well, there's a little proposition which is totally standard in group theory. It says: suppose I have a subgroup of index $2$ \inlinemetanote{writes \qt{Prop.\ Suppose} and \qt{$H \subset G$ of index $2$}}.
+
+So, as an aside, index $2$ means that the equivalence class $G \bmod H$ ($\faktor{G}{H}$) --- remember, I'm not assuming it's normal, just the set of equivalence classes --- this is equal to two things: $H$ and one more \inlinemetanote{writes \qt{(index $2$ means} and \qt{$\faktor{G}{H} = \{ H, xH \}$)}}. There's just two equivalence classes. That's what index $2$ means.
+
+The index is the number of equivalence classes. So, index need not be finite, but if it's finite, this means there's two equivalence classes. Is that clear? That's what index $2$ means.
+
+So, if you find a subgroup of index $2$, then this implies: then $H$ must be normal \inlinemetanote{writes \qt{$\implies$} and \qt{then $H$ must be normal.}}. This is the cheapest way to show a subgroup is normal. If you ever have a subgroup that's half the size of the group, it has to be normal \inlinemetanote{slides the lower chalkboard up and pulls the upper chalkboard down}.
+\end{speech}
+
+\begin{content}
+\begin{definition}[Subgroup of Index \texorpdfstring{$2$}{2}]
+\label[definition]{def:index-2}
+The \newterm{index} of a subgroup $H \subset G$ is the cardinality of the quotient set $\faktor{G}{H}$ of equivalence classes (cosets) of $H$ in $G$. In particular, $H \subset G$ has \newterm{index $2$} means that
+\[
+\faktor{G}{H} = \{ H, xH \} \qquad (x \notin H),
+\]
+consisting of exactly two equivalence classes: $H$ itself and one additional coset $xH$ for any $x \in G \setminus H$. (For a finite group $G$, this means $|H| = \frac{1}{2}|G|$.)
+\end{definition}
+
+\begin{proposition}[Subgroups of Index \texorpdfstring{$2$}{2} Are Normal]
+\label[proposition]{prop:index-2-normal}
+Suppose $H \subset G$ is a subgroup of index $2$. Then $H$ must be normal in $G$.
+\end{proposition}
+\end{content}
+
+\begin{proofWrapper}[Proof of \cref{prop:index-2-normal}]
+
+\begin{speech}[00:11:05 - 00:12:01]
+And the proof of that --- there's actually nothing to this proof, except understanding what I said. Let's try to do it, though \inlinemetanote{erases the newly lowered chalkboard}.
+
+Okay, so, we have to prove this result. The proof is: let $x$ in $G$ be any element, and, so, consider... \inlinemetanote{writes \qt{Proof.} and \qt{Let $x \in G$}}
+
+I already used $x$ there (on the upper board), so maybe let $y$ in $G$ be any element, and we consider one possibility \inlinemetanote{changes $x$ to $y$}. So, first possibility is $y$ is in $N$ \inlinemetanote{writes: $\bullet \ y \in N$}. Then, of course, $y N y^{-1}$ equals $N$, because when you multiply by $y$, it's already in $N$, so it doesn't get out of $N$, all right \inlinemetanote{writes: $\implies y N y^{-1} = N$}?
+\end{speech}
+
+\begin{content}
+To prove that the index-$2$ subgroup (denoted here by $N$ on the board) is normal, let $y \in G$ be an arbitrary element. We consider two possibilities depending on whether $y \in N$ or $y \notin N$:
+
+\textbf{Case 1 ($y \in N$):} If $y \in N$, then multiplying $N$ on the left by $y$ and on the right by $y^{-1} \in N$ stays inside $N$ (in fact, equals $N$ because left and right multiplication by elements of $N$ are bijections $N \to N$):
+\[
+y \in N \implies y N y^{-1} = N.
+\]
+\end{content}
+
+\begin{speech}[00:12:01 - 00:13:20]
+So, the second possibility is $y$ is not in $N$ \inlinemetanote{writes: $\bullet \ y \notin N$}. Then I consider the left coset $yN$, and I consider the right coset $Ny$ \inlinemetanote{writes \qt{then I cons.}, \qt{$yN$}, \qt{and I cons.}, and \qt{$Ny$}}.
+
+This coset is not equal to $N$, that coset, because $y$ is not in $N$, and this one's not equal to $N$ \inlinemetanote{writes \qt{$\neq N$} after $yN$ and \qt{$\neq N$} after $Ny$}.
+
+Although it's index $2$, so that means that both of these things are all the things that are not in $N$, so they have to be equal. So, the index $2$ hypothesis implies that both the left coset is the other one from $N$ and the right coset's the other one, but there's only two, so they have to be the same set of elements: this equals this set of elements \inlinemetanote{writes \qt{Index $2 \implies$} and \qt{$yN = Ny$}}. And this actually implies that it's stable under conjugation \inlinemetanote{writes: $\implies y N y^{-1} = N$}.
+
+So, you can check this. This proof is written with some notational convenience --- it's correct, but you should go check through it carefully \inlinemetanote{draws a vertical dividing line on the lower board}.
+
+If it's index $2$, the point is there's only one other coset besides the coset of the neutral element. And if they're equal, that means it stabilizes. Okay.
+\end{speech}
+
+\begin{content}
+\textbf{Case 2 ($y \notin N$):} Suppose $y \notin N$. Consider both the left coset $yN$ and the right coset $Ny$. Since $y = y \cdot e \in yN$ and $y = e \cdot y \in Ny$ while $y \notin N$, neither coset can equal $N$:
+\[
+yN \neq N \quad \text{and} \quad Ny \neq N.
+\]
+Because $N$ has index $2$ in $G$, the left cosets partition $G$ into exactly two disjoint sets ($N$ and $G \setminus N$), and likewise the right cosets partition $G$ into two disjoint sets ($N$ and $G \setminus N$). Since $yN \neq N$, we must have $yN = G \setminus N$; similarly, $Ny \neq N$ forces $Ny = G \setminus N$. Thus:
+\[
+\text{Index } 2 \implies yN = Ny \implies y N y^{-1} = N,
+\]
+where the last implication follows by multiplying both sides of $yN = Ny$ on the right by $y^{-1}$ ($y N y^{-1} = N y y^{-1} = N$).
+
+\textbf{Full Proof Consolidation:} Combining both cases, for every $y \in G$ we have either $y \in N$ (giving $y N y^{-1} = N$ directly) or $y \notin N$ (giving $yN = G \setminus N = Ny$, hence $y N y^{-1} = N$). Therefore, $N$ is stable under conjugation by all $y \in G$, so $N$ is normal in $G$.
+
+\begin{steps}[Why the Index-$2$ Partition Forces $yN = Ny$]
+For any subgroup $N \subset G$, the set of left cosets partitions $G$ into disjoint equivalence classes, and the set of right cosets also partitions $G$ into disjoint equivalence classes. When the index is $2$, there are only two parts in each partition: $N$ itself (the coset of the neutral element $e$) and its complement $G \setminus N$. For the left cosets this is the hypothesis (the index counts left cosets); for the right cosets it follows, also for infinite $G$, because inversion $g \mapsto g^{-1}$ maps each left coset $x N$ onto the right coset $(x N)^{-1} = N x^{-1}$ and $N$ onto itself, so it maps the left coset $G \setminus N$ onto $G \setminus N$, which is therefore a single right coset. Any coset that is not $N$ must therefore equal $G \setminus N$, forcing the unique non-trivial left coset and the unique non-trivial right coset to be the exact same subset of $G$.
+\end{steps}
+\end{content}
+
+\begin{aiNote}[Notation Switch from $H$ to $N$]
+In the statement of \cref{prop:index-2-normal} on the upper board, the subgroup of index $2$ is denoted by $H$, whereas in the proof on the lower board the lecturer switches to calling the subgroup $N$ (reflecting his remark in \cref{not:subgroup-conventions} that $N$ is commonly used for normal subgroups). Both symbols refer to the same subgroup.
+\end{aiNote}
+
+\end{proofWrapper}
+
+\section{The Correspondence Theorem}
+
+\subsection{Review: First Isomorphism Theorem and Ring Correspondence}
+
+\begin{speech}[00:13:20 - 00:14:14]
+So, that's one aspect I wanted to emphasize. The other thing is there's one more thing about the isomorphism theorems.
+
+The next thing we proved was that if we have a homomorphism from one group to another, then we know that the kernel --- this is not only a subgroup, but a normal subgroup, so this quotient exists as a group \inlinemetanote{writes \qt{$f_1 \colon G_1 \to G_2$} and \qt{$\faktor{G_1}{\ker(f_1)}$}}. So, this is a group quotient \inlinemetanote{draws an upward arrow $\uparrow$ and writes: group quot.}.
+
+And that first isomorphism theorem says that this group quotient is isomorphic to the image of $f_1$, which is a subgroup, all right \inlinemetanote{writes: $\cong \operatorname{Im}(f_1)$}? So, that's just repeating \inlinemetanote{draws a vertical dividing line on the lower board}.
+\end{speech}
+
+\begin{content}
+\recap{The First Isomorphism Theorem for groups was stated at the end of Week~8 Tuesday (\cref{thm:first-isomorphism-theorem-groups}) and proved on Week~8 Wednesday (\cref{thm:first-isomorphism-theorem}).}
+
+\begin{theorem}[First Isomorphism Theorem for Groups]
+\label[theorem]{thm:first-iso-groups}
+Let $f_1 \colon G_1 \to G_2$ be a group homomorphism. Then $\ker(f_1)$ is a normal subgroup of $G_1$, so the quotient $\faktor{G_1}{\ker(f_1)}$ exists as a group quotient, and it is isomorphic to the image subgroup $\operatorname{Im}(f_1) \subset G_2$:
+\[
+\faktor{G_1}{\ker(f_1)} \cong \operatorname{Im}(f_1).
+\]
+\end{theorem}
+\end{content}
+
+\begin{speech}[00:14:14 - 00:16:05]
+And in the context of rings, we proved this, but we proved another property about quotient rings. So, it's the second property I want to emphasize also for groups. I'm not going to prove it because the proof's just identical. So, this is one property we proved for both groups and rings \inlinemetanote{points at the first isomorphism theorem}.
+
+Then there was another property proved for rings which I remind you here, which is if $R$ is a ring and $I$ is an ideal, then we had this quotient map: $R$ goes to $R \bmod I$ \inlinemetanote{writes \qt{$I \subset R$, idl.} and \qt{$R \to \faktor{R}{I}$}}. And for groups, we have here $N$ in $G$, and $N$ is a normal subgroup, and then we have a quotient map: $G$ goes to $G \bmod N$ \inlinemetanote{writes \qt{$N \subset G$, $N$ normal subgp} and \qt{$G \xrightarrow{q} \faktor{G}{N}$}}. So, this is the quotient, quotient \inlinemetanote{adds $q$ above the arrow in $R \xrightarrow{q} \faktor{R}{I}$}.
+
+And the part I wanted to remind you --- which we did discuss for rings, and it's entirely parallel here and it's really important --- is this correspondence: we put here the set of ideals of $R$ which contain $I$, and the result was that there's a bijection here and this is the set of ideals of $R \bmod I$ \inlinemetanote{writes \qt{$\{ \text{Set of ideals of } R \text{ which contain } I \}$}, \qt{$\xleftrightarrow{\text{biject.}}$}, and \qt{$\{ \text{Set of ideals of } \faktor{R}{I} \}$}}.
+
+Okay? So, do you remember this? And the idea here is if we start on this side, we have an ideal $J$ which contains $I$ in $R$, and the motion here is you just take $q(J)$ \inlinemetanote{writes \qt{$I \supset J \supset R$} (a board slip for $I \subset J \subset R$) and \qt{$\longmapsto q(J)$}}. And on the other hand, if you have some $\hat{J}$ which is an ideal of $R \bmod I$, the motion back is you take $q^{-1}$ of $\hat{J}$ \inlinemetanote{writes \qt{$\hat{J} \subset \faktor{R}{I}$} and \qt{$q^{-1}(\hat{J}) \longleftarrow$}}. And this was a bijection; we proved this --- actually proved this kind of carefully.
+\end{speech}
+
+\begin{content}
+\recap{The Correspondence Theorem for ideals in quotient rings was established in Week~5 (\cref{thm:ideal-correspondence}; see also Week~4, \cref{prop:correspondence-theorem-ideals}).}
+
+For a ring $R$ with an ideal $I \subset R$ we have the quotient map $R \xrightarrow{q} \faktor{R}{I}$, and in parallel, for a group $G$ with a normal subgroup $N \subset G$ we have the quotient map $G \xrightarrow{q} \faktor{G}{N}$.
+
+\begin{theorem}[Correspondence Theorem for Rings]
+\label[theorem]{thm:correspondence-rings}
+Let $R$ be a ring, let $I \subset R$ be an ideal, and let $q \colon R \to \faktor{R}{I}$ be the quotient homomorphism. There is a bijection between the set of ideals of $R$ containing $I$ and the set of all ideals of $\faktor{R}{I}$:
+\[
+\begin{array}{ccc}
+\left\{ \parbox{3.8cm}{\centering Set of ideals of $R$ which contain $I$} \right\}
+& \xleftrightarrow{\;\text{bijection}\;} &
+\left\{ \parbox{3.2cm}{\centering Set of ideals of $\faktor{R}{I}$} \right\} \\[1.4em]
+I \subset J \subset R & \longmapsto & q(J) \\[0.6em]
+q^{-1}(\hat{J}) & \longleftarrow & \hat{J} \subset \faktor{R}{I}
+\end{array}
+\]
+\end{theorem}
+\end{content}
+
+\begin{speech}[00:16:05 - 00:16:39]
+So, I hope you remember that. And it is the absolute natural way to think about, and to use backwards and forwards both ways, but if you have a quotient object and you want to think about the ideals, more or less one way or the other you have to use this correspondence. It'll come up naturally.
+
+And the exact parallel result holds for groups with subgroups. It's just literally the same, and the proof is the same. So, I'm not going to give the proof here, but I'll at least state it \inlinemetanote{erases the lower-left and lower-middle boards; brief video cut}.
+\end{speech}
+
+\subsection{The Correspondence Theorem for Groups}
+
+\begin{speech}[00:16:41 - 00:18:22]
+Okay, so, you can imagine what I'm going to say here. On the left side... so, here is the $G$ side, and the quotient goes to $G \bmod N$ \inlinemetanote{writes: $G \xrightarrow{q} \faktor{G}{N}$}.
+
+And on this side is the set of subgroups of $G$ which contain $N$, and this is going to be in bijective correspondence with here the set of all subgroups of $G \bmod N$ \inlinemetanote{writes \qt{$\{ \text{Set of subgroups of } G \text{ which contain } N \}$}, \qt{$\xleftrightarrow{\text{biject.}}$}, and \qt{$\{ \text{Set of all subgps of } \faktor{G}{N} \}$}}.
+
+And the movements are exactly the same. So, if I start with a subgroup here that contains $N$ --- this is the subgroup --- I get to this side by just taking $q$ of the subgroup \inlinemetanote{writes \qt{$N \subset S \subset G$} and \qt{$\longmapsto q(S)$}}. And if I start here with any subgroup, I get back by taking $q^{-1}$ \inlinemetanote{writes \qt{$\hat{S} \subset \faktor{G}{N}$} and \qt{$q^{-1}(\hat{S}) \longleftarrow$}}.
+
+And the proof that these are bijections is just exactly the same as before, and I encourage you to think about that.
+
+And there's even a stronger statement here, because this is just about subgroups, so you could imagine: what happens to the normal subgroups? That's also reasonable. Like, this is just saying this set is bijective to that set. But inside all subgroups of $G$ which contain $N$ are those which are normal, and inside here (subgroups of $\faktor{G}{N}$) are also distinguished those which are normal, and this bijection preserves that normality. So, I leave these two things for you to check, all right?
+\end{speech}
+
+\begin{content}[Group Correspondence Setup]
+Let $G$ be a group, $N \subset G$ a normal subgroup, and $q \colon G \to \faktor{G}{N}$ the quotient homomorphism. Parallel to \cref{thm:correspondence-rings}, the subgroups of $G$ containing $N$ stand in bijective correspondence with all subgroups of $\faktor{G}{N}$:
+\[
+\begin{array}{ccc}
+\left\{ \parbox{4.1cm}{\centering Set of subgroups of $G$ which contain $N$} \right\}
+& \xleftrightarrow{\;\text{bijection}\;} &
+\left\{ \parbox{3.5cm}{\centering Set of all subgroups of $\faktor{G}{N}$} \right\} \\[1.4em]
+N \subset S \subset G & \longmapsto & q(S) \\[0.6em]
+q^{-1}(\hat{S}) & \longleftarrow & \hat{S} \subset \faktor{G}{N}
+\end{array}
+\]
+\end{content}
+
+\begin{speech}[00:18:22 - 00:18:54]
+So, maybe I just write it \inlinemetanote{writes and frames in a box: Bijection here preserves Normality}.
+
+If you really check all the details here, it's some work, but it's worth it, in the sense of understanding the subject. But at this level the results are kind of parallel to the isomorphism theorems for rings.
+\end{speech}
+
+\begin{content}
+\begin{theorem}[Correspondence Theorem for Groups]
+\label[theorem]{thm:correspondence-groups}
+Let $G$ be a group, let $N \subset G$ be a normal subgroup, and let $q \colon G \to \faktor{G}{N}$ be the quotient homomorphism. Then the maps $S \mapsto q(S)$ and $\hat{S} \mapsto q^{-1}(\hat{S})$ are mutually inverse bijections between the set of subgroups of $G$ containing $N$ and the set of all subgroups of $\faktor{G}{N}$. Furthermore:
+\[
+\boxed{\text{Bijection here preserves Normality}}
+\]
+That is, a subgroup $S$ with $N \subset S \subset G$ is normal in $G$ if and only if $q(S)$ is normal in $\faktor{G}{N}$.
+\end{theorem}
+
+\begin{proof}[Proof of \cref{thm:correspondence-groups} (beyond the lecture)]
+The lecture states the Correspondence Theorem and remarks that checking the details is left to the students.
+
+\textbf{Well-definedness of $S \mapsto q(S)$ and $\hat{S} \mapsto q^{-1}(\hat{S})$:}
+For any subgroup $S \subset G$, its image $q(S)$ is a subgroup of $\faktor{G}{N}$ because $q$ is a homomorphism ($q(e) = \bar{e}$, $q(s_1)q(s_2) = q(s_1 s_2) \in q(S)$, and $q(s)^{-1} = q(s^{-1}) \in q(S)$). Conversely, for any subgroup $\hat{S} \subset \faktor{G}{N}$, the preimage $q^{-1}(\hat{S})$ is a subgroup of $G$ (since $q(e) = \bar{e} \in \hat{S}$, and if $a, b \in q^{-1}(\hat{S})$, then $q(ab) = q(a)q(b) \in \hat{S}$ and $q(a^{-1}) = q(a)^{-1} \in \hat{S}$), and since $q(N) = \{\bar{e}\} \subset \hat{S}$, we automatically have $N \subset q^{-1}(\hat{S})$.
+
+\textbf{Mutual inverses:}
+Since $q$ is surjective, $q(q^{-1}(\hat{S})) = \hat{S}$ for every $\hat{S} \subset \faktor{G}{N}$. For the reverse composition, $S \subset q^{-1}(q(S))$ always holds. Conversely, if $g \in q^{-1}(q(S))$, then $q(g) = q(s)$ for some $s \in S$, so $q(g s^{-1}) = \bar{e}$, meaning $g s^{-1} \in \ker(q) = N \subset S$. Since $s \in S$ and $S$ is closed under multiplication, $g = (g s^{-1}) s \in S$. Thus, $q^{-1}(q(S)) = S$, proving both maps are bijections.
+
+\textbf{Preservation of normality:}
+Suppose $S$ is normal in $G$ with $N \subset S \subset G$. Take any $\bar{g} = q(g) \in \faktor{G}{N}$ (using surjectivity of $q$) and any $q(s) \in q(S)$ with $s \in S$. Since $g s g^{-1} \in S$, we have
+\[
+\bar{g}\, q(s)\, \bar{g}^{-1} = q(g)\, q(s)\, q(g)^{-1} = q(g s g^{-1}) \in q(S),
+\]
+so $q(S)$ is normal in $\faktor{G}{N}$. Conversely, suppose $\hat{S} = q(S)$ is normal in $\faktor{G}{N}$, and take $g \in G$ and $s \in S$. Then
+\[
+q(g s g^{-1}) = q(g)\, q(s)\, q(g)^{-1} \in q(S),
+\]
+so $g s g^{-1} \in q^{-1}(q(S)) = S$. Hence, $S$ is normal in $G$.
+\end{proof}
+\end{content}
+
+\section{Groups of Prime Order}
+
+\begin{speech}[00:18:54 - 00:19:36]
+Okay, then finally a comment which probably should have been made last week is: suppose $G$ is a finite group --- has order $p$, where $p$ is a prime \inlinemetanote{draws a vertical dividing line and writes \qt{Suppose} and \qt{$G$ has order $p$, $p$ prime.}}.
+
+So, it's a group of order $17$. Then the claim is: then $G$ must be the cyclic group $\mathbb{Z} \bmod p\mathbb{Z}$, addition, zero \inlinemetanote{writes: Then $G$ must be isomorphic to $(\faktor{\mathbb{Z}}{p\mathbb{Z}}, +, 0)$.}.
+
+If a group has prime... there's very few groups of prime order.
+\end{speech}
+
+\begin{content}
+\recap{This claim strengthens the remark on groups of prime order from Week~7 (\cref{rem:prime-order-groups}); see also \cref{prop:cyclic-isomorphism} for the classification of finite cyclic groups.}
+
+\begin{claim}[Groups of Prime Order Are Cyclic]
+\label[claim]{clm:prime-order-cyclic}
+Suppose $G$ has order $p$, where $p$ is prime. Then $G$ must be isomorphic to the cyclic group $\left(\faktor{\mathbb{Z}}{p\mathbb{Z}}, +, 0\right)$.
+\end{claim}
+\end{content}
+
+\begin{proofWrapper}[Proof of \cref{clm:prime-order-cyclic}]
+
+\begin{speech}[00:19:36 - 00:20:59]
+And the proof of this is that pick any non-neutral element of $G$, pick any one you want. It has to have one because prime means $2, 3$, it's, you know, at least $2$.
+
+So, proof: $p$ is at least $2$, so pick any element $x$ in $G$ where $x$ is not the neutral element \inlinemetanote{writes \qt{Proof.} and \qt{$p \ge 2$, so pick any $x \in G,\ x \neq e$}}. You can, because it's at least $2$.
+
+Then the subgroup generated by $x$, this subgroup has to have order dividing the order of $G$ \inlinemetanote{writes: then $\langle x \rangle \subset G$}. There's very few things that divide prime numbers, so it has to actually be the whole thing. It could be $1$ or the prime; it can't be $1$ because it has some element that's not $1$ (i.e., $e$). So, this then has to have the order divide $p$, which means that the order of this could be $1$ or it could be $p$ \inlinemetanote{writes \qt{has to $|\langle x \rangle| \mid p$} and \qt{$\implies |\langle x \rangle| = 1$ or $p$}}. This one's ruled out because we have at least two elements: the one that's not... neutral element and $x$, so it must be this \inlinemetanote{crosses out \qt{$1$} and circles \qt{$p$}}.
+
+And this means that this must be the whole group, and then that's a cyclic group \inlinemetanote{writes: $\langle x \rangle = G$}. Okay?
+\end{speech}
+
+\begin{content}
+\begin{proof}[Proof of \cref{clm:prime-order-cyclic}]
+Since $p$ is prime, we have $p \ge 2$, so $G$ has at least two elements and we may pick an element $x \in G$ with $x \neq e$.
+
+Consider the cyclic subgroup $\langle x \rangle \subset G$ generated by $x$. By Lagrange's theorem (\cref{thm:lagrange}), the order of this subgroup must divide $|G| = p$:
+\[
+|\langle x \rangle| \mid p \implies |\langle x \rangle| = \cancel{1} \text{ or } \boxed{p}.
+\]
+Because $x \in \langle x \rangle$ and $x \neq e$, the subgroup $\langle x \rangle$ contains at least the two distinct elements $e$ and $x$, which rules out $|\langle x \rangle| = 1$. Therefore, $|\langle x \rangle| = p = |G|$. Since $\langle x \rangle \subset G$ and both finite sets have the same cardinality $p$, it follows that
+\[
+\langle x \rangle = G.
+\]
+Hence, $G$ is a cyclic group of order $p$, and therefore, $G \cong \left(\faktor{\mathbb{Z}}{p\mathbb{Z}}, +, 0\right)$.
+\end{proof}
+
+\begin{steps}[Why Every Cyclic Group of Prime Order $p$ Is Isomorphic to $\faktor{\mathbb{Z}}{p\mathbb{Z}}$]
+Since $\langle x \rangle = G$ has order $p$, the element $x$ itself has order $p$, and the $p$ powers $e, x, x^2, \dots, x^{p-1}$ are all distinct and exhaust $G$. The map $\varphi \colon \faktor{\mathbb{Z}}{p\mathbb{Z}} \to G$ given by $\varphi(\bar{k}) := x^k$ is well-defined (since $x^p = e$), a homomorphism ($x^{k+\ell} = x^k x^\ell$), and bijective, establishing the isomorphism $G \cong \left(\faktor{\mathbb{Z}}{p\mathbb{Z}}, +, 0\right)$.
+\end{steps}
+\end{content}
+
+\end{proofWrapper}
+
+\begin{speech}[00:20:59 - 00:21:19]
+So, those are two pieces of luck you can encounter with groups: if you find a group that's of prime order, then you know what group it is; if you find a subgroup that's half the order of the group, then you know it's normal \inlinemetanote{points to the upper boards; brief video cut while erasing the lower-right board}.
+\end{speech}
+
+\begin{speech}[00:21:21 - 00:21:48]
+There's a whole subject about classifying groups, and the order of the group is extremely important, of course --- the prime divisors of the order. And this is the first step in that direction \inlinemetanote{erases the lower-left board}.
+
+It's not true, by the way, that if you have a group of order $p$ times $q$, where $p$ and $q$ are prime, it has to be cyclic, because, for example, $S_3$ has order $6$, which is $2$ times $3$, and it's not even commutative. Okay, so...
+\end{speech}
+
+\begin{insight}[Order, Prime Divisors, and Non-Commutativity in \texorpdfstring{$S_3$}{S\_3}]
+As the lecturer emphasizes, a group of prime order $p$ is completely determined up to isomorphism: it must be cyclic and isomorphic to $\faktor{\mathbb{Z}}{p\mathbb{Z}}$. However, this rigidity breaks down as soon as the order is composite --- even for a product $pq$ of two primes --- as illustrated by the symmetric group $S_3$, which has order $6 = 2 \cdot 3$ yet is not even commutative (and therefore not cyclic).
+\end{insight}
+
+\section{Symmetry Groups and Duality of the Platonic Solids}
+
+\begin{speech}[00:21:48 - 00:23:24]
+All right, so, then I'm not going to say anything more about the Platonic solids, but I'll say some things because it seems like people had never thought about these Platonic solids before. So, I'll just say a few words.
+
+So, we talked about this one \inlinemetanote{draws a tetrahedron}, and we had the rotation group. We proved that this is $A_4$ \inlinemetanote{writes: $A_4$}.
+
+We proved this \inlinemetanote{draws a cube} is $S_4$, if you believe that proof, which was geometric \inlinemetanote{writes: $S_4$}.
+
+Then the other one is the eight-sided one, which is hard to draw \inlinemetanote{draws an octahedron}... That's not actually terrible, all right? And the claim is this is also $S_4$ \inlinemetanote{writes: $S_4$}. And this is obvious because the Platonic solids --- it's one of their most basic properties, probably due already to the Greeks, certainly due to the Greeks --- is that they have a \newterm{duality}, which is: if you have a Platonic solid, you can take the middle of every face \inlinemetanote{marks dots at the center of the visible faces of the cube} and make that the vertices and connect them, and you get another Platonic solid.
+
+And if you do that with the cube, if you take the midpoint of every face, there's eight faces --- sorry, yeah, there's six faces, right? Take the midpoint of every face, then you get this octahedron. Can you see that?
+
+And if you take this one (the octahedron) and you take the midpoint of every triangle --- there are eight of them --- you get back the cube. That's the duality.
+
+So, you should think about it; it's fun to think about if you've never seen it. You could say, why doesn't this one (the tetrahedron) have a friend? And the answer is we take the midpoint of all of them and just get back the tetrahedron \inlinemetanote{taps the tetrahedron}, so it's \newterm{self-dual}.
+
+This shows that the automorphism groups, if you think about it, have to be the same, because you just get one... like, they just tell you how to get from one automorphism to the other.
+\end{speech}
+
+\begin{content}[Tetrahedron, Cube, Octahedron, and Duality]
+\recap{The rotation groups of the cube (\cref{thm:cube-rotations-isomorphism}) and regular tetrahedron (\cref{thm:tetrahedron-isomorphism}, identified with $A_4$ in \cref{thm:rot-tetrahedron-a4}) were studied in Weeks~7--8.}
+
+We recall the rotation groups of the first three Platonic solids and explain why the cube and the octahedron share the same symmetry group via \newterm{duality}:
+
+\definecolor{figBlue}{HTML}{076090}
+\definecolor{figRed}{HTML}{B5251C}
+\begin{center}
+\begin{tikzpicture}
+    \draw[dashed, figBlue!55] (0.2, 0.35) -- (2.5, 0.65);
+    \draw[dashed, figBlue!55] (5.05, 0.65) -- (4.3, 0.0) (5.05, 0.65) -- (6.85, 0.65) (5.05, 0.65) -- (5.05, 2.45);
+    \draw[dashed, figBlue!55] (8.8, 1.2) -- (10.45, 1.65) -- (11.6, 1.2) (10.2, 2.5) -- (10.45, 1.65) -- (10.2, -0.1);
+
+    \draw[thick, figBlue] (0.2, 0.35) -- (1.5, 0.0) -- (2.5, 0.65) -- (1.35, 2.35) -- cycle (1.35, 2.35) -- (1.5, 0.0);
+    \draw[thick, figBlue] (4.3, 0.0) rectangle (6.1, 1.8);
+    \draw[thick, figBlue] (4.3, 1.8) -- (5.05, 2.45) -- (6.85, 2.45) -- (6.1, 1.8) (6.85, 2.45) -- (6.85, 0.65) -- (6.1, 0.0);
+    \draw[thick, figBlue] (10.2, 2.5) -- (8.8, 1.2) -- (10.2, -0.1) -- (11.6, 1.2) -- cycle;
+    \draw[thick, figBlue] (8.8, 1.2) -- (9.95, 0.75) -- (11.6, 1.2) (10.2, 2.5) -- (9.95, 0.75) -- (10.2, -0.1);
+
+    \fill[figRed] (5.2, 0.9) circle (1.6pt) (5.575, 2.125) circle (1.6pt) (6.475, 1.225) circle (1.6pt);
+
+    \node[anchor=north] at (1.35, -0.35) {$A_4$};
+    \node[anchor=north] at (5.55, -0.35) {$S_4$};
+    \node[anchor=north] at (10.2, -0.35) {$S_4$};
+\end{tikzpicture}
+\end{center}
+
+\begin{itemize}
+    \item \textbf{Tetrahedron:} Its rotation group is isomorphic to $A_4$. Placing a vertex at the midpoint of each of its $4$ triangular faces produces another tetrahedron, so it is \newterm{self-dual}.
+    \item \textbf{Cube and Octahedron:} The rotation group of the cube is $S_4$. Taking the midpoint of each of the cube's $6$ faces as a vertex and connecting midpoints of adjacent faces produces the $6$-vertex, $8$-faced octahedron; conversely, taking the midpoints of the $8$ triangular faces of the octahedron recovers the $8$-vertex, $6$-faced cube. Because they are dual to one another, their rotation (and full symmetry) groups coincide, so the rotation group of the octahedron is also $S_4$.
+\end{itemize}
+
+\definecolor{figBlue}{HTML}{076090}
+\definecolor{figRed}{HTML}{B5251C}
+\begin{center}
+\begin{tikzpicture}
+    \draw[dashed, figBlue!35] (1.4, 1.1) -- (0, 0) (1.4, 1.1) -- (4.6, 1.1) (1.4, 1.1) -- (1.4, 4.3);
+    \draw[thick, figBlue!60] (0, 0) rectangle (3.2, 3.2);
+    \draw[thick, figBlue!60] (0, 3.2) -- (1.4, 4.3) -- (4.6, 4.3) -- (3.2, 3.2) (4.6, 4.3) -- (4.6, 1.1) -- (3.2, 0);
+
+    \draw[dashed, thick, figRed!65] (2.3, 3.75) -- (3.0, 2.7) (0.7, 2.15) -- (3.0, 2.7) (2.3, 0.55) -- (3.0, 2.7) (3.9, 2.15) -- (3.0, 2.7);
+
+    \draw[very thick, figRed] (2.3, 3.75) -- (0.7, 2.15) -- (2.3, 0.55) -- (3.9, 2.15) -- cycle;
+    \draw[very thick, figRed] (2.3, 3.75) -- (1.6, 1.6) (0.7, 2.15) -- (1.6, 1.6) (2.3, 0.55) -- (1.6, 1.6) (3.9, 2.15) -- (1.6, 1.6);
+
+    \fill[figRed] (1.6, 1.6) circle (2pt) (3.0, 2.7) circle (2pt) (2.3, 3.75) circle (2pt)
+                  (2.3, 0.55) circle (2pt) (0.7, 2.15) circle (2pt) (3.9, 2.15) circle (2pt);
+
+    \draw[thick, figBlue!60] (0.0, -0.6) -- (0.55, -0.6);
+    \draw[very thick, figRed] (0.0, -1.2) -- (0.55, -1.2);
+    \node[anchor=west, figBlue] at (0.75, -0.6) {cube ($6$ faces, $8$ vertices)};
+    \node[anchor=west, figRed] at (0.75, -1.2) {dual octahedron ($6$ face centers)};
+\end{tikzpicture}
+\end{center}
+
+\begin{steps}[Reading the Duality Construction]
+Each vertex of the red octahedron sits at the midpoint of one of the $6$ square faces of the blue cube, and each edge joins the centers of two faces sharing an edge. Because any rotation of the cube permutes its faces and preserves face adjacency, it induces a rotation of the inscribed octahedron, and vice versa.
+\end{steps}
+\end{content}
+
+\begin{speech}[00:23:24 - 00:24:15]
+So, then there's other ones that are harder to draw: the $12$-sided one, the dodecahedron, and the $20$-sided one, the icosahedron \inlinemetanote{writes \qt{$12$-sid.} and \qt{$20$-sid.}}. This one has a face that looks like this \inlinemetanote{draws a pentagon with short extending edge stubs}, and this has a triangular face \inlinemetanote{draws a triangle with short extending edge stubs}, and then they have lots more faces.
+
+These things are also dual. That's kind of fun to think about, all right? I recommend thinking about that. They're also dual, and so their rotational groups are the same.
+
+And what is the rotational group? Well, it was an exercise, or maybe it was on the quiz, that this rotational group has order $60$ \inlinemetanote{writes: Rot.\ grp.\ has order $60$}. And the only interesting group you know of order $60$ is the alternating group inside $S_5$, because this has order $120$ and that's exactly half, so it's $60$ \inlinemetanote{writes \qt{$A_5 \subset S_5$}, \qt{$60$} below $A_5$, and \qt{$120$} below $S_5$}.
+
+And it's a very nice geometric fact that this is $A_5$ \inlinemetanote{writes: $\cong A_5$}.
+\end{speech}
+
+\begin{content}[Dodecahedron, Icosahedron, and Rotation Group \texorpdfstring{$A_5$}{A\_5}]
+The remaining two Platonic solids are the $12$-sided \newterm{dodecahedron} (pentagonal faces) and the $20$-sided \newterm{icosahedron} (triangular faces), which are dual to one another and therefore share the same rotation group:
+
+\definecolor{figBlue}{HTML}{076090}
+\begin{center}
+\begin{tikzpicture}
+    \draw[thick, figBlue] (90:1.1) -- (162:1.1) -- (234:1.1) -- (306:1.1) -- (18:1.1) -- cycle;
+    \foreach \a in {90, 162, 234, 306, 18} {
+        \draw[dashed, figBlue] (\a:1.1) -- (\a:1.55);
+    }
+
+    \begin{scope}[shift={(6.5, 0)}]
+    \draw[thick, figBlue] (90:1.1) -- (210:1.1) -- (330:1.1) -- cycle;
+    \foreach \a in {90, 210, 330} {
+        \draw[dashed, figBlue] (\a:1.1) -- (\a:1.55);
+    }
+    \end{scope}
+
+    \node[anchor=north] at (0, -1.65) {$12$-sided (dodecahedron)};
+    \node[anchor=north] at (6.5, -1.65) {$20$-sided (icosahedron)};
+\end{tikzpicture}
+\end{center}
+
+Their common rotation group has order $60$, and is in fact isomorphic to the alternating group $A_5$:
+\begin{align*}
+|\text{rotation group}| &= 60, \qquad \text{rotation group} \cong A_5, \\
+\underbrace{A_5}_{60} &\subset \underbrace{S_5}_{120}.
+\end{align*}
+
+\begin{theorem}[Rotational Symmetries of the Five Platonic Solids]\label[theorem]{thm:platonic-solids-symmetries}
+The orientation-preserving rotational symmetry groups $\operatorname{Rot}(P) \subset \operatorname{SO}(3)$ of the five Platonic solids are given by:
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Solid} & \textbf{Faces} & \textbf{Vertices} & \textbf{Rotation group} & \textbf{Order} \\
+\midrule
+Tetrahedron (self-dual) & $4$ triangles & $4$ & $A_4$ & $12$ \\
+Cube & $6$ squares & $8$ & $S_4$ & $24$ \\
+Octahedron (dual: cube) & $8$ triangles & $6$ & $S_4$ & $24$ \\
+Dodecahedron & $12$ pentagons & $20$ & $A_5$ & $60$ \\
+Icosahedron (dual: dodec.) & $20$ triangles & $12$ & $A_5$ & $60$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+\end{content}
+
+\begin{speech}[00:24:15 - 00:25:16]
+And the proof of this requires a little bit of work. So, I recommend doing it --- I mean, the best way to do this is go get yourself a model of one of these and think about it.
+
+And if you look hard enough, you know, the way this was proven \inlinemetanote{points to the cube} was finding these four long diagonals and the rotations permuting them and that giving an isomorphism.
+
+Here \inlinemetanote{points to the dodecahedron}, it's trickier. You have to find five objects in here, and it turns out that the dodecahedron has five inscribed cubes, and when you rotate it you swap around these five inscribed cubes, and you have to do an even permutation, so that's an isomorphism. It's incredibly beautiful.
+
+I recommend, if you're interested in it, just go look, you know: either you can find a reference which will draw you this dodecahedron and the five inscribed cubes, or you can find them yourself, but you have to, you know, play with the actual model.
+
+Okay, that's more or less all I want to say about that. And basically I'm saying here is that we did all of this except for the actual isomorphism to $A_5$, which is an interesting thing, and I leave that to you to do \inlinemetanote{draws a vertical dividing line to the right}.
+\end{speech}
+
+\begin{insight}[Geometric Proof Idea: Diagonals of the Cube and Five Inscribed Cubes]
+Just as the isomorphism from the cube's rotation group onto $S_4$ comes from permuting the $4$ long space diagonals of the cube, the isomorphism from the rotation group of the dodecahedron onto $A_5$ comes from permuting a $5$-element geometric configuration inside it: the $5$ inscribed cubes inside the dodecahedron. Each rotation induces an even permutation of these $5$ cubes, and only the identity leaves all $5$ in place; since both groups have order $60$, this gives an isomorphism with $A_5 \subset S_5$.
+\end{insight}
+
+\begin{aiNote}[Beyond the Lecture: Cycle Types on the Five Inscribed Cubes]
+Permuting the $5$ inscribed cubes is a homomorphism $\operatorname{Rot}(\text{Dodecahedron}) \to S_5$. Besides the identity there are $24$ rotations about an axis through the centers of two opposite faces ($5$-cycles), $20$ about an axis through two opposite vertices (type $3+1+1$: two cubes stay in place), and $15$ about an axis through the midpoints of two opposite edges (type $2+2+1$: one cube stays in place): $1 + 24 + 20 + 15 = 60$. None of the $59$ leaves all five cubes in place, so the homomorphism is injective, and all of them are even, so its image lies in $A_5$.
+\end{aiNote}
+
+\section{Dihedral Groups and Symmetries of Regular \texorpdfstring{$n$}{n}-Gons}
+
+\subsection{Rotational Symmetries of a Regular \texorpdfstring{$n$}{n}-Gon}
+
+\begin{speech}[00:25:16 - 00:26:09]
+So, some more classical symmetry groups that come from objects are if I take an $n$-gon in the plane \inlinemetanote{sketches a hexagon}... I don't know, that's supposed to be an $n$-gon, all right \inlinemetanote{writes: $n$-gon}?
+
+Like, for example, the triangle, I can draw a solid triangle \inlinemetanote{draws a triangle below the $n$-gon}. I can rotate it, just rotate it in the plane, just its rotational symmetries. So, this is now not... these beautiful Platonic solids are three-dimensional objects, but now I'm talking about things in the plane.
+
+So, I can just rotate it, and if I just looked at the rotational symmetries of this $n$-gon, that's not that interesting, because that's just a cyclic group \inlinemetanote{writes: $\operatorname{Rot}(n\text{-gon})$}. This is isomorphic to $\mathbb{Z} \bmod n\mathbb{Z}$, because I just rotate by that angle $2\pi$ over $n$ \inlinemetanote{writes: $\cong \faktor{\mathbb{Z}}{n\mathbb{Z}}$}.
+
+Is that clear? Like here \inlinemetanote{points to the triangle}, you get $3$ rotations; that's the cyclic group. That's not interesting.
+\end{speech}
+
+\begin{content}[Rotational Symmetry Group of the \texorpdfstring{$n$}{n}-Gon]
+Unlike the three-dimensional Platonic solids, consider a regular $n$-gon in the plane (such as the triangle for $n = 3$ or a general $n$-gon):
+
+\definecolor{figBlue}{HTML}{076090}
+\definecolor{figRed}{HTML}{B5251C}
+\definecolor{figLightGray}{HTML}{A6A6A6}
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+    \draw[thick, figBlue] (0:1.2) -- (60:1.2) -- (120:1.2) -- (180:1.2) -- (240:1.2) -- (300:1.2) -- cycle;
+    \draw[thick, figBlue] (5.5, 1.2) -- (4.46, -0.6) -- (6.54, -0.6) -- cycle;
+
+    \draw[dashed, figLightGray] (0, 0) -- (0:1.45) (0, 0) -- (60:1.45);
+    \draw[->, thick, figRed] (10:1.55) arc (10:55:1.55);
+
+    \node[anchor=south west, figRed] at (1.45, 0.92) {$\frac{2\pi}{n}$};
+    \node[anchor=north] at (0, -1.55) {regular $n$-gon};
+    \node[anchor=north] at (5.5, -1.55) {triangle ($n = 3$)};
+\end{tikzpicture}
+\end{center}
+
+Considering only planar rotational symmetries (generated by rotation through the angle $\frac{2\pi}{n}$) gives a cyclic group of order $n$:
+\[
+\operatorname{Rot}(n\text{-gon}) \cong \faktor{\mathbb{Z}}{n\mathbb{Z}}.
+\]
+\end{content}
+
+\subsection{Definition of the Dihedral Group \texorpdfstring{$D_{2n}$}{D\_2n}}
+
+\begin{speech}[00:26:09 - 00:27:14]
+Much more interesting is what's called the \newterm{dihedral group}. So, dihedral \inlinemetanote{writes: Dihedral}.
+
+And the usual indexing of this is dihedral $D_{2n}$, and this is now just the name, the \newterm{dihedral group} of order $2n$ \inlinemetanote{writes \qt{$D_{2n}$}, \qt{$=$ Dihedral group}, and \qt{of order $2n$}}.
+
+And what's the definition? Definition is: this is the symmetries of the $n$-gon, the same one there, obtained by both rotations and flips \inlinemetanote{writes \qt{Def:}, \qt{Symmetries of $n$-gon}, and \qt{obt'd by both rotations and flips}}.
+
+Okay, so, we can just think about this for a moment, but I invite you to think about this. This is more interesting. It's, from the language of the class, it's a new group, which is to say we didn't have a name for it before \inlinemetanote{slides the lower chalkboard up and brings a clean board into the lower position}.
+\end{speech}
+
+\begin{content}
+\begin{definition}[Dihedral Group \texorpdfstring{$D_{2n}$}{D\_2n}]
+\label[definition]{def:dihedral-group}
+The \newterm{dihedral group} $D_{2n}$ (of order $2n$) is the group of all symmetries of a regular $n$-gon in the plane obtained by both rotations and flips (reflections).
+\end{definition}
+
+\begin{steps}[Indexing Convention]
+Notice that the subscript $2n$ in $D_{2n}$ denotes the \emph{order} (number of elements) of the group, which consists of $n$ rotations together with $n$ reflections.
+\end{steps}
+\end{content}
+
+\begin{aiNote}[Beyond the Lecture: Alternative Notation \texorpdfstring{$D_n$ vs.\ $D_{2n}$}{D\_n vs. D\_2n}]
+Some algebra textbooks denote this exact same dihedral group of order $2n$ by $D_n$, indexing by the number of vertices $n$ rather than by the group order $2n$. Always check a text's convention when reading about dihedral groups; in this lecture, $D_{2n}$ has order $2n$. A regular $n$-gon needs $n \ge 3$; for $n = 2$ and $n = 1$ some authors extend the definition by the relations $r^n = s^2 = e$, $s r s^{-1} = r^{-1}$ that hold for the rotation $r$ by $\frac{2\pi}{n}$ and a flip $s$ when $n \ge 3$, which give $D_4 \cong \faktor{\mathbb{Z}}{2\mathbb{Z}} \oplus \faktor{\mathbb{Z}}{2\mathbb{Z}}$ and $D_2 \cong \faktor{\mathbb{Z}}{2\mathbb{Z}}$.
+\end{aiNote}
+
+\subsection{Examples: \texorpdfstring{$D_6$}{D\_6} (Triangle) and \texorpdfstring{$D_8$}{D\_8} (Square)}
+
+\begin{speech}[00:27:14 - 00:29:07]
+So, the flips are... I'll draw, just show it on the board, but basically you draw a line in the plane and you flip it along that line. And if you do that, you get twice as many elements of the group, so it has order $2n$.
+
+For example, if you have the triangle \inlinemetanote{draws an equilateral triangle}, there are $3$ rotations: the rotations where you don't do anything, one by $120$ degrees and one by $240$ degrees. But there are also $3$ flips, which are... you can flip it here \inlinemetanote{draws the first reflection axis through the triangle}. So, if you flip it, you're really changing it from the view of the plane, meaning that what was on the upside of the plane is now on the downside. Is that clear?
+
+So, I can also flip it here \inlinemetanote{draws the second reflection axis} and I can flip it here \inlinemetanote{draws the third reflection axis}. Well, they should have been...
+
+There's $6$ rotations and flips. I can rotate it and I can flip it; I can rotate it, I can rotate it a bit, then flip it, then rotate it back, etcetera. So, if it's not obvious to you, you should first think: is it really a group, meaning that if I do some flips and rotations and flips and rotations, I don't get any more than the $6$ elements? That's true. Is that obvious to you? It's about how a flip commutes with a rotation, so you should think about that.
+
+And if you believe that, the order of this group... well, it's also by definition, this is $D_6$, and it has order $6$ \inlinemetanote{writes \qt{$D_6$} and \qt{$|D_6| = 6$}}. And which group do you think this is? Well, it's going to be $S_3$. There's not so many groups of order $6$, and this $D_6$, it happens, is isomorphic to the symmetric group $S_3$, by looking where the vertices go \inlinemetanote{writes: $D_6 \cong S_3$}. When you rotate, you could only get a $3$-cycle. But now when you flip, you could also get the $2$-cycles. So, you get the whole group.
+\end{speech}
+
+\begin{content}
+\begin{example}[The Dihedral Group \texorpdfstring{$D_6$}{D\_6}]\label[example]{ex:dihedral-d6-s3}
+For the equilateral triangle ($n = 3$), there are $3$ planar rotations (by $0^\circ$, $120^\circ$, and $240^\circ$) and $3$ flips across the three symmetry axes passing through each vertex and the midpoint of the opposite side:
+
+\definecolor{figBlue}{HTML}{076090}
+\definecolor{figRed}{HTML}{B5251C}
+\begin{center}
+\begin{tikzpicture}
+    \draw[thick, figBlue] (0, 1.6) -- (-1.386, -0.8) -- (1.386, -0.8) -- cycle;
+
+    \draw[dashed, thick, figRed] (0, -1.25) -- (0, 2.05);
+    \draw[dashed, thick, figRed] (-1.776, -1.025) -- (1.083, 0.625);
+    \draw[dashed, thick, figRed] (1.776, -1.025) -- (-1.083, 0.625);
+    \fill[figRed] (0, 0) circle (2pt);
+
+    \draw[thick, figBlue] (2.4, 0.4) -- (2.95, 0.4);
+    \draw[dashed, thick, figRed] (2.4, -0.4) -- (2.95, -0.4);
+    \node[anchor=west, figBlue] at (3.15, 0.4) {equilateral triangle};
+    \node[anchor=west, figRed] at (3.15, -0.4) {$3$ reflection axes ($D_6$, order $6$)};
+\end{tikzpicture}
+\end{center}
+
+Hence, $|D_6| = 6$, and tracking the induced permutations of the $3$ vertices gives an isomorphism with the symmetric group $S_3$ (\cref{def:symmetric-group,ex:s3-cayley-table}):
+\[
+D_6 \cong S_3.
+\]
+\end{example}
+
+\begin{steps}[Why $D_6$ Gives All of $S_3$]
+Rotations alone act on the $3$ vertices as the identity and the two $3$-cycles. Each reflection fixes one vertex and swaps the other two, producing a $2$-cycle. Since $3$-cycles and $2$-cycles generate $S_3$ (and $|D_6| = 6 = |S_3|$), the vertex-permutation homomorphism $D_6 \to S_3$ is an isomorphism. Going beyond the lecture: all compositions of rotations and reflections close inside this $6$-element group because conjugation by a reflection $s$ inverts a rotation $r$, namely $s r s^{-1} = r^{-1}$ (equivalently $sr = r^{-1}s$).
+\end{steps}
+\end{content}
+
+\begin{speech}[00:29:07 - 00:29:42]
+But that's not true for the next case, meaning the next case is the square \inlinemetanote{draws a square}. This is now $D_8$ \inlinemetanote{writes: $D_8$}.
+
+And it has, of course, $4$ rotations, and it has $1, 2, 3, 4$ flips \inlinemetanote{draws the vertical, horizontal, and two diagonal reflection axes across the square}. You can flip in any one of these $4$ axes.
+
+Anyway, that's the dihedral group. And this one now is not $S_4$, because $S_4$ has order $24$ and this only has order $8$. But that's a group, you can play with it. It's another standard classical group. Okay, so, I leave that for you to think about \inlinemetanote{draws a vertical dividing line}.
+\end{speech}
+
+\begin{content}
+\begin{example}[The Dihedral Group \texorpdfstring{$D_8$}{D\_8}]\label[example]{ex:dihedral-d8}
+For the square ($n = 4$), we obtain the dihedral group $D_8$, which consists of $4$ planar rotations (by $0^\circ, 90^\circ, 180^\circ, 270^\circ$) and $4$ reflections (across the horizontal midline, the vertical midline, and the two diagonals):
+
+\definecolor{figBlue}{HTML}{076090}
+\definecolor{figRed}{HTML}{B5251C}
+\begin{center}
+\begin{tikzpicture}
+    \draw[thick, figBlue] (-1.3, -1.3) rectangle (1.3, 1.3);
+
+    \draw[dashed, thick, figRed] (-1.75, 0) -- (1.75, 0);
+    \draw[dashed, thick, figRed] (0, -1.75) -- (0, 1.75);
+    \draw[dashed, thick, figRed] (-1.618, -1.618) -- (1.618, 1.618);
+    \draw[dashed, thick, figRed] (-1.618, 1.618) -- (1.618, -1.618);
+
+    \draw[thick, figBlue] (2.5, 0.4) -- (3.05, 0.4);
+    \draw[dashed, thick, figRed] (2.5, -0.4) -- (3.05, -0.4);
+    \node[anchor=west, figBlue] at (3.25, 0.4) {square};
+    \node[anchor=west, figRed] at (3.25, -0.4) {$4$ reflection axes ($D_8$, order $8$)};
+\end{tikzpicture}
+\end{center}
+
+Notice that $D_8$ is \emph{not} isomorphic to $S_4$: while every symmetry of the square permutes its $4$ vertices (giving an injective homomorphism $D_8 \hookrightarrow S_4$), $|D_8| = 8$ whereas $|S_4| = 24$, so $D_8$ is only a proper subgroup of $S_4$.
+\end{example}
+\end{content}
+
+\begin{speech}[00:29:42 - 00:30:40]
+That's kind of fun if you've never thought about it before. But in all of these things, if you're interested in the symmetries of this, you should go make a model and look at it.
+
+Actually, you know, a really good exercise --- I remember I forgot about this, I used to say this --- a really good exercise in group theory is go get the Rubik's Cube and solve it. That's just like straight group theory, you know? If you've never done that, just go get the Rubik's Cube and solve it. The way you solve it --- I mean, you can solve it with education or without education. By now it's too late, it's only for you with education.
+
+It's just the whole thing is working in a certain kind of group, and the main issue with the group... do you know what I'm talking about, the Rubik's Cube? The main issue with the Rubik's Cube is understanding the commutators. But that's actually a really good exercise: just go buy a Rubik's Cube and solve it. Yeah, if you can do that, it means you understood a little bit of group theory.
+\end{speech}
+
+\begin{insight}[The Rubik's Cube and Commutators]
+As the lecturer notes, solving a Rubik's Cube is a hands-on exercise in non-abelian group theory centered on understanding \newterm{commutators}.
+\end{insight}
+
+\begin{aiNote}[Beyond the Lecture: Commutators and the Rubik's Cube]
+In a group $G$, the \emph{commutator} of two elements $g, h \in G$ is the element $g h g^{-1} h^{-1}$ (which equals the identity $e$ if and only if $g$ and $h$ commute). On a Rubik's Cube, the moves generate a large permutation group of the colored facelets, and commutators allow one to alter just a small subset of pieces (for instance, permuting three corners or flipping two edges) while restoring the rest of the cube.
+\end{aiNote}
+
+\section{Comparing Infinite Groups Up to Isomorphism}
+
+\subsection{Are \texorpdfstring{$(\mathbb{Q}, +, 0)$}{(Q, +, 0)} and \texorpdfstring{$(\mathbb{Z}, +, 0)$}{(Z, +, 0)} Isomorphic?}
+
+\begin{speech}[00:30:40 - 00:31:44]
+Okay, so, now some questions that are kind of embarrassing questions to you \inlinemetanote{writes: Questions:}. We can ask some questions.
+
+Question $1$: and it's important in kind of math culture to know the answers to these questions. Is $\mathbb{Q}$ as an additive group --- so, everything here is additive group, there's going to be no... well, no, that's not true --- is $\mathbb{Q}$, let me just write it down, is $\mathbb{Q}$ isomorphic to $\mathbb{Z}$ \inlinemetanote{writes \qt{\textbf{(1)}} and \qt{is $(\mathbb{Q}, +, 0) \stackrel{?}{\cong} (\mathbb{Z}, +, 0)$}}?
+
+That's kind of an embarrassing question. What's the answer to this? \inlinemetanote{pauses, looking at the class}
+
+Well, they're groups, they're both commutative. If one were not commutative, then they couldn't be isomorphic, but they're both commutative, they're both countable. So, what's the answer? What do you think? Yeah.
+\end{speech}
+
+\begin{student}[Student Answer]
+I want to say yes, since \inlinemetanote{rest of remark indistinct}
+\end{student}
+
+\begin{speech}[00:31:47 - 00:32:43]
+Aha, yeah. So, this is why it's embarrassing, because that answer is, well, slightly convincing, completely wrong.
+
+So, the simplest way to see it's wrong is this group has a very special property: it's called a \newterm{divisible group} \inlinemetanote{crosses out $\cong$ and writes \qt{Divisible grp.} below $\mathbb{Q}$}. A divisible group has the property that if I take any element of it and I take any number, for example $17$, which is a number, then I can solve this equation: $17$ times $y$ equals $x$, I can solve it \inlinemetanote{writes \qt{$x \in \mathbb{Q}$}, \qt{$17 \in \text{Num}$}, and \qt{Sol.\ $17 \cdot y = x$}}. And this makes sense in a group, because the $17$, remember, is just $y + y + y$ $17$ times \inlinemetanote{writes \qt{$y + y + \dots$} below $17 \cdot y$}.
+
+This is an equation in the group, and I can always solve it for any number in $\mathbb{Q}$. You agree with that? I cannot do that here \inlinemetanote{points to $(\mathbb{Z}, +, 0)$}.
+
+This actually proves they're not isomorphic. Okay? \inlinemetanote{draws a vertical double dividing line}
+\end{speech}
+
+\begin{content}
+\begin{question}\label[question]{q:q-iso-z}
+Is $(\mathbb{Q}, +, 0) \stackrel{?}{\cong} (\mathbb{Z}, +, 0)$?
+\end{question}
+
+\begin{definition}[Divisible Group]\label[definition]{def:divisible-group}
+An additive group $(A, +, 0)$ is called a \newterm{divisible group} if for every element $x \in A$ and every positive integer $n \in \mathbb{N}_{\ge 1}$ (for example $n = 17$), the equation
+\[
+n y = \underbrace{y + y + \dots + y}_{n \text{ times}} = x
+\]
+is solvable for some $y \in A$.
+\end{definition}
+
+\begin{answer}[to \cref{q:q-iso-z}]\label[answer]{ans:q-iso-z}
+\textcolor{BrickRed}{\textbf{No:}} $(\mathbb{Q}, +, 0) \not\cong (\mathbb{Z}, +, 0)$.
+\end{answer}
+
+\begin{proof}[Proof of \cref{ans:q-iso-z}]
+Both groups are countable and abelian, so cardinality and commutativity do not distinguish them. However, divisibility is an invariant under group isomorphisms.
+
+\textbf{Divisibility in $(\mathbb{Q}, +, 0)$:} For every $x \in \mathbb{Q}$ and any fixed positive integer (say $17$), the equation
+\[
+17y = x \quad \bigl(\text{where } 17y := \underbrace{y + y + \dots + y}_{17 \text{ times}}\bigr)
+\]
+always has the solution $y = \frac{x}{17} \in \mathbb{Q}$. Thus, $(\mathbb{Q}, +, 0)$ is a divisible group.
+
+\textbf{Non-divisibility in $(\mathbb{Z}, +, 0)$:} Taking $x = 1 \in \mathbb{Z}$, the equation $17y = 1$ has no solution $y \in \mathbb{Z}$.
+
+Suppose $\varphi \colon (\mathbb{Q}, +, 0) \to (\mathbb{Z}, +, 0)$ were a group isomorphism. Pick $x \in \mathbb{Q}$ with $\varphi(x) = 1$ (by surjectivity). Since $\mathbb{Q}$ is divisible, there exists $y \in \mathbb{Q}$ with $17y = x$. Applying the homomorphism $\varphi$ gives
+\[
+17\varphi(y) = \underbrace{\varphi(y) + \dots + \varphi(y)}_{17 \text{ times}} = \varphi(17y) = \varphi(x) = 1
+\]
+in $\mathbb{Z}$, which is impossible. Therefore, $(\mathbb{Q}, +, 0) \not\cong (\mathbb{Z}, +, 0)$.
+\end{proof}
+
+\begin{steps}[Why $ny = x$ Is Purely Group-Theoretic]
+Notice that writing $17y$ does not assume a ring or scalar-multiplication structure on the group: for any additive group $(A, +, 0)$, $17y$ is shorthand for the $17$-fold sum $y + y + \dots + y$, which is preserved by every group homomorphism $\varphi$ via $\varphi(17y) = 17\varphi(y)$.
+\end{steps}
+\end{content}
+
+\subsection{Are \texorpdfstring{$(\mathbb{Q}^*, \cdot, 1)$}{(Q*, *, 1)} and \texorpdfstring{$(\mathbb{Z}, +, 0)$}{(Z, +, 0)} Isomorphic?}
+
+\begin{speech}[00:32:43 - 00:33:24]
+All right, so, another embarrassing question is if I take the rational numbers and I take out zero, and I look at this group: is this now isomorphic to $\mathbb{Z}$ plus zero \inlinemetanote{writes \qt{$(\mathbb{Q}^*, \cdot, 1)$} and \qt{$\stackrel{?}{\cong} (\mathbb{Z}, +, 0)$}}?
+
+Well, this is a question. So, this is the question, and the answer is... No. What happened to my red? \inlinemetanote{picks up red chalk from the tray and crosses out $\cong$ in red chalk} The answer is no.
+
+So, what about this one? Now, I take here multiplication. This is a very interesting thing to think about. Yeah, do you have an opinion about this?
+\end{speech}
+
+\begin{student}[Student Answer]
+Yeah, I think \inlinemetanote{partly inaudible} just that element, like, to some power or multiple...
+\end{student}
+
+\begin{speech}[00:33:29 - 00:34:44]
+Yeah, this is generated by one element \inlinemetanote{writes \qt{$\langle 1 \rangle$} below $(\mathbb{Z}, +, 0)$}. You could have used this argument here also \inlinemetanote{points back to Question 1}. So, the argument here is that $\mathbb{Z}$ is actually generated by one element, this element \inlinemetanote{taps $\langle 1 \rangle$}. So, it's a subgroup generated by a single element.
+
+And here \inlinemetanote{points to $\mathbb{Q}^*$}, there's no element that generates everything because you can have bigger and bigger prime divisors. You could have used this argument here also, by the way \inlinemetanote{points back to Question 1}. So, it's a different argument, and the argument here is that $\mathbb{Z}$ is generated by a single element, for example $\mathbb{Z}$ is equal to the subgroup generated by $1$, and $\mathbb{Q}^*$ is not generated by a single element \inlinemetanote{writes \qt{$\mathbb{Z}$ is gen'd by a single elt.}, \qt{$\mathbb{Z} = \langle 1 \rangle$}, and \qt{$\mathbb{Q}^*$ is not gen'd by a single elt.}}.
+
+And so, they can't be isomorphic. And why is $\mathbb{Q}^*$ not generated by a single element? Well, if you pick your favorite single element, it'll be some rational number $n$ over $m$ \inlinemetanote{writes: $\frac{n}{m}$}. And since in multiplication the generation is by powers, in the bottom you will never see primes that weren't already there in $m$ \inlinemetanote{taps $m$}. But $\mathbb{Q}$ has, in principle, any prime you want in the bottom.
+
+So, that's an argument.
+\end{speech}
+
+\begin{content}
+\recap{For groups generated by one element, finite or infinite, see \cref{def:pre-cyclic}.}
+
+\begin{question}\label[question]{q:qstar-iso-z}
+Is $(\mathbb{Q}^*, \cdot, 1) \stackrel{?}{\cong} (\mathbb{Z}, +, 0)$?
+\end{question}
+
+\begin{answer}[to \cref{q:qstar-iso-z}]\label[answer]{ans:qstar-iso-z}
+\textcolor{BrickRed}{\textbf{No:}} $(\mathbb{Q}^*, \cdot, 1) \not\cong (\mathbb{Z}, +, 0)$.
+\end{answer}
+
+\begin{proof}[Proof 1 of \cref{ans:qstar-iso-z} (Single Generator / Cyclic Structure)]
+The group $(\mathbb{Z}, +, 0)$ is cyclic (generated by a single element), for example $\mathbb{Z} = \langle 1 \rangle$. Being generated by a single element is preserved by any group isomorphism: if $\varphi \colon G_1 \to G_2$ is an isomorphism and $G_1 = \langle g \rangle$, then $G_2 = \langle \varphi(g) \rangle$.
+
+However, $(\mathbb{Q}^*, \cdot, 1)$ is \emph{not} generated by a single element. Indeed, take any candidate generator $\frac{n}{m} \in \mathbb{Q}^*$ (with $n, m \in \mathbb{Z} \setminus \{0\}$). Under multiplication, the subgroup $\left\langle \frac{n}{m} \right\rangle$ consists solely of integer powers
+\[
+\left(\frac{n}{m}\right)^k \quad (k \in \mathbb{Z}).
+\]
+Written in reduced form, the denominator (and numerator) of any such power can only contain prime factors that already divide $m$ or $n$. Choosing a prime $p$ that divides neither $n$ nor $m$, the element $\frac{1}{p} \in \mathbb{Q}^*$ cannot lie in $\left\langle \frac{n}{m} \right\rangle$. Hence, $\mathbb{Q}^* \neq \left\langle \frac{n}{m} \right\rangle$ for every $\frac{n}{m} \in \mathbb{Q}^*$, so $(\mathbb{Q}^*, \cdot, 1) \not\cong (\mathbb{Z}, +, 0)$.
+\end{proof}
+
+\begin{steps}[Remark on Applying This Argument to \cref{q:q-iso-z}]
+As the lecturer notes, the same single-generator (cyclicity) argument also immediately shows $(\mathbb{Q}, +, 0) \not\cong (\mathbb{Z}, +, 0)$ in \cref{q:q-iso-z}: any subgroup $\left\langle \frac{n}{m} \right\rangle \subset (\mathbb{Q}, +, 0)$ consists of integer multiples $\frac{kn}{m}$ ($k \in \mathbb{Z}$), so $\frac{1}{p}$ is missed for every prime $p$ not dividing $m$ (since $\frac{kn}{m} = \frac{1}{p}$ would give $knp = m$).
+\end{steps}
+\end{content}
+
+\begin{speech}[00:34:45 - 00:35:57]
+A different argument, by the way --- I mean, there's many ways you can prove it. These are not hard questions, but it forces you to think about some things. Another way to prove this is that there's a neutral element here \inlinemetanote{points to $1$ in $(\mathbb{Q}^*, \cdot, 1)$}. That's the neutral element. An isomorphism would have to take that neutral element to zero \inlinemetanote{writes \qt{$1 \longleftrightarrow 0$} above}; that's what isomorphisms do, right?
+
+So, it's confusing to think about this because this is multiplication on this side and addition on that side. Formally, there's no difficulty, but in practice it's confusing.
+
+$\mathbb{Q}^*$ has a special element, this element $-1$ \inlinemetanote{writes \qt{$(-1)$} above $\mathbb{Q}^*$}. $-1$ has the property that if I apply the group law to itself, I get $1$, right \inlinemetanote{writes: $(-1)^2 = 1$}? And $-1$ is not $1$.
+
+So, if there were an isomorphism, it would mean that there should be here \inlinemetanote{draws an arrow from $(-1)$ to a spot above $\mathbb{Z}$} some element that if I apply the group law to itself I get zero, which is not zero. And that's not true, right?
+
+This is another proof. This is a way you can prove things are different, by looking for special elements in the structure. I don't know if you understood this proof, but it's just the existence of $-1$ \inlinemetanote{taps $(-1)$}: there's no element here \inlinemetanote{points to $\mathbb{Z}$} that can play that role. \inlinemetanote{switches chalkboards, sliding the lower board up and bringing a clean board into the lower position}
+\end{speech}
+
+\begin{content}[Alternative Proof via the Order-\texorpdfstring{$2$}{2} Element \texorpdfstring{$-1$}{-1}]
+\begin{proof}[Proof 2 of \cref{ans:qstar-iso-z} (Order-$2$ Element)]
+Suppose $\varphi \colon (\mathbb{Q}^*, \cdot, 1) \to (\mathbb{Z}, +, 0)$ were a group isomorphism. Because any group homomorphism sends the neutral element to the neutral element, we must have $\varphi(1) = 0$.
+
+In $(\mathbb{Q}^*, \cdot, 1)$, consider the element $-1 \neq 1$. Applying the multiplicative group law to itself yields:
+\[
+(-1)^2 = (-1) \cdot (-1) = 1.
+\]
+Under $\varphi$, let $k := \varphi(-1) \in \mathbb{Z}$. Since $\varphi$ is injective and $\varphi(1) = 0$, we must have $k \neq 0$. Yet by the homomorphism property:
+\[
+k + k = \varphi(-1) + \varphi(-1) = \varphi\bigl((-1) \cdot (-1)\bigr) = \varphi(1) = 0.
+\]
+Thus, $2k = 0$ in $\mathbb{Z}$ with $k \neq 0$, which is impossible since $\mathbb{Z}$ has no nonzero elements of finite order. Hence, no such isomorphism $\varphi$ exists.
+\end{proof}
+
+\begin{steps}[Comparing the Two Proofs]
+Both arguments detect a structural property preserved by every group isomorphism, regardless of whether the group operation is written multiplicatively or additively:
+\begin{itemize}
+    \item \textbf{Proof 1 (Cyclicity):} $\mathbb{Z}$ is generated by one element, whereas $\mathbb{Q}^*$ is not.
+    \item \textbf{Proof 2 (Torsion / Elements of Order $2$):} $\mathbb{Q}^*$ contains an element of order $2$ (namely $-1$), whereas every nonzero element of $\mathbb{Z}$ has infinite order.
+\end{itemize}
+\end{steps}
+\end{content}
+
+\subsection{Are \texorpdfstring{$\mathbb{Z}$}{Z} and \texorpdfstring{$\mathbb{Z} \oplus \mathbb{Z}$}{Z + Z} Isomorphic?}
+
+\begin{speech}[00:35:57 - 00:36:19]
+Okay, what about this one: is $\mathbb{Z}$ isomorphic to $\mathbb{Z} \oplus \mathbb{Z}$ \inlinemetanote{writes: $\mathbb{Z} \stackrel{?}{\cong} \mathbb{Z} \oplus \mathbb{Z}$}?
+
+What's your view on that? \inlinemetanote{pauses, looking at the class} Well, we had a bunch of ways to check, and you can use some of them now. Yeah.
+\end{speech}
+
+\begin{student}[Student Answer]
+$\mathbb{Z}$ is still generated by $1$...
+\end{student}
+
+\begin{speech}[00:36:21 - 00:36:49]
+Yeah, this one's generated by $1$, and this one is not singly generated \inlinemetanote{writes \qt{$\langle 1 \rangle$} below $\mathbb{Z}$ and \qt{not singly gen.} below $\mathbb{Z} \oplus \mathbb{Z}$}. Because you have to pick $2$ numbers and they have some ratio, and, you know, not everybody has that ratio, right? Is that clear?
+
+So, this is also not \inlinemetanote{crosses out $?$ and overwrites $\cong$ with $\not\cong$ in red}. The answer to this is no. Sadly, all the answers to all these questions are no, it seems, so it says.
+\end{speech}
+
+\begin{content}
+\begin{question}\label[question]{q:z-iso-zz}
+Is $\mathbb{Z} \stackrel{?}{\cong} \mathbb{Z} \oplus \mathbb{Z}$?
+\end{question}
+
+\begin{answer}[to \cref{q:z-iso-zz}]\label[answer]{ans:z-iso-zz}
+\textcolor{BrickRed}{\textbf{No:}} $\mathbb{Z} \not\cong \mathbb{Z} \oplus \mathbb{Z}$.
+\end{answer}
+
+\begin{proof}[Proof of \cref{ans:z-iso-zz}]
+The group $(\mathbb{Z}, +, 0)$ is singly generated, namely $\mathbb{Z} = \langle 1 \rangle$.
+
+By contrast, $(\mathbb{Z} \oplus \mathbb{Z}, +, (0,0))$ is not singly generated. Indeed, pick any single element $(a, b) \in \mathbb{Z} \oplus \mathbb{Z}$. The subgroup it generates is
+\[
+\langle (a, b) \rangle = \{ (ka, kb) \mid k \in \mathbb{Z} \},
+\]
+whose elements all lie on a single integer ratio line (every multiple satisfies $b x - a y = 0$ for $(x, y) \in \langle (a, b) \rangle$). If $(a, b) = (0, 0)$, then $\langle (0,0) \rangle = \{(0,0)\} \neq \mathbb{Z} \oplus \mathbb{Z}$. If $(a, b) \neq (0,0)$, choosing an element not sharing that ratio --- for example $(0, 1)$ when $a \neq 0$, or $(1, 0)$ when $a = 0$ --- gives an element of $\mathbb{Z} \oplus \mathbb{Z}$ outside $\langle (a, b) \rangle$. Thus, $\mathbb{Z} \oplus \mathbb{Z}$ cannot be cyclic, and hence, $\mathbb{Z} \not\cong \mathbb{Z} \oplus \mathbb{Z}$.
+\end{proof}
+
+\begin{steps}[Why the \qt{Ratio} Argument Works]
+Any element $(x, y)$ generated by a single pair $(a, b)$ must satisfy $b x - a y = 0$. When $a \neq 0$, the pair $(0, 1)$ gives $b \cdot 0 - a \cdot 1 = -a \neq 0$, and when $a = 0$ (so $b \neq 0$), the pair $(1, 0)$ gives $b \cdot 1 - 0 = b \neq 0$. Thus, one element can never generate all of $\mathbb{Z} \oplus \mathbb{Z}$.
+\end{steps}
+\end{content}
+
+\subsection{Are \texorpdfstring{$\mathbb{Z}^{17}$}{Z\textasciicircum 17} and \texorpdfstring{$\mathbb{Z}^{691}$}{Z\textasciicircum 691} Isomorphic?}
+
+\begin{speech}[00:36:49 - 00:37:13]
+How about if I take $\mathbb{Z}$ to some powers, like $17$, direct sum of $17$ --- is this isomorphic to $\mathbb{Z}$ to something else, like $691$ \inlinemetanote{writes: $\mathbb{Z}^{17} \stackrel{?}{\cong} \mathbb{Z}^{691}$}? How about that?
+
+That's kind of unlikely. Is that true or not? I mean, this argument's not going to work because neither of them is singly generated. So, you need a new argument. Yeah.
+\end{speech}
+
+\begin{student}[Student Answer]
+The first one is generated by $17$ elements \inlinemetanote{trailing words indistinct}...
+\end{student}
+
+\begin{speech}[00:37:18 - 00:38:21]
+Yeah, it's true the first one is generated by $17$ elements, but how do you know this one's not generated by $17$ elements? \inlinemetanote{pauses, waiting for an answer}
+
+I mean, yeah, so, there's many ways to see this, and the argument is correct. So, let me try to give the simplest way.
+
+So, the argument is that roughly speaking, there's a $17$ on this side, which is roughly speaking how many generators you need, and this is $691$ --- you can't somehow match those two.
+
+And the difficulty... you know, if these were vector spaces, there's an invariant of a vector space, which is the dimension. You proved --- at least I hope you proved --- if you have two vector spaces over a field, the only way they can be isomorphic as vector spaces is if they have the same dimension. And it's kind of the argument you want to use, but you can't because these are not vector spaces. So, the trick is you can make them vector spaces.
+
+So, we can look: if you have this abelian group, $A$ is an abelian group, we can consider $2A$ \inlinemetanote{writes \qt{$A$} and \qt{$2A \subset A$}}. That's the subgroup of all things you get by taking twice things in $A$, all right?
+\end{speech}
+
+\begin{content}
+\begin{question}\label[question]{q:z17-iso-z691}
+Is $\mathbb{Z}^{17} \stackrel{?}{\cong} \mathbb{Z}^{691}$?
+\end{question}
+
+\begin{answer}[to \cref{q:z17-iso-z691}]\label[answer]{ans:z17-iso-z691}
+\textcolor{BrickRed}{\textbf{No:}} $\mathbb{Z}^{17} \not\cong \mathbb{Z}^{691}$.
+\end{answer}
+
+Because neither $\mathbb{Z}^{17}$ nor $\mathbb{Z}^{691}$ is singly generated, the single-generator argument no longer applies. Instead, we turn both abelian groups into vector spaces over the field $\faktor{\mathbb{Z}}{2\mathbb{Z}}$ by passing to quotients.
+
+For any abelian group $(A, +, 0)$, define the subgroup of even (doubled) elements:
+\[
+2A := \{ a + a \mid a \in A \} = \{ 2a \mid a \in A \} \subset A.
+\]
+(Note that $2A$ is indeed a subgroup of $A$, since $2(0) = 0$, $2a_1 + 2a_2 = 2(a_1 + a_2)$, and $-(2a) = 2(-a)$; moreover, because $A$ is abelian, every subgroup is normal, so the quotient $\faktor{A}{2A}$ is well-defined.)
+\end{content}
+
+\begin{speech}[00:38:21 - 00:39:55]
+And so, if we had an isomorphism $\mathbb{Z}^{17}$ to $\mathbb{Z}^{691}$, then this would imply that there'd be an isomorphism between this: $2$ times $17$ and $2$ times $691$ \inlinemetanote{writes \qt{If}, \qt{$\mathbb{Z}^{17} \cong \mathbb{Z}^{691}$}, \qt{$\implies$}, and \qt{$\faktor{\mathbb{Z}^{17}}{2\mathbb{Z}^{17}} \cong \faktor{\mathbb{Z}^{691}}{2\mathbb{Z}^{691}}$}}.
+
+And now what are these? This one actually is $\mathbb{Z} \bmod 2\mathbb{Z}$ to the $17$, and this on the right side is $\mathbb{Z} \bmod 2\mathbb{Z}$ to the $691$ \inlinemetanote{writes \qt{$\left(\faktor{\mathbb{Z}}{2\mathbb{Z}}\right)^{17}$} and \qt{$\cong \left(\faktor{\mathbb{Z}}{2\mathbb{Z}}\right)^{691}$}}. Those are what the quotient groups are.
+
+And now these are vector spaces. And then your argument can apply. So, then these would have to be isomorphic like this, and then you have to make an argument that this would imply actually these vector spaces are isomorphic as vector spaces --- this is a field, $\mathbb{Z} \bmod 2\mathbb{Z}$ is a field, that's the point \inlinemetanote{writes \qt{actual isom.\ as} and \qt{$\faktor{\mathbb{Z}}{2\mathbb{Z}}$ v.\ sp.}}.
+
+And then you could say that's impossible because of the theory of dimension in linear algebra \inlinemetanote{writes \qt{$\implies \text{impossible}$} and \qt{because of dim.\ theory}}.
+
+So, this is the way to make your argument complete. Because then you can really have a field, and then you can really talk about dimension. So, the consequence of this is they're never isomorphic unless these numbers are the same \inlinemetanote{crosses out $?$ and writes $\not\cong$ in red on $\mathbb{Z}^{17} \stackrel{?}{\cong} \mathbb{Z}^{691}$}.
+\end{speech}
+
+\begin{content}[Complete Proof via Quotients Modulo \texorpdfstring{$2$}{2}]
+\begin{proof}[Proof of \cref{ans:z17-iso-z691}]
+Suppose for contradiction that there exists a group isomorphism
+\[
+\varphi \colon \mathbb{Z}^{17} \xrightarrow{\;\sim\;} \mathbb{Z}^{691}.
+\]
+
+\textbf{Step 1 (Passing to the quotient by $2A$):} For every $x \in \mathbb{Z}^{17}$, the homomorphism property gives $\varphi(2x) = \varphi(x + x) = \varphi(x) + \varphi(x) = 2\varphi(x)$. Since $\varphi$ is surjective, it follows that $\varphi(2\mathbb{Z}^{17}) = 2\mathbb{Z}^{691}$. Consequently, the composite map $\mathbb{Z}^{17} \xrightarrow{\varphi} \mathbb{Z}^{691} \xrightarrow{q} \faktor{\mathbb{Z}^{691}}{2\mathbb{Z}^{691}}$ is surjective and has kernel precisely $\varphi^{-1}(2\mathbb{Z}^{691}) = 2\mathbb{Z}^{17}$, so by the First Isomorphism Theorem (\cref{thm:first-iso-groups}) it induces a group isomorphism:
+\[
+\faktor{\mathbb{Z}^{17}}{2\mathbb{Z}^{17}} \cong \faktor{\mathbb{Z}^{691}}{2\mathbb{Z}^{691}}.
+\]
+
+\textbf{Step 2 (Identifying the quotients):} Because $2\mathbb{Z}^n = (2\mathbb{Z})^n$ inside $\mathbb{Z}^n$, reducing each coordinate modulo $2$ identifies $\faktor{\mathbb{Z}^n}{2\mathbb{Z}^n}$ with $\left(\faktor{\mathbb{Z}}{2\mathbb{Z}}\right)^n$ via $[(a_1, \dots, a_n)] \mapsto (\bar{a}_1, \dots, \bar{a}_n)$. Thus, we obtain an isomorphism of abelian groups:
+\[
+\left(\faktor{\mathbb{Z}}{2\mathbb{Z}}\right)^{17} \cong \left(\faktor{\mathbb{Z}}{2\mathbb{Z}}\right)^{691}.
+\]
+
+\textbf{Step 3 (Upgrade to $\faktor{\mathbb{Z}}{2\mathbb{Z}}$-vector space isomorphism):} Because $\faktor{\mathbb{Z}}{2\mathbb{Z}} = \{\bar{0}, \bar{1}\}$ is a field, both $\left(\faktor{\mathbb{Z}}{2\mathbb{Z}}\right)^{17}$ and $\left(\faktor{\mathbb{Z}}{2\mathbb{Z}}\right)^{691}$ are vector spaces over $\faktor{\mathbb{Z}}{2\mathbb{Z}}$. Every additive group homomorphism $\psi \colon V \to W$ between $\faktor{\mathbb{Z}}{2\mathbb{Z}}$-vector spaces is automatically $\faktor{\mathbb{Z}}{2\mathbb{Z}}$-linear, because the only scalars are $\bar{0}$ and $\bar{1}$:
+\[
+\psi(\bar{0} \cdot v) = \psi(0_V) = 0_W = \bar{0} \cdot \psi(v) \quad \text{and} \quad \psi(\bar{1} \cdot v) = \psi(v) = \bar{1} \cdot \psi(v).
+\]
+Hence, the group isomorphism above is an actual isomorphism of $\faktor{\mathbb{Z}}{2\mathbb{Z}}$-vector spaces.
+
+\textbf{Step 4 (Contradiction via dimension theory):} By dimension theory in linear algebra, two finite-dimensional vector spaces over the same field $\faktor{\mathbb{Z}}{2\mathbb{Z}}$ are isomorphic if and only if they have the same dimension. Here
+\[
+\dim_{\faktor{\mathbb{Z}}{2\mathbb{Z}}} \left(\faktor{\mathbb{Z}}{2\mathbb{Z}}\right)^{17} = 17 \neq 691 = \dim_{\faktor{\mathbb{Z}}{2\mathbb{Z}}} \left(\faktor{\mathbb{Z}}{2\mathbb{Z}}\right)^{691},
+\]
+which is impossible. Therefore, $\mathbb{Z}^{17} \not\cong \mathbb{Z}^{691}$ (and more generally, $\mathbb{Z}^m \cong \mathbb{Z}^n \iff m = n$).
+\end{proof}
+\end{content}
+
+\begin{aiNote}[Beyond the Lecture: Cardinality Comparison and Generalization to \texorpdfstring{$A/pA$}{A/pA}]
+Once one reaches the group isomorphism $\left(\faktor{\mathbb{Z}}{2\mathbb{Z}}\right)^{17} \cong \left(\faktor{\mathbb{Z}}{2\mathbb{Z}}\right)^{691}$, an even quicker finish is simply to compare cardinalities ($2^{17} \neq 2^{691}$). However, the lecturer's dimension-theory approach via $\faktor{A}{2A}$ (or more generally $\faktor{A}{pA}$ for any prime $p$) is far more general: it continues to distinguish free abelian groups $\mathbb{Z}^{(I)} \cong \mathbb{Z}^{(J)} \iff |I| = |J|$ even when the index sets $I, J$ are infinite, and underlies the invariant basis number property for modules over commutative rings.
+\end{aiNote}
+
+\subsection{Are \texorpdfstring{$(\mathbb{R}, +, 0)$}{(R, +, 0)} and \texorpdfstring{$(\mathbb{C}, +, 0)$}{(C, +, 0)} Isomorphic?}
+
+\begin{speech}[00:39:55 - 00:40:13]
+Okay, so, let's see, how about this question: are $\mathbb{R}$ and the complex numbers isomorphic \inlinemetanote{writes \qt{Are $(\mathbb{R}, +, 0)$} and \qt{$\stackrel{?}{\cong} (\mathbb{C}, +, 0)$}}? What do you think about this one?
+\end{speech}
+
+\begin{student}[Student Answer]
+\inlinemetanote{partly inaudible} ...real vector space.
+\end{student}
+
+\begin{speech}[00:40:15 - 00:42:19]
+It's a very convincing argument, but it shows that they're not isomorphic as real vector spaces, but it's not the question. So, it's true that these two things are not isomorphic as real vector spaces \inlinemetanote{points to $(\mathbb{R}, +, 0) \stackrel{?}{\cong} (\mathbb{C}, +, 0)$}, which you've given an argument for, using the dimension theory. But it's not the question. I'm asking whether they are isomorphic as abelian groups.
+
+This is a tricky question. Actually, secretly I knew all of you would be tricked by these questions, because I've done this before in my life. So, can someone give me the right answer then? Well, \qt{no} was the wrong answer. \inlinemetanote{inaudible student murmur} Yes, it's right. So, why is this true? This one happens to be yes \inlinemetanote{writes and underlines \qt{Yes} beneath $(\mathbb{R}, +, 0) \stackrel{?}{\cong} (\mathbb{C}, +, 0)$}.
+
+So, why is that? \inlinemetanote{pauses, looking at the class} But you understand why your answer is incorrect? Because... I mean, you gave a correct answer that they're not isomorphic as real vector spaces. But that real vector spaces is more structure than I'm asking for: I'm asking for just an abelian group.
+
+The proof of this is a weird proof. The proof is that: let's consider them as $\mathbb{Q}$-vector spaces \inlinemetanote{writes: Let's consider them as $\mathbb{Q}$-vect.\ spaces}. I have the right to do that: they're both $\mathbb{Q}$-vector spaces. And every $\mathbb{Q}$-vector space has a basis, and they both have an uncountable basis --- it's actually the first uncountable ordinal. And so, they're both $\mathbb{Q}$-vector spaces with bases of the same cardinality. So, they have to be isomorphic. If they're isomorphic as $\mathbb{Q}$-vector spaces, that implies they're also isomorphic as additive groups \inlinemetanote{writes: addit.\ grps.}.
+
+That's a weird proof. Non-constructive, but uses the fact that every vector space has a basis. If you don't believe that, then there's no proof of this, but if you believe that every vector space has a basis, then I view this as a $\mathbb{Q}$-vector space: it has a basis which is in bijection with the reals --- the first uncountable ordinal --- and this one also has a basis which is in bijective correspondence with the reals. And if you have two vector spaces with bases which are in bijective correspondence, then they're isomorphic. It's a really weird proof, and it doesn't respect the $\mathbb{R}$ structure. Okay, good, that's it.
+\end{speech}
+
+\begin{content}
+\begin{question}\label[question]{q:r-iso-c}
+Are $(\mathbb{R}, +, 0) \stackrel{?}{\cong} (\mathbb{C}, +, 0)$?
+\end{question}
+
+\begin{answer}[to \cref{q:r-iso-c}]\label[answer]{ans:r-iso-c}
+\textcolor{ForestGreen}{\textbf{Yes:}} $(\mathbb{R}, +, 0) \cong (\mathbb{C}, +, 0)$ as additive groups!
+\end{answer}
+
+\begin{proof}[Proof of \cref{ans:r-iso-c}]
+While $\mathbb{R}$ and $\mathbb{C}$ are \emph{not} isomorphic as $\mathbb{R}$-vector spaces (since $\dim_{\mathbb{R}}(\mathbb{R}) = 1 \neq 2 = \dim_{\mathbb{R}}(\mathbb{C})$), here we are only asking for an isomorphism of additive groups.
+
+Let's consider both $(\mathbb{R}, +, 0)$ and $(\mathbb{C}, +, 0)$ as $\mathbb{Q}$-vector spaces (by restricting scalar multiplication to $\mathbb{Q}$). Using the fact that every vector space admits a basis, both $\mathbb{R}$ and $\mathbb{C}$ possess a basis over $\mathbb{Q}$.
+
+Both $\mathbb{R}$ and $\mathbb{C}$ are uncountable sets of the same cardinality $|\mathbb{R}| = |\mathbb{C}| = \mathfrak{c}$ (since $\mathbb{C} \cong \mathbb{R}^2$ as sets). Because $\mathbb{Q}$ is countable while each vector in a $\mathbb{Q}$-vector space is a \emph{finite} $\mathbb{Q}$-linear combination of basis elements, a $\mathbb{Q}$-vector space with a countable basis $B$ would have cardinality at most $|\mathbb{Q}^{<\omega}| = \aleph_0$, which is impossible; more precisely, for any infinite basis $B$, the set of finite $\mathbb{Q}$-linear combinations has cardinality $|B| \cdot \aleph_0 = |B|$. Hence, any $\mathbb{Q}$-basis $B_{\mathbb{R}}$ of $\mathbb{R}$ and any $\mathbb{Q}$-basis $B_{\mathbb{C}}$ of $\mathbb{C}$ have the same cardinality:
+\[
+|B_{\mathbb{R}}| = |\mathbb{R}| = |\mathbb{C}| = |B_{\mathbb{C}}|.
+\]
+Therefore, there exists a bijection $\beta \colon B_{\mathbb{R}} \xrightarrow{\;\sim\;} B_{\mathbb{C}}$. Extending $\beta$ by $\mathbb{Q}$-linearity yields an isomorphism of $\mathbb{Q}$-vector spaces $\Phi \colon \mathbb{R} \xrightarrow{\;\sim\;} \mathbb{C}$.
+
+Since every $\mathbb{Q}$-vector space isomorphism in particular preserves addition, $\Phi$ is an isomorphism of the underlying additive groups:
+\[
+(\mathbb{R}, +, 0) \cong (\mathbb{C}, +, 0).
+\]
+\end{proof}
+
+\begin{steps}[Why This Proof Is Non-Constructive and Breaks $\mathbb{R}$-Linearity]
+The resulting group isomorphism $\Phi \colon (\mathbb{R}, +, 0) \to (\mathbb{C}, +, 0)$ relies on the existence of a basis of $\mathbb{R}$ over $\mathbb{Q}$ and cannot be written down explicitly. Moreover, $\Phi$ only preserves scalar multiplication by rational numbers ($\Phi(qx) = q\Phi(x)$ for $q \in \mathbb{Q}$) and does not respect the $\mathbb{R}$-vector space structure. Going beyond the lecture: such a basis over $\mathbb{Q}$ is called a \emph{Hamel basis}, its existence requires the Axiom of Choice, and any such isomorphism necessarily fails to be continuous.
+\end{steps}
+\end{content}
+
+\begin{aiNote}[Clarification on Basis Cardinality and the Continuum Hypothesis]
+In the spoken explanation, the lecturer refers to the cardinality of the $\mathbb{Q}$-bases of $\mathbb{R}$ and $\mathbb{C}$ as \qt{the first uncountable ordinal} ($\omega_1$, of cardinality $\aleph_1$). In ZFC, the cardinality of any Hamel basis of $\mathbb{R}$ or $\mathbb{C}$ over $\mathbb{Q}$ is the cardinality of the continuum $\mathfrak{c} = 2^{\aleph_0}$, which equals $\aleph_1$ if and only if the Continuum Hypothesis holds. Regardless of whether $\mathfrak{c} = \aleph_1$, both $B_{\mathbb{R}}$ and $B_{\mathbb{C}}$ have cardinality $\mathfrak{c}$ in ZFC, so the bijection between them and the resulting isomorphism $(\mathbb{R}, +, 0) \cong (\mathbb{C}, +, 0)$ hold unconditionally in ZFC.
+\end{aiNote}
+
+\begin{pause}[Mid-Lecture Break]
+A break occurs in the recording; when the lecture resumes, all chalkboards have been erased clean.
+\end{pause}
+
+\subsection{Exercise: Structure of \texorpdfstring{$(\mathbb{Q}^*, \cdot, 1)$}{(Q*, *, 1)}}
+
+\begin{speech}[00:42:21 - 00:43:32]
+Okay, so, the last thing I wanted to point out was something I leave for an exercise, is that there's actually a nice understanding of what this is \inlinemetanote{writes: $(\mathbb{Q}^*, \cdot, 1)$}. That's the rational numbers without zero and multiplication --- this group.
+
+And at the end of the last session, we proved that this was not the integers. But this is what it is. So, this is actually something true, as opposed to all the false things I was mostly writing there \inlinemetanote{points toward the previously used chalkboard}: this is $\mathbb{Z} \bmod 2\mathbb{Z}$ direct sum $\mathbb{Z}$ to the infinity \inlinemetanote{writes: $\cong \faktor{\mathbb{Z}}{2\mathbb{Z}} \oplus \mathbb{Z}^\infty$}.
+
+So, I haven't even defined these terms, but I leave this as an exercise for you \inlinemetanote{frames $(\mathbb{Q}^*, \cdot, 1) \cong \faktor{\mathbb{Z}}{2\mathbb{Z}} \oplus \mathbb{Z}^\infty$ in a box}. In the theme of thinking for yourself: the exercise is to understand what is meant by $\mathbb{Z}$ to the infinity and prove this \inlinemetanote{writes \qt{Ex:}, \qt{Understand what is meant by $\mathbb{Z}^\infty$}, and \qt{and prove this.}}.
+
+And the hint is it only uses high school mathematics \inlinemetanote{draws a vertical dividing line to the right}, all right? But that's actually an actual answer.
+\end{speech}
+
+\begin{content}
+\begin{exercise}[Structure of \texorpdfstring{$(\mathbb{Q}^*, \cdot, 1)$}{(Q*, *, 1)}]\label[exercise]{ex:qstar-structure}
+Understand what is meant by $\mathbb{Z}^\infty$ and prove that
+\[
+\boxed{(\mathbb{Q}^*, \cdot, 1) \cong \faktor{\mathbb{Z}}{2\mathbb{Z}} \oplus \mathbb{Z}^\infty}
+\]
+(\emph{Hint:} It only uses high school mathematics.)
+\end{exercise}
+
+\begin{proof}[Solution to \cref{ex:qstar-structure} (beyond the lecture)]
+The lecture leaves this isomorphism as an exercise using unique prime factorization. Let $\mathcal{P} = \{2, 3, 5, 7, 11, \dots\}$ be the countably infinite set of all prime numbers.
+
+\textbf{Meaning of $\mathbb{Z}^\infty$:} Here $\mathbb{Z}^\infty$ denotes the \newterm{countable weak direct sum} (the restricted direct product) of infinitely many copies of $(\mathbb{Z}, +, 0)$, indexed by the primes $p \in \mathcal{P}$:
+\[
+\mathbb{Z}^\infty := \bigoplus_{p \in \mathcal{P}} \mathbb{Z} = \left\{ (e_p)_{p \in \mathcal{P}} \in \prod_{p \in \mathcal{P}} \mathbb{Z} \;\middle|\; e_p = 0 \text{ for all but finitely many } p \in \mathcal{P} \right\},
+\]
+with componentwise addition. (Notice why this must be the direct sum of finitely supported sequences rather than the full direct product $\prod_{p \in \mathcal{P}} \mathbb{Z}$: a full product is uncountable, whereas $\mathbb{Q}^*$ is countable.)
+
+\textbf{Constructing the isomorphism:} By the Fundamental Theorem of Arithmetic (unique prime factorization of positive integers), every nonzero rational number $q \in \mathbb{Q}^*$ can be written \emph{uniquely} in the form
+\[
+q = (-1)^{\varepsilon} \prod_{p \in \mathcal{P}} p^{v_p(q)},
+\]
+where $\varepsilon \in \{0, 1\}$ records the sign of $q$ (with $\varepsilon = 0$ if $q > 0$ and $\varepsilon = 1$ if $q < 0$), and each $v_p(q) \in \mathbb{Z}$ is the $p$-adic valuation (exponent of $p$ in the reduced fraction representation of $|q|$), with $v_p(q) = 0$ for all but finitely many primes $p \in \mathcal{P}$.
+
+Define the map
+\[
+\Phi \colon (\mathbb{Q}^*, \cdot, 1) \longrightarrow \faktor{\mathbb{Z}}{2\mathbb{Z}} \oplus \bigoplus_{p \in \mathcal{P}} \mathbb{Z}, \qquad \Phi(q) := \bigl(\bar{\varepsilon},\, (v_p(q))_{p \in \mathcal{P}}\bigr).
+\]
+For any $q_1, q_2 \in \mathbb{Q}^*$ with signs $(-1)^{\varepsilon_1}, (-1)^{\varepsilon_2}$ and prime factorizations $\prod p^{v_p(q_1)}, \prod p^{v_p(q_2)}$, multiplying them gives
+\[
+q_1 q_2 = (-1)^{\varepsilon_1 + \varepsilon_2} \prod_{p \in \mathcal{P}} p^{v_p(q_1) + v_p(q_2)},
+\]
+where $(-1)^{\varepsilon_1 + \varepsilon_2}$ depends only on $\overline{\varepsilon_1 + \varepsilon_2} = \bar{\varepsilon}_1 + \bar{\varepsilon}_2 \in \faktor{\mathbb{Z}}{2\mathbb{Z}}$. Thus, $\Phi(q_1 q_2) = \Phi(q_1) + \Phi(q_2)$, so $\Phi$ is a group homomorphism.
+
+Finally, by uniqueness of the sign and prime factorization, $\Phi$ has the explicit two-sided inverse
+\[
+\Psi\bigl(\bar{\varepsilon},\, (e_p)_{p \in \mathcal{P}}\bigr) := (-1)^{\varepsilon} \prod_{p \in \mathcal{P}} p^{e_p}
+\]
+(choosing a representative $\varepsilon \in \{0, 1\}$ of $\bar{\varepsilon}$, which is well-defined since $(-1)^{\varepsilon + 2k} = (-1)^{\varepsilon}$), and the product is well-defined because only finitely many $e_p$ are nonzero. Hence, $\Phi$ is a group isomorphism, establishing $(\mathbb{Q}^*, \cdot, 1) \cong \faktor{\mathbb{Z}}{2\mathbb{Z}} \oplus \mathbb{Z}^\infty$.
+\end{proof}
+\end{content}
+
+\section{Group Actions}
+
+\begin{speech}[00:43:32 - 00:44:23]
+Okay, so, the next topic in the class is like one of the coolest topics in the class, and that's group actions \inlinemetanote{writes: Group Actions}.
+
+So, as I said, groups come from kind of a different space in mathematics than rings, and a lot of how we treat them so far has been similar to the way we think about rings. But they actually come from a different place: they come from symmetries.
+
+And the way this is normally found... so, if you meet a group, you know, if you meet a group that's, so to speak, not in captivity, a wild group, it will almost always occur as a symmetry object. And this is made explicit in this notion of group action, which is another way to say: when you meet a group, typically in mathematics, it will be acting.
+\end{speech}
+
+\subsection{Definition and Axioms of a Group Action}
+
+\begin{speech}[00:44:24 - 00:45:05]
+So, the group action: you need a group, and this could be finite or infinite \inlinemetanote{writes: $G$ group}. A special part of this discussion will be for finite groups, but group actions are for both finite and infinite groups, and they could be abelian and non-abelian --- just a group.
+
+And then you need a set $T$. This is a set --- this is the set on which $G$ acts \inlinemetanote{writes: $T$ set on which $G$ acts}.
+
+And the symbol for a group acting on a set is a great symbol: it's $G$, $T$, and it's like this \inlinemetanote{writes \qt{$G \curvearrowright T$} with a curved clockwise arrow from $G$ to $T$}. That's kind of fun to draw. That's $G$ acting on $T$. All right, so, I have to tell you what a group action is.
+\end{speech}
+
+\begin{content}[Group Action Setup and Notation]
+To formalize how a group $G$ acts as symmetries on a mathematical object, we consider:
+\begin{itemize}
+    \item a group $G$,
+    \item a set $T$ on which $G$ acts.
+\end{itemize}
+An action of $G$ on $T$ is denoted schematically by a curved arrow arching from $G$ to $T$:
+\[
+G \curvearrowright T.
+\]
+\end{content}
+
+\begin{speech}[00:45:06 - 00:46:40]
+So, a group action of $G$ on $T$ is --- this is the definition of a group action of $G$ on $T$ --- nothing more or less than a map from $G \times T$ to $T$ \inlinemetanote{moves right and writes: A \underline{group action} of $G$ on $T$ is $\phi \colon G \times T \to T$}. That's it, okay? And it satisfies some conditions.
+
+The first condition is that $\phi$ of the neutral element times any element $t$ is just $t$. So, this is where $e \in G$ is the neutral element --- I don't have to write this because that's what my convention is --- and $t$ is anything \inlinemetanote{writes: $\mathbf{(i)}$ $\phi(e, t) = t$ \quad $e \in G$ neutral, $\forall t \in T$}. So, this means that when the group acts, the action by the neutral element doesn't do anything.
+
+And the second one is this associativity property. For the second one, it's better to write... we usually... this is now some notation: we write $\phi(g, t)$ as just $g \cdot t$ \inlinemetanote{writes \qt{$\mathbf{(ii)}$ We write $\phi(g, t) = g \cdot t$} with \qt{$G$} underneath $g$ and \qt{$T$} underneath $t$}. In algebra, typically every operation is just labeled by dot. So, you have to concentrate when you see like $g \cdot t$: this means $t$ is an element of $T$ and $g$ is an element of $G$, and the dot is that, okay?
+\end{speech}
+
+\begin{content}[Group Action Map and Axiom (i)]
+A \emph{group action} of $G$ on $T$ is a map
+\[
+\phi \colon G \times T \longrightarrow T
+\]
+satisfying two axioms. The first axiom requires that the neutral element acts trivially:
+\[
+\mathbf{(i)} \quad \phi(e, t) = t \qquad (e \in G \text{ neutral},\ \forall t \in T).
+\]
+To state the second axiom concisely, we introduce the dot shorthand notation:
+\[
+\text{We write } \phi(g, t) = \underset{\substack{\downarrow\\G}}{g} \cdot \underset{\substack{\downarrow\\T}}{t},
+\]
+where the element on the left of the dot belongs to $G$ and the element on the right belongs to $T$.
+\end{content}
+
+\begin{speech}[00:46:41 - 00:47:23]
+So, to write the second one --- this was just an aside --- to write the second property, it's the associativity property \inlinemetanote{moves to the rightmost panel and writes: $\mathbf{(ii)}$ Associativity}. And it's much easier to write in this notation: that if I take $g_1 \cdot t$ and I have $g_2$, this is equal to $(g_2 g_1) \cdot t$ \inlinemetanote{writes: $g_2 \cdot (g_1 \cdot t) = (g_2 \cdot g_1) \cdot t$}.
+
+And to read this, we can make everything explicit. So, this is the action, this is group multiplication \inlinemetanote{draws arrows downward from \qt{Grp.} to the dot in $g_2 \cdot g_1$ and from \qt{$\phi$} to the outer dot before $t$}. Here, this is the action and this is group multiplication \inlinemetanote{draws a downward arrow from \qt{$\phi$} to the inner dot of $g_1 \cdot t$, and an upward arrow from \qt{group} below to the outer dot after $g_2$, a slip for $\phi$ that he corrects after the student's question below}. Okay? So, does that make sense?
+\end{speech}
+
+\begin{content}[Axiom (ii): Associativity]
+On the rightmost panel, the lecturer writes the associativity condition and labels each dot with the operation it stands for:
+\[
+g_2 \overset{\substack{\phi\\\downarrow}}{\cdot} \bigl(g_1 \overset{\substack{\phi\\\downarrow}}{\cdot} t\bigr)
+=
+\bigl(g_2 \; \overset{\substack{\text{Grp.}\\\downarrow}}{\cdot} \; g_1\bigr) \overset{\substack{\phi\\\downarrow}}{\cdot} t.
+\]
+Both dots on the left are the action $\phi$, since each joins an element of $G$ to an element of $T$; only the dot between $g_2$ and $g_1$ is group multiplication.
+\end{content}
+
+\begin{speech}[00:47:24 - 00:47:25]
+When you have... yeah?
+\end{speech}
+
+\begin{student}[Student Question]
+How is that group multiplication, if it sends to an element of $T$?
+\end{student}
+
+\begin{speech}[00:47:29 - 00:47:30]
+Which one \inlinemetanote{looks toward the right side of the audience and points first to $(g_2 \cdot g_1) \cdot t$}?
+\end{speech}
+
+\begin{student}[Student Follow-up]
+$g_2$, not --- on the left, $g_2$...
+\end{student}
+
+\begin{speech}[00:47:34 - 00:48:58]
+Yeah, sorry \inlinemetanote{points to $g_2 \cdot (g_1 \cdot t)$}. I confused myself, yes. They're both actions \inlinemetanote{erases \qt{group} below the first dot of $g_2 \cdot (g_1 \cdot t)$ and draws a second arrow from $\phi$ to it}.
+
+So, you can write this out in terms of the $\phi$, but it's a little unpleasant. This would be $\phi\bigl(g_2, \phi(g_1, t)\bigr)$, and this is $\phi(g_2 g_1, t)$ here \inlinemetanote{writes below it: $\phi\bigl(g_2, \phi(g_1, t)\bigr) = \phi(g_2 g_1, t)$}. That's the associativity here, written out explicitly in terms of the action.
+
+Okay? This is just a translation of that. So, in principle, there's never any reason to be confused, because when you have a dot... when you consider group actions, there'll be two things, and there could be dots between them. And in principle there's no reason to be confused, because if both things are group elements, then the dot is group multiplication. If one thing is a group element and the other one is an element of the set $T$, then it's the action \inlinemetanote{gestures between the two dots on the board and points back to $\phi \colon G \times T \to T$}. You're not allowed to put dots between two things in $T$, because we do not have a map that takes two things in $T$ to something else.
+
+Okay? So, that's it: a group action is this map that takes an element of the group, an element of $T$ to $T$, and when you put the neutral element it does nothing, and it has this associativity. The consequence of this associativity is great \inlinemetanote{slides the lower chalkboard upward}.
+\end{speech}
+
+\begin{content}
+\begin{definition}[Group Action]\label[definition]{def:group-action}
+Let $G$ be a group with neutral element $e$ and let $T$ be a set. A \newterm{group action} of $G$ on $T$ is a map
+\[
+\phi \colon G \times T \longrightarrow T, \qquad (g, t) \longmapsto \phi(g, t) =: g \cdot t,
+\]
+satisfying the following two axioms for all $t \in T$ and all $g_1, g_2 \in G$:
+\begin{enumerate}[label=\textbf{(\roman*)}]
+    \item \textbf{Identity:} $\phi(e, t) = t$ (equivalently, $e \cdot t = t$).
+    \item \textbf{Associativity:} $\phi\bigl(g_2,\, \phi(g_1, t)\bigr) = \phi(g_2 g_1,\, t)$, which in dot notation reads
+    \[
+    g_2 \overset{\substack{\phi\text{ (action)}\\\downarrow}}{\cdot} \bigl(g_1 \overset{\substack{\phi\text{ (action)}\\\downarrow}}{\cdot} t\bigr)
+    =
+    \bigl(g_2 \; \overset{\substack{\text{Grp.}\\\downarrow}}{\cdot} \; g_1\bigr) \overset{\substack{\phi\text{ (action)}\\\downarrow}}{\cdot} t.
+    \]
+\end{enumerate}
+\end{definition}
+
+\begin{steps}[Why Both Dots on the Left-Hand Side Are the Action]
+To tell whether a dot $\cdot$ denotes group multiplication in $G$ or the group action $G \times T \to T$, check the types of the elements on its left and right:
+\begin{itemize}
+    \item \textbf{Group multiplication:} Both arguments lie in $G$, as in $g_2 \cdot g_1 \in G$.
+    \item \textbf{Group action:} The left argument lies in $G$ and the right argument lies in $T$, giving an output in $T$. Thus, $g_1 \cdot t \in T$, so applying $g_2$ to $(g_1 \cdot t)$ in $g_2 \cdot (g_1 \cdot t)$ is again the action!
+    \item \textbf{Type safety:} We can never place a dot between two elements $t_1, t_2 \in T$, because $T$ is merely a set and has no internal binary operation.
+\end{itemize}
+\end{steps}
+\end{content}
+
+\subsection{Group Elements Act as Bijections}
+
+\begin{speech}[00:49:20 - 00:50:03]
+So, let me say that first. Well, there's very few hypotheses here. The consequence of this associativity is pretty big.
+
+Let's say if you have here $\phi$ on $G \times T$ to $T$ is a group action, and then let $g$ be an element of $G$ \inlinemetanote{writes on the lower-left board \qt{$\phi \colon G \times T \to T$ is a group action.} and \qt{Let $g \in G$.}}. Then we can define, say, $\sigma_g$ to be a map from $T$ to $T$, where $\sigma_g(t)$ is equal to $g \cdot t$, okay \inlinemetanote{writes \qt{Define $\sigma_g \colon T \to T$} and \qt{$\sigma_g(t) = g \cdot t$}}? So, given any element in the group, it kind of spins elements of $T$. All right?
+\end{speech}
+
+\begin{content}[Action Maps \texorpdfstring{$\sigma_g$}{sigma\_g}]
+Let $\phi \colon G \times T \to T$ be a group action. For each fixed group element $g \in G$, we define a map $\sigma_g \colon T \to T$ by:
+\[
+\sigma_g(t) := g \cdot t \qquad (\forall t \in T).
+\]
+\end{content}
+
+\begin{speech}[00:50:04 - 00:51:34]
+And the claim is, because of what we know, that if I take the neutral element, this is the identity map from $T$ to $T$ \inlinemetanote{moves to the lower-middle board, writes \qt{$\sigma_e = \operatorname{Id} \colon T \to T \quad \mathbf{(i)}$}, and points up to axiom \textbf{(i)}}. That's from \textbf{(i)}. So, when I take the neutral element, it does nothing to $T$.
+
+And then the other thing is if I take $\sigma_g \sigma_{g^{-1}}$ --- so, this is a composition --- that this is equal to $\sigma_{g g^{-1}}$, so this is equal to $\sigma$ neutral element, and it equals the identity \inlinemetanote{writes: $\sigma_g \cdot \sigma_{g^{-1}} = \sigma_{g g^{-1}} = \sigma_e = \operatorname{Id}$}.
+
+So, if you expand this: if I do $\sigma_g \sigma_{g^{-1}}(t)$, this is equal to first doing that ($\sigma_{g^{-1}}(t) = g^{-1} \cdot t$), and then doing the next one ($g \cdot (g^{-1} \cdot t)$), and then by associativity this is this one ($(g \cdot g^{-1}) \cdot t$), and then this is $e \cdot t$, which is $t$ \inlinemetanote{writes: $\sigma_g \cdot \sigma_{g^{-1}}(t) = \sigma_g(g^{-1} \cdot t) = g \cdot (g^{-1} \cdot t) = (g \cdot g^{-1}) \cdot t = e \cdot t = t$}.
+
+That means for every element I have some map from $T$ to $T$, and its inverse map comes from doing the group action for the inverse element. Right?
+\end{speech}
+
+\begin{content}[Identity and Inverse Composition for \texorpdfstring{$\sigma_g$}{sigma\_g}]
+From axiom \textbf{(i)} of \cref{def:group-action}, the neutral element $e \in G$ induces the identity map on $T$:
+\[
+\sigma_e = \operatorname{Id} \colon T \longrightarrow T \qquad \text{(by \textbf{(i)})}.
+\]
+More generally, composing $\sigma_g$ with $\sigma_{g^{-1}}$ gives:
+\[
+\sigma_g \sigma_{g^{-1}} = \sigma_{g g^{-1}} = \sigma_e = \operatorname{Id}.
+\]
+Explicitly, for every $t \in T$:
+\begin{align*}
+\sigma_g \sigma_{g^{-1}}(t) &= \sigma_g(g^{-1} \cdot t) \\
+&= g \cdot (g^{-1} \cdot t) \\
+&= (g \cdot g^{-1}) \cdot t && \text{(by associativity \textbf{(ii)})} \\
+&= e \cdot t \\
+&= t && \text{(by identity \textbf{(i)})}.
+\end{align*}
+\end{content}
+
+\begin{speech}[00:51:35 - 00:52:54]
+So, in particular, these elements are all bijections. The corollary here is that $\sigma_g$ from $T$ to $T$ is a bijection \inlinemetanote{moves to the lower-right board and writes: Cor.\ $\sigma_g \colon T \to T$ is a bijection.}. To show that that's a bijection has these two parts: you need to know that the neutral element does nothing, it's identity, and then use associativity \inlinemetanote{points back up to axioms \textbf{(i)} and \textbf{(ii)} and to the computation on the middle board}.
+
+So, you can say that this group action is... for this $G$, every element of $G$, I get some bijection, which is kind of a symmetry. And that's why this group action can be viewed as some kind of symmetry.
+
+This is all kind of formal. So, let's do some examples. But are there questions about this?
+
+I would say that once you get used to this notation, you just use these dots liberally and now just don't worry about them. If you're doing things correctly, the dots will always line up in the correct way. And the main point is you're not allowed to put any dots between two elements of $T$, because there's no rule, given two elements of $T$, to get a new element. If you ever study group actions and you're writing dots between two elements of $T$, you've done something terribly wrong \inlinemetanote{slides the lower chalkboard up into the upper position}.
+
+So far, I've just defined what a group action is, and the formal definition has these two properties, and the first consequence I drew from these two properties is that when you have a group action, every element of $G$ gives you a bijection from $T$ to $T$. It has to be a bijection, because its inverse is given by the action of the inverse element.
+\end{speech}
+
+\begin{content}
+\begin{corollary}[Every Group Element Acts as a Bijection]\label[corollary]{cor:action-bijection}
+For any group action $\phi \colon G \times T \to T$ and any element $g \in G$, the map $\sigma_g \colon T \to T$ given by $\sigma_g(t) := g \cdot t$ is a bijection.
+\end{corollary}
+
+\begin{proof}[Proof of \cref{cor:action-bijection}]
+By axiom \textbf{(i)} of \cref{def:group-action}, for every $t \in T$ we have $\sigma_e(t) = e \cdot t = t$, so $\sigma_e = \operatorname{Id}_T$.
+
+Now fix $g \in G$ and consider $\sigma_{g^{-1}} \colon T \to T$. Using associativity \textbf{(ii)} and the identity property \textbf{(i)}, we evaluate the composition $\sigma_g \circ \sigma_{g^{-1}}$ at an arbitrary $t \in T$:
+\begin{align*}
+\sigma_g \sigma_{g^{-1}}(t) &= \sigma_g(g^{-1} \cdot t) \\
+&= g \cdot (g^{-1} \cdot t) \\
+&= (g \cdot g^{-1}) \cdot t \\
+&= e \cdot t \\
+&= t.
+\end{align*}
+Hence, $\sigma_g \sigma_{g^{-1}} = \sigma_{g g^{-1}} = \sigma_e = \operatorname{Id}$. Replacing $g$ by $g^{-1}$ (so $(g^{-1})^{-1} = g$) yields symmetrically:
+\[
+\sigma_{g^{-1}} \sigma_g(t) = g^{-1} \cdot (g \cdot t) = (g^{-1} \cdot g) \cdot t = e \cdot t = t,
+\]
+so $\sigma_{g^{-1}} \sigma_g = \operatorname{Id}$ as well. Thus, $\sigma_{g^{-1}}$ is a two-sided inverse to $\sigma_g$, which proves that $\sigma_g \colon T \to T$ is a bijection.
+\end{proof}
+\end{content}
+
+\subsection{Geometric and Algebraic Examples of Group Actions}
+
+\subsubsection{The Symmetric Group \texorpdfstring{$S_n$}{S\_n} Acting on \texorpdfstring{$\{1, \dots, n\}$}{\{1, ..., n\}}}
+
+\begin{speech}[00:53:26 - 00:55:37]
+Okay, so, we can do some examples, and usually the examples clear up some of the issues in understanding. So, the canonical example, the most basic example, is one that you already know. The most fundamental example --- I don't know, maybe that's an exaggeration, but anyway, for this class --- is you take $S_n$: that's our group, and it acts on the set $T$, and the set $T$ is the set of numbers $1, 2$ to $n$ \inlinemetanote{writes on the lower-left board \qt{The most fundamental} and \qt{$S_n \curvearrowright \{1, 2, \dots, n\}$} with \qt{$= T$} below $\{1, 2, \dots, n\}$}.
+
+All right, so, this is $T$. And so, we need to define an action: there is a canonical action of the symmetric group on the set $1$ to $n$. And so, what do we have to do? We have to say what happens when I have an element of the symmetric group, $\gamma$, and an element of the set from $1$ to $n$, and we just feed this element to the symmetric group \inlinemetanote{prepends \qt{$\phi \colon$}, overwrites $\curvearrowright$ with $\times$, and writes \qt{$\phi(\gamma, t) = \gamma(t)$}}. Because the symmetric group is the set of bijections from the $n$-element set to itself. So, this defines a group action.
+
+Okay, and then you have to check the two properties. Well, if this were the neutral element of the symmetric group, well, that neutral element doesn't move anybody, so that's fine. And then you have to check the associativity of the group action, and that is because that's exactly how composition is defined in the symmetric group: the group law in the symmetric group is composition, and that shows the associativity property of this group action.
+
+So, here there's two things to check: check \textbf{(i)} and \textbf{(ii)}, and when you do it, they both are because of the definitions of the neutral element and composition in the symmetric group \inlinemetanote{moves slightly right and writes \qt{Check $\mathbf{(i)} + \mathbf{(ii)}$} with a downward arrow to \qt{both are because of defs.\ of $e, \circ$ in $S_n$}}.
+
+So, it's good to make sure you understand that --- it's kind of the motivating example \inlinemetanote{points back to $\phi \colon S_n \times \{1, 2, \dots, n\}$}. You can see like this is almost... to go from this example to the whole definition is not a big leap, actually. Right? So, it's very good to understand this example.
+\end{speech}
+
+\begin{content}
+\begin{example}[Canonical Action of \texorpdfstring{$S_n$}{S\_n}]\label[example]{ex:sn-action}
+Take $G = S_n$ (the symmetric group on $n$ elements) and $T = \{1, 2, \dots, n\}$. The canonical group action
+\[
+\phi \colon S_n \times \{1, 2, \dots, n\} \longrightarrow \{1, 2, \dots, n\}
+\]
+is defined by evaluating the permutation $\gamma \in S_n$ on $t \in \{1, 2, \dots, n\}$:
+\[
+\phi(\gamma, t) := \gamma(t).
+\]
+\end{example}
+
+\begin{proof}[Verification of Axioms \textbf{(i)} and \textbf{(ii)} (beyond the lecture)]
+The lecture notes verbally and on the board (\qt{Check $\mathbf{(i)} + \mathbf{(ii)}$}) that both group action axioms follow directly from the definitions of the neutral element $e$ and group composition $\circ$ in $S_n$:
+
+\textbf{(i) Identity:} The neutral element $e \in S_n$ is the identity bijection $\operatorname{Id} \colon \{1, \dots, n\} \to \{1, \dots, n\}$, so for every $t \in \{1, \dots, n\}$:
+\[
+\phi(e, t) = e(t) = t.
+\]
+
+\textbf{(ii) Associativity:} Multiplication in $S_n$ is defined as function composition ($\gamma_2 \circ \gamma_1$ means apply $\gamma_1$ first, then $\gamma_2$). Hence, for all $\gamma_1, \gamma_2 \in S_n$ and $t \in \{1, \dots, n\}$:
+\[
+\phi\bigl(\gamma_2,\, \phi(\gamma_1, t)\bigr) = \gamma_2\bigl(\gamma_1(t)\bigr) = (\gamma_2 \circ \gamma_1)(t) = \phi(\gamma_2 \circ \gamma_1,\, t).
+\]
+\end{proof}
+\end{content}
+
+\subsubsection{Rotation Group of the Tetrahedron Acting on Vertices, Edges, and Faces}
+
+\begin{speech}[00:55:38 - 00:57:10]
+So, another example that we've talked about is if I take, let's say, the tetrahedron \inlinemetanote{moves to the lower-middle board and sketches a tetrahedron (initially with $5$ edges, omitting the back edge $AC$)}. I can take $G$ to be the rotation group of the tetrahedron, which we know is $A_4$, but I don't say what it is, it's not necessary, and $T$ to be the set of vertices, let's say \inlinemetanote{writes $G = \operatorname{Rot}(\triangle)$ with a small tetrahedron sketch inside the parentheses}. Let's name these vertices: $A, B, C, D$ \inlinemetanote{labels the vertices $D$ (top), $A$ (left), $B$ (front), and $C$ (right)}. So, $T$ is the set $\{A, B, C, D\}$ of vertices \inlinemetanote{writes: $T = \{A, B, C, D\}$}.
+
+And then this action --- group times $T$ goes to $T$ --- means I have to take: if I have a rotation and I have a vertex, then what do I get here \inlinemetanote{writes: $\phi \colon G \times T \to T$}? Well, I can just rotate that vertex and get another vertex \inlinemetanote{writes: $r \times v \to r(v)$}. Is that clear?
+
+This is how it's acting as a symmetry of the object, that it acts... Is that clear? So, again, to do this, then you have to go check carefully all those things are true. And when you do that, you'll find that it's all somehow tautologically true: like the trivial element here, the neutral element here was the rotation that doesn't do anything. If it doesn't do anything, it just takes the vertex to itself. And then you have to check associativity, and associativity in these groups of symmetries is always a consequence because the group structure is defined by composition, and that's what's needed there. So, you have to check that for yourself carefully, that you believe it.
+\end{speech}
+
+\begin{content}
+\begin{example}[Action on Vertices of a Tetrahedron]\label[example]{ex:tet-vertices}
+Let $G = \operatorname{Rot}(\text{tetrahedron})$ be the rotation group of a regular tetrahedron (isomorphic to $A_4$ by \cref{thm:rot-tetrahedron-a4}; cf.\ \cref{thm:platonic-solids-symmetries}), with $4$ vertices labeled $A, B, C, D$, and let $T = \{A, B, C, D\}$ be the set of vertices:
+
+\definecolor{figBlue}{HTML}{076090}
+\begin{center}
+\begin{tikzpicture}
+    \draw[thick, figBlue] (1.6, 2.8) -- (0.2, 0.4) -- (1.8, 0.0) -- (3.4, 1.0) -- (1.6, 2.8) -- (1.8, 0.0);
+
+    \fill[figBlue] (1.6, 2.8) circle (1.6pt) (0.2, 0.4) circle (1.6pt) (1.8, 0.0) circle (1.6pt) (3.4, 1.0) circle (1.6pt);
+
+    \node[anchor=south] at (1.6, 2.95) {$D$};
+    \node[anchor=north east] at (0.08, 0.30) {$A$};
+    \node[anchor=north] at (1.8, -0.15) {$B$};
+    \node[anchor=west] at (3.55, 1.0) {$C$};
+\end{tikzpicture}
+\end{center}
+
+The group $G$ acts naturally on the vertex set $T$ via:
+\[
+\phi \colon G \times T \longrightarrow T, \qquad (r, v) \longmapsto r(v),
+\]
+sending each rotation $r \in G$ and vertex $v \in T$ to the rotated vertex $r(v) \in T$.
+\end{example}
+
+\begin{steps}[Axiom Verification for Symmetry Groups]
+As with any group of geometric symmetries acting on its features:
+\begin{itemize}
+    \item \textbf{(i) Identity:} The neutral element of $G$ is the trivial rotation (fixing every point), so $e(v) = v$.
+    \item \textbf{(ii) Associativity:} Group multiplication in $G$ is composition of rotations in $\mathbb{R}^3$, so applying $r_1$ then $r_2$ to a vertex $v$ agrees with applying the composite rotation $r_2 \circ r_1$: $r_2(r_1(v)) = (r_2 \circ r_1)(v)$.
+\end{itemize}
+\end{steps}
+\end{content}
+
+\begin{speech}[00:57:11 - 00:58:28]
+Okay, but why should I take the vertices? Why not take some other set? $\hat{T}$ is the set of edges --- I can do that also \inlinemetanote{moves to the lower-right panel and writes $\hat{T} = \{ \text{set of edges} \}$ with $6$ underneath \qt{edges}}. Set of edges. There are, you know... Can you see all of the edges here \inlinemetanote{walks back to the tetrahedron sketch}? There's one missing --- this one \inlinemetanote{draws the sixth back edge $AC$}.
+
+So, the set of edges: I don't label them all, but there's six edges here --- set of edges, six edges. And then there's another action, which is the rotation group acting on $\hat{T}$ \inlinemetanote{returns to $\hat{T}$ and writes \qt{$G \times \hat{T} \to \hat{T}$} and \qt{$r \, e \to r(e)$}}. So, here it's spinning around the edges. Just as before, if you give a rotation and an edge, then you can rotate that edge and you get another edge. So, that's a different group action with the same geometry.
+
+And there's no reason to stop here: you can also take here the set of faces \inlinemetanote{moves farther right and writes: $\hat{\hat{T}} = \text{set of faces}$}. There's four faces, and you can also take $G$ acting on $\hat{\hat{T}}$, where again if I rotate a face, I get the rotated face \inlinemetanote{writes \qt{$G \times \hat{\hat{T}} \to \hat{\hat{T}}$} and \qt{$r \times f \to r(f)$}}. Those are all group actions from this \inlinemetanote{slides the lower chalkboard up}.
+\end{speech}
+
+\begin{content}
+\begin{example}[Actions on Edges and Faces of a Tetrahedron]\label[example]{ex:tet-edges-faces}
+Having added the sixth edge $AC$ to complete the $6$-edge tetrahedron sketch:
+
+\definecolor{figBlue}{HTML}{076090}
+\begin{center}
+\begin{tikzpicture}
+    \draw[dashed, figBlue!55] (0.2, 0.4) -- (3.4, 1.0);
+
+    \draw[thick, figBlue] (1.6, 2.8) -- (0.2, 0.4) -- (1.8, 0.0) -- (3.4, 1.0) -- (1.6, 2.8) -- (1.8, 0.0);
+
+    \fill[figBlue] (1.6, 2.8) circle (1.6pt) (0.2, 0.4) circle (1.6pt) (1.8, 0.0) circle (1.6pt) (3.4, 1.0) circle (1.6pt);
+
+    \node[anchor=south] at (1.6, 2.95) {$D$};
+    \node[anchor=north east] at (0.08, 0.30) {$A$};
+    \node[anchor=north] at (1.8, -0.15) {$B$};
+    \node[anchor=west] at (3.55, 1.0) {$C$};
+\end{tikzpicture}
+\end{center}
+
+The exact same rotation group $G = \operatorname{Rot}(\text{tetrahedron})$ also acts naturally on other geometric feature sets of the tetrahedron:
+\begin{itemize}
+    \item \textbf{Action on edges:} Letting $\hat{T} = \{ \text{set of edges} \}$ (with $|\hat{T}| = 6$), we obtain an action
+    \[
+    G \times \hat{T} \longrightarrow \hat{T}, \qquad (r, e) \longmapsto r(e),
+    \]
+    where $e \in \hat{T}$ denotes an edge (the letter on the board), not the neutral element of $G$.
+    \item \textbf{Action on faces:} Letting $\hat{\hat{T}} = \text{set of faces}$ (with $|\hat{\hat{T}}| = 4$), we obtain a third action
+    \[
+    G \times \hat{\hat{T}} \longrightarrow \hat{\hat{T}}, \qquad (r, f) \longmapsto r(f).
+    \]
+\end{itemize}
+\end{example}
+
+\begin{steps}[One Group, Multiple Sets]
+This illustrates a central principle: a single group $G$ does not have just one group action. Depending on which set $T$ of geometric objects we track ($4$ vertices, $6$ edges, or $4$ triangular faces), the same symmetry group $G$ yields distinct group actions with different set sizes and behavior.
+\end{steps}
+\end{content}
+
+\subsubsection{The General Linear Group \texorpdfstring{$\operatorname{GL}_n(\mathbb{C})$}{GL\_n(C)} Acting on \texorpdfstring{$\mathbb{C}^n$}{C\textasciicircum n}}
+
+\begin{speech}[00:58:29 - 01:00:01]
+So, another place symmetries come up is in linear algebra \inlinemetanote{erases the newly lowered chalkboard while speaking and gesturing to the class}. In a sense, a lot of that course is about symmetry --- it's just that it's not said that way, for some historical reasons. But a lot of the mathematical content about linear algebra is about symmetries of the vector space.
+
+The standard action from your linear algebra class is the following group action: you take $\operatorname{GL}$ --- whatever field, it doesn't really matter, but let's just pick one --- $\operatorname{GL}_n$, complex numbers \inlinemetanote{writes on the lower-left board: $\operatorname{GL}_n(\mathbb{C})$}. Remember, this is the group of invertible $n \times n$ matrices with complex coefficients, and it has the neutral element usually called the identity matrix; it's this one \inlinemetanote{writes a downward arrow to \qt{group of inv.\ $n \times n$ matrices with $\mathbb{C}$-coeffs.} and writes \qt{$\operatorname{Id} = \begin{pmatrix} 1 & & 0 \\ & \ddots & \\ 0 & & 1 \end{pmatrix}$}}. We've discussed this group before, right? Okay.
+
+It acts on the vector space $\mathbb{C}^n$. And what is this action? It's not going to surprise you what this action is. Given an element of this group, which is a matrix, and an element here, which is a vector, the matrix acts on the vector \inlinemetanote{extends the top line to \qt{$\phi \colon \operatorname{GL}_n(\mathbb{C}) \times \mathbb{C}^n \to \mathbb{C}^n$} and writes \qt{$\phi(g, v) = gv$}}. That's just, you know, I don't know --- it's also dot, okay? So, this is the matrix acting on the vector \inlinemetanote{draws a square matrix box next to a tall column-vector box beneath $gv$}. That's a group action.
+\end{speech}
+
+\begin{content}
+\begin{example}[Action of \texorpdfstring{$\operatorname{GL}_n(\mathbb{C})$}{GL\_n(C)} on \texorpdfstring{$\mathbb{C}^n$}{C\textasciicircum n}]\label[example]{ex:glnc-action}
+Let $G = \operatorname{GL}_n(\mathbb{C})$, the group of invertible $n \times n$ matrices with complex coefficients, whose neutral element is the identity matrix
+\[
+\operatorname{Id} =
+\begin{pmatrix}
+1 &        & 0 \\
+  & \ddots &   \\
+0 &        & 1
+\end{pmatrix}.
+\]
+Taking $T = \mathbb{C}^n$, the standard action from linear algebra is matrix-vector multiplication:
+\[
+\phi \colon \operatorname{GL}_n(\mathbb{C}) \times \mathbb{C}^n \longrightarrow \mathbb{C}^n, \qquad \phi(g, v) := gv.
+\]
+
+\definecolor{figBlue}{HTML}{076090}
+\definecolor{figRed}{HTML}{B5251C}
+\begin{center}
+\begin{tikzpicture}
+    \draw[thick, figBlue, fill=figBlue!10] (0, 0) rectangle (1.8, 1.8);
+
+    \draw[thick, figRed, fill=figRed!10] (2.5, 0) rectangle (3.1, 1.8);
+
+    \node[figBlue] at (0.9, 0.9) {$g$};
+    \node at (2.15, 0.9) {$\cdot$};
+    \node[figRed] at (2.8, 0.9) {$v$};
+    \node[anchor=north, figBlue] at (0.9, -0.2) {$n \times n$};
+    \node[anchor=north, figRed] at (2.8, -0.2) {$n \times 1$};
+\end{tikzpicture}
+\end{center}
+\end{example}
+
+\begin{steps}[Verifying the Group Action Axioms]
+For every $v \in \mathbb{C}^n$ and $g_1, g_2 \in \operatorname{GL}_n(\mathbb{C})$:
+\begin{itemize}
+    \item \textbf{(i) Identity:} Multiplying any vector by the identity matrix leaves it unchanged: $\operatorname{Id} \cdot v = v$.
+    \item \textbf{(ii) Associativity:} Matrix multiplication is associative, so $g_2 \cdot (g_1 \cdot v) = (g_2 g_1) \cdot v$.
+\end{itemize}
+\end{steps}
+\end{content}
+
+\subsubsection{The Unit Circle Group \texorpdfstring{$\operatorname{U}(1)$}{U(1)} Acting on \texorpdfstring{$\mathbb{C}$}{C}}
+
+\begin{speech}[01:00:05 - 01:01:29]
+\inlinemetanote{draws a vertical dividing line to the right of the $\operatorname{GL}_n(\mathbb{C})$ panel} And a group action which is kind of natural from complex analysis is you can take here $G$ to be... this is just a list of examples. We're going to stop soon.
+
+So, if you take $G$ to be the unit complex numbers \inlinemetanote{writes: $G =$ unit complex numbers}. Have you thought about this group? This group is usually called $\operatorname{U}(1)$. This is the group of complex numbers such that the norm is equal to $1$ \inlinemetanote{writes: $\operatorname{U}(1) = \{ z \mid |z| = 1 \}$}. It has a neutral element because $1$ is in it \inlinemetanote{writes: $1 \in \operatorname{U}(1)$}.
+
+And its multiplication is multiplication of complex numbers. Are you happy with this group?
+
+If you draw a picture of this group, it's complex numbers of norm $1$, so it looks like this \inlinemetanote{draws coordinate axes and the unit circle}. So, an element here is equal to $e^{i\theta}$, where $\theta$'s a real number \inlinemetanote{marks a point in the first quadrant and writes: $z = e^{i\theta}$}.
+
+It's a nice group --- in fact, it's a group that's a circle. Yeah, we haven't discussed this group, but it's a fun group to think about. It gives a group structure on the circle. So, the neutral element is here \inlinemetanote{marks and labels $1$ on the positive real axis}, and so on.
+\end{speech}
+
+\begin{content}
+\begin{definition}[The Circle Group \texorpdfstring{$\operatorname{U}(1)$}{U(1)}]\label[definition]{def:u1-group}
+Let $G$ be the group of \newterm{unit complex numbers} under complex multiplication, denoted $\operatorname{U}(1)$:
+\[
+\operatorname{U}(1) := \{ z \in \mathbb{C} \mid |z| = 1 \}, \qquad 1 \in \operatorname{U}(1).
+\]
+Geometrically, $\operatorname{U}(1)$ is the unit circle in the complex plane $\mathbb{C}$, whose elements have the polar form $z = e^{i\theta}$ ($\theta \in \mathbb{R}$) and whose neutral element is $1$:
+
+\definecolor{figBlue}{HTML}{076090}
+\definecolor{figRed}{HTML}{B5251C}
+\definecolor{figLightGray}{HTML}{A6A6A6}
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+    \draw[->, figLightGray] (-2.4, 0) -- (2.7, 0);
+    \draw[->, figLightGray] (0, -2.4) -- (0, 2.5);
+
+    \draw[thick, figBlue] (0, 0) circle (1.8);
+
+    \fill[figRed] (1.8, 0) circle (1.8pt);
+    \fill[figRed] (50:1.8) circle (1.8pt);
+
+    \node[anchor=south west, figRed] at (1.27, 1.52) {$z = e^{i\theta}$};
+    \node[anchor=north west, figRed] at (1.96, -0.15) {$1$};
+\end{tikzpicture}
+\end{center}
+\end{definition}
+
+\begin{steps}[Why \texorpdfstring{$\operatorname{U}(1)$}{U(1)} Forms a Group]
+The identity $1$ satisfies $|1| = 1$. For any $z_1, z_2 \in \operatorname{U}(1)$, multiplicativity of the complex modulus gives $|z_1 z_2| = |z_1|\,|z_2| = 1 \cdot 1 = 1$, and for each $z = e^{i\theta} \in \operatorname{U}(1)$ the inverse $z^{-1} = e^{-i\theta} = \bar{z}$ satisfies $|z^{-1}| = |z|^{-1} = 1$. Associativity holds because $\operatorname{U}(1) \subset \mathbb{C}^*$.
+\end{steps}
+\end{content}
+
+\begin{speech}[01:01:30 - 01:01:49]
+Okay, and this thing naturally acts on the complex numbers. Again, just by multiplication \inlinemetanote{writes \qt{$G \times \mathbb{C} \to \mathbb{C}$} and \qt{$g \cdot z \to gz$}}. Just multiplication. It just rotates all the complex numbers \inlinemetanote{draws a double vertical dividing line to the right}.
+\end{speech}
+
+\begin{content}
+\begin{example}[Rotation Action of \texorpdfstring{$\operatorname{U}(1)$}{U(1)} on \texorpdfstring{$\mathbb{C}$}{C}]\label[example]{ex:u1-action}
+The unit circle group $G = \operatorname{U}(1)$ acts naturally on $T = \mathbb{C}$ via complex multiplication:
+\[
+G \times \mathbb{C} \longrightarrow \mathbb{C}, \qquad (g, z) \longmapsto gz.
+\]
+Writing $g = e^{i\theta} \in \operatorname{U}(1)$, multiplication sends $z \mapsto e^{i\theta} z$, which rotates every complex number counterclockwise around the origin by the angle $\theta$.
+\end{example}
+
+\begin{steps}[Verification of Group Action Axioms]
+\textbf{(i) Identity:} Since $1 \in \operatorname{U}(1)$ is the neutral element, $1 \cdot z = z$ for all $z \in \mathbb{C}$.
+
+\textbf{(ii) Associativity:} Complex multiplication is associative, so $g_2 \cdot (g_1 \cdot z) = (g_2 g_1) \cdot z$ for all $g_1, g_2 \in \operatorname{U}(1)$ and $z \in \mathbb{C}$.
+\end{steps}
+\end{content}
+
+\begin{speech}[01:01:50 - 01:02:17]
+Okay, there's an endless list of group actions, but as I said, when you encounter groups in mathematics, typically it's because they're acting as symmetries.
+
+So, here \inlinemetanote{points to $\operatorname{GL}_n(\mathbb{C})$} the group is acting as the symmetry of a vector space --- $\operatorname{GL}$ is symmetry of the vector space. Here \inlinemetanote{points to $\operatorname{U}(1)$} the unit complex numbers are rotational symmetries of $\mathbb{C}$. $S_n$ \inlinemetanote{points up to $S_n$ on the upper-left board} is just defined to be the symmetries of that set, $1$ to $n$, so it's basically defined by that group action.
+\end{speech}
+
+\begin{insight}[Groups as Symmetries of Mathematical Objects]
+Rather than arising abstractly in isolation, groups typically appear in mathematics as symmetries acting on some structure $T$: $\operatorname{GL}_n(\mathbb{C})$ captures the invertible linear symmetries of the vector space $\mathbb{C}^n$, $\operatorname{U}(1)$ captures the rotational symmetries of the complex plane $\mathbb{C}$, and the symmetric group $S_n$ is defined directly by its action as the symmetries (permutations) of the finite set $\{1, \dots, n\}$.
+\end{insight}
+
+\subsection{Actions of a Group on Itself}
+
+\begin{speech}[01:02:18 - 01:03:34]
+And then there's a different source of group actions which are very important for us, which are the ways the group can act on itself. These are slightly solipsistic group actions, but they're very important. \inlinemetanote{slides the lower chalkboard up into the upper position and erases the newly lowered chalkboard clean}
+
+In order to understand this definition, which is kind of simple, the simplest way is to go look at these examples and make sure you believe that the two properties that are required for a group action are true in all of these cases.
+
+Okay, so, another source of examples is that of the group acting on itself \inlinemetanote{writes \qt{Another source of examples is that of the $G$ acting on itself.}, doubly underlining \qt{itself}}. As I said, this is kind of a group looking inward, because the group itself has a lot of symmetries, so the group can act on itself.
+\end{speech}
+
+\begin{content}[A Group Acting on Itself]
+Another important source of group actions consists of actions where the group $G$ acts on \emph{itself} (i.e., taking the target set to be $T = G$):
+\[
+\text{Another source of examples is that of the group } G \text{ acting on \emph{itself}.}
+\]
+\end{content}
+
+\begin{speech}[01:03:35 - 01:05:38]
+So, the most basic one here is Example 1: $\phi \colon G \times G \to G$ \inlinemetanote{writes \qt{\underline{Example 1}} and \qt{$\phi \colon G \times G \to G$}}. Here, you know, now one has to be a little bit concentrated. This is the group \inlinemetanote{points to the first $G$}, and it's acting on itself, so $T$ is also the group \inlinemetanote{writes \qt{$= T$} obliquely above the second $G$}.
+
+How do you think I'm going to be able to define this, because how am I going to define this \inlinemetanote{writes: $\phi(g, h) =$}? Yeah? \inlinemetanote{inaudible student response} Yeah, what else could I do? All I know about the group is group multiplication, and this is group multiplication \inlinemetanote{writes: $gh$}. So, now it's even more confusing.
+
+That's the group acting on itself, just by group multiplication. Sometimes this is called the \newterm{left action} of the group by itself. Does this make sense? Well, formally it makes sense: to give an action, I have to have the group \inlinemetanote{points to the first $G$}, I have to have who it's acting on \inlinemetanote{points to the second $G$}, and I have to give a map \inlinemetanote{points to $\to G$}.
+
+And in this case everybody's $G$: that's logically all right, although confusing. And so, I have to give a rule when I take a group element acting on another element of $G$, and it's just multiplication.
+
+And this rule better satisfy \textbf{(i)}, which is that if I put the neutral element and it acts on somebody, then that's the somebody \inlinemetanote{writes \qt{$\mathbf{(i)}$} and \qt{$e \cdot h = h$}}. That's true, because that's how the neutral element acts in $G$.
+
+And the other one is the associativity: if I have this action of $g$ (i.e., $g_1$) on $h$ and I put $g_2$ here, this better be this \inlinemetanote{writes \qt{$\mathbf{(ii)}$}, \qt{$g_2 \cdot (g_1 \cdot h)$}, and \qt{$= (g_2 \cdot g_1) \cdot h$}}. And that's true, because it's associativity in the group. And now all the dots are just group multiplication.
+
+So, again, there's nothing to check; it's just rewriting the definitions. Okay? This is actually, as silly as it looks, kind of a fundamental action. So, let's make sure you... Are there any questions about this action, the $G$ action on itself by left multiplication?
+\end{speech}
+
+\begin{content}
+\begin{example}[Left Action of \texorpdfstring{$G$}{G} on Itself]\label[example]{ex:left-action-self}
+Take the acting group to be $G$ and the set acted upon to be $T = G$ itself:
+\[
+\phi \colon G \times \overset{\substack{T\\\downarrow}}{G} \longrightarrow G, \qquad \phi(g, h) := gh,
+\]
+using the group's own multiplication. This is called the \newterm{left action} of $G$ on itself (by left multiplication).
+\end{example}
+
+\begin{proof}[Verification of the Group Action Axioms]
+Both axioms reduce directly to the group axioms of $G$, because every dot $\cdot$ here is simply group multiplication in $G$:
+
+\textbf{(i) Identity:} For the neutral element $e \in G$ and every $h \in G$,
+\[
+e \cdot h = h.
+\]
+
+\textbf{(ii) Associativity:} For all $g_1, g_2, h \in G$,
+\[
+g_2 \cdot (g_1 \cdot h) = (g_2 \cdot g_1) \cdot h,
+\]
+which holds identically by associativity of multiplication in $G$.
+\end{proof}
+\end{content}
+
+\begin{student}[Student Question]
+\inlinemetanote{partly inaudible} ...for this example?
+\end{student}
+
+\subsection{Two Equivalent Formulations of a Group Action}
+
+\subsubsection{The Symmetric Group \texorpdfstring{$\operatorname{Sym}(T)$}{Sym(T)} and Associated Bijections}
+
+\begin{speech}[01:05:40 - 01:07:37]
+Okay, it's a good question. I'm going to give you the answer. That's not a question about understanding this example, just saying why do we think of this example. All right, I will answer that directly.
+
+So, if you accept this is an example that everything fits \inlinemetanote{draws a vertical dividing line to the right of Example 1}, then I explained also that if I take a group action... so, let $G$ be a group, and $T$ be a set \inlinemetanote{writes: Let $G$ be a group and $T$ be a set.}. And if I have this group action, then I explained that from this group action you get a certain object \inlinemetanote{writes: $G \curvearrowright T$}. So, this is a group action; this just means I have this action map \inlinemetanote{writes: $\phi \colon G \times T \to T$}.
+
+If I have this, I explained I associate to every element of $G$... for every element $g$ in $G$, I can associate a bijection, $\sigma_g$, from $T$ to $T$ \inlinemetanote{writes \qt{$\forall g \in G \longrightarrow$} and \qt{$\sigma_g \colon T \to T$}}. And the rule was that $\sigma_g$ of $t$ is equal to $g \cdot t$ \inlinemetanote{writes: $\sigma_g(t) = g \cdot t$}. So, that's a way of associating for every element a bijection, okay?
+
+The set of bijections is a group. This is an aside \inlinemetanote{writes: $(\ast)$}. Let $\operatorname{Sym}(T)$ be the set of bijections \inlinemetanote{writes: Let $\operatorname{Sym}(T) = \{ f \mid f \colon T \to T \text{ bijection} \}$}. Okay?
+
+So, if $\operatorname{Sym}$ (i.e., $T$) is a finite set, then this is kind of like the things we've thought about, but anyway: any set acting... and this is a group with composition, and it is a group \inlinemetanote{writes: $(\operatorname{Sym}(T), \circ, \operatorname{Id})$ group}.
+\end{speech}
+
+\begin{content}[Associated Bijections and the Group \texorpdfstring{$\operatorname{Sym}(T)$}{Sym(T)}]
+Let $G$ be a group and $T$ be a set. Given a group action $G \curvearrowright T$, i.e., an action map $\phi \colon G \times T \to T$, we associate to every element $g \in G$ a bijection $\sigma_g \colon T \to T$ (\cref{cor:action-bijection}) defined by:
+\[
+\forall g \in G \longrightarrow \sigma_g \colon T \to T, \qquad \sigma_g(t) := g \cdot t.
+\]
+
+\begin{definition}[Symmetric Group of a Set \texorpdfstring{$T$}{T}]\label[definition]{def:sym-t}
+Let $\operatorname{Sym}(T)$ be the set of all bijections from $T$ to $T$:
+\[
+(\ast) \qquad \operatorname{Sym}(T) := \{ f \mid f \colon T \to T \text{ bijection} \}.
+\]
+Equipped with function composition $\circ$ and the identity map $\operatorname{Id} \colon T \to T$ as neutral element,
+\[
+(\operatorname{Sym}(T), \circ, \operatorname{Id})
+\]
+is a group.
+\end{definition}
+
+\begin{steps}[Checking the Group Axioms for \texorpdfstring{$\operatorname{Sym}(T)$}{Sym(T)}]
+The composition of two bijections $T \to T$ is again a bijection $T \to T$, and function composition is associative. The identity map $\operatorname{Id}$ satisfies $f \circ \operatorname{Id} = f = \operatorname{Id} \circ f$, and every bijection $f \colon T \to T$ has a two-sided inverse $f^{-1} \colon T \to T$ that is also a bijection. When $T = \{1, \dots, n\}$ is finite, $\operatorname{Sym}(T) = S_n$.
+\end{steps}
+\end{content}
+
+\subsubsection{Equivalence of Way I and Way II}
+
+\begin{speech}[01:07:38 - 01:08:56]
+And there's a different way to think about group... I'm getting to your question. \inlinemetanote{slides the lower chalkboard upward into the upper position and erases the newly lowered chalkboard clean} This just takes a little while.
+
+There's a different way to think about group actions, which is extremely useful. And if I say how do I think about group actions, it's half the time what I already told you, and half the way is this other way. And they're, of course, logically equivalent, but they have some kind of different connotations.
+
+So, the first way, Way I, is that a group action is given by $G \times T \to T$ that satisfies \textbf{(i)} $+$ \textbf{(ii)} \inlinemetanote{writes \qt{\underline{Way I}}, \qt{$\phi \colon G \times T \to T$}, and \qt{$\mathbf{(i)} + \mathbf{(ii)}$}}.
+
+Way II is: a group action is a homomorphism, let's call it $\sigma$, from $G$ to $\operatorname{Sym}(T)$, where now we just ask this to be a homomorphism \inlinemetanote{writes \qt{\underline{Way II}}, \qt{$\sigma \colon G \to \operatorname{Sym}(T)$}, and \qt{$\sigma$ is a \underline{hom.}}}.
+
+So, it's a different way of thinking about it, just a homomorphism. All right? And I claim these are equivalent.
+\end{speech}
+
+\begin{content}
+\begin{proposition}[Two Equivalent Formulations of a Group Action]\label[proposition]{prop:action-hom-equiv}
+Let $G$ be a group and $T$ be a set. The following two ways of specifying a group action of $G$ on $T$ are equivalent:
+\begin{itemize}
+    \item \textbf{Way I:} A map $\phi \colon G \times T \to T$ satisfying axioms \textbf{(i)} and \textbf{(ii)} of \cref{def:group-action}.
+    \item \textbf{Way II:} A map $\sigma \colon G \to \operatorname{Sym}(T)$ such that $\sigma$ is a group homomorphism.
+\end{itemize}
+\end{proposition}
+\end{content}
+
+\begin{proofWrapper}[Equivalence of Way I and Way II]
+
+\begin{speech}[01:08:57 - 01:09:54]
+So, let's try to prove they're equivalent. If we're given Action I, that's the top one, then we have this $\phi \colon G \times T \to T$ \inlinemetanote{writes \qt{If given Action I,} and \qt{$\phi \colon G \times T \to T$}}. And then I define $\sigma$ by: $\sigma$ of $g$ takes $T$ to $T$ the way I said, $\sigma_g(t)$ is equal to $g \cdot t$ \inlinemetanote{writes \qt{Then I define} and \qt{$\sigma_g \colon T \to T$, $\sigma_g(t) = g \cdot t$}}. Okay?
+
+That gives me a bijection, and so I have this data, I get a bijection for every element of $G$, exactly here, which I've been saying.
+
+And the condition of \textbf{(i)} and \textbf{(ii)} translates --- I leave this to you to check --- to this being a homomorphism \inlinemetanote{points from $\mathbf{(i)} + \mathbf{(ii)}$ to \qt{$\sigma$ is a hom.}}. All right?
+\end{speech}
+
+\begin{content}[Direction 1: From Action I to Action II]
+Suppose we are given Action I, i.e., a map $\phi \colon G \times T \to T$ satisfying \textbf{(i)} and \textbf{(ii)}. Then we define $\sigma \colon G \to \operatorname{Sym}(T)$, $g \mapsto \sigma_g$, by setting for each $g \in G$:
+\[
+\sigma_g \colon T \longrightarrow T, \qquad \sigma_g(t) := g \cdot t.
+\]
+By \cref{cor:action-bijection}, each $\sigma_g$ is indeed a bijection, so $\sigma_g \in \operatorname{Sym}(T)$.
+
+\begin{proof}[Verification that \texorpdfstring{$\sigma$}{sigma} is a homomorphism (beyond the lecture)]
+The lecture leaves this check to the students (\qt{I leave this to you to check}). We verify that axioms \textbf{(i)} and \textbf{(ii)} imply that $\sigma \colon G \to (\operatorname{Sym}(T), \circ, \operatorname{Id}_T)$ preserves the neutral element and multiplication:
+
+\textbf{Preservation of identity:} By axiom \textbf{(i)}, for every $t \in T$, $\sigma_e(t) = e \cdot t = t = \operatorname{Id}_T(t)$, so $\sigma(e) = \sigma_e = \operatorname{Id}_T$.
+
+\textbf{Preservation of multiplication:} Let $g_1, g_2 \in G$. By axiom \textbf{(ii)}, for every $t \in T$:
+\[
+\sigma_{g_2 g_1}(t) = (g_2 g_1) \cdot t = g_2 \cdot (g_1 \cdot t) = \sigma_{g_2}\bigl(\sigma_{g_1}(t)\bigr) = (\sigma_{g_2} \circ \sigma_{g_1})(t).
+\]
+Since two functions on $T$ that agree on every $t \in T$ are equal, $\sigma(g_2 g_1) = \sigma(g_2) \circ \sigma(g_1)$. Thus, $\sigma \colon G \to \operatorname{Sym}(T)$ is a group homomorphism.
+\end{proof}
+\end{content}
+
+\begin{speech}[01:09:55 - 01:10:49]
+The other way is: if given Action in form II, then I start with this homomorphism $G \to \operatorname{Sym}(T)$, and then I have to define the action $\phi$ of $g, t$ \inlinemetanote{writes \qt{If given Action II,}, \qt{$G \to \operatorname{Sym}(T)$}, \qt{Then I define}, and \qt{$\phi(g, t) =$}}. Okay, what am I going to write here? \inlinemetanote{pauses, looking at the class}
+
+So, what I have is this homomorphism. What am I going to write here? Well, I need to find a way to have $G$ act on $T$. What I know is how to make $G$ in this $\operatorname{Sym}(T)$, but $\operatorname{Sym}(T)$ is a set of bijections from $T$ to $T$, so it can eat $t$ \inlinemetanote{writes: $\sigma_g(t)$}. So, it's that. Okay?
+\end{speech}
+
+\begin{content}[Direction 2: From Action II to Action I]
+Conversely, suppose we are given Action in form II, i.e., a group homomorphism $\sigma \colon G \to \operatorname{Sym}(T)$ (sending $g \mapsto \sigma_g$). Then we define the action map $\phi \colon G \times T \to T$ by evaluating the bijection $\sigma_g$ at $t$:
+\[
+\phi(g, t) := \sigma_g(t).
+\]
+
+\begin{proof}[Verification of Axioms \textbf{(i)}, \textbf{(ii)} and Mutual Invertibility (beyond the lecture)]
+The lecture states the definition $\phi(g, t) := \sigma_g(t)$ and leaves the verification of the action axioms and mutual invertibility to the students.
+
+\textbf{(i) Identity:} Because $\sigma$ is a group homomorphism, it sends the neutral element $e \in G$ to the neutral element $\operatorname{Id}_T \in \operatorname{Sym}(T)$, so for all $t \in T$:
+\[
+\phi(e, t) = \sigma_e(t) = \operatorname{Id}_T(t) = t.
+\]
+
+\textbf{(ii) Associativity:} Because $\sigma$ preserves multiplication, $\sigma_{g_2 g_1} = \sigma_{g_2} \circ \sigma_{g_1}$ for all $g_1, g_2 \in G$. Hence, for all $t \in T$:
+\[
+\phi\bigl(g_2, \phi(g_1, t)\bigr) = \sigma_{g_2}\bigl(\sigma_{g_1}(t)\bigr) = (\sigma_{g_2} \circ \sigma_{g_1})(t) = \sigma_{g_2 g_1}(t) = \phi(g_2 g_1, t).
+\]
+
+\textbf{Mutual invertibility:} Starting from $\phi$, defining $\sigma_g(t) := \phi(g, t)$ and then $\tilde{\phi}(g, t) := \sigma_g(t)$ recovers $\tilde{\phi} = \phi$; starting from $\sigma$, defining $\phi(g, t) := \sigma_g(t)$ and then $\tilde{\sigma}_g(t) := \phi(g, t)$ recovers $\tilde{\sigma} = \sigma$. Thus, the two ways are in canonical bijection.
+\end{proof}
+\end{content}
+
+\end{proofWrapper}
+
+\begin{speech}[01:10:50 - 01:11:56]
+So, this is just like a tautological recasting of the data. Here \inlinemetanote{points to Way I} is the idea of the group as an actor that's spinning $T$, which is, you know, kind of a dynamic view of the group, and then you have these two conditions \inlinemetanote{points to $\mathbf{(i)} + \mathbf{(ii)}$}.
+
+The other way \inlinemetanote{points to Way II} is all you do is you take a homomorphism to this set of $\operatorname{Sym}(T)$. The set of $\operatorname{Sym}(T)$ are the spins of $T$: they're the bijections from $T$ to $T$. So, you just take that as a homomorphism, then the homomorphism has its own conditions, and they turn out to be equivalent to this, and this is the way to go back and forth. Okay?
+
+So, that's a useful thing to think about --- slightly philosophical perspective. And I said, personally, I spend about half my time thinking about these two; it depends on what you want to emphasize. But they are just equivalent.
+
+We're coming to your question. You asked it $10$ minutes too early in the lecture.
+\end{speech}
+
+\begin{insight}[Dynamic Actor View vs.\ Structural Homomorphism View]
+Way~I ($\phi \colon G \times T \to T$) and Way~II ($\sigma \colon G \to \operatorname{Sym}(T)$) encode the exact same mathematical data, just organized differently:
+\begin{itemize}
+    \item \textbf{Way~I (Dynamic View):} Pictures the group $G$ as an actor directly \qt{spinning} or permuting elements of the set $T$, subject to the two action axioms \textbf{(i)} and \textbf{(ii)}.
+    \item \textbf{Way~II (Homomorphism View):} Packages those two axioms automatically into the requirement that $\sigma \colon G \to \operatorname{Sym}(T)$ be a group homomorphism into the group of all \qt{spins} (bijections) of $T$, opening the door to kernels, images, and the First Isomorphism Theorem.
+\end{itemize}
+\end{insight}
+
+\subsection{Embedding Finite Groups into Symmetric Groups}
+
+\begin{speech}[01:11:57 - 01:13:42]
+So, we come to Example 1 (Recall: \cref{ex:left-action-self}), which is the group acting on itself \inlinemetanote{erases the lower chalkboard completely}, and let's restrict ourselves to finite groups here, because we can prove something which I think the first time one sees it is slightly surprising.
+
+Especially since we haven't really been doing anything here; all I've been doing is talking. You know, it's been all definitions, but really important definitions.
+
+So, let $G$ be a finite group of order $n$, okay \inlinemetanote{writes \qt{Let $G$ be a finite group} and \qt{of order $n$.}}? Just a finite group with some order.
+
+Then Example 1 was this group action of $G$ on itself, right \inlinemetanote{writes \qt{Ex.\ 1} and \qt{$\phi \colon G \times G \to G$}}? This is by $\phi(g, h)$ is equal to $gh$ \inlinemetanote{writes: $\phi(g, h) = gh$}.
+
+So, by the equivalence (Recall: \cref{prop:action-hom-equiv}), I can consider this rather as a homomorphism --- I translate this \inlinemetanote{draws a vertical equivalence arrow} to a homomorphism from $G$ to $\operatorname{Sym}(G)$, okay \inlinemetanote{writes \qt{By equiv.} and \qt{$\sigma \colon G \to \operatorname{Sym}(G)$}}? Because that's what that equivalence was. I'm given this actual group action; I can instead view it as a homomorphism from $G$ to $\operatorname{Sym}(G)$.
+
+Now, what is $\operatorname{Sym}(G)$? $\operatorname{Sym}(G)$ is just $\operatorname{Sym}_n$ (i.e., $S_n$), because if it has $n$ elements, the group of bijections from $G$ to $G$ is $S_n$ \inlinemetanote{writes: $\cong S_n$}. Do you agree?
+\end{speech}
+
+\begin{content}[Translating the Left Action into a Homomorphism \texorpdfstring{$G \to S_n$}{G -> S\_n}]
+Let $G$ be a finite group of order $n = |G|$. In Example~1 (\cref{ex:left-action-self}), we have the left action of $G$ on itself:
+\[
+\phi \colon G \times G \longrightarrow G, \qquad \phi(g, h) = gh.
+\]
+By the equivalence in \cref{prop:action-hom-equiv}, this group action translates into a group homomorphism into $\operatorname{Sym}(G)$. Since $G$ is a finite set of cardinality $n$, the group $\operatorname{Sym}(G)$ of all bijections $G \to G$ is isomorphic to the symmetric group $S_n$:
+\[
+\sigma \colon G \longrightarrow \operatorname{Sym}(G) \cong S_n,
+\]
+where $\sigma(g) = \sigma_g \colon G \to G$ is left multiplication by $g$, i.e., $\sigma_g(h) = gh$.
+\end{content}
+
+\begin{speech}[01:13:43 - 01:14:36]
+So, I get --- it seems like almost from nowhere --- I have a homomorphism $\sigma$ from $G$ to $S_n$ \inlinemetanote{writes \qt{I have a} and \qt{$\sigma \colon G \to S_n.$}}. Like, where did that come from? But I have it. The data of the group knows some homomorphism from $G$ to $S_n$, okay? And as I said, it's just thinking about the data in a different way. Actually, you can look: I haven't really done anything, it's just about viewing the data.
+
+Now, the thing that's kind of amazing is that this is an injection \inlinemetanote{writes: This is an \underline{injection}.}. So, that's a claim \inlinemetanote{writes \qt{\underline{Claim:}} before \qt{This is an injection.}}. Which is to say, the kernel of this is just the neutral element \inlinemetanote{draws a vertical double arrow $\Updownarrow$ and writes: $\operatorname{Ker}(\sigma) = e$}. Nobody is going to the kernel here.
+\end{speech}
+
+\begin{content}
+\begin{claim}[Injectivity of the Left-Action Homomorphism]\label[claim]{clm:left-action-injective}
+For the homomorphism $\sigma \colon G \to S_n$ induced by the left action of $G$ on itself, the map $\sigma$ is an injection; equivalently, its kernel is trivial:
+\[
+\ker(\sigma) = \{e\}.
+\]
+\end{claim}
+\end{content}
+
+\begin{proofWrapper}[Proof of \cref{clm:left-action-injective}]
+
+\begin{speech}[01:14:37 - 01:15:27]
+And why is that? So, let $x$ be in $G$ \inlinemetanote{writes: Let $x \in G$,}. We have to answer ourselves: can this bijection from $G$ to $G$ be the identity \inlinemetanote{writes: Can $\sigma_x \colon G \to G$ be the identity?}?
+
+So, what is the identity? The identity is someone that moves nobody, right? We can just calculate this bijection on $e$, the neutral element \inlinemetanote{writes: $\sigma_x(e) =$}. And what is that? Well, by definition it's this, and that's $x$ \inlinemetanote{writes \qt{$x \cdot e$} and \qt{$= x$}}.
+
+And if $x$ were not the neutral element, then $\sigma$ of $x$ is not the identity \inlinemetanote{writes: If $x \neq e \implies \sigma_x \neq \operatorname{Id}.$}. Okay? Because, well, just look: it moves the neutral element to $x$ \inlinemetanote{points from $\sigma_x(e)$ to $x$}.
+\end{speech}
+
+\begin{content}
+\begin{proof}[Proof of \cref{clm:left-action-injective}]
+Let $x \in G$. We ask: can $\sigma_x \colon G \to G$ be the identity map $\operatorname{Id}_G$?
+
+To be the identity map, $\sigma_x$ would have to fix every element of $G$, and in particular the neutral element $e \in G$. Evaluating $\sigma_x$ at $e$ gives directly from the definition:
+\[
+\sigma_x(e) = x \cdot e = x.
+\]
+Hence, if $x \neq e$, then $\sigma_x(e) = x \neq e$, meaning $\sigma_x$ moves $e$ and therefore:
+\[
+\text{If } x \neq e \implies \sigma_x \neq \operatorname{Id}.
+\]
+Thus, no non-neutral element can belong to $\ker(\sigma)$, so $\ker(\sigma) = \{e\}$. Since a group homomorphism is injective if and only if its kernel is trivial (\cref{lem:inj-surj-criteria}), $\sigma \colon G \to S_n$ is injective.
+\end{proof}
+
+\definecolor{figBlue}{HTML}{076090}
+\definecolor{figRed}{HTML}{B5251C}
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+    \draw[thick, figBlue, fill=figBlue!8, rounded corners=4pt] (-1.4, -1.4) rectangle (1.4, 1.4);
+    \draw[thick, figBlue, fill=figBlue!8, rounded corners=4pt] (4.4, -1.4) rectangle (7.6, 1.4);
+
+    \draw[->, thick, figRed] (0.42, 0.6) -- (4.88, 0.6);
+    \draw[->, thick, figBlue] (0.42, -0.6) -- (4.88, -0.6);
+
+    \fill[figRed] (0.3, 0.6) circle (2pt) (5.0, 0.6) circle (2pt);
+    \fill[figBlue] (0.3, -0.6) circle (2pt) (5.0, -0.6) circle (2pt);
+
+    \node[anchor=south, figBlue] at (0, 1.55) {$G$};
+    \node[anchor=south, figBlue] at (6.0, 1.55) {$G$};
+    \node[anchor=east, figRed] at (0.15, 0.6) {$e$};
+    \node[anchor=east, figBlue] at (0.15, -0.6) {$h$};
+    \node[anchor=west, figRed] at (5.15, 0.6) {$x \cdot e = x$};
+    \node[anchor=west, figBlue] at (5.15, -0.6) {$x \cdot h$};
+    \node[anchor=south, figRed] at (2.65, 0.75) {$\sigma_x$};
+    \node[anchor=south, figBlue] at (2.65, -0.45) {$\sigma_x$};
+    \node[anchor=north] at (3.1, -1.75) {If $x \neq e$, then $\sigma_x(e) = x \neq e$, so $\sigma_x \neq \operatorname{Id}_G$.};
+\end{tikzpicture}
+\end{center}
+\end{content}
+
+\end{proofWrapper}
+
+\begin{speech}[01:15:28 - 01:16:32]
+So, given just the data of the group, not only do we have this homomorphism of the group to $S_n$, in the finite case, this is an injection.
+
+If it's an injection, it means... so, as a consequence, $G$ is isomorphic to $G \bmod$ the kernel, because the kernel is just the neutral element \inlinemetanote{draws a horizontal line below \qt{be the identity?} and writes: $G \cong \faktor{G}{\operatorname{Ker}\sigma}$}. And that's isomorphic to the image inside $S_n$ \inlinemetanote{writes \qt{$\cong \operatorname{Im}$} and \qt{$\subset S_n$}}.
+
+So, we have proven --- doing almost nothing, really --- we've proven the following theorem, which is a basic theorem: every finite group $G$ is a subgroup of some symmetric group, where $n$ is equal to the order of $G$ \inlinemetanote{frames a corner box and writes \qt{Thm: Every finite group $G$ is subgroup of $S_n$, $n = |G|$.}}.
+\end{speech}
+
+\begin{content}
+\begin{theorem}[Embedding Finite Groups into \texorpdfstring{$S_n$}{S\_n} (Cayley's Theorem)]\label[theorem]{thm:cayley}
+Every finite group $G$ of order $n = |G|$ is isomorphic to a subgroup of $S_n$.
+\end{theorem}
+
+\begin{proof}[Proof of \cref{thm:cayley}]
+Let $G$ be a finite group of order $n = |G|$, and let $\sigma \colon G \to \operatorname{Sym}(G) \cong S_n$ be the homomorphism associated with the left multiplication action $\phi(g, h) = gh$.
+
+By \cref{clm:left-action-injective}, $\ker(\sigma) = \{e\}$. Applying the First Isomorphism Theorem (\cref{thm:first-iso-groups}) therefore yields:
+\[
+G \cong \faktor{G}{\ker(\sigma)} \cong \operatorname{Im}(\sigma) \subset S_n.
+\]
+Since the image $\operatorname{Im}(\sigma)$ is a subgroup of $S_n$, $G$ is isomorphic to a subgroup of $S_n$.
+\end{proof}
+\end{content}
+
+\begin{aiNote}[Beyond the Lecture: Cayley's Theorem]
+In algebra textbooks, \cref{thm:cayley} is known as \emph{Cayley's theorem}. The exact same proof (using $\sigma \colon G \to \operatorname{Sym}(G)$ without identifying $\operatorname{Sym}(G)$ with $S_n$) also shows that every arbitrary group $G$, finite or infinite, is isomorphic to a subgroup of the symmetric group $\operatorname{Sym}(G)$.
+\end{aiNote}
+
+\begin{speech}[01:16:33 - 01:17:42]
+So, this also justifies why the symmetric groups... I said they're somehow the richest groups. Any group you find, you can always put it in $S_n$. And you can put it in by doing almost nothing, just understanding what it means to be a group action. It just sits there as a subgroup.
+
+In other words, there's a sense in which if you're studying group theory --- this is not a very useful sense --- but there's a sense in which if you're studying group theory: you never have to look at any groups besides the symmetric group and their subgroups. That covers every single group in the world, every single finite group in the world.
+
+So, this is one of the answers to your question, right?
+
+And yeah, you should look at this proof. You know, it's a very strange thing, because when you first see it, you think how could that be? Because almost nothing has happened. All I've done is somehow taken the definitions and rewritten them in a way that there's been almost no complicated logic at all. Which is true. \inlinemetanote{erases the left side of the lowered Way~I/Way~II chalkboard}
+\end{speech}
+
+\subsubsection{Significance and Practical Limitations of the Embedding}
+
+\begin{speech}[01:17:43 - 01:19:29]
+So, by the way, maybe make a comment: why this result is kind of important for the view of groups --- if you have a finite group, it's not like some unknowable thing: it has to sit inside the symmetric group, and maybe you know the symmetric group, it's not like a total mystery what groups are, they're subgroups of symmetric groups.
+
+But the problem with this is you see that this group \inlinemetanote{points up to $S_n$, $n = |G|$} is sitting inside a symmetric group on the size of the group. So, like, if you take $A_4$ --- I mean, we know $A_4$ already sits in $S_4$. But suppose you take a group of order $12$, then this theorem shows that it's a subgroup of the symmetric group $S_{12}$, and that's a pretty big group.
+
+So, there's a kind of price you pay for this theorem, which is the symmetric group is very big, and that price generally means that, you know, you could say that instead of studying groups of order $12$, I could study subgroups of $S_{12}$ --- it's better to study groups of order $12$, because $12$ is too big. \inlinemetanote{erases the remainder of the lower chalkboard clean} So, it's not so useful in practice.
+
+But as a kind of understanding of where groups sit, it's kind of useful. And this is considered a kind of basic result in group theory, that if you have a finite group, you can find it as a subgroup of the symmetric group.
+
+In particular, you could write some program that enumerates all groups by just taking one symmetric group at a time and enumerating all the subgroups. This program won't get very far, but nevertheless.
+\end{speech}
+
+\begin{insight}[Significance and Cost of the Embedding into \texorpdfstring{$S_n$}{S\_n}]
+Conceptually, \cref{thm:cayley} shows that finite groups are not completely mysterious abstract objects: every finite group of order $n$ occurs concretely as a subgroup of $S_n$ (so in principle, enumerating all subgroups of all $S_n$ would capture every finite group). In practice, however, $S_n$ is vastly larger than $G$: a group of order $12$ (such as $A_4$) embeds via Cayley's theorem into $S_{12}$, which has order $12! = 479{,}001{,}600$, whereas we already know geometrically that $A_4 \subset S_4$ (\cref{thm:rot-tetrahedron-a4}), which has order only $4! = 24$. Hence, studying $G$ directly (or via smaller natural actions) is usually far easier than studying subgroups of $S_{|G|}$.
+\end{insight}
+
+\subsection{Conjugation Action of a Group on Itself}
+
+\begin{speech}[01:19:30 - 01:21:15]
+Okay, so, the next way the group acts on itself, we've also seen. Example 2 of the group acting on itself is something you've also seen \inlinemetanote{writes: \underline{Ex.\ 2}}. That one's called $G$ acts on itself usually by the left action of $G$ on itself, because $G$ is acting on the left \inlinemetanote{points up to the upper board}. This one is $G$ acts on itself by \newterm{conjugation} \inlinemetanote{writes: \underline{$G$ acts on itself by conjugation.}}. We've also studied this.
+
+And the formula for the action then is $\phi \colon G \times G \to G$, and $\phi$ of $g$ comma $h$ is equal to $g h g$ inverse \inlinemetanote{writes \qt{$\phi \colon G \times G \to G$} and \qt{$\phi(g, h) = g h g^{-1}$}}. Okay? So, that's the formula.
+
+And then you have to go check whether this formula works. You have to check \textbf{(i)}, that $\phi(e, h)$... we have to go check that \inlinemetanote{writes \qt{$\mathbf{(i)}$} and \qt{$\phi(e, h) =$}}. Well, that's $e h e^{-1}$, that's $h$, so that's the identity, that's good \inlinemetanote{writes \qt{$e h e^{-1}$} and \qt{$= h$}}.
+
+And then you have to check that if I do $g_1$ of $h$ and then $g_2$: this one by definition is $g_1^{-1}$ --- sorry, $g h g_1^{-1}$ (i.e., $g_1 h g_1^{-1}$), and then I do that one, that's $g_2 g_1 h g_1^{-1} g_2^{-1}$, that's this side \inlinemetanote{writes \qt{$\mathbf{(ii)}$ $\phi(g_2, \phi(g_1, h)) =$}, \qt{$g_2 g_1 h g_1^{-1}$}, and \qt{$g_2^{-1}$}}. And you have to check that that equals $g_2 g_1$ acting on $h$ \inlinemetanote{writes: $\phi(g_2 g_1, h) =$}. And then you need to know that this is $g_2 g_1 h$, and then the question's: what's the inverse of $g_2 g_1$ \inlinemetanote{writes \qt{$g_2 g_1 h$} and \qt{$(g_2 g_1)^{-1}$}}? And that's that \inlinemetanote{points between $g_2 g_1 h g_1^{-1} g_2^{-1}$ and $g_2 g_1 h (g_2 g_1)^{-1}$}. Okay?
+\end{speech}
+
+\begin{content}
+\begin{example}[Conjugation Action of \texorpdfstring{$G$}{G} on Itself]\label[example]{ex:conjugation-action}
+A second canonical action of a group $G$ on itself ($T = G$) is the action by \newterm{conjugation}:
+\[
+\phi \colon G \times G \longrightarrow G, \qquad \phi(g, h) := g h g^{-1}.
+\]
+\end{example}
+
+\begin{proof}[Verification of the Group Action Axioms]
+We verify both axioms of \cref{def:group-action} for $\phi(g, h) = g h g^{-1}$:
+
+\textbf{(i) Identity:} Since the neutral element satisfies $e^{-1} = e$, for every $h \in G$ we have
+\[
+\phi(e, h) = e h e^{-1} = e h e = h.
+\]
+
+\textbf{(ii) Associativity:} Let $g_1, g_2, h \in G$. Applying $\phi$ twice gives:
+\[
+\phi\bigl(g_2, \phi(g_1, h)\bigr) = \phi(g_2,\, g_1 h g_1^{-1}) = g_2 (g_1 h g_1^{-1}) g_2^{-1} = g_2 g_1 h g_1^{-1} g_2^{-1}.
+\]
+On the other hand, applying the product $g_2 g_1$ directly gives:
+\[
+\phi(g_2 g_1, h) = (g_2 g_1) h (g_2 g_1)^{-1} = g_2 g_1 h (g_2 g_1)^{-1}.
+\]
+In any group $G$, the inverse of a product reverses the order of the factors, i.e., $(g_2 g_1)^{-1} = g_1^{-1} g_2^{-1}$, because
+\[
+(g_2 g_1)(g_1^{-1} g_2^{-1}) = g_2 (g_1 g_1^{-1}) g_2^{-1} = g_2 e g_2^{-1} = e
+\]
+(and similarly $(g_1^{-1} g_2^{-1})(g_2 g_1) = e$). Substituting $(g_2 g_1)^{-1} = g_1^{-1} g_2^{-1}$ yields:
+\[
+\phi\bigl(g_2, \phi(g_1, h)\bigr) = g_2 g_1 h g_1^{-1} g_2^{-1} = g_2 g_1 h (g_2 g_1)^{-1} = \phi(g_2 g_1, h).
+\]
+Hence, conjugation is indeed a well-defined group action of $G$ on itself.
+\end{proof}
+\end{content}
+
+\begin{speech}[01:21:16 - 01:22:54]
+So, that's a whole different action. It's a very different action than Example~1 (Recall: \cref{ex:left-action-self}) \inlinemetanote{points up to Example~1 on the upper board}. And maybe, since there are only a few minutes, instead of writing some theorems, I'll say a little bit about that.
+
+They have totally different flavor. This action, this left action of $G$ on itself, is always kind of an interesting action, because, as I said, every element of $G$ acts nontrivially on itself: it pushes $G$ around. If you have an element of $G$, it can't act trivially on $G$ by left multiplication --- it'd have to be the identity. So, it's something nontrivial that's always spinning $G$ around.
+
+This conjugation is different. The amount that an element spins $G$ by conjugation depends on how commutative it is.
+
+For example, if $G$ is a commutative group, then nothing is happening here --- nothing at all. If $G$ is a commutative group, then... yeah, maybe this is just a definition: if $G$ is abelian, then this conjugation action is silly \inlinemetanote{writes: If $G$ is abelian}. We would say: is trivial \inlinemetanote{writes: Conjugate action is \underline{trivial}}. Which means that conjugation takes $g, h$ just to $h$ \inlinemetanote{writes: $\phi(g, h) = h$}; it just doesn't care what $g$ is.
+
+Another way of saying it's trivial is the corresponding homomorphism from $G$ to $\operatorname{Sym}(G)$, this is the trivial homomorphism: it takes $\sigma_g$ equal to the neutral element everywhere \inlinemetanote{writes \qt{$\to \sigma \colon G \to \operatorname{Sym}(G)$} and \qt{$\sigma_g = e$}}.
+
+Nothing at all is happening with it.
+\end{speech}
+
+\begin{content}
+\begin{proposition}[Conjugation Action on an Abelian Group Is Trivial]\label[proposition]{prop:conjugation-abelian-trivial}
+If $G$ is abelian, then the conjugate (conjugation) action of $G$ on itself is \newterm{trivial}; that is, for all $g, h \in G$:
+\[
+\phi(g, h) = g h g^{-1} = h.
+\]
+Equivalently, the corresponding homomorphism $\sigma \colon G \to \operatorname{Sym}(G)$ is the trivial homomorphism sending every $g \in G$ to the neutral element $\operatorname{Id}_G \in \operatorname{Sym}(G)$:
+\[
+\sigma_g = e \quad (= \operatorname{Id}_G) \qquad \forall g \in G.
+\]
+\end{proposition}
+\end{content}
+
+\subsubsection{Comparison of Self-Actions and Outlook on the Sylow Theorems}
+
+\begin{speech}[01:22:55 - 01:24:20]
+So, conjugation is a different kind of action. It is interesting only when the group is non-abelian, in which case then it can be very interesting, because it tells you in some sense how the non-abelianness of the group is working. So, in some sense, yeah, they have completely different flavors, even though they just come from the definition in the group.
+
+In particular, you can't use the conjugation action to prove the group is a subgroup of the symmetric group in the same way, because it could be that you're an abelian group, in which case the statement that fails here \inlinemetanote{walks left and points up to $\operatorname{Ker}(\sigma) = e$ and $\sigma_x \neq \operatorname{Id}$ on the upper board} is this \qt{Can you have a bijection which is the identity?} (Recall: \cref{clm:left-action-injective}). For the left group action, you cannot, unless it's the neutral element. But here you could, so you couldn't use this to prove that.
+
+So, I think that for this course we have something like a week and a half more about groups, and it will all be about actions, and the fanciest theorems there are traditionally the Sylow theorems, which have to do with $p$-subgroups, and they're proved by studying the group actions, and they're all proved in kind of magical ways, in the sense that... the funny thing about this group action idea is that it's such a simple idea, but it's incredibly powerful.
+
+Okay, good. We stop here.
+\end{speech}
+
+\begin{insight}[Left Action vs.\ Conjugation Action, and Course Outlook]
+Although both the left multiplication action and the conjugation action use only the group operation on $G$ itself, they behave completely differently:
+\begin{itemize}
+    \item \textbf{Faithfulness of left multiplication:} Every non-neutral element $x \neq e$ moves $e$ to $x$, so $\ker(\sigma) = \{e\}$ and \cref{thm:cayley} always embeds $G$ injectively into $S_{|G|}$. (Going beyond the lecture: left multiplication is also \emph{transitive}, since for any $h_1, h_2 \in G$, the element $g = h_2 h_1^{-1}$ maps $h_1$ to $h_2$.)
+    \item \textbf{Non-faithfulness of conjugation:} Conjugation detects non-abelianness; for an abelian group, $\sigma_g = \operatorname{Id}_G$ for every $g \in G$ (so $\ker(\sigma) = G$), and conjugation cannot be used in the same way to embed $G$ into $S_n$. (Going beyond the lecture: in general, the kernel of conjugation is the \newterm{center} $Z(G) = \{ g \in G \mid ghg^{-1} = h \ \forall h \in G \}$ studied in \cref{def:center-of-group,prop:center-as-kernel}, and its orbits partition $G$ into conjugacy classes.)
+\end{itemize}
+In the remaining lectures on group theory, the theory of group actions is developed next via orbits, stabilizers, and the Orbit--Stabilizer Theorem (\cref{thm:orbit-stabilizer,prop:orbit-decomposition}), and will serve as the primary tool for proving the \newterm{Sylow theorems} concerning $p$-subgroups.
+\end{insight}
+
+\begin{overview}[Summary of Key Concepts]
+\begin{itemize}
+    \item \textbf{Left and Right Cosets (\cref{def:left-coset,def:right-coset,prop:normal-left-right-cosets}):} Right-multiplication by $H$ ($xh = y$) partitions $G$ into left cosets $xH$, whereas left-multiplication ($hx = y$) partitions $G$ into right cosets $Hx$. When $H$ is a normal subgroup, $xH = Hx$ for every $x \in G$, so $\left(\faktor{G}{H}\right)_L = \left(\faktor{G}{H}\right)_R$ carries a single, unambiguous quotient group structure.
+    \item \textbf{Subgroups of Index $2$ (\cref{def:index-2,prop:index-2-normal}):} Any subgroup $H \subset G$ of index $2$ has only two cosets ($H$ and $G \setminus H$), which forces $yH = Hy$ for all $y \in G$; hence every subgroup of index $2$ is normal.
+    \item \textbf{Correspondence Theorem and Prime-Order Groups (\cref{thm:correspondence-groups,clm:prime-order-cyclic}):} For any normal subgroup $N \subset G$ with quotient map $q \colon G \to \faktor{G}{N}$, the maps $S \mapsto q(S)$ and $\hat{S} \mapsto q^{-1}(\hat{S})$ give a normality-preserving bijection between subgroups of $G$ containing $N$ and subgroups of $\faktor{G}{N}$. Every finite group of prime order $p$ is cyclic and isomorphic to $\left(\faktor{\mathbb{Z}}{p\mathbb{Z}}, +, 0\right)$.
+    \item \textbf{Symmetries of Platonic Solids and Regular $n$-Gons (\cref{thm:platonic-solids-symmetries,def:dihedral-group,ex:dihedral-d6-s3,ex:dihedral-d8}):} Duality equates the rotation groups of the cube and octahedron ($S_4$), and of the dodecahedron and icosahedron ($A_5$, order $60$), while the tetrahedron is self-dual ($A_4$). Planar rotations of a regular $n$-gon form $\faktor{\mathbb{Z}}{n\mathbb{Z}}$, whereas including reflections yields the dihedral group $D_{2n}$ of order $2n$ (with $D_6 \cong S_3$ and $D_8 \subset S_4$).
+    \item \textbf{Comparing Infinite Groups (\cref{ans:q-iso-z,ans:qstar-iso-z,ans:z-iso-zz,ans:z17-iso-z691,ans:r-iso-c,ex:qstar-structure}):} Algebraic invariants distinguish $(\mathbb{Q},+,0) \not\cong (\mathbb{Z},+,0)$ (divisibility), $(\mathbb{Q}^*,\cdot,1) \not\cong (\mathbb{Z},+,0)$ (single generator and $-1$ of order $2$), $\mathbb{Z} \not\cong \mathbb{Z} \oplus \mathbb{Z}$ (single generator), and $\mathbb{Z}^{17} \not\cong \mathbb{Z}^{691}$ (dimension of $\faktor{A}{2A}$ over $\faktor{\mathbb{Z}}{2\mathbb{Z}}$). By contrast, $(\mathbb{R},+,0) \cong (\mathbb{C},+,0)$ as additive groups via $\mathbb{Q}$-vector space bases; proving $(\mathbb{Q}^*,\cdot,1) \cong \faktor{\mathbb{Z}}{2\mathbb{Z}} \oplus \mathbb{Z}^\infty$ is assigned as an exercise.
+    \item \textbf{Group Actions and Finite-Group Embeddings (\cref{def:group-action,cor:action-bijection,prop:action-hom-equiv,thm:cayley,ex:conjugation-action,prop:conjugation-abelian-trivial}):} A group action $\phi \colon G \times T \to T$ ($g \cdot t$) satisfying $e \cdot t = t$ and $g_2 \cdot (g_1 \cdot t) = (g_2 g_1) \cdot t$ is equivalent to a group homomorphism $\sigma \colon G \to \operatorname{Sym}(T)$ ($\sigma_g(t) = g \cdot t$), so each $g \in G$ acts as a bijection on $T$. Applying this equivalence to the left multiplication action $G \curvearrowright G$ yields an injective homomorphism $\sigma \colon G \hookrightarrow S_{|G|}$, proving Cayley's theorem that every finite group of order $n$ is isomorphic to a subgroup of $S_n$; by contrast, the conjugation action $\phi(g,h) = ghg^{-1}$ is trivial whenever $G$ is abelian.
+\end{itemize}
+\end{overview}

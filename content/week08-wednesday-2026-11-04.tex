@@ -1,0 +1,929 @@
+\lecturechapter[8]{Wednesday}{4 Nov}{4 November 2026}{The First Isomorphism Theorem, Conjugation, Automorphisms, and Symmetric Groups}
+
+\begin{overview}[Context and Overview]
+Building on the previous lecture's introduction of group homomorphisms, kernels, normal subgroups, and quotient groups, this lecture proves the First Isomorphism Theorem and develops the theory of conjugation in groups and in the symmetric group $S_n$:
+\begin{itemize}
+    \item \textbf{Review of Kernels and Quotients:} Properties of $\ker(f)$ as a normal subgroup, the quotient group $\bigl(\faktor{G_1}{\ker(f)}, \cdot, \bar{e}_1\bigr)$, the quotient map $q \colon G_1 \to \faktor{G_1}{\ker(f)}$, and how subgroup equivalence relations differ between Lagrange's Theorem and quotient groups.
+    \item \textbf{The First Isomorphism Theorem:} Statement via the commutative triangle diagram, full four-question proof of the isomorphism $g \colon \faktor{G_1}{\ker(f)} \cong \operatorname{Im}(f)$, and application computing $|A_n| = \frac{n!}{2}$ (for $n \ge 2$).
+    \item \textbf{Conjugation and Automorphisms:} The conjugation map $c_z(x) = z x z^{-1}$, its triviality for abelian groups (implying all subgroups of an abelian group are normal), proof that $c_z \in \operatorname{Aut}(G)$, the homomorphism $\operatorname{Conj} \colon G \to \operatorname{Aut}(G)$ with kernel $Z(G)$ (the center) and image the inner automorphisms, outer automorphisms (illustrated by $x \mapsto -x$ on $\faktor{\mathbb{Z}}{n\mathbb{Z}}$), normality of inner automorphisms in $\operatorname{Aut}(G)$, and the exceptional case $S_6$.
+    \item \textbf{Conjugation in $S_n$:} Disjoint cycle decomposition including $1$-cycles ($\sum_{i=1}^r k_i = n$), the explicit relabeling formula for $z \sigma z^{-1}$, the bijection between conjugacy classes of $S_n$ and partitions of $n$, and the cycle-length sign formula $\operatorname{Sign}(\sigma) = (-1)^{n-r}$.
+\end{itemize}
+\end{overview}
+
+\section{Review: Kernels, Normal Subgroups, and Quotient Groups}
+
+\begin{speech}[00:00:00 - 00:01:18]
+Okay, so, we return to the topic we started yesterday, where we have a homomorphism from two groups \inlinemetanote{writes: $f \colon G_1 \longrightarrow G_2$, hom}.
+
+And the kernel of $f$ is equal to those people in $G_1$ such that the image is the neutral element \inlinemetanote{writes: $\ker(f) = \{ x \in G_1 \mid f(x) = e_2 \}$}. And we had seen yesterday that... there were lots of ideas actually in the lecture yesterday. So, the first was that this kernel is not only a subgroup --- it's a subgroup, but also a normal subgroup \inlinemetanote{writes $\ker(f) \subset G$ (a slip for $G_1$) with an upward arrow to $\subset$ labeled \qt{Subgroup, but \underline{Normal} Subgrp}}.
+
+And I just remind you that normal means that for all elements $n$ in this group and for all $x$ in $G$, if we conjugate --- that was another idea, and we'll talk more about it --- the conjugate lives inside the kernel \inlinemetanote{writes: $\forall n \in \ker(f), \forall x \in G, \ x n x^{-1} \in \ker(f)$}.
+\end{speech}
+
+\begin{content}[Kernel and Normality]
+\recap{The previous lecture defined the kernel (\cref{def:kernel-w8tue}) and normal subgroups (\cref{def:normal-subgroup}), and proved that kernels are normal (\cref{prop:kernel-normal}).}
+
+Let $f \colon G_1 \longrightarrow G_2$ be a group homomorphism. Its \newterm{kernel} is the preimage of the neutral element $e_2 \in G_2$:
+\begin{equation}\label{eq:kernel-def-w8wed}
+\ker(f) := \{ x \in G_1 \mid f(x) = e_2 \} \subset G_1.
+\end{equation}
+
+\begin{proposition}[Normality of the Kernel]\label[proposition]{prop:kernel-normal-w8wed}
+The kernel $\ker(f)$ is not merely a subgroup of $G_1$, but a \newterm{normal subgroup}: it is closed under conjugation by every element of $G_1$, meaning
+\begin{equation}\label{eq:normal-subgroup-condition-w8wed}
+\forall n \in \ker(f), \ \forall x \in G_1 \colon \quad x n x^{-1} \in \ker(f).
+\end{equation}
+\end{proposition}
+
+\begin{steps}[Verification of Normality]
+As proved in the previous lecture (\cref{prop:kernel-normal}), for any $n \in \ker(f)$ and $x \in G_1$,
+\[
+f(x n x^{-1}) = f(x) f(n) f(x^{-1}) = f(x) e_2 f(x)^{-1} = e_2,
+\]
+so $x n x^{-1} \in \ker(f)$.
+\end{steps}
+\end{content}
+
+\begin{speech}[00:01:18 - 00:02:39]
+So, that was the beginning, and then one of the main parts from last time was that whenever we have a normal subgroup, in particular the kernel, we constructed a quotient group. We constructed this quotient group with its multiplication and its neutral element \inlinemetanote{draws a vertical divider and writes: $(\faktor{G_1}{\ker(f)}, \cdot, \bar{e}_1)$}.
+
+And moreover, there is a quotient map that takes the group $G_1$ to this quotient group, and this quotient map takes $x$ to the equivalence class of $x$, that is to say, $q(x)$ is equal to the equivalence class of $x$ \inlinemetanote{writes \qt{$q \colon G_1 \longrightarrow \faktor{G_1}{\ker(f)}$}, \qt{$q \colon x \longrightarrow \bar{x}$}, and \qt{$q(x) = \bar{x}$}}.
+
+And just to remember the terminology from last time: as a set, $G_1$ mod $\ker(f)$, this is equal to the set of equivalence classes under this equivalence relation that is defined by the subgroup \inlinemetanote{writes \qt{as a set}, \qt{$\faktor{G_1}{\ker(f)} =$ set equiv.\ classes}, and \qt{$\sim_{\ker(f)}$}}.
+
+This equivalence relation defined by a subgroup has come up twice: once in the proof of Lagrange's theorem, and in that case the subgroup was any subgroup --- we did not require it to be normal... yeah. \inlinemetanote{inaudible question from a student}
+\end{speech}
+
+\begin{content}[Quotient Group and Quotient Map]
+\recap{The previous lecture built the quotient group of a normal subgroup (\cref{def:coset-set,thm:quotient-group,prop:quotient-group-axioms}) and its canonical quotient map (\cref{prop:canonical-quotient-map}).}
+
+For a subgroup $N \subset G_1$ (in particular $N = \ker(f)$), the associated equivalence relation is
+\begin{equation}\label{eq:equiv-rel-subgroup}
+x \sim_N y \iff x^{-1} y \in N \iff y \in xN.
+\end{equation}
+As a set, $\faktor{G_1}{N}$ is the set of equivalence classes of $G_1$ under $\sim_N$:
+\begin{equation}\label{eq:quotient-set-def-w8wed}
+\faktor{G_1}{N} := \{ \bar{x} \mid x \in G_1 \} = \{ xN \mid x \in G_1 \}.
+\end{equation}
+Because $\ker(f)$ is a normal subgroup of $G_1$, multiplication $\bar{x} \cdot \bar{y} := \overline{xy}$ is well-defined and the quotient carries a group structure
+\[
+\left( \faktor{G_1}{\ker(f)}, \, \cdot, \, \bar{e}_1 \right),
+\]
+equipped with the \newterm{quotient map}
+\begin{align}
+q \colon G_1 &\longrightarrow \faktor{G_1}{\ker(f)} \label{eq:quotient-map-canonical} \\
+x &\longmapsto \bar{x}, \qquad \text{so that } q(x) = \bar{x}. \nonumber
+\end{align}
+\end{content}
+
+\begin{aiNote}[Notation Conventions in the Lecture]
+Many algebra textbooks write $G_1 / \ker(f)$ inline for quotients, $\le$ for subgroups, $\trianglelefteq$ (or $\triangleleft$) for normal subgroups, and $\pi$ for the canonical quotient map. Throughout this lecture, the lecturer writes quotients as slanted fractions $\faktor{G_1}{\ker(f)}$, subgroups and normal subgroups with $\subset$ accompanied by text, the quotient map as $q$, the sign map as $\operatorname{Sign}$, the identity map as $\operatorname{Id}$, and conjugation by $z$ as $c_z$; we preserve the lecture's board notation.
+\end{aiNote}
+
+\begin{speech}[00:02:40 - 00:03:49]
+Okay, so, anyway, the point I was trying to make is we've used this equivalence class twice. If you have a subgroup of a group, we've used this idea of this equivalence relation and the set of equivalence classes twice: once in the proof of Lagrange's theorem, and in that proof we did not care whether the subgroup was normal --- that was not an issue --- although in Lagrange's theorem, since that was a matter of division of integers, what was important in Lagrange's theorem was that the objects were finite groups.
+
+Now we're using this equivalence relation in the context where we're not assuming these groups are finite groups --- they have not been assumed to be finite groups --- but the subgroup is normal. That was very important to define the multiplication on the quotient. So, this relation was used twice, slightly different perspectives both times, and it's good to keep that clear in your head.
+
+Okay. And it was crucial --- it was a point from yesterday --- it was crucial that if you want to define the product here \inlinemetanote{points at $(\faktor{G_1}{\ker(f)}, \cdot, \bar{e}_1)$}, and to have that well-defined, this subgroup \inlinemetanote{points at $\sim_{\ker(f)}$} has to be a normal subgroup.
+\end{speech}
+
+\begin{insight}[Two Roles of the Same Equivalence Relation]
+The equivalence relation $\sim_H$ defined by a subgroup $H \subset G$ serves two distinct purposes across group theory:
+\begin{enumerate}[label=\textbf{(\arabic*)}]
+    \item \textbf{Counting in finite groups (Lagrange's Theorem):} For any subgroup $H$ of a finite group $G$, the equivalence classes $xH$ split $G$ into disjoint subsets of size $|H|$ each. This needs \emph{no normality} and yields $|G| = \bigl|\faktor{G}{H}\bigr| \cdot |H|$ (\cref{thm:lagrange}).
+    \item \textbf{Building a new group (quotient groups):} To multiply classes via $\overline{x} \cdot \overline{y} = \overline{xy}$ (or $(xH)(yH) = (xy)H$), the product must not depend on the chosen representatives, which requires $H$ to be a \emph{normal} subgroup. Here finiteness plays no role.
+\end{enumerate}
+\end{insight}
+
+\section{The First Isomorphism Theorem}
+
+\subsection{Statement and Diagram}
+
+\begin{speech}[00:03:49 - 00:05:13]
+All right, so, the situation for the first isomorphism theorem is $G_1$ maps by $q$ to $G_1$ mod the kernel of $f$, and here $f$ maps to the image of $f$, which is always a subgroup inside $G_2$ --- and, of course, inside here there's the kernel of $f$ \inlinemetanote{draws the commutative triangle diagram with $\ker(f) \subset G_1 \xrightarrow{q} \faktor{G_1}{\ker(f)}$ and $G_1 \xrightarrow{f} \operatorname{Im}(f) \subset G_2$}.
+
+So, this is kind of the picture for the first isomorphism theorem, and the first isomorphism theorem says that there exists a group isomorphism $g$ \inlinemetanote{adds the downward isomorphism arrow labeled $g$ from $\faktor{G_1}{\ker(f)}$ to $\operatorname{Im}(f)$ marked with $\wr$}, which now I will just write. And this is the same that we did with rings. So, the first isomorphism theorem says that we have this isomorphism $g$ from the source group modulo the kernel to the image \inlinemetanote{writes: The $1^{\text{st}}$ ISOM Thrm says that $\exists\, g \colon \faktor{G_1}{\ker(f)} \cong \operatorname{Im}(f)$}.
+
+So, I just wanted to define it and talk about some of its properties. Sorry.
+\end{speech}
+
+\begin{content}[Diagram and Statement]
+\recap{The previous lecture stated this theorem (\cref{thm:first-isomorphism-theorem-groups}) and deferred the proof to this lecture, mirroring the ring-theoretic counterpart proved in Week~4 (\cref{thm:first-isomorphism-theorem-statement}).}
+
+\definecolor{figBlue}{HTML}{07608F}
+\definecolor{figRed}{HTML}{B5241C}
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+    \draw[->, thick] (0.45, 0) -- (4.05, 0);
+    \draw[->, thick, figBlue] (0.35, 0.32) -- (3.95, 2.40);
+    \draw[->, thick, figRed] (4.80, 2.20) -- (4.80, 0.40);
+
+    \node[anchor=east, inner sep=0.15cm] at (0.35, 0) {$\ker(f) \subset G_1$};
+    \node[inner sep=0.15cm] at (4.80, 2.80) {$\faktor{G_1}{\ker(f)}$};
+    \node[anchor=west, inner sep=0.15cm] at (4.10, 0) {$\operatorname{Im}(f) \subset G_2$};
+    \path (0.35, 0.32) -- (3.95, 2.40) node[midway, auto, inner sep=0.15cm, figBlue] {$q$};
+    \path (0.45, 0) -- (4.05, 0) node[midway, auto, swap, inner sep=0.15cm] {$f$};
+    \path (4.80, 2.20) -- (4.80, 0.40) node[midway, auto, inner sep=0.15cm, figRed] {$g$} node[midway, auto, swap, inner sep=0.15cm, figRed] {$\wr$};
+\end{tikzpicture}
+\end{center}
+
+\begin{theorem}[First Isomorphism Theorem for Groups]\label[theorem]{thm:first-isomorphism-theorem}
+Let $f \colon G_1 \to G_2$ be a group homomorphism, and let $q \colon G_1 \to \faktor{G_1}{\ker(f)}$ be the quotient map. Then there exists a group isomorphism
+\begin{equation}\label{eq:first-isom-map}
+g \colon \faktor{G_1}{\ker(f)} \xrightarrow{\cong} \operatorname{Im}(f)
+\end{equation}
+such that $g \circ q = f$, i.e., $g(q(x)) = f(x)$ for all $x \in G_1$ (as depicted in the commutative diagram above). In particular,
+\begin{equation}\label{eq:first-isom-isomorphism}
+\faktor{G_1}{\ker(f)} \cong \operatorname{Im}(f).
+\end{equation}
+\end{theorem}
+\end{content}
+
+\subsection{Proof of the First Isomorphism Theorem}
+
+\begin{proofWrapper}[Proof of \cref{thm:first-isomorphism-theorem}]
+
+\begin{speech}[00:05:13 - 00:05:40]
+So, the first step is to define it. How are we going to define $g$? So, we have to define $g$ \inlinemetanote{writes: Define $g$:}. We have to say, what is $g$ of somebody in the quotient \inlinemetanote{points at $\faktor{G_1}{\ker(f)}$}? A person in the quotient, we say, is the equivalence class of $x$, and we need to define $g$ of this \inlinemetanote{writes: $g(\bar{x}) =$}. So, how do you think we're going to do this?
+\end{speech}
+
+\begin{student}[Student Answer]
+Say it just maps to the equivalence class?
+\end{student}
+
+\begin{speech}[00:05:44 - 00:05:54]
+Equivalence class of what? \inlinemetanote{student murmurs quietly} What?
+
+So, what is the goal? $g$ better live in the image of $f$, because that's what we're trying to do.
+\end{speech}
+
+\begin{student}[Student Answer, continued]
+Yeah, sorry, I meant to the... map it to something in the image of $f$, so...
+\end{student}
+
+\begin{speech}[00:05:59 - 00:06:01]
+Yeah, what?
+\end{speech}
+
+\begin{student}[Student Answer]
+$f(x)$.
+\end{student}
+
+\begin{speech}[00:06:02 - 00:07:08]
+$f(x)$, yes! What else could we do here \inlinemetanote{writes: $f(x)$}? Do you agree? It's more or less the only way. You have to get to the image of $f$. You have to start with somebody in $x$ (i.e., $G_1$) and get to the image of $f$ --- there's only one way, it's that.
+
+All right, so, then we come to the normal problems: is this well-defined? It's the usual questions \inlinemetanote{writes: Is this well-def.?}. And the problem is that we could have a different name for this equivalence class: it could be $\overline{xn}$, where $n$ is in the kernel, because that's how the equivalence class is --- another name for the same equivalence class is that \inlinemetanote{writes \qt{$g(\overline{xn})$} and \qt{$n \in \ker(f)$}}. So, we have to check this gives the same thing.
+
+So, let's see: by that definition, this would give $f(xn)$, but since $f$ is a homomorphism, this is $f(x) f(n)$, and since $n$ is in the kernel, this is $f(x) e_2$, which is $f(x)$ \inlinemetanote{writes: $= f(xn) = f(x) f(n) = f(x) e_2 = f(x)$}. So, we're extremely happy; it gives the same, so at least it's well-defined. Okay?
+\end{speech}
+
+\begin{content}[Step 1: Definition of \texorpdfstring{$g$}{g} and Well-Definedness]
+We define the candidate map $g \colon \faktor{G_1}{\ker(f)} \to \operatorname{Im}(f)$ on equivalence classes by
+\begin{equation}\label{eq:first-isom-def-g}
+g(\bar{x}) := f(x).
+\end{equation}
+
+\textbf{Is $g$ well-defined?} Suppose $\overline{xn}$ is another representative name for the equivalence class $\bar{x}$, where $n \in \ker(f)$. Applying \eqref{eq:first-isom-def-g} yields:
+\begin{align}
+g(\overline{xn}) &= f(xn) && \text{(by definition of $g$)} \nonumber \\
+&= f(x) f(n) && \text{(since $f$ is a homomorphism)} \nonumber \\
+&= f(x) e_2 && \text{(since $n \in \ker(f)$ implies $f(n) = e_2$)} \nonumber \\
+&= f(x) = g(\bar{x}). \label{eq:first-isom-welldef}
+\end{align}
+Thus, the value $g(\bar{x})$ is independent of the choice of representative, so $g$ is well-defined.
+
+\begin{steps}[Why Equivalent Representatives Have the Form \texorpdfstring{$xn$}{xn}]
+Recall from \eqref{eq:equiv-rel-subgroup} that two elements $x, x' \in G_1$ satisfy $x \sim_{\ker(f)} x'$ if and only if $x^{-1} x' \in \ker(f)$, which means $x' = x n$ for some $n \in \ker(f)$. Checking $g(\overline{xn}) = g(\bar{x})$ therefore tests every representative of the equivalence class $\bar{x}$.
+\end{steps}
+\end{content}
+
+\begin{speech}[00:07:08 - 00:08:16]
+So, then you have to check --- okay, that's the first check: is it well-defined? --- is this a homomorphism \inlinemetanote{writes: Is this a hom.?}? Then we have to check what is $g$ of $\bar{x}$ times $\bar{y}$ \inlinemetanote{writes: $g(\bar{x} \cdot \bar{y})$}. And this is, by definition of the product in the quotient, $g(\overline{xy})$, and then by the rule, this is $f(xy)$ \inlinemetanote{writes: $= g(\overline{xy}) = f(xy)$}. And by the fact that $f$ is a homomorphism, this is $f(x)$ times $f(y)$ \inlinemetanote{writes: $= f(x) f(y)$}. And then we undo the process of the definitions: this is $g(\bar{x})$ times $g(\bar{y})$ \inlinemetanote{writes \qt{$= g(\bar{x}) g(\bar{y})$} and \qt{Yes}}. So, yes, the answer is yes, it's a homomorphism.
+
+Mostly these kinds of checks, they don't mean anything unless you do them yourself, you know, because I'm just going through the motions and telling you the argument each step, but you should be able to do this yourself. So, first it's well-defined, second it's a homomorphism, but we need to prove it's an isomorphism.
+\end{speech}
+
+\begin{content}[Step 2: Verification of the Homomorphism Property]
+\textbf{Is $g$ a homomorphism?} For any classes $\bar{x}, \bar{y} \in \faktor{G_1}{\ker(f)}$, we compute:
+\begin{align}
+g(\bar{x} \cdot \bar{y}) &= g(\overline{xy}) && \text{(by definition of multiplication in $\faktor{G_1}{\ker(f)}$)} \nonumber \\
+&= f(xy) && \text{(by \eqref{eq:first-isom-def-g})} \nonumber \\
+&= f(x) f(y) && \text{(since $f$ is a homomorphism)} \nonumber \\
+&= g(\bar{x}) \cdot g(\bar{y}) && \text{(by \eqref{eq:first-isom-def-g})}. \label{eq:first-isom-hom}
+\end{align}
+Therefore, the answer is \emph{Yes}: $g$ is a group homomorphism.
+\end{content}
+
+\begin{speech}[00:08:16 - 00:08:52]
+So, is it surjective \inlinemetanote{writes: Is $g$ surj.?}? That's the third question. That means, can we get everything in the image of $f$? And the answer here is very simply yes, because everything in the image of $f$ is $f$ of something. And if it's $f$ of something, then we can take $g$ of that something's equivalence class here \inlinemetanote{points at $g(\bar{x}) = f(x)$}. So, this is essentially tautological. So, yes, and I just maybe say essentially tautological \inlinemetanote{writes \qt{Yes} and \qt{(essent.\ tautological)}}.
+\end{speech}
+
+\begin{content}[Step 3: Surjectivity of \texorpdfstring{$g$}{g}]
+\textbf{Is $g$ surjective?} Let $y \in \operatorname{Im}(f)$. By definition of the image, there exists some $x \in G_1$ such that $y = f(x)$. Taking the equivalence class $\bar{x} = q(x) \in \faktor{G_1}{\ker(f)}$, we immediately have
+\begin{equation}\label{eq:first-isom-surj}
+g(\bar{x}) = f(x) = y.
+\end{equation}
+Hence, every element of $\operatorname{Im}(f)$ has a preimage under $g$, so the answer is \emph{Yes} (essentially tautological): $g$ is surjective onto $\operatorname{Im}(f)$.
+\end{content}
+
+\begin{speech}[00:08:52 - 00:11:02]
+Okay, so, what's the last question? Is it surjective? Is it injective \inlinemetanote{writes: Is it injective?}? So, if it's injective, there's the principle that a group homomorphism is injective if and only if the kernel is trivial --- if the kernel consists only of the neutral element. So, I stated that, you can check it, so here we have to check what's in the kernel \inlinemetanote{writes: We have check $\ker(g)$}.
+
+Okay, well, who's in the kernel? The kernel would be some element... $g(\bar{x})$ which goes to the neutral element here, right? $e_2$ \inlinemetanote{writes: $g(\bar{x}) = e_2$}. That's how we get in the kernel.
+
+So, what does this mean actually? This means that we have $f$ of $x$ is equal to $e_2$ \inlinemetanote{writes: $f(x) = e_2$}. This means $x$ is in the kernel of $f$ \inlinemetanote{writes: $x \in \ker(f)$}.
+
+And the kernel of $f$ is the neutral element in the quotient. So, this says that this equivalence class is the equivalence class of $e$ (i.e., $e_1$). All right? Here you have to understand --- maybe I say this, I should have emphasized this --- that the neutral element in this $G$ mod $\ker$ (i.e., $\faktor{G_1}{\ker(f)}$) is the equivalence class which corresponds to the entire kernel. And to show that the kernel's trivial, we have to show this $x$ lies in the kernel, and that's what we have done here.
+
+So, you have to go through these steps somehow carefully in your head to believe all of them. So, the outcome of that is that we have this first isomorphism theorem.
+\end{speech}
+
+\begin{content}[Step 4: Injectivity and Conclusion]
+\textbf{Is $g$ injective?} Recall that a group homomorphism is injective if and only if its kernel is trivial (\cref{lem:inj-surj-criteria}). We therefore check $\ker(g)$. Suppose $\bar{x} \in \ker(g)$. Then:
+\begin{equation}\label{eq:injectivity-kernel-step}
+g(\bar{x}) = e_2 \implies f(x) = e_2 \implies x \in \ker(f).
+\end{equation}
+In the quotient group $\faktor{G_1}{\ker(f)}$, the neutral element is the class of the identity, $\bar{e}_1 = \ker(f)$. Since $x \in \ker(f)$, its equivalence class satisfies
+\begin{equation}\label{eq:first-isom-inj}
+\bar{x} = x \ker(f) = \ker(f) = \bar{e}_1.
+\end{equation}
+Therefore, $\ker(g) = \{\bar{e}_1\}$, so $g$ is injective.
+
+\begin{steps}[Summary of the Four Proof Steps]
+We have verified:
+\begin{enumerate}[label=\textbf{(\arabic*)}]
+    \item \textbf{Well-definedness:} $g(\bar{x})$ does not depend on the choice of representative $x$ \eqref{eq:first-isom-welldef}.
+    \item \textbf{Homomorphism:} $g(\bar{x} \cdot \bar{y}) = g(\bar{x}) \cdot g(\bar{y})$ \eqref{eq:first-isom-hom}.
+    \item \textbf{Surjectivity:} Every element of $\operatorname{Im}(f)$ is attained by $g$ \eqref{eq:first-isom-surj}.
+    \item \textbf{Injectivity:} $\ker(g) = \{\bar{e}_1\}$ \eqref{eq:first-isom-inj}, so distinct classes map to distinct elements.
+\end{enumerate}
+Consequently, $g \colon \faktor{G_1}{\ker(f)} \cong \operatorname{Im}(f)$ is a bijective group homomorphism (hence an isomorphism) satisfying $g \circ q = f$, completing the proof of \cref{thm:first-isomorphism-theorem}.
+\end{steps}
+\end{content}
+
+\end{proofWrapper}
+
+\subsection{Application: The Order of the Alternating Group \texorpdfstring{$A_n$}{A\_n}}
+
+\begin{speech}[00:11:02 - 00:12:55]
+And then I can tell you what some people were asking me after the class yesterday about the number of elements of the alternating group in general. So, let's just do that quickly. \inlinemetanote{erases the upper left and middle boards; brief video cut}
+
+There's other ways to do it, but we can use this first isomorphism theorem --- we should use it for something.
+
+Okay, so, we had defined --- and this was one of the other ideas from yesterday, which is a very important idea --- the sign homomorphism. The sign homomorphism goes from the symmetric group to the group plus minus $1$ \inlinemetanote{writes: $\operatorname{Sign} \colon S_n \longrightarrow \{\pm 1\}$}. And this group is the group where $1$ is the neutral element and $-1$ is the only other element.
+
+And the definition here was the alternating group \inlinemetanote{writes: Def: $A_n$}. And this map is surjective; we also know that \inlinemetanote{writes: surjective}. This is surjective. If it weren't surjective, it would be a really dumb map: it'd just take every element to $1$, and we wouldn't really be talking about it. But it is surjective. The definition of this is equal to the kernel of the sign map, the sign homomorphism \inlinemetanote{writes: $= \ker(\operatorname{Sign})$}. It's surjective and it's a homomorphism, both things \inlinemetanote{writes: hom}.
+
+So, it's the kernel of this sign homomorphism, so that says that $A_n$ is a group \inlinemetanote{writes: $A_n$ is group}. And not only that, it's a normal subgroup, because kernels are always normal subgroups \inlinemetanote{writes: normal subgrp} --- it's a special kind of group. And so, the question is: well, we did this calculation by listing, or, more honestly, I did the calculation by listing all of the elements of $A_4$ --- and that's, of course, not a very good way to do the calculation, but now we can just do this in general.
+\end{speech}
+
+\begin{content}[The Sign Homomorphism and Alternating Group]
+\recap{The sign map was defined in the previous lecture (\cref{def:sign-homomorphism}), with $A_n$ introduced as its kernel (\cref{def:alternating-group}).}
+
+\begin{definition}[Sign Homomorphism and Alternating Group]\label[definition]{def:alternating-group-w8wed}
+For $n \ge 2$, the \newterm{sign homomorphism} is the surjective group homomorphism
+\begin{equation}\label{eq:sign-homomorphism}
+\operatorname{Sign} \colon S_n \longrightarrow \{\pm 1\},
+\end{equation}
+where $\{\pm 1\} = \{+1, -1\}$ is the two-element multiplicative group with neutral element $1$. The \newterm{alternating group} $A_n$ is defined as the kernel of the sign homomorphism:
+\begin{equation}\label{eq:alternating-group-def-w8wed}
+A_n := \ker(\operatorname{Sign}).
+\end{equation}
+Since kernels are always normal subgroups (\cref{prop:kernel-normal-w8wed}), $A_n$ is a group and in fact a normal subgroup of $S_n$.
+\end{definition}
+
+\begin{steps}[Surjectivity Hypothesis]
+For $n \ge 2$, $S_n$ contains transpositions (which have sign $-1$), so $\operatorname{Sign} \colon S_n \to \{\pm 1\}$ is surjective. (In the degenerate case $n = 1$, $S_1 = \{e\}$ is trivial and $\operatorname{Sign}(S_1) = \{+1\}$.)
+\end{steps}
+\end{content}
+
+\begin{speech}[00:12:55 - 00:13:09]
+So, the proposition is that the order of $A_n$ is equal to the order of $S_n$ over $2$, which is $n!$ over $2$ \inlinemetanote{writes: Prop: $|A_n| = \frac{|S_n|}{2} = \frac{n!}{2}$}.
+\end{speech}
+
+\begin{content}
+\begin{proposition}[Order of the Alternating Group]\label[proposition]{prop:order-alternating-group}
+For any integer $n \ge 2$, the order of $A_n$ is half the order of $S_n$:
+\begin{equation}\label{eq:order-an}
+|A_n| = \frac{|S_n|}{2} = \frac{n!}{2}.
+\end{equation}
+\end{proposition}
+\end{content}
+
+\begin{aiNote}[Hypotheses on \texorpdfstring{$n$}{n} in \cref{prop:order-alternating-group}]
+On the board, the lecturer states $|A_n| = \frac{|S_n|}{2} = \frac{n!}{2}$ without writing an explicit bound on $n$. Because surjectivity of $\operatorname{Sign} \colon S_n \to \{\pm 1\}$ requires $n \ge 2$ (for $n = 1$, $|S_1| = |A_1| = 1$), the hypothesis $n \ge 2$ has been made explicit in \cref{prop:order-alternating-group}.
+\end{aiNote}
+
+\begin{proofWrapper}[Proof of \cref{prop:order-alternating-group}]
+
+\begin{speech}[00:13:09 - 00:14:25]
+And what is the proof of that? The proof is that... and we saw from Lagrange's theorem that this order of $A_n$ has to divide the order of $S_n$, right \inlinemetanote{writes \qt{Proof}, \qt{Lagrange}, and \qt{$|A_n| \mid |S_n|$}}? And moreover, this division is equal to the number of equivalence classes of this tilde $A_n$ \inlinemetanote{writes: $\frac{|S_n|}{|A_n|} = \# \text{ equiv.\ classes of } \sim_{A_n}$}. That's from Lagrange --- that's exactly how we proved Lagrange's theorem: that if you have any subgroup of a group, there's a division, and moreover the quotient is the number of equivalence classes.
+
+All we have to do is figure out the number of equivalence classes, but the number of equivalence classes here is this quotient, $S_n$ mod $A_n$, and by the first isomorphism theorem, that's isomorphic to plus minus $1$, so there's $2$ equivalence classes \inlinemetanote{writes \qt{$\faktor{S_n}{A_n} \cong \{\pm 1\}$} and circles \qt{$2$}}. Okay? So, that's the proof.
+\end{speech}
+
+\begin{content}
+By Lagrange's Theorem (\cref{thm:lagrange}), the order of the subgroup $A_n \subset S_n$ divides the order of $S_n$, i.e., $|A_n| \mid |S_n|$, and the ratio equals the number of equivalence classes under the subgroup relation $\sim_{A_n}$:
+\begin{equation}\label{eq:lagrange-index}
+\frac{|S_n|}{|A_n|} = \#\bigl(\text{equivalence classes of } \sim_{A_n}\bigr) = \left| \faktor{S_n}{A_n} \right|.
+\end{equation}
+Since $\operatorname{Sign} \colon S_n \to \{\pm 1\}$ is a surjective homomorphism with $\ker(\operatorname{Sign}) = A_n$ (\cref{def:alternating-group-w8wed}), the First Isomorphism Theorem (\cref{thm:first-isomorphism-theorem}) yields
+\begin{equation}\label{eq:sn-an-isomorphism}
+\faktor{S_n}{A_n} \cong \operatorname{Im}(\operatorname{Sign}) = \{\pm 1\}.
+\end{equation}
+Because $|\{\pm 1\}| = 2$, there are $2$ equivalence classes:
+\begin{equation}\label{eq:coset-count-two}
+\left| \faktor{S_n}{A_n} \right| = |\{\pm 1\}| = 2.
+\end{equation}
+Substituting \eqref{eq:coset-count-two} into \eqref{eq:lagrange-index} and using $|S_n| = n!$ gives $|A_n| = \frac{|S_n|}{2} = \frac{n!}{2}$.
+
+\begin{steps}[Elegance of the Homomorphism Approach]
+In the previous lecture, verifying $|A_4| = \frac{4!}{2} = 12$ required explicitly listing all permutations in $S_4$ by cycle type (\cref{thm:rot-tetrahedron-a4}). Via the First Isomorphism Theorem, the order $|A_n| = \frac{n!}{2}$ follows immediately for all $n \ge 2$ without combinatorial casework, solely because $\operatorname{Im}(\operatorname{Sign}) = \{\pm 1\}$ has size $2$.
+\end{steps}
+\end{content}
+
+\end{proofWrapper}
+
+\begin{speech}[00:14:25 - 00:15:48]
+Okay, so, that was some discussion about the first isomorphism theorem, and as I said, the proofs on this level, I sometimes do them, sometimes I don't. And maybe the principle is that I don't spend the whole class doing them because it'd be kind of boring. But if you want to understand the subject, you really have to understand every step of this proof.
+
+So, by the way, Lycka sent me some link --- one of you put some $500$-page transcript of my lectures, and there's a link for that. I don't know if it's helpful, I don't know if it's correct, but --- I mean, it was AI generated, of course. And anyway, the $500$ pages is trying to check all of this. I don't know if that's really useful, but if you like it, you can look at it.
+
+In my research group we have some kind of AI maximalists and AI minimalists. I am an AI pragmatist. But at least the check in the group of the $500$ pages seemed to say that it was kind of correct, I don't know. But if you use it, maybe you can tell me whether it is useful. But I think it just expands all of these things. \inlinemetanote{erases the lower board}
+\end{speech}
+
+\begin{note}[Classroom Aside: AI Lecture Transcripts and Proof Pedagogics]
+The lecturer comments on a $500$-page AI-generated transcript of his lectures, which the head TA, Lycka Drakengren, sent him. He remarks that while he deliberately avoids spending entire lectures writing out every routine verification on the board, students still need to work through and master every step of those derivations themselves. Calling himself an \qt{AI pragmatist} amidst AI maximalists and minimalists in his research group, he notes that the AI transcript expands all of those intermediate checks.
+\end{note}
+
+\section{Conjugation and Automorphisms of Groups}
+
+\subsection{Conjugation by a Group Element}
+
+\begin{speech}[00:15:49 - 00:17:18]
+Okay, so, one of the ideas from yesterday was this idea of a normal subgroup, the quotient, and the first isomorphism theorem, and I am finished talking about that, more or less. The other idea, which is a very interesting idea, is what comes up here: the idea of conjugation. So, I'll say a little bit about that \inlinemetanote{writes: Conjugation:}.
+
+So, this came up in the definition of a normal subgroup: a normal subgroup is a subgroup such that all the conjugates of its elements lie in the subgroup. But the notion of conjugation is deeper, and I'll try to say a few words about this.
+
+Suppose here $G$ is a group, and suppose I pick an element in $z$ (i.e., $G$) \inlinemetanote{writes \qt{$(G, \cdot, e)$ group} and \qt{$z \in G$}}. Then I can conjugate everybody by $z$. So, that gives me a map $c_z$ --- the name for this is conjugation by $z$ \inlinemetanote{writes \qt{$c_z \colon G \to G$} and \qt{conj.\ by $z$}}. And it's a map that takes a group element and gives you back an element of the group. And the definition is: $c_z$ of any element $x$ is equal to $z x z^{-1}$, okay \inlinemetanote{writes: Def $c_z(x) = z x z^{-1}$, $x \in G$}? If you fix your $z$, you can just conjugate everybody.
+
+It's not a useful... let me say this: it's pointless to think about this conjugation if the group is abelian.
+\end{speech}
+
+\begin{content}[Definition of Conjugation by an Element]
+\begin{definition}[Conjugation by a Group Element]\label[definition]{def:conjugation-cz}
+Let $(G, \cdot, e)$ be a group and let $z \in G$ be a fixed element. The map \newterm{conjugation by $z$} is defined as
+\begin{align}
+c_z \colon G &\to G \nonumber \\
+x &\mapsto c_z(x) := z x z^{-1} \qquad (x \in G). \label{eq:def-cz}
+\end{align}
+\end{definition}
+
+\begin{steps}[Connection to Normal Subgroups]
+In terms of the maps $c_z$, a subgroup $N \subset G$ is normal (\cref{def:normal-subgroup}) precisely when it is invariant under conjugation by every element of $G$:
+\[
+c_z(N) \subset N \quad \text{for all } z \in G.
+\]
+\end{steps}
+\end{content}
+
+\begin{speech}[00:17:18 - 00:19:03]
+So, the first observation is: if $G$ is abelian, $c_z$ is the identity map from $G$ to $G$ \inlinemetanote{writes: If $G$ is abelian, $c_z = \operatorname{Id} \colon G \to G$}. Because if it's abelian, then I can commute this $z^{-1}$ by $z$ \inlinemetanote{points at $z x z^{-1}$}, and then it meets its inverse and it goes away, so it's just the identity map. Is that clear? So, it is pointless to talk about this conjugation in the case of abelian groups --- pointless may not be the right word, but you're not going to profit from it. It's just always trivial.
+
+And in particular, this shows, as a consequence of this line of thought, every subgroup of an abelian group is normal \inlinemetanote{writes and frames: \qt{(Every subgroup of abelian group is Normal)}}. That's a consequence of this fact that conjugation never does anything for abelian groups; so, in particular, the only conjugates of any element are itself: there's no other elements that are conjugate to it.
+
+So, every subgroup of an abelian group is normal, which is, in a way, not bad news: it means if you have an abelian group, it's easy to find groups where there's quotients, because you can take any subgroup, you can make a quotient. If you have a non-abelian group, you're only allowed to use this quotient construction for subgroups that are normal, so it's a higher bar, but if you have an abelian group, you can just quotient by any subgroup. That's the good side of it. The bad side of it is this interesting idea of conjugation doesn't really tell you anything in the abelian case.
+
+Okay, but this is just to warn you that when we talk about these ideas, they're rich for non-abelian groups.
+\end{speech}
+
+\begin{content}[Conjugation in Abelian Groups]
+\begin{observation}[Triviality of Conjugation in Abelian Groups]\label[observation]{obs:conjugation-abelian}
+If $G$ is abelian, then for every $z \in G$ and every $x \in G$,
+\begin{equation}\label{eq:abelian-conjugation-identity}
+c_z(x) = z x z^{-1} = x z z^{-1} = x e = x,
+\end{equation}
+so
+\begin{equation}\label{eq:cz-identity}
+c_z = \operatorname{Id} \colon G \to G.
+\end{equation}
+\end{observation}
+
+\begin{highlight}{MidnightBlue}
+\begin{corollary}[Subgroups of Abelian Groups]\label[corollary]{cor:abelian-subgroups-normal}
+Every subgroup $H$ of an abelian group $G$ is a normal subgroup (\cref{def:normal-subgroup}).
+\end{corollary}
+\end{highlight}
+
+\begin{steps}[Why Normality Holds Automatically]
+For any subgroup $H \subset G$ of an abelian group $G$, any $h \in H$, and any $z \in G$, we have $z h z^{-1} = c_z(h) = h \in H$, so the only conjugate of $h$ is $h$ itself and $H$ is automatically closed under conjugation.
+\end{steps}
+\end{content}
+
+\begin{insight}[The Trade-off Between Abelian and Non-Abelian Groups]
+As the lecturer points out, abelian and non-abelian groups exhibit opposite conveniences here: in an abelian group, every element is conjugate only to itself and every subgroup $H$ is normal, so forming quotient groups $\faktor{G}{H}$ is unrestricted, yet conjugation carries no nontrivial information. In a non-abelian group, only normal subgroups yield quotients, which sets a higher bar --- yet conjugation itself becomes a rich structural tool.
+\end{insight}
+
+\subsection{Conjugation as a Group Isomorphism}
+
+\begin{speech}[00:19:03 - 00:19:43]
+All right, so, the next lemma for conjugation, which is an interesting one --- and I don't know if it's completely obvious to you right here: does anyone know what I'm going to write here \inlinemetanote{writes: Lemma:}? \inlinemetanote{pauses briefly; no student answers} Well, we have a map from a group to a group \inlinemetanote{points at $c_z \colon G \to G$}, and if you have such a map, you might think whether it's a homomorphism. So, not only is this a homomorphism, it's an isomorphism. It's a group isomorphism \inlinemetanote{writes: $c_z$ is group isom.}.
+
+So, that's kind of interesting, that you can write down... if you have a group, you can conjugate by anybody and get some group isomorphism.
+\end{speech}
+
+\begin{content}
+\begin{lemma}[Conjugation as a Group Isomorphism]\label[lemma]{lem:cz-group-isomorphism}
+For any group $(G, \cdot, e)$ and any element $z \in G$, the conjugation map $c_z \colon G \to G$ is a group isomorphism (an \newterm{automorphism} of $G$).
+\end{lemma}
+\end{content}
+
+\begin{proofWrapper}[Proof of \cref{lem:cz-group-isomorphism}]
+
+\begin{speech}[00:19:43 - 00:21:29]
+So, the proof of this --- there is nothing to the proof of this. You just have to think, was this an isomorphism or not. So, how do we want to prove? Well, you have to prove like $c_z(xy)$ is equal to $c_z(x)$ times $c_z(y)$ \inlinemetanote{writes: $c_z(xy) = c_z(x) c_z(y)$}. That would be the homomorphism property. So, this is: is it a homomorphism \inlinemetanote{writes: is it hom?}? This is like the Socratic method of proofs: you ask questions. Is it a homomorphism? So, you have to check this, right?
+
+We just expand the definition: the definition of this is $z x y z^{-1}$, and the definition of this side is $z x z^{-1}$ and this one is $z y z^{-1}$ \inlinemetanote{writes \qt{$z x y z^{-1}$} below $c_z(xy)$ and \qt{$z x z^{-1} z y z^{-1}$} below $c_z(x) c_z(y)$, and circles $z^{-1} z$}. And you see that these nicely cancel, and you get the fact that it is a homomorphism \inlinemetanote{writes: Yes}. Okay? You must have done this in your life before, but maybe you didn't realize you were doing this calculation.
+
+It is a homomorphism. Then you have to find out whether it's an isomorphism. So, is it surjective \inlinemetanote{writes: is it surj.?}? That means that we start --- I can raise the board \inlinemetanote{raises the lower board} --- we start: suppose we have $y$ in $G$; can we find some $\hat{y}$ such that $c_z(\hat{y})$ is equal to $y$ \inlinemetanote{writes \qt{Supp.\ $y \in G$}, \qt{can we find $\hat{y}$}, and \qt{$c_z(\hat{y}) = y$}}? That's the assertion of surjectivity. And the answer is yes \inlinemetanote{writes: YES}. And what am I going to write for $\hat{y}$? You got $\hat{y}$ equals what? Yeah.
+\end{speech}
+
+\begin{student}[Student Answer]
+$z^{-1} y z$.
+\end{student}
+
+\begin{speech}[00:21:30 - 00:23:12]
+Yeah, you flip them around: $z^{-1} y z$ \inlinemetanote{writes: $\hat{y} = z^{-1} y z$}, and then when you stick it into $c$ (i.e., $c_z$), the $z$'s will arrange so that they will disappear on both sides.
+
+Finally, you have to check whether it's injective, and for that, you have to see... okay, let's use here \inlinemetanote{draws a box and writes: is $c_z$ injective?}. I don't propose you really follow this method of writing a proof, but it's the way I think about it. I am proving it, but you know. Is it injective? Now you ask this question.
+
+So, then you have to check, well, what happens... so it's injective, we have to check who's in the kernel. We have to check what happens if I have $c_x$ (i.e., $c_z(x)$) equals $e$, right \inlinemetanote{writes: $c_z(x) = e$}? Then this implies $z x z^{-1}$ equals $e$ \inlinemetanote{writes: $\implies z x z^{-1} = e$}, and now I bring all the $z$'s to the other side, where they go away. Is that clear? So, this implies $x$ equals $e$ \inlinemetanote{writes $x = e$ below it, with a check mark}, so the answer is yes --- actually, answers to all the questions are yes \inlinemetanote{writes \qt{Yes} next to \qt{is it surj.?}}. So, it's a group isomorphism.
+
+That's a kind of interesting thing: the group... as I said, one of the origins of groups is symmetries of other objects, but you can also do this kind of introspective thing where if you have a group, you think about its own symmetries --- symmetries as a group. And if the group is an interesting group, like, for example, if it's an abelian group, this whole line of thought is totally pointless, because, you know, it's true this is a group isomorphism, but it's the identity isomorphism, so it's not that interesting. But if you have an interesting group, it will give you interesting isomorphisms.
+\end{speech}
+
+\begin{content}[Verification of the Isomorphism Properties]
+We check the three conditions required for $c_z \colon G \to G$ to be a group isomorphism:
+
+\textbf{1. Homomorphism property (is it hom?):} We test whether $c_z(xy) \stackrel{?}{=} c_z(x) \cdot c_z(y)$ for arbitrary $x, y \in G$:
+\begin{align}
+c_z(x) \cdot c_z(y) &= z x \cancel{z^{-1}} \cdot \cancel{z} y z^{-1} \nonumber \\
+&= z x e y z^{-1} = z x y z^{-1} = c_z(xy). \label{eq:cz-hom}
+\end{align}
+Thus, \emph{Yes}, $c_z$ is a homomorphism.
+
+\textbf{2. Surjectivity (is it surj.?):} Suppose $y \in G$. Can we find $\hat{y} \in G$ such that $c_z(\hat{y}) = y$? \emph{Yes}: choose $\hat{y} := z^{-1} y z \in G$. Then
+\begin{equation}\label{eq:cz-surj}
+c_z(\hat{y}) = z (z^{-1} y z) z^{-1} = (z z^{-1}) y (z z^{-1}) = e y e = y.
+\end{equation}
+Thus, \emph{Yes}, $c_z$ is surjective.
+
+\textbf{3. Injectivity (is $c_z$ injective?):} Checking the kernel $\ker(c_z)$ (\cref{lem:inj-surj-criteria}), suppose $x \in G$ satisfies $c_z(x) = e$. Then:
+\begin{align}
+c_z(x) = e &\implies z x z^{-1} = e \nonumber \\
+&\implies z x = z \nonumber \\
+&\implies x = z^{-1} z = e. \label{eq:cz-inj}
+\end{align}
+Hence, $\ker(c_z) = \{e\}$ is trivial, so $c_z$ is injective.
+
+By \eqref{eq:cz-hom}, \eqref{eq:cz-surj}, and \eqref{eq:cz-inj}, $c_z$ is a bijective group homomorphism from $G$ to itself, i.e., a group isomorphism.
+\end{content}
+
+\begin{aiNote}[Beyond the Lecture: The Inverse of \texorpdfstring{$c_z$}{c\_z}]
+Bijectivity of $c_z$ also follows in one step: conjugation by $z^{-1}$, namely $c_{z^{-1}}$, is an explicit two-sided inverse of $c_z$, since $(c_z \circ c_{z^{-1}})(x) = z (z^{-1} x z) z^{-1} = x$ and likewise $(c_{z^{-1}} \circ c_z)(x) = x$ for all $x \in G$. The lecture's $\hat{y} = z^{-1} y z$ is precisely $c_{z^{-1}}(y)$.
+\end{aiNote}
+
+\end{proofWrapper}
+
+\subsection{The Automorphism Group \texorpdfstring{$\operatorname{Aut}(G)$}{Aut(G)} and Inner Automorphisms}
+
+\begin{speech}[00:23:12 - 00:25:15]
+But before we do an example, maybe I state some things that are fun to think about. \inlinemetanote{raises the lower board and erases the upper boards; brief video cut}
+
+So, as I said, I don't view it as my purpose of this class to teach you how to write proofs, so you don't have to follow my example.
+
+Okay, let's do some fun stuff before we do the example. If you have a group, as I said, you can think about the symmetries of that group \inlinemetanote{writes: $G$}. So, you can associate to this group the automorphisms --- this is $\operatorname{Aut}(G)$, and this is the set of $f$ from $G$ to $G$ where $f$ is a group isomorphism \inlinemetanote{writes: $G \rightsquigarrow \operatorname{Aut}(G) = \{ f \colon G \to G \mid f \text{ is group isom.} \}$}. So, that's the set of all group isomorphisms. Does that make sense? If you have a group, you can think about maps from $G$ to $G$, and they may or may not be isomorphisms, and we just consider the set of all isomorphisms. So, there's no difficulty.
+
+And now you will see --- and this always happens with automorphisms and symmetries, so it should not be a surprise to you --- $\operatorname{Aut}(G)$ is a group \inlinemetanote{writes: $\operatorname{Aut}(G)$ is group}. So, do you believe that? It's just because there's the identity here, you can compose them, there's inverses. So, the set of group isomorphisms of a group is itself a group. So, it's a group.
+
+And conjugation gives a map from $G$ to $\operatorname{Aut}(G)$, where an element here goes to $c_z$ \inlinemetanote{writes \qt{$\operatorname{Conj} \colon G \longrightarrow \operatorname{Aut}(G)$} and \qt{$z \longrightarrow c_z$}}. All right? Does that make sense that we said that? And the claim is this is a group homomorphism. So, I leave that for you to check \inlinemetanote{writes \qt{group hom} and \qt{(you can check)}}. There is nothing to this check; you just have to write it.
+\end{speech}
+
+\begin{content}[The Automorphism Group and the Conjugation Homomorphism]
+\begin{definition}[Automorphism Group]\label[definition]{def:aut-group}
+An \newterm{automorphism} of a group $G$ is a group isomorphism from $G$ to itself. To any group $G$ we associate its \newterm{automorphism group}:
+\begin{equation}\label{eq:automorphism-group-def}
+G \rightsquigarrow \operatorname{Aut}(G) := \{ f \colon G \to G \mid f \text{ is a group isomorphism} \}.
+\end{equation}
+Under composition of maps (with neutral element $\operatorname{Id}_G$ and inverse maps as group inverses), $(\operatorname{Aut}(G), \circ)$ is a group.
+\end{definition}
+
+\begin{steps}[Verification of the Group Axioms for \texorpdfstring{$\operatorname{Aut}(G)$}{Aut(G)}]
+\begin{enumerate}[label=\textbf{(\arabic*)}]
+    \item \textbf{Closure under composition:} If $f, g \in \operatorname{Aut}(G)$, then both are bijective homomorphisms, so their composition $f \circ g \colon G \to G$ is also a bijective homomorphism, hence $f \circ g \in \operatorname{Aut}(G)$.
+    \item \textbf{Associativity:} Composition of maps is always associative: $(f \circ g) \circ h = f \circ (g \circ h)$.
+    \item \textbf{Neutral element:} The identity map $\operatorname{Id}_G \colon G \to G$, $\operatorname{Id}_G(x) = x$, is an isomorphism satisfying $f \circ \operatorname{Id}_G = \operatorname{Id}_G \circ f = f$ for all $f \in \operatorname{Aut}(G)$.
+    \item \textbf{Inverses:} Every bijective homomorphism $f \in \operatorname{Aut}(G)$ has an inverse mapping $f^{-1} \colon G \to G$, which is again a bijective group homomorphism, so $f^{-1} \in \operatorname{Aut}(G)$ and $f \circ f^{-1} = f^{-1} \circ f = \operatorname{Id}_G$.
+\end{enumerate}
+\end{steps}
+
+\begin{claim}[Conjugation Gives a Homomorphism into \texorpdfstring{$\operatorname{Aut}(G)$}{Aut(G)}]\label[claim]{clm:conj-hom}
+By \cref{lem:cz-group-isomorphism}, every conjugation map $c_z$ belongs to $\operatorname{Aut}(G)$. Thus, conjugation defines a map
+\begin{align}
+\operatorname{Conj} \colon G &\longrightarrow \operatorname{Aut}(G) \label{eq:conj-map-definition} \\
+z &\longmapsto c_z, \nonumber
+\end{align}
+which is a group homomorphism, i.e., $c_{z w} = c_z \circ c_w$ for all $z, w \in G$.
+\end{claim}
+
+\begin{proof}[Proof of \cref{clm:conj-hom} (beyond the lecture)]
+The lecture leaves this verification to the students (\qt{you can check}). Let $z, w \in G$. For every $x \in G$, we compute
+\begin{align}
+(\operatorname{Conj}(zw))(x) &= c_{zw}(x) = (zw) x (zw)^{-1} \nonumber \\
+&= z w x w^{-1} z^{-1} \nonumber \\
+&= z (w x w^{-1}) z^{-1} = c_z(c_w(x)) = (c_z \circ c_w)(x). \label{eq:conj-hom-check}
+\end{align}
+Hence, $\operatorname{Conj}(zw) = \operatorname{Conj}(z) \circ \operatorname{Conj}(w)$, proving that $\operatorname{Conj}$ is a group homomorphism.
+\end{proof}
+\end{content}
+
+\begin{speech}[00:25:15 - 00:26:10]
+So, given any group, there's a natural map to its automorphisms by conjugation. That's like, again, even further understanding of conjugation --- it's a deep idea, conjugation --- and it makes this a homomorphism. And if you have a homomorphism, you should immediately think about who's in the kernel and who's not --- yeah, think about the first isomorphism theorem. So, the next step in this line is: well, what is the kernel of this map \inlinemetanote{writes \qt{Next step} and \qt{$\ker(\operatorname{Conj}) =$}}? It's some normal subgroup of $G$. So, how can you be in the kernel? The kernel consists of some elements $z$ such that $c_z$ is $\operatorname{Id}$ \inlinemetanote{writes \qt{$\{ z \mid c_z = \operatorname{Id} \}$} and waits briefly for a response}. Right? Yeah.
+\end{speech}
+
+\begin{student}[Student Answer]
+This happens if $z$ commutes with everything.
+\end{student}
+
+\begin{speech}[00:26:12 - 00:26:54]
+Exactly. And so, if $c_z$ is $\operatorname{Id}$, this means $z x z^{-1}$ is equal to $x$ for all $x$ \inlinemetanote{writes: $z x z^{-1} = x \ \forall x$}. And that means that $z x = x z$ \inlinemetanote{writes: $z x = x z$}. It's perfect!
+
+So, you're in the kernel if and only if $z$ commutes with everybody. And the kernel, in general, is the set of elements of $G$ that commute with every other person, and that has a name. So, that's just the definition of the kernel, and the name is: this is called the center of $G$. Usually it's called $Z(G)$, the center \inlinemetanote{writes below $\ker(\operatorname{Conj})$, joined by a vertical $=$: \qt{Center($G$)}, circled, and $Z(G)$ under it}. That's the name of this thing. So, it's the elements that commute with everybody.
+\end{speech}
+
+\begin{content}[The Kernel of Conjugation: The Center of a Group]
+\begin{definition}[Center of a Group]\label[definition]{def:center-of-group}
+The \newterm{center} of a group $G$, denoted $Z(G)$ (or $\operatorname{Center}(G)$), is the set of all elements of $G$ that commute with every element of $G$:
+\begin{equation}\label{eq:center-def}
+Z(G) := \{ z \in G \mid z x = x z \ \forall x \in G \}.
+\end{equation}
+\end{definition}
+
+\begin{proposition}[The Center as Kernel of Conjugation]\label[proposition]{prop:center-as-kernel}
+The kernel of the conjugation homomorphism $\operatorname{Conj} \colon G \to \operatorname{Aut}(G)$ is precisely the center $Z(G)$:
+\begin{equation}\label{eq:ker-conj-center}
+\ker(\operatorname{Conj}) = Z(G).
+\end{equation}
+Consequently, because kernels are always normal subgroups (\cref{prop:kernel-normal-w8wed}), $Z(G)$ is always a normal subgroup of $G$.
+\end{proposition}
+
+\begin{steps}[Algebraic Derivation of the Center Condition]
+For any element $z \in G$, membership in $\ker(\operatorname{Conj})$ is characterized by:
+\begin{align*}
+z \in \ker(\operatorname{Conj}) &\iff \operatorname{Conj}(z) = \operatorname{Id}_G \\
+&\iff c_z = \operatorname{Id}_G \\
+&\iff \forall x \in G \colon c_z(x) = x \\
+&\iff \forall x \in G \colon z x z^{-1} = x \\
+&\iff \forall x \in G \colon z x = x z \\
+&\iff z \in Z(G).
+\end{align*}
+Thus, $z$ acts trivially on $G$ by conjugation if and only if $z$ commutes with every element of $G$.
+\end{steps}
+\end{content}
+
+\begin{speech}[00:26:54 - 00:29:09]
+And now you could think: well, what about the other side? There's also the image \inlinemetanote{writes: $\operatorname{Im}(\operatorname{Conj}) \subset \operatorname{Aut}(G)$}. This is a subgroup of the automorphism group, and this has a name too --- this is called the subgroup of what are called inner automorphisms \inlinemetanote{writes and circles: Subgrp, Inner Auts}. That's the name of this group: the image of this is called inner automorphisms. And you could ask: well, is it surjective? And those are all interesting questions.
+
+So, the answer is: of course it can't be surjective, because you could take an abelian group. For an abelian group, this conjugation map is just trivial, so you're not getting anything interesting here. So, if you find one abelian group with an interesting automorphism, that'll show that this map is not surjective, and of course there are, like you take $\mathbb{Z}$ mod $n\mathbb{Z}$ \inlinemetanote{writes: $\faktor{\mathbb{Z}}{n\mathbb{Z}}$}, and the automorphism is like $x$ goes to $x$ --- sorry, $x$ minus --- you take minus $1$ \inlinemetanote{writes: $x \mapsto -x$}. That's an automorphism of that group, and anyway, I leave this to you. So, it's not always surjective: there can be automorphisms that are not inner automorphisms.
+
+And okay, I'll just say some things now, you can check them if you want --- they're not, I think, really part of this class, but they're fun to know. So, this is not always surjective. The automorphisms here that are not inner automorphisms, you can imagine they're called outer automorphisms. So, there's the outer automorphisms.
+
+You can ask about this subgroup --- you can always ask of a subgroup: is this a normal subgroup or not? That's a reasonable question. And the answer is that... so, question: is the image of conjugation inside all automorphisms a normal subgroup \inlinemetanote{writes \qt{Question:} and \qt{Is $\operatorname{Im}(\operatorname{Conj}) \subset \operatorname{Aut}(G)$ a normal subgrp?}}? That's a good question, and the answer is yes \inlinemetanote{writes and circles: YES}. And this is a kind of fun thing to prove. It requires a little idea. I leave this to you to prove.
+\end{speech}
+
+\begin{content}[Inner Automorphisms and Normality]
+\begin{definition}[Inner and Outer Automorphisms]\label[definition]{def:inner-automorphisms}
+The image $\operatorname{Im}(\operatorname{Conj}) \subset \operatorname{Aut}(G)$ is a subgroup of $\operatorname{Aut}(G)$ (\cref{prop:image-subgroup}), called the subgroup of \newterm{inner automorphisms}:
+\begin{equation}\label{eq:inner-automorphism-group-def}
+\operatorname{Im}(\operatorname{Conj}) = \{ c_z \mid z \in G \} \subset \operatorname{Aut}(G).
+\end{equation}
+Automorphisms $\varphi \in \operatorname{Aut}(G) \setminus \operatorname{Im}(\operatorname{Conj})$ that do not lie in $\operatorname{Im}(\operatorname{Conj})$ (i.e., do not come from conjugation by an element of $G$) are called \newterm{outer automorphisms}.
+\end{definition}
+
+\begin{example}[Non-Inner Automorphism of \texorpdfstring{$\faktor{\mathbb{Z}}{n\mathbb{Z}}$}{Z/nZ}]\label[example]{ex:znz-negation}
+Consider the additive cyclic group $\faktor{\mathbb{Z}}{n\mathbb{Z}}$ ($n \ge 3$) and the negation map
+\[
+\psi \colon \faktor{\mathbb{Z}}{n\mathbb{Z}} \longrightarrow \faktor{\mathbb{Z}}{n\mathbb{Z}}, \qquad x \longmapsto -x.
+\]
+This defines a nontrivial automorphism of $\faktor{\mathbb{Z}}{n\mathbb{Z}}$ which is not inner, showing that $\operatorname{Conj} \colon G \to \operatorname{Aut}(G)$ need not be surjective in general.
+\end{example}
+
+\begin{proof}[Why \texorpdfstring{$\psi$}{psi} Is a Non-Inner Automorphism (beyond the lecture)]
+The lecture leaves this check to the students (\qt{I leave this to you}). Because addition in $\faktor{\mathbb{Z}}{n\mathbb{Z}}$ is commutative, $\psi(x + y) = -(x + y) = (-x) + (-y) = \psi(x) + \psi(y)$, so $\psi$ is a homomorphism, and $\psi \circ \psi = \operatorname{Id}$ makes it bijective; hence $\psi \in \operatorname{Aut}\bigl(\faktor{\mathbb{Z}}{n\mathbb{Z}}\bigr)$. Meanwhile, since $\faktor{\mathbb{Z}}{n\mathbb{Z}}$ is abelian, every inner automorphism is the identity (\cref{obs:conjugation-abelian}), giving $\operatorname{Im}(\operatorname{Conj}) = \{\operatorname{Id}\}$. For $n \ge 3$, $\psi(\bar{1}) = \overline{-1} \neq \bar{1}$, so $\psi \neq \operatorname{Id}$ cannot lie in $\operatorname{Im}(\operatorname{Conj})$. (By contrast, for $n = 1, 2$, $-x \equiv x \pmod n$, so $\psi$ coincides with $\operatorname{Id}$.)
+\end{proof}
+
+\begin{question}[Normality of Inner Automorphisms]\label[question]{q:inn-normal}
+Is $\operatorname{Im}(\operatorname{Conj}) \subset \operatorname{Aut}(G)$ a normal subgroup?
+\end{question}
+
+\begin{answer}[to \cref{q:inn-normal}]\label[answer]{ans:inn-normal}
+\textcolor{ForestGreen}{\textbf{Yes}}, $\operatorname{Im}(\operatorname{Conj})$ is a normal subgroup of $\operatorname{Aut}(G)$.
+\end{answer}
+
+\begin{proof}[Proof of \cref{ans:inn-normal} (beyond the lecture)]
+The lecture leaves this proof to the students (\qt{I leave this to you to prove}). Let $\varphi \in \operatorname{Aut}(G)$ be any automorphism and let $c_z \in \operatorname{Im}(\operatorname{Conj})$ (with $z \in G$). For every $x \in G$, we compute
+\begin{align*}
+(\varphi \circ c_z \circ \varphi^{-1})(x) &= \varphi\bigl(c_z(\varphi^{-1}(x))\bigr) \\
+&= \varphi\bigl(z \, \varphi^{-1}(x) \, z^{-1}\bigr) \\
+&= \varphi(z) \, \varphi\bigl(\varphi^{-1}(x)\bigr) \, \varphi(z^{-1}) && \text{(since $\varphi$ is a homomorphism)} \\
+&= \varphi(z) \, x \, \varphi(z)^{-1} \\
+&= c_{\varphi(z)}(x).
+\end{align*}
+Hence, $\varphi \circ c_z \circ \varphi^{-1} = c_{\varphi(z)} \in \operatorname{Im}(\operatorname{Conj})$, showing that $\operatorname{Im}(\operatorname{Conj})$ is closed under conjugation in $\operatorname{Aut}(G)$ and is therefore a normal subgroup of $\operatorname{Aut}(G)$.
+\end{proof}
+\end{content}
+
+\begin{aiNote}[Beyond the Lecture: \texorpdfstring{$\faktor{G}{Z(G)}$}{G/Z(G)}, \texorpdfstring{$\operatorname{Inn}(G)$}{Inn(G)}, and \texorpdfstring{$\operatorname{Out}(G)$}{Out(G)}]
+Earlier in the lecture, the lecturer emphasized immediately checking the kernel and image of any homomorphism in light of the First Isomorphism Theorem. Applying \cref{thm:first-isomorphism-theorem} to $\operatorname{Conj} \colon G \to \operatorname{Aut}(G)$, whose kernel is the center $Z(G)$ (\cref{prop:center-as-kernel}), yields
+\[
+\faktor{G}{Z(G)} \cong \operatorname{Im}(\operatorname{Conj}).
+\]
+Textbooks denote the inner automorphism subgroup $\operatorname{Im}(\operatorname{Conj})$ by $\operatorname{Inn}(G)$. Since $\operatorname{Inn}(G)$ is normal in $\operatorname{Aut}(G)$ (\cref{ans:inn-normal}), one can form the quotient group $\operatorname{Out}(G) := \faktor{\operatorname{Aut}(G)}{\operatorname{Inn}(G)}$, known as the \emph{outer automorphism group} (note that an individual \qt{outer automorphism} as defined above is an element of $\operatorname{Aut}(G) \setminus \operatorname{Inn}(G)$, whereas $\operatorname{Out}(G)$ is the quotient of equivalence classes modulo inner automorphisms).
+\end{aiNote}
+
+\begin{speech}[00:29:09 - 00:30:38]
+And then if we say one more comment about this, which is fun: what about for the symmetric group \inlinemetanote{raises the lower board}? Because the symmetric group is a very non-commutative group, so it's interesting to think about conjugation for the symmetric group. And we're going to do this explicitly here. I did it also yesterday, but it was kind of fast. \inlinemetanote{erases the left and middle panels of the upper-shifted board}
+
+So, I'll do it explicitly for the symmetric group, but I'll say that for the symmetric group, this question about whether the inner automorphisms are the full automorphism group of the symmetric group has a fantastically interesting answer. And the answer is yes in all cases, except for $S_6$! $S_6$ has some exotic automorphism. \inlinemetanote{erases the remaining text on the board}
+
+$S_6$ has a strange automorphism that's not related to conjugation, and, you know, this is one of the fun things about group theory: in some sense there's principles, there's patterns that hold for many groups, but then there's some exceptions, and the exceptions are always very interesting cases. Okay, so, that's the end of this kind of idea of conjugation in general, and as I said, if you're interested in that, you can go look.
+\end{speech}
+
+\begin{insight}[Automorphisms of Symmetric Groups and the Exception \texorpdfstring{$S_6$}{S\_6}]
+Although $S_n$ is highly non-commutative and might be expected to admit additional symmetries, every automorphism of $S_n$ is inner for all $n$ except $n = 6$ (with $\operatorname{Aut}(S_n) = \operatorname{Inn}(S_n) \cong S_n$ for all $n \ge 3$, $n \neq 6$, and trivial $\operatorname{Aut}(S_n) = \operatorname{Inn}(S_n) = \{\operatorname{Id}\}$ for $n = 1, 2$). The symmetric group $S_6$ is the unique exception in the entire family, possessing an exotic outer automorphism not coming from conjugation; in fact,
+\[
+\operatorname{Out}(S_6) = \faktor{\operatorname{Aut}(S_6)}{\operatorname{Inn}(S_6)} \cong \faktor{\mathbb{Z}}{2\mathbb{Z}}.
+\]
+As the lecturer notes, group theory frequently combines broad general patterns with striking exceptional cases.
+\end{insight}
+
+\section{Conjugation in the Symmetric Group \texorpdfstring{$S_n$}{S\_n}}
+
+\subsection{Cycle Decomposition Notation}
+
+\begin{speech}[00:30:39 - 00:32:20]
+But so, let's look at conjugation again, now more carefully for the symmetric group, because that really is part of this class --- at least I think it is, I don't know. And if you are interested in mathematics, you will not waste any time thinking about the symmetric group --- I mean, any amount of time thinking about it will be useful, because it comes up everywhere, and it's a fantastically interesting group.
+
+Okay, so, let's talk about conjugation again, and now more carefully than last time. So, I am in $S_n$ and I pick an element in $S_n$ \inlinemetanote{writes: $\sigma \in S_n$}, and I've said many times: to this element I can associate a cycle decomposition.
+
+This cycle decomposition has a certain number of cycles: the first one --- I didn't want to put the notation last time, but $a_{11}, a_{12}, \dots, a_{1 k_1}$ \inlinemetanote{writes: $\sigma \mapsto (a_{11} a_{12} \dots a_{1 k_1})$}. That's the first cycle. I can't tell you what the elements are because I don't know what the thing is, but if I take a particular element of $S_n$, I can write it in the cycle decomposition, and this will be the first cycle, then there'll be the next cycle \inlinemetanote{writes: $(a_{21} a_{22} \dots a_{2 k_2})$}. And then there'll be some more cycles, and then there'll be the last cycle: $a_{r1}$ to $a_{r k_r}$ \inlinemetanote{writes: $\cdots (a_{r1} \dots a_{r k_r})$}.
+\end{speech}
+
+\begin{content}[Cycle Decomposition of \texorpdfstring{$\sigma \in S_n$}{sigma in S\_n}]
+To any permutation $\sigma \in S_n$ of $\{1, 2, \dots, n\}$, we associate its disjoint \newterm{cycle decomposition}:
+\[
+\sigma \longmapsto (a_{11}\, a_{12} \dots a_{1 k_1}) (a_{21}\, a_{22} \dots a_{2 k_2}) \cdots (a_{r1} \dots a_{r k_r}).
+\]
+\end{content}
+
+\begin{speech}[00:32:20 - 00:33:22]
+Okay, are you happy with this notation? So, that means that when I write this out, there are $r$ cycles, and the lengths of the cycles are $k_1, k_2$, all the way to $k_r$, okay \inlinemetanote{writes: $r$-cycles, $k_1, k_2, \dots, k_r$}? And when I do it now, I'm going to write everything, meaning I include all the $1$-cycles too. In this thing --- because I said sometimes, depending on mood, you can include the $1$-cycles or not, depending on how you want to write --- here I include all $1$-cycles \inlinemetanote{writes: include all $1$-cycles}. Okay? So, that's the cycle decomposition, and we've discussed that several times --- you should make sure you're able to do it, and you understand it.
+
+So, first of all... yeah, so then the question is: what is this number, by the way? If I take here $k_i$ from $i = 1$ to $r$, what is this number \inlinemetanote{writes: $\sum_{i=1}^r k_i =$ }? This is if you understand the notation. Yeah.
+\end{speech}
+
+\begin{student}[Student Answer]
+$n$.
+\end{student}
+
+\begin{speech}[00:33:24 - 00:33:35]
+$n$, because this is saying that every element appears somewhere in one of the cycles, exactly once \inlinemetanote{writes: $n$}. Okay?
+\end{speech}
+
+\begin{content}[Cycle Lengths and Partition of Elements]
+In the full disjoint cycle decomposition
+\begin{equation}\label{eq:full-cycle-decomp}
+\sigma = (a_{11}\, a_{12} \dots a_{1 k_1})(a_{21}\, a_{22} \dots a_{2 k_2}) \cdots (a_{r1} \dots a_{r k_r}),
+\end{equation}
+there are $r \ge 1$ disjoint cycles (written \qt{$r$-cycles} on the board) with lengths $k_1, k_2, \dots, k_r \ge 1$, where we explicitly \emph{include all $1$-cycles} (fixed points), so the entries form a disjoint partition
+\begin{equation}\label{eq:disjoint-union-elements}
+\bigsqcup_{i=1}^r \{a_{i1}, a_{i2}, \dots, a_{i k_i}\} = \{1, 2, \dots, n\}.
+\end{equation}
+
+\begin{proposition}[Sum of Cycle Lengths]\label[proposition]{prop:sum-cycle-lengths}
+Because every element of $\{1, \dots, n\}$ appears in exactly one of the $r$ disjoint cycles, the cycle lengths sum to $n$:
+\begin{equation}\label{eq:sum-cycle-lengths}
+\sum_{i=1}^r k_i = n.
+\end{equation}
+\end{proposition}
+
+\begin{steps}[Why \texorpdfstring{$1$}{1}-Cycles Must Be Included]
+Earlier, Week~7 allowed omitting $1$-cycles $(x)$ for fixed points $\sigma(x) = x$ (\cref{not:omitting-1-cycles}). Here, retaining all $1$-cycles is essential so that \eqref{eq:sum-cycle-lengths} holds identically for every $\sigma \in S_n$ and matches the partitions of $n$.
+\end{steps}
+\end{content}
+
+\subsection{Explicit Formula for Conjugation of Cycles}
+
+\begin{speech}[00:33:35 - 00:35:00]
+All right, so, now let us take $z$ as a map from $[n]$ to $[n]$ \inlinemetanote{writes: $z \colon [n] \longrightarrow [n]$}, right? So, $z$ is some element of $S_n$ \inlinemetanote{writes: $z \in S_n$}. It's a map from $[n]$ to $[n]$, so we have $1, 2, 3, \dots, n$, and then here's $1, 2, 3, \dots, n$, and $z$ is this rule that takes... a bijection from $[n]$ to $[n]$ \inlinemetanote{draws the two columns $1, 2, 3, \dots, n$ with an arrow labeled $z$ between them}.
+
+And the goal to study the conjugation is we want to understand the conjugate, and I will write it as $z \sigma z^{-1}$, right \inlinemetanote{writes \qt{We want to understand} and \qt{$z \sigma z^{-1}$}}? So, this is explicit: we have this explicit cycle, we have some explicit bijection, also an element of $S_n$, and I want to write this. And this is what I was hinting at last time, and I kind of said a little bit and waved my hands, but here I'm going to actually write the formula, in a moment of honesty.
+\end{speech}
+
+\begin{content}[{Conjugation Setup via \texorpdfstring{$z \colon [n] \to [n]$}{z: [n] -> [n]}}]
+Let $z \in S_n$, viewed as a bijection $z \colon [n] \longrightarrow [n]$ (where $[n] := \{1, \dots, n\}$):
+\definecolor{figBlue}{HTML}{07608F}
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+    \draw[->, thick, figBlue] (0.45, 1.2) -- (3.15, 1.2);
+
+    \node[inner sep=0.15cm] at (0, 2.4) {$1$};
+    \node[inner sep=0.15cm] at (0, 1.8) {$2$};
+    \node[inner sep=0.15cm] at (0, 1.2) {$3$};
+    \node[inner sep=0.15cm] at (0, 0.65) {$\vdots$};
+    \node[inner sep=0.15cm] at (0, 0) {$n$};
+    \node[inner sep=0.15cm] at (3.6, 2.4) {$1$};
+    \node[inner sep=0.15cm] at (3.6, 1.8) {$2$};
+    \node[inner sep=0.15cm] at (3.6, 1.2) {$3$};
+    \node[inner sep=0.15cm] at (3.6, 0.65) {$\vdots$};
+    \node[inner sep=0.15cm] at (3.6, 0) {$n$};
+    \path (0.45, 1.2) -- (3.15, 1.2) node[midway, auto, inner sep=0.15cm, figBlue] {$z$};
+\end{tikzpicture}
+\end{center}
+We want to understand the conjugate permutation
+\begin{equation}\label{eq:conjugate-perm-def}
+z \sigma z^{-1} \in S_n
+\end{equation}
+explicitly in cycle notation.
+\end{content}
+
+\begin{speech}[00:35:00 - 00:37:24]
+So, yeah, what am I going to write? All the data is there: $z$ is this data, how to move from this side to this side, and I have that cycle, so I hinted at it last time. Let us see why. Suppose I want to find out --- and this is already a hint --- what happens to $z(a_{11})$ \inlinemetanote{writes: $(z(a_{11})$}? So, I started my first cycle.
+
+These $a_{ij}$'s give me the set $1$ to $n$ \inlinemetanote{writes: $\{a_{ij}\} = \{1, \dots, n\}$}. So, $z$ eats them, yeah? So, $z$ of this. Where is this going to go? If I want to find out where this index goes, I first apply $z^{-1}$: it goes to $a_{11}$, right? Then I apply $\sigma$: $a_{11}$ goes to $a_{12}$. And then I apply $z$ again, so this goes to $z(a_{12})$ \inlinemetanote{writes: $z(a_{12})$}. Okay? Is that clear, when I start doing the cycle?
+
+I'm trying to find the cycle notation of this \inlinemetanote{points at $z \sigma z^{-1}$}, so my first idea is to see where this $z(a_{11})$ goes, and I go through this argument and it goes to $z(a_{12})$, which is kind of nice. And so, you think, where does $z(a_{12})$ go? And it's not going to be a surprise: it goes to $z(a_{13})$, and so on until you get to $z(a_{1 k_1})$, and the cycle closes \inlinemetanote{writes: $z(a_{13}) \dots z(a_{1 k_1}))$}. That's what happens if you just apply this to $z(a_{11})$: you get this cycle. All right?
+
+As I said, you pretty much have to do this yourself and convince yourself of it. That's the first cycle. What about the second cycle? Here I wrote them very nicely all in a row \inlinemetanote{points at the left board}; here I kind of ran out of room, so it's going to be in different lines, but you think about it as one element of the group. So, what's going to happen to the next one? Well, this is $z(a_{21})$, and it's just going to be $z$'s applied to everybody: $z(a_{2 k_2})$ \inlinemetanote{writes: $(z(a_{21}) \dots z(a_{2 k_2})) \cdots$}.
+
+That's the second cycle, and then so on, and then we get to the last cycle. I'll just talk a little bit about it, but this is $r1$, $z$... I have never in my whole mathematical life liked indices, so I mostly try to avoid writing formulas. It's hard to write them correctly \inlinemetanote{writes: $(z(a_{r1}) \dots z(a_{r k_r}))$}. So, you should look at it, see if you like it, see if you believe it's correct --- all the indices are correct.
+\end{speech}
+
+\begin{content}
+\recap{The previous lecture stated this formula on the concrete example $z (1\,2\,3) z^{-1} = (6\,8\,17)$ and left the general formula as a task (\cref{lem:conjugation-relabeling}); the derivation below gives the general case.}
+
+\begin{theorem}[Conjugation Formula in \texorpdfstring{$S_n$}{S\_n}]\label[theorem]{thm:conjugation-sn-formula}
+Let $\sigma \in S_n$ have the full cycle decomposition \eqref{eq:full-cycle-decomp}, where $\{a_{ij}\} = \{1, \dots, n\}$, and let $z \in S_n$. Then the conjugate $z \sigma z^{-1}$ has the cycle decomposition obtained by applying $z$ to every entry:
+\begin{equation}\label{eq:conjugate-cycle-formula}
+\begin{aligned}
+z \sigma z^{-1} = \bigl(&z(a_{11})\; z(a_{12})\; z(a_{13})\; \dots\; z(a_{1 k_1})\bigr) \\
+&\cdot \bigl(z(a_{21})\; \dots\; z(a_{2 k_2})\bigr) \cdots \bigl(z(a_{r1})\; \dots\; z(a_{r k_r})\bigr).
+\end{aligned}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Since $\{a_{ij}\} = \{1, \dots, n\}$ and $z$ is a bijection on $[n]$, the images $\{z(a_{ij})\}$ also cover $\{1, \dots, n\}$ without repetition. Tracing first the leading element $z(a_{11})$ of the first cycle gives
+\begin{equation}\label{eq:conjugate-step-1}
+(z \sigma z^{-1})\bigl(z(a_{11})\bigr) = z\Bigl(\sigma\bigl(z^{-1}(z(a_{11}))\bigr)\Bigr) = z\bigl(\sigma(a_{11})\bigr) = z(a_{12}),
+\end{equation}
+followed by $z(a_{12}) \mapsto z(a_{13}) \mapsto \dots \mapsto z(a_{1 k_1}) \mapsto z(a_{11})$. In general, for any $1 \le i \le r$ and $1 \le j \le k_i$ (interpreting $a_{i, k_i + 1} := a_{i 1}$), evaluating from right to left gives:
+\[
+(z \sigma z^{-1})\bigl(z(a_{ij})\bigr) = z\Bigl(\sigma\bigl(z^{-1}(z(a_{ij}))\bigr)\Bigr) = z\bigl(\sigma(a_{ij})\bigr) = z(a_{i, j+1}).
+\]
+Thus, every cycle $(a_{i1} \dots a_{i k_i})$ maps to $\bigl(z(a_{i1}) \dots z(a_{i k_i})\bigr)$, yielding \eqref{eq:conjugate-cycle-formula}.
+\end{proof}
+
+\begin{steps}[Tracking the Three-Step Composition and Relabeling]
+For each entry $z(a_{ij})$, the permutation $z \sigma z^{-1}$ acts in three steps (reading right to left):
+\begin{enumerate}[label=\textbf{\arabic*.}]
+    \item First apply $z^{-1}$ to $z(a_{ij})$, returning $a_{ij}$.
+    \item Next apply $\sigma$, advancing $a_{ij}$ to $a_{i, j+1}$ in its cycle (wrapping $a_{i k_i}$ back to $a_{i1}$).
+    \item Finally, apply $z$, sending $a_{i, j+1}$ to $z(a_{i, j+1})$.
+\end{enumerate}
+Hence, conjugation by $z$ acts purely as a bijective relabeling of the symbols: each cycle of length $k_i$ becomes a disjoint cycle of the same length $k_i$, and the total number of cycles $r$ as well as the multiset of cycle lengths $k_1, \dots, k_r$ are preserved.
+\end{steps}
+\end{content}
+
+\begin{speech}[00:37:24 - 00:38:57]
+Okay. This is a better presentation than last time, where I just said you should do it yourself. Now I've mostly done it for you. But still, for you to really understand it, you have to understand what I'm doing. It says that if you take this explicit element in the cycle decomposition \inlinemetanote{points at the cycle decomposition of $\sigma$}, you write some bijection, and you calculate the conjugation, all you do is take this cycle and you apply $z$ to the elements there, and you get a new cycle decomposition. Okay?
+
+And there is actually nothing going on here except understanding the notation. Just some kind of... you have to concentrate for some amount of time and keep all the definitions in your head, maybe a few minutes, but all it is is understanding the notation. But the conclusion is extremely nice: it says that $\sigma$ and the conjugate have the same cycle... yeah? \inlinemetanote{inaudible question from a student}
+
+We're not getting rid of it. We just have to figure out what happens to this element \inlinemetanote{points at $z(a_{11})$}. The first thing we do is apply $z^{-1}$: it gets rid of itself, yeah. It's a good question.
+
+A lot of times in mathematics, the goal is just to not stay confused for a few minutes --- if you can do that at certain junctures, you can get very far as a mathematician, because it's very confusing.
+\end{speech}
+
+\subsection{Conjugacy Classes and Partitions of \texorpdfstring{$n$}{n}}
+
+\begin{speech}[00:38:57 - 00:40:06]
+Okay, so, this calculation shows several things. If you understand it correctly, it shows the set of equivalence classes under conjugation of $S_n$ --- that's the set of equivalence classes --- is in bijective correspondence to the partitions of $n$ \inlinemetanote{writes: \qt{Set of equiv.\ classes under Conjugation of $S_n \longleftrightarrow \{\text{Partitions } n\}$}}.
+
+Because all that matters here is what the cycle lengths are. This says that if I take any $\sigma$ here and I conjugate it, I get somebody with the same cycle lengths. Conversely, if I have two people with the same cycle lengths, I can find a $z$. So, it exactly shows that the conjugacy classes of $S_n$ are the partitions. All right? And so, that's another step, but this one calculation shows that.
+\end{speech}
+
+\begin{content}
+\recap{The previous lecture stated this correspondence (\cref{thm:sn-conjugacy-classes-partitions}); here it follows directly from \cref{thm:conjugation-sn-formula}.}
+
+\begin{corollary}[Conjugacy Classes of \texorpdfstring{$S_n$}{S\_n} and Partitions of \texorpdfstring{$n$}{n}]\label[corollary]{cor:conjugacy-classes-partitions}
+There is a bijective correspondence
+\begin{equation}\label{eq:conjugacy-classes-partitions-bijection}
+\bigl\{ \text{equivalence classes of } S_n \text{ under conjugation} \bigr\} \longleftrightarrow \bigl\{ \text{partitions of } n \bigr\}.
+\end{equation}
+In words, two permutations in $S_n$ are conjugate if and only if their full cycle decompositions (with all $1$-cycles included) have the same cycle lengths $k_1, \dots, k_r$ up to order.
+\end{corollary}
+
+\begin{steps}[Both Directions of the Bijection]
+\begin{itemize}
+    \item \textbf{Conjugates have the same cycle lengths ($\implies$):} By \cref{thm:conjugation-sn-formula}, conjugating $\sigma$ by any $z \in S_n$ replaces each cycle $(a_{i1} \dots a_{i k_i})$ by $(z(a_{i1}) \dots z(a_{i k_i}))$, preserving the number of cycles $r$ and their lengths $k_1, \dots, k_r$ (which form a partition of $n$ by \eqref{eq:sum-cycle-lengths}).
+    \item \textbf{Same cycle lengths imply conjugacy ($\impliedby$):} Conversely, if $\sigma$ and $\tau$ have the same cycle lengths $k_1, \dots, k_r$, order their cycles so that $\sigma = (a_{11} \dots a_{1 k_1}) \cdots (a_{r1} \dots a_{r k_r})$ and $\tau = (b_{11} \dots b_{1 k_1}) \cdots (b_{r1} \dots b_{r k_r})$. Since each decomposition partitions $\{1, \dots, n\}$, defining $z(a_{ij}) := b_{ij}$ yields a bijection $z \in S_n$ satisfying $z \sigma z^{-1} = \tau$ by \eqref{eq:conjugate-cycle-formula}.
+\end{itemize}
+\end{steps}
+\end{content}
+
+\begin{aiNote}[Beyond the Lecture: Cycle Type]
+Textbooks refer to the multiset (or non-increasing list) of cycle lengths of $\sigma \in S_n$, with all $1$-cycles included, as its \emph{cycle type}. \Cref{cor:conjugacy-classes-partitions} states that two permutations in $S_n$ are conjugate if and only if they share the same cycle type.
+\end{aiNote}
+
+\subsection{The Sign of a Permutation from Its Cycle Decomposition}
+
+\begin{speech}[00:40:06 - 00:40:42]
+Okay, and I'll say some other things that are kind of useful here. If I have an element of $S_n$, and I have this cycle decomposition --- I don't write it again, just all those cycle decompositions --- you can say: what is the sign of $\sigma$ \inlinemetanote{writes \qt{$\sigma \in S_n$} and \qt{What is sign of $\sigma$?}}? So, can you tell me what that is? Meaning, if I take $\sigma$ and I write it in terms of this cycle data, what is the sign? This requires a small amount of understanding of the notation again. Yeah.
+\end{speech}
+
+\begin{student}[Student Answer]
+$n$ minus $r$.
+\end{student}
+
+\begin{speech}[00:40:44 - 00:40:59]
+$n$ minus $r$, very good! $\operatorname{Sign}$ equals $n$ minus $r$ (i.e., $(-1)^{n-r}$) \inlinemetanote{writes \qt{$\operatorname{Sign}(\sigma) = n - r$}, a slip for $(-1)^{n-r}$}. And why do you say that with such confidence? Yeah. \inlinemetanote{student begins to answer inaudibly; video cut}
+\end{speech}
+
+\begin{aiNote}[Board Correction: Missing Base \texorpdfstring{$(-1)$}{(-1)} in \texorpdfstring{$\operatorname{Sign}(\sigma)$}{Sign(sigma)}]
+Here both the student and the lecturer state $n - r$ (the exponent) rather than $(-1)^{n-r}$, and the lecturer writes $\operatorname{Sign}(\sigma) = n - r$ on the upper board; the chime rings at the end of the derivation before he revisits that line. On the lower board immediately below, he writes the sign of each cycle above it ($-1^{(k_1 - 1)}$, $-1^{(k_2 - 1)}$, \dots, $(-1)^{k_r - 1}$, the first two without brackets around the $-1$) and multiplies them, which gives the true formula $\operatorname{Sign}(\sigma) = (-1)^{n-r}$.
+\end{aiNote}
+
+\begin{content}
+\begin{proposition}[Sign of a Permutation via Cycle Lengths]\label[proposition]{prop:sign-from-cycles}
+Let $\sigma \in S_n$ have full cycle decomposition \eqref{eq:full-cycle-decomp} with $r$ cycles of lengths $k_1, k_2, \dots, k_r$ (including all $1$-cycles). Then
+\begin{equation}\label{eq:sign-formula-n-minus-r}
+\operatorname{Sign}(\sigma) = (-1)^{n - r}.
+\end{equation}
+\end{proposition}
+\end{content}
+
+\begin{proofWrapper}[Proof of \cref{prop:sign-from-cycles}]
+
+\begin{speech}[00:41:00 - 00:42:08]
+So, the proof of this is: $\operatorname{Sign}$ is multiplicative, so I only need to calculate the sign for each cycle. The sign for each cycle is this --- the cycle has length $k_1$, so its sign, we said before, is $k_1$ minus $1$, the sign of this \inlinemetanote{writes above the first cycle: $-1^{(k_1 - 1)}$}. Do you remember that? The sign of a cycle of length $k$ minus $1$ --- a cycle of length $k_1$ --- is $k_1$ minus $1$. Okay?
+
+And then it's multiplicative, so I just have to take $k_1 - 1$, $k_2 - 1$... This is the exponent: the sign is $(-1)^{k_1 - 1}$, and this sign is $(-1)^{k_2 - 1}$, and this is $(-1)^{k_r - 1}$ \inlinemetanote{writes above the second and the last cycle: $-1^{(k_2 - 1)}$ and $(-1)^{k_r - 1}$}.
+
+So, that's the sign of each one of these, and then to get the sign of the whole thing, I multiply these all together, and the $k$ part, they add up to $n$... Well, that's too bad. Minus $1$ --- they all add up to minus $r$.
+\end{speech}
+
+\begin{content}
+By the previous lecture (\cref{lem:cycle-to-transpositions}), a single cycle of length $k_i \ge 2$ factors into $k_i - 1$ transpositions and therefore has sign
+\begin{equation}\label{eq:sign-single-cycle}
+\operatorname{Sign}\bigl((a_{i1} \dots a_{i k_i})\bigr) = (-1)^{k_i - 1},
+\end{equation}
+while each $1$-cycle is the identity permutation with sign $+1 = (-1)^{1 - 1}$. Because $\operatorname{Sign} \colon S_n \to \{\pm 1\}$ is a homomorphism (hence multiplicative across products of cycles):
+\[
+\sigma = \underbrace{(a_{11}\, a_{12} \dots a_{1 k_1})}_{(-1)^{k_1 - 1}} \underbrace{(a_{21}\, a_{22} \dots a_{2 k_2})}_{(-1)^{k_2 - 1}} \cdots \underbrace{(a_{r1} \dots a_{r k_r})}_{(-1)^{k_r - 1}}.
+\]
+Multiplying these cycle signs together and applying \cref{prop:sum-cycle-lengths} ($\sum_{i=1}^r k_i = n$) together with $\sum_{i=1}^r 1 = r$ yields:
+\begin{align*}
+\operatorname{Sign}(\sigma) &= \prod_{i=1}^r \operatorname{Sign}\bigl((a_{i1} \dots a_{i k_i})\bigr) \\
+&= \prod_{i=1}^r (-1)^{k_i - 1} \\
+&= (-1)^{\sum_{i=1}^r (k_i - 1)} \\
+&= (-1)^{\left(\sum_{i=1}^r k_i\right) - \left(\sum_{i=1}^r 1\right)} \\
+&= (-1)^{n - r}.
+\end{align*}
+\end{content}
+
+\end{proofWrapper}
+
+\begin{aiNote}[Beyond the Lecture: Parity of Even and Odd Permutations via Cycles]
+Together with the definition of even and odd permutations from the previous lecture (\cref{def:even-odd-permutations}), \cref{prop:sign-from-cycles} says that $\sigma \in S_n$ is even (i.e., $\sigma \in A_n$) if and only if $n$ and the total number $r$ of disjoint cycles (including $1$-cycles) have the same parity, and odd when $n$ and $r$ have opposite parity.
+\end{aiNote}
+
+\begin{speech}[00:42:08 - 00:42:21]
+\inlinemetanote{a chime rings on the lecturer's desk} Huh, I guess the class is over.
+
+Okay, anyway, it's over.
+
+Let's see who that is.
+\end{speech}
+
+\begin{overview}[Summary of Key Concepts]
+\begin{itemize}
+    \item \textbf{Kernels, Normal Subgroups, and Quotient Groups:} For any group homomorphism $f \colon G_1 \to G_2$, $\ker(f) = \{x \in G_1 \mid f(x) = e_2\}$ is a normal subgroup of $G_1$ (\cref{prop:kernel-normal-w8wed}), making the product on $\bigl(\faktor{G_1}{\ker(f)}, \cdot, \bar{e}_1\bigr)$ well-defined with quotient map $q \colon G_1 \to \faktor{G_1}{\ker(f)}$, $x \mapsto \bar{x}$. Unlike Lagrange's Theorem (which counts equivalence classes in finite groups without needing normality), quotient groups require normality rather than finiteness.
+    \item \textbf{The First Isomorphism Theorem (\cref{thm:first-isomorphism-theorem}):} For any group homomorphism $f \colon G_1 \to G_2$, the rule $g(\bar{x}) := f(x)$ defines a group isomorphism $g \colon \faktor{G_1}{\ker(f)} \cong \operatorname{Im}(f)$ satisfying $g \circ q = f$.
+    \item \textbf{Order of the Alternating Group (\cref{def:alternating-group-w8wed,prop:order-alternating-group}):} The alternating group $A_n := \ker(\operatorname{Sign})$ is normal in $S_n$. For $n \ge 2$, $\operatorname{Sign} \colon S_n \to \{\pm 1\}$ is surjective, so $\faktor{S_n}{A_n} \cong \{\pm 1\}$ by the First Isomorphism Theorem, and Lagrange's Theorem yields $|A_n| = \frac{|S_n|}{2} = \frac{n!}{2}$.
+    \item \textbf{Conjugation and Automorphisms (\cref{def:conjugation-cz,obs:conjugation-abelian,cor:abelian-subgroups-normal,lem:cz-group-isomorphism,def:aut-group}):} For fixed $z \in G$, conjugation $c_z(x) := z x z^{-1}$ is a group isomorphism $G \to G$, hence an element of $\operatorname{Aut}(G)$. When $G$ is abelian, $c_z = \operatorname{Id}$ for every $z \in G$, so conjugation is trivial and every subgroup of an abelian group is normal.
+    \item \textbf{The Conjugation Homomorphism, Center, and Inner Automorphisms (\cref{clm:conj-hom,def:center-of-group,prop:center-as-kernel,def:inner-automorphisms,ans:inn-normal}):} The map $\operatorname{Conj} \colon G \to \operatorname{Aut}(G)$, $z \mapsto c_z$, is a group homomorphism with kernel the center $Z(G) = \{z \in G \mid zx = xz \ \forall x \in G\}$ and image $\operatorname{Inn}(G) = \operatorname{Im}(\operatorname{Conj}) \cong \faktor{G}{Z(G)}$, which is a normal subgroup of $\operatorname{Aut}(G)$. Outer automorphisms exist in general (e.g., $x \mapsto -x$ on $\faktor{\mathbb{Z}}{n\mathbb{Z}}$ for $n \ge 3$); for symmetric groups, all automorphisms are inner except for $S_6$ ($\operatorname{Out}(S_6) \cong \faktor{\mathbb{Z}}{2\mathbb{Z}}$).
+    \item \textbf{Conjugation and Sign in $S_n$ (\cref{prop:sum-cycle-lengths,thm:conjugation-sn-formula,cor:conjugacy-classes-partitions,prop:sign-from-cycles}):} Writing $\sigma \in S_n$ as a product of $r$ disjoint cycles of lengths $k_1, \dots, k_r$ (including all $1$-cycles, with $\sum_{i=1}^r k_i = n$), conjugating by $z \in S_n$ replaces every entry $a_{ij}$ with $z(a_{ij})$. Thus, conjugacy classes of $S_n$ correspond bijectively to partitions of $n$, and $\operatorname{Sign}(\sigma) = \prod_{i=1}^r (-1)^{k_i - 1} = (-1)^{n - r}$.
+\end{itemize}
+\end{overview}
