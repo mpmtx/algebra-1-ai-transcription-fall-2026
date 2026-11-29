@@ -345,7 +345,7 @@ pdfauthor={Prof. Rahul Pandharipande}
 % closer to the box below it than that and clearly farther from what comes before it, so it belongs
 % to what follows (heading spacing: see the \titlespacing lines).
 %
-%   line break                         0
+%   line break                         0                also after a short proof's title
 %   paragraph                          0.21 L           \parskip (\customparskip, 3pt)
 %   block: statement, proof, steps,    0.30 L + 0.21 L  \customenvspace plus the paragraph skip
 %     run-in heading
@@ -1332,15 +1332,18 @@ breakable
 
 
 % SHORT PROOF
-% It starts after the block gap of a statement, the first paragraph follows the title "Proof"
-% after an ordinary paragraph break (the title stands on a line of its own), and the text after
-% the badge goes on after an ordinary paragraph break (2026-11-23, as in the textbook).
+% It starts after the block gap of a statement. The title "Proof" stands on a line of its own,
+% and the first line follows it after a simple line break, at the line distance of the text,
+% without the paragraph skip (2026-11-29, the user: "on its own line, not on its own paragraph";
+% from 2026-11-23 to then, an ordinary paragraph break). A list, display or box that opens the
+% proof keeps its own space above: \addvspace takes the negative skip back. The text after the
+% badge goes on after an ordinary paragraph break. The long proof below keeps a heading's space.
 \renewenvironment{proof}[1][Proof]{%
     \par\addvspace{\customenvspace}%
     \insideprooftrue
     \noindent\textcolor{ProofTint}{\faPenNib}\hspace{0.5em}%
     {\normalfont\sffamily\bfseries\color{ProofTint}#1}%
-    \par\nobreak
+    \par\nobreak\vspace{-\parskip}
     \@afterindentfalse\@afterheading
 }{%
     \ifmmode
