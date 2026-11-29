@@ -373,7 +373,7 @@ No combination of these conjugacy class sizes sums to $6$:
 (and $H$ must contain the identity $(e)$ of class size $1$; even without that, $\{3, 4, 4\}$ cannot sum to $6$). This contradiction shows that $A_4$ has no subgroup of order $6$.
 
 \begin{steps}[Conjugacy Classes in \texorpdfstring{$A_4$}{A4}]
-Going beyond the lecture: there are three products of two disjoint transpositions, since there are three ways to split $\{1, 2, 3, 4\}$ into two pairs ($1$ goes with $2$, $3$ or $4$). They form one class of $A_4$: conjugation relabels the numbers (Week 8, \cref{thm:conjugation-sn-formula}), and conjugating $(12)(34)$ by the even permutations $(123)$ and $(132)$ gives $(23)(14)$ and $(31)(24)$.
+There are three products of two disjoint transpositions, since there are three ways to split $\{1, 2, 3, 4\}$ into two pairs ($1$ goes with $2$, $3$ or $4$), as the lecturer counted in Week~8. Going beyond the lecture: they form one class of $A_4$: conjugation relabels the numbers (Week 8, \cref{thm:conjugation-sn-formula}), and conjugating $(12)(34)$ by the even permutations $(123)$ and $(132)$ gives $(23)(14)$ and $(31)(24)$.
 
 For the $3$-cycles, the elements of $S_4$ that commute with $(123)$ form the subgroup $\langle (123) \rangle$ of order $3$, which lies in $A_4$. By the Orbit--Stabilizer Theorem for the conjugation action of $A_4$ on itself (Week 9, \cref{thm:orbit-stabilizer}), the conjugacy class of $(123)$ in $A_4$ has $12 / 3 = 4$ elements, namely $(123)$, $(134)$, $(142)$, $(243)$, and the same count holds for every $3$-cycle. So the eight $3$-cycles form two classes of four. The other class contains $(132)$: the elements of $S_4$ that conjugate $(123)$ into $(132)$ form the coset $(23)\langle (123) \rangle$, and all of them are odd permutations.
 \end{steps}
@@ -472,7 +472,7 @@ Any subgroup $H \subset A_5$ must contain the neutral element $e$, whose conjuga
 No such proper non-trivial sum divides $60$, so a proper non-trivial normal subgroup $H$ does not exist.
 
 \begin{steps}[Checking the Proper Sums]
-Going beyond the lecture: the possible sums of subsets of $\{1, 15, 20, 12, 12\}$ that include $1$ and at least one other class size are:
+As the lecturer says, no sum of $1$ and some of the other class sizes divides $60$. The possible sums of subsets of $\{1, 15, 20, 12, 12\}$ that include $1$ and at least one other class size are:
 \begin{align*}
 1 + 12 &= 13, & 1 + 15 &= 16, & 1 + 20 &= 21, \\
 1 + 12 + 12 &= 25, & 1 + 12 + 15 &= 28, & 1 + 12 + 20 &= 33, \\
@@ -503,7 +503,7 @@ Indeed, the union of the identity class and the conjugacy class of products of t
 \end{remark}
 
 \begin{steps}[Explicit Verification for \texorpdfstring{$A_4$}{A4}]
-Going beyond the lecture: the subset $V_4 := \{ (e), (12)(34), (13)(24), (14)(23) \} \subset A_4$ is closed under composition (every non-identity element has order $2$, and the product of any two distinct ones is the third), so it is a subgroup (the Klein four-group). Since it is a union of conjugacy classes of $A_4$, it is normal in $A_4$ (Week 8, \cref{rem:normal-conjugate-closed}).
+As the lecturer states, the subset $V_4 := \{ (e), (12)(34), (13)(24), (14)(23) \} \subset A_4$ is a normal subgroup. It is closed under composition (every non-identity element has order $2$, and the product of any two distinct ones is the third), so it is a subgroup. Since it is a union of conjugacy classes of $A_4$, it is normal in $A_4$ (Week 8, \cref{rem:normal-conjugate-closed}). Going beyond the lecture: $V_4$ is called the \emph{Klein four-group}.
 \end{steps}
 \end{content}
 
@@ -1554,7 +1554,7 @@ Since $\bar{\phi} \colon K \hookrightarrow F$ is injective and has image $k(\bet
 \end{proofWrapper}
 
 \begin{aiNote}[Beyond the Lecture: Kronecker's Theorem and Polynomials in \texorpdfstring{$\beta$}{beta}]
-The existence result (\cref{clm:quotient-is-field}, \cref{clm:canonical-embedding}, and \cref{clm:alpha-is-root}) is commonly known as \emph{Kronecker's Theorem}. Notice also a striking consequence of the proof of \cref{thm:uniqueness-root-extension}: although $k(\beta)$ is defined in general as the smallest \emph{subfield} containing $k$ and $\beta$ (which normally requires quotients $g(\beta)/h(\beta)$), here $\operatorname{Im}(\bar{\phi}) = \{ g(\beta) \mid g \in k[x] \}$ is already a field! Thus, every element of $k(\beta)$ can be written purely as a polynomial in $\beta$ over $k$ (and in fact uniquely of degree $< \deg(f)$). The isomorphism depends on the root: since every element of $K$ is a polynomial in $\alpha$, $\bar{\phi}$ is the only homomorphism $K \to F$ that is the identity on $k$ and sends $\alpha$ to $\beta$, and another root gives another isomorphism. For example, $\mathbb{C} = \mathbb{R}(i) = \mathbb{R}(-i)$, and the roots $i$ and $-i$ of $x^2 + 1$ give the two isomorphisms $\faktor{\mathbb{R}[x]}{(x^2 + 1)} \to \mathbb{C}$ with $\bar{x} \mapsto i$ and $\bar{x} \mapsto -i$, which differ by complex conjugation.
+The existence result (\cref{clm:quotient-is-field}, \cref{clm:canonical-embedding}, and \cref{clm:alpha-is-root}) is commonly known as \emph{Kronecker's Theorem}. As the lecturer notes in the proof of \cref{thm:uniqueness-root-extension}, the image $\operatorname{Im}(\bar{\phi}) = \{ g(\beta) \mid g \in k[x] \}$ is already a field, and hence equal to $k(\beta)$, although $k(\beta)$ is defined in general as the smallest \emph{subfield} containing $k$ and $\beta$ (which normally requires quotients $g(\beta)/h(\beta)$). So every element of $k(\beta)$ is a polynomial in $\beta$ over $k$, and in fact uniquely one of degree $< \deg(f)$. The isomorphism depends on the root: since every element of $K$ is a polynomial in $\alpha$, $\bar{\phi}$ is the only homomorphism $K \to F$ that is the identity on $k$ and sends $\alpha$ to $\beta$, and another root gives another isomorphism. For example, $\mathbb{C} = \mathbb{R}(i) = \mathbb{R}(-i)$, and the roots $i$ and $-i$ of $x^2 + 1$ give the two isomorphisms $\faktor{\mathbb{R}[x]}{(x^2 + 1)} \to \mathbb{C}$ with $\bar{x} \mapsto i$ and $\bar{x} \mapsto -i$, which differ by complex conjugation.
 \end{aiNote}
 
 \begin{speech}[01:31:46 - 01:32:24]

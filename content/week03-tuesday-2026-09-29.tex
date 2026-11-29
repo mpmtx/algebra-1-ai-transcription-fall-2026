@@ -314,7 +314,7 @@ We evaluate the number of coprime residue classes in each case:
 \end{proof}
 
 \begin{steps}[Generalization to Prime Powers]
-Going beyond the lecture (he returns to this in Week~5): for any prime power $p^k$ with $k \ge 1$, an integer $x \in \{0, 1, \dots, p^k - 1\}$ shares a factor with $p^k$ if and only if $p \mid x$. The multiples of $p$ are $0, p, 2p, \dots, (p^{k-1}-1)p$, totaling $p^{k-1}$ elements. Hence, $\phi(p^k) = p^k - p^{k-1} = p^k (1 - 1/p)$. For a general $n$, the Chinese Remainder Theorem splits $\faktor{\mathbb{Z}}{n\mathbb{Z}}$ into prime-power factors, which gives $\phi(n) = n \prod_{p \mid n} (1 - 1/p)$ (Week~5, \cref{thm:euler-totient-product}).
+Going beyond the lecture (he returns to this in Week~5, \eqref{eq:phi-prime-power}): for any prime power $p^k$ with $k \ge 1$, an integer $x \in \{0, 1, \dots, p^k - 1\}$ shares a factor with $p^k$ if and only if $p \mid x$. The multiples of $p$ are $0, p, 2p, \dots, (p^{k-1}-1)p$, totaling $p^{k-1}$ elements. Hence, $\phi(p^k) = p^k - p^{k-1} = p^k (1 - 1/p)$. For a general $n$, the Chinese Remainder Theorem splits $\faktor{\mathbb{Z}}{n\mathbb{Z}}$ into prime-power factors, which gives $\phi(n) = n \prod_{p \mid n} (1 - 1/p)$ (Week~5, \cref{thm:euler-totient-product}).
 \end{steps}
 \end{content}
 
@@ -932,7 +932,7 @@ Thus, $(x_1, y_1) \equiv (x_3, y_3)$, which completes the proof.
 \end{proof}
 
 \begin{steps}[Why Integral Domains Are Essential for Transitivity]
-Going beyond the lecture: notice where the ring axioms alone would fail: equation \eqref{eq:trans-factored} holds in any commutative ring. However, to deduce $x_1 y_3 = x_3 y_1$ from $(x_1 y_3 - x_3 y_1)y_2 = 0$, we must divide out and cancel the non-zero element $y_2$. If $R$ has zero divisors, the relation $\equiv$ can \emph{fail} to be transitive. For instance, in $\mathbb{Z}/6\mathbb{Z}$ (with $y_2 = \bar{2}$ and $x_1 y_3 - x_3 y_1 = \bar{3}$): $(\bar{3}, \bar{1}) \equiv (\bar{0}, \bar{2})$ since $\bar{3} \cdot \bar{2} = \bar{0} = \bar{0} \cdot \bar{1}$, and $(\bar{0}, \bar{2}) \equiv (\bar{0}, \bar{1})$ since $\bar{0} \cdot \bar{1} = \bar{0} = \bar{0} \cdot \bar{2}$, but $(\bar{3}, \bar{1}) \not\equiv (\bar{0}, \bar{1})$ since $\bar{3} \cdot \bar{1} = \bar{3} \neq \bar{0} = \bar{0} \cdot \bar{1}$.
+Notice where the ring axioms alone would fail: equation \eqref{eq:trans-factored} holds in any commutative ring. However, to deduce $x_1 y_3 = x_3 y_1$ from $(x_1 y_3 - x_3 y_1)y_2 = 0$, we must cancel the non-zero element $y_2$, and this is where the lecturer uses that $R$ is an integral domain. Going beyond the lecture: if $R$ has zero divisors, the relation $\equiv$ can \emph{fail} to be transitive. For instance, in $\mathbb{Z}/6\mathbb{Z}$ (with $y_2 = \bar{2}$ and $x_1 y_3 - x_3 y_1 = \bar{3}$): $(\bar{3}, \bar{1}) \equiv (\bar{0}, \bar{2})$ since $\bar{3} \cdot \bar{2} = \bar{0} = \bar{0} \cdot \bar{1}$, and $(\bar{0}, \bar{2}) \equiv (\bar{0}, \bar{1})$ since $\bar{0} \cdot \bar{1} = \bar{0} = \bar{0} \cdot \bar{2}$, but $(\bar{3}, \bar{1}) \not\equiv (\bar{0}, \bar{1})$ since $\bar{3} \cdot \bar{1} = \bar{3} \neq \bar{0} = \bar{0} \cdot \bar{1}$.
 \end{steps}
 \end{content}
 
@@ -1385,6 +1385,10 @@ For the ring of Gaussian integers $\mathbb{Z}[i] = \{ a + bi \mid a, b \in \math
 The field $\mathbb{Q}[i]$ is called the field of \newterm{Gaussian rationals}.
 \end{example}
 
+\begin{proof}[{Why $\operatorname{Frac}(\mathbb{Z}[i]) = \mathbb{Q}[i]$ (beyond the lecture)}]
+The lecturer lists the checks and leaves them: $\mathbb{Q}[i]$ is a field, $\mathbb{Z}[i]$ sits inside it, and everything in it is a ratio of elements of $\mathbb{Z}[i]$; this \qt{requires some checking}. Every non-zero $a + bi \in \mathbb{Q}[i]$ has $a^2 + b^2 > 0$ in $\mathbb{Q}$ and the inverse $(a + bi)^{-1} = \frac{a}{a^2+b^2} - \frac{b}{a^2+b^2}i \in \mathbb{Q}[i]$, so the subring $\mathbb{Q}[i] \subset \mathbb{C}$ is a field. Since $\mathbb{Z}[i] \subset \mathbb{Q}[i]$, a formal fraction $\frac{r}{s} \in \operatorname{Frac}(\mathbb{Z}[i])$ can be read as the element $r s^{-1} \in \mathbb{Q}[i]$. This map $\Phi \colon \operatorname{Frac}(\mathbb{Z}[i]) \to \mathbb{Q}[i]$ is well-defined ($r s' = r' s$ gives $r s^{-1} = r' s'^{-1}$), a ring homomorphism (the operations of $\operatorname{Frac}(\mathbb{Z}[i])$ are the usual fraction rules), and injective, as a homomorphism out of a field into a non-zero ring (\cref{thm:ideals-in-a-field} and the steps after it). It is surjective, since every $\frac{a_1}{b_1} + \frac{a_2}{b_2}i = \frac{a_1 b_2 + a_2 b_1 i}{b_1 b_2}$ is a ratio of elements of $\mathbb{Z}[i]$. Hence, $\Phi$ is an isomorphism.
+\end{proof}
+
 \begin{example}[Denominators that Are Powers of $3$]\label[example]{ex:frac-triadic}
 Consider the ring $\mathbb{Z}_{1/3}$ (the case $k = 3$ of the generalization after \cref{ex:dyadic-rationals-subring}), defined by:
 \[
@@ -1421,7 +1425,7 @@ Let $R$ be any subring of $\mathbb{Q}$ with $\mathbb{Z} \subset R \subset \mathb
 \end{center}
 
 \begin{steps}[Why All Intermediate Subrings Yield $\mathbb{Q}$]
-Going beyond the lecture: the universal property was only proved for $\mathbb{Z}$ (\cref{thm:universal-property-q}), so here is a direct argument. Since $R \subset \mathbb{Q}$, a formal fraction $\frac{r}{s} \in \operatorname{Frac}(R)$ can be read as an actual rational number, which gives a map
+The lecturer's reason is that $R$ already contains $\mathbb{Z}$, and $\mathbb{Z}$ already gives everything in $\mathbb{Q}$. In detail, without the universal property, which was only proved for $\mathbb{Z}$ (\cref{thm:universal-property-q}): since $R \subset \mathbb{Q}$, a formal fraction $\frac{r}{s} \in \operatorname{Frac}(R)$ can be read as an actual rational number, which gives a map
 \[
 \Phi \colon \operatorname{Frac}(R) \to \mathbb{Q}, \qquad [(r, s)] \mapsto r s^{-1}.
 \]
@@ -1429,8 +1433,8 @@ It is well-defined: $(r, s) \equiv (r', s')$ means $r s' = r' s$, hence $r s^{-1
 \end{steps}
 \end{content}
 
-\begin{aiNote}[{Beyond the Lecture: Universal Property of $\operatorname{Frac}(R)$ and $\operatorname{Frac}(\mathbb{Z}[i]) \cong \mathbb{Q}[i]$}]
-Textbooks usually write the field $\mathbb{Q}[i]$ of these notes as $\mathbb{Q}(i)$, and the ring $\mathbb{Z}_{1/3}$ as $\mathbb{Z}[\frac{1}{3}]$. The proof of \cref{thm:universal-property-q} carries over verbatim from $\mathbb{Z} \subset \mathbb{Q}$ to any integral domain $R$ and its canonical embedding $\iota \colon R \hookrightarrow \operatorname{Frac}(R)$, $r \mapsto \frac{r}{1}$: for every injective ring homomorphism $f \colon R \hookrightarrow K$ into a field $K$, there exists a unique ring homomorphism $g \colon \operatorname{Frac}(R) \to K$ with $g \circ \iota = f$, given by $g\bigl(\frac{r}{s}\bigr) = f(r) f(s)^{-1}$ (which is injective because $\operatorname{Frac}(R)$ is a field). In particular, for $\mathbb{Z}[i] \subset \mathbb{Q}[i] := \{a + bi \mid a, b \in \mathbb{Q}\} \subset \mathbb{C}$, every non-zero element $a + bi \in \mathbb{Q}[i]$ has $a^2 + b^2 > 0$ in $\mathbb{Q}$ and inverse $(a + bi)^{-1} = \frac{a}{a^2+b^2} - \frac{b}{a^2+b^2}i \in \mathbb{Q}[i]$, so $\mathbb{Q}[i]$ is a field. By the universal property, the inclusion $\mathbb{Z}[i] \hookrightarrow \mathbb{Q}[i]$ extends to an injective homomorphism $\Phi \colon \operatorname{Frac}(\mathbb{Z}[i]) \hookrightarrow \mathbb{Q}[i]$. Since every $\frac{a_1}{b_1} + \frac{a_2}{b_2}i = \frac{a_1 b_2 + a_2 b_1 i}{b_1 b_2}$ is a ratio of elements in $\mathbb{Z}[i]$, $\Phi$ is also surjective, proving $\operatorname{Frac}(\mathbb{Z}[i]) \cong \mathbb{Q}[i]$ (\cref{ex:frac-gaussian-integers}).
+\begin{aiNote}[{Beyond the Lecture: Textbook Notation and the Universal Property of $\operatorname{Frac}(R)$}]
+Textbooks usually write the field $\mathbb{Q}[i]$ of these notes as $\mathbb{Q}(i)$, and the ring $\mathbb{Z}_{1/3}$ as $\mathbb{Z}[\frac{1}{3}]$. The proof of \cref{thm:universal-property-q} carries over verbatim from $\mathbb{Z} \subset \mathbb{Q}$ to any integral domain $R$ and its canonical embedding $\iota \colon R \hookrightarrow \operatorname{Frac}(R)$, $r \mapsto \frac{r}{1}$: for every injective ring homomorphism $f \colon R \hookrightarrow K$ into a field $K$, there exists a unique ring homomorphism $g \colon \operatorname{Frac}(R) \to K$ with $g \circ \iota = f$, given by $g\bigl(\frac{r}{s}\bigr) = f(r) f(s)^{-1}$ (which is injective because $\operatorname{Frac}(R)$ is a field). Applied to the inclusion $\mathbb{Z}[i] \hookrightarrow \mathbb{Q}[i]$, it gives the map $\Phi$ of the proof after \cref{ex:frac-gaussian-integers}.
 \end{aiNote}
 
 \begin{speech}[01:13:22 - 01:14:49]

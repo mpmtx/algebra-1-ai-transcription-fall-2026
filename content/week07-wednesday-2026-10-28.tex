@@ -329,7 +329,7 @@ Because $G$ is not necessarily commutative, multiplying by $h \in H$ on the righ
 \end{content}
 
 \begin{aiNote}[Beyond the Lecture: Left and Right Cosets]
-The equivalence classes of the relation $x \sim y \iff \exists h \in H \colon xh = y$ are known in group theory as the \newterm{left cosets} $xH := \{xh \mid h \in H\}$ of $H$ in $G$. Using the alternative convention $hx = y$ yields the \newterm{right cosets} $Hx := \{hx \mid h \in H\}$ instead.
+The equivalence classes of the relation $x \sim y \iff \exists h \in H \colon xh = y$ are the \newterm{left cosets} $xH := \{xh \mid h \in H\}$ of $H$ in $G$, as the lecturer calls them in Week~9 (\cref{def:left-coset}). The alternative convention $hx = y$, which the lecturer mentions, yields the \newterm{right cosets} $Hx := \{hx \mid h \in H\}$ instead (\cref{def:right-coset}).
 \end{aiNote}
 
 \begin{speech}[00:15:48 - 00:16:15]
@@ -466,7 +466,7 @@ It therefore remains only to prove \cref{clm:class-size-equals-h}.
 \end{content}
 
 \begin{aiNote}[Beyond the Lecture: The Index of a Subgroup]
-The integer $k = |G|/|H|$, counting the number of distinct equivalence classes (left cosets) of $H$ in $G$, is called the \newterm{index} of $H$ in $G$, conventionally denoted $[G : H] := k$. In particular, any subgroup of index $[G : H] = 2$ is automatically normal (proved in Week~9, \cref{prop:index-2-normal}).
+The integer $k = |G|/|H|$, counting the number of distinct equivalence classes (left cosets) of $H$ in $G$, is called the \newterm{index} of $H$ in $G$ (defined in Week~9, \cref{def:index-2}), conventionally denoted $[G : H] := k$. In particular, any subgroup of index $[G : H] = 2$ is automatically normal (proved in Week~9, \cref{prop:index-2-normal}).
 \end{aiNote}
 
 \subsection{Bijection Between \texorpdfstring{$H$}{H} and Each Equivalence Class}
@@ -1032,7 +1032,7 @@ At the end of the lecture, the lecturer again says \qt{$24$ factorial} when refe
 \end{aiNote}
 
 \begin{aiNote}[Beyond the Lecture: Injectivity of the Vertex Action on the Cube]
-Permuting the $8$ vertices gives a homomorphism $\operatorname{Rot}(\text{Cube}) \to S_8$. It is injective because a rotation fixing all $8$ vertices fixes $\mathbb{R}^3$ and is the identity. Its image is a subgroup of order $24$, tiny inside $S_8$, since $|S_8| = 8! = 40\,320 \gg 24$.
+As the lecturer notes, permuting the $8$ vertices gives a homomorphism $\operatorname{Rot}(\text{Cube}) \to S_8$, which is not an isomorphism, since $|S_8| = 8! = 40\,320$ is a lot bigger than $24$. It is injective, because a rotation fixing all $8$ vertices fixes $\mathbb{R}^3$ and is the identity. So its image is a subgroup of order $24$, tiny inside $S_8$.
 \end{aiNote}
 
 \begin{overview}[Summary of Key Concepts]

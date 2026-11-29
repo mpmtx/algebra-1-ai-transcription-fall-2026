@@ -108,7 +108,7 @@ I = (f_1, \dots, f_m) \quad \text{for some finite collection } f_1, \dots, f_m \
 \end{theorem}
 
 \begin{steps}[Finite Generation vs. Uniform Bounds]
-Going beyond the lecture: although $k[x_1, \dots, x_n]$ is not a PID for $n \ge 2$, and there is no universal upper bound on the minimal number of generators an ideal may require, every ideal is guaranteed to admit a finite generating set.
+To sum up the lecturer's story: although $k[x_1, \dots, x_n]$ is not a PID for $n \ge 2$, and there is no universal upper bound on the minimal number of generators an ideal may require, every ideal is guaranteed to admit a finite generating set.
 \end{steps}
 \end{content}
 
@@ -486,11 +486,12 @@ Therefore, despite failing to be PIDs for $n \ge 2$, multivariate polynomial rin
 \end{example}
 
 \begin{steps}[PIDs vs. UFDs Hierarchy]
-Going beyond the lecture: this yields the strict containment of classes of integral domains:
+The lecture's results yield the strict containments of classes of integral domains:
 \[
-\{\text{Euclidean domains}\} \subsetneq \{\text{PIDs}\} \subsetneq \{\text{UFDs}\} \subsetneq \{\text{integral domains}\}.
+\{\text{PIDs}\} \subsetneq \{\text{UFDs}\} \subsetneq \{\text{integral domains}\}.
 \]
-The ring $k[x, y]$ is a prime example of a domain that is a UFD but not a PID (\cref{ans:kx-ky-pid}); so is $\mathbb{Z}[x]$ (a UFD by Theorem~B, not a PID by \cref{ex:non-pids}). The first inclusion is strict as well, but the standard example, $\mathbb{Z}[\frac{1 + \sqrt{-19}}{2}]$, is beyond this course; Euclidean domains are not defined in these notes.
+The ring $k[x, y]$ is a prime example of a domain that is a UFD but not a PID (\cref{ans:kx-ky-pid}); so is $\mathbb{Z}[x]$ (a UFD by Theorem~B, not a PID by \cref{ex:non-pids}).
+Going beyond the lecture: the Euclidean domains, which the lecturer names only in Week~7, form a smaller class still, $\{\text{Euclidean domains}\} \subsetneq \{\text{PIDs}\}$. This inclusion is strict as well, but the standard example, $\mathbb{Z}[\frac{1 + \sqrt{-19}}{2}]$, is beyond this course; Euclidean domains are not defined in these notes.
 \end{steps}
 \end{content}
 
@@ -644,11 +645,11 @@ But from the point of view of the geometry, this example is not exotic. It's bas
 \end{center}
 
 \begin{steps}[Geometric Intuition from Algebraic Geometry]
-Going beyond the lecture: The ring $R = \mathbb{Q}[x^2, x^3]$ can be identified via $u = x^2$ and $v = x^3$ with the coordinate ring of the affine algebraic curve:
+The lecturer's picture of the ring $R = \mathbb{Q}[x^2, x^3]$ is a plane curve with a cusp, and he says that it is this singularity that causes the failure of unique factorization. Going beyond the lecture: $R$ can be identified via $u = x^2$ and $v = x^3$ with the coordinate ring of the affine algebraic curve:
 \[
 \mathbb{Q}[u, v] / (v^2 - u^3).
 \]
-(The map $\mathbb{Q}[u, v] \to R$, $u \mapsto x^2$, $v \mapsto x^3$, is surjective with kernel $(v^2 - u^3)$; by the first isomorphism theorem, \cref{thm:first-isomorphism-theorem-statement}, this identifies the two rings.) In algebraic geometry, this curve is the \newterm{cuspidal cubic} (Neile's parabola), which has a sharp singular point (cusp) at the origin $(0, 0)$. The failure of unique factorization in $R$ is the algebraic shadow of this singularity. One way to see the connection: a UFD contains every element of its field of fractions that is a root of a monic polynomial with coefficients in it. Here $t = x^3 / x^2 \in \operatorname{Frac}(R)$ is a root of $T^2 - x^2 \in R[T]$, but $t = x \notin R$. The \qt{missing} element $x$ is what would resolve the cusp: adding it gives back $\mathbb{Q}[x]$, the ring of the straight line the lecturer mentions.
+(The map $\mathbb{Q}[u, v] \to R$, $u \mapsto x^2$, $v \mapsto x^3$, is surjective with kernel $(v^2 - u^3)$; by the first isomorphism theorem, \cref{thm:first-isomorphism-theorem-statement}, this identifies the two rings.) In algebraic geometry, this curve is the \newterm{cuspidal cubic} (Neile's parabola), whose cusp sits at the origin $(0, 0)$. One way to see the connection between the cusp and the failure of unique factorization: a UFD contains every element of its field of fractions that is a root of a monic polynomial with coefficients in it. Here $t = x^3 / x^2 \in \operatorname{Frac}(R)$ is a root of $T^2 - x^2 \in R[T]$, but $t = x \notin R$. The \qt{missing} element $x$ is what would resolve the cusp: adding it gives back $\mathbb{Q}[x]$, the ring of the straight line the lecturer mentions.
 \end{steps}
 \end{content}
 
@@ -1995,7 +1996,7 @@ Going beyond the lecture: The ring $k[[x]]$ is an integral domain (\cref{thm:dom
 f(x) = x^d \cdot u(x), \qquad d \in \mathbb{N}_0, \quad u(x) \in \mathcal{U}_{k[[x]]} \ (u(0) \neq 0),
 \]
 where $d$, the \newterm{lowest degree} of $f$ (as the lecturer calls it in Week~7; textbooks also say the \emph{order} of $f$), is the smallest exponent with a non-zero coefficient.
-Consequently, if $I \subset k[[x]]$ is a non-zero ideal, let $d$ be the minimal lowest degree of the non-zero elements of $I$. Then $I = (x^d)$: an $f \in I$ of lowest degree $d$ is $x^d u$ with $u$ a unit, so $x^d = u^{-1} f \in I$; and every $g \in I \setminus \{0\}$ is $x^{e} v = x^d \cdot x^{e - d} v$ with $e \ge d$. Every non-zero ideal is generated by a single power of $x$. Thus, the only ideals of $k[[x]]$ are the powers $(x^0) = (1) \supsetneq (x) \supsetneq (x^2) \supsetneq (x^3) \supsetneq \dots \supsetneq (0)$. This proves that $k[[x]]$ is a PID (and in fact a discrete valuation ring), which immediately implies that $k[[x]]$ is a UFD.
+Consequently, if $I \subset k[[x]]$ is a non-zero ideal, let $d$ be the minimal lowest degree of the non-zero elements of $I$. Then $I = (x^d)$: an $f \in I$ of lowest degree $d$ is $x^d u$ with $u$ a unit, so $x^d = u^{-1} f \in I$; and every $g \in I \setminus \{0\}$ is $x^{e} v = x^d \cdot x^{e - d} v$ with $e \ge d$. Every non-zero ideal is generated by a single power of $x$. Thus, the only ideals of $k[[x]]$ are the powers $(x^0) = (1) \supsetneq (x) \supsetneq (x^2) \supsetneq (x^3) \supsetneq \dots \supsetneq (0)$. This proves that $k[[x]]$ is a PID (and in fact a discrete valuation ring), which immediately implies that $k[[x]]$ is a UFD. The next lecture proves that $k[[x]]$ is a PID by the same choice of an element of minimal lowest degree (\cref{ex:power-series-pid-ufd}).
 \end{steps}
 \end{content}
 

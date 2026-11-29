@@ -135,7 +135,7 @@ In the special case where the group is finite (\qt{in case $|G|$ finite}), the p
 \end{equation}
 
 \begin{steps}[Why the General Form Avoids Division]
-When $G$ is infinite, dividing $|G|$ by $|\operatorname{Stab}(x)|$ is not meaningful as ordinary arithmetic. Going beyond the lecture: for instance, both $|G|$ and $|\operatorname{Stab}(x)|$ could be infinite while the index $\left|\faktor{G}{\operatorname{Stab}(x)}\right|$ is finite or infinite. Stating the theorem in terms of the bijection $C$ and the coset cardinality \eqref{eq:orb-stab-card-general} keeps the statement completely general, while \eqref{eq:orb-stab-card-finite} recovers the familiar counting formula whenever $|G|$ is finite.
+When $G$ is infinite, dividing $|G|$ by $|\operatorname{Stab}(x)|$ is not meaningful as ordinary arithmetic. For instance, both $|G|$ and $|\operatorname{Stab}(x)|$ could be infinite while the index $\left|\faktor{G}{\operatorname{Stab}(x)}\right|$ is finite or infinite. Stating the theorem in terms of the bijection $C$ and the coset cardinality \eqref{eq:orb-stab-card-general} keeps the statement completely general, while \eqref{eq:orb-stab-card-finite} recovers the familiar counting formula whenever $|G|$ is finite.
 \end{steps}
 \end{content}
 
@@ -355,8 +355,8 @@ By definition, the statement that $C$ respects the $G$-actions means that for ev
 Here, the dot inside $C(\dots)$ on the left-hand side denotes the left coset action of $g$ on $\gamma \operatorname{Stab}(x)$, whereas the dot on the right-hand side denotes the $G$-action of $g$ on the orbit element $C(\gamma \operatorname{Stab}(x)) \in \operatorname{Orb}(x)$.
 \end{content}
 
-\begin{aiNote}[Beyond the Lecture: Morphisms of \texorpdfstring{$G$}{G}-Sets]
-A few minutes later the lecturer gives this property its name: a map satisfying \eqref{eq:equivariance-goal} is \emph{$G$-equivariant} (\cref{def:g-equivariant}). Textbooks also call it a morphism of $G$-sets, and, since $C$ is a bijection, an isomorphism of $G$-sets.
+\begin{aiNote}[Beyond the Lecture: \texorpdfstring{$C$}{C} Is an Isomorphism of \texorpdfstring{$G$}{G}-Sets]
+A few minutes later the lecturer gives this property its name: a map satisfying \eqref{eq:equivariance-goal} is \emph{$G$-equivariant} (\cref{def:g-equivariant}), and the $G$-equivariant maps are the morphisms of the category of sets with a $G$-action, as he says. Since $C$ is a bijection, its inverse is equivariant as well (apply $C^{-1}$ to both sides of the equivariance of $C$), so $C$ is an isomorphism of $G$-sets.
 \end{aiNote}
 
 \begin{speech}[00:17:55 - 00:19:25]
@@ -733,7 +733,7 @@ s &\longmapsto \phi(\alpha, s). \label{eq:induced-action-on-t}
 \end{align}
 
 \begin{steps}[Why \texorpdfstring{$S'$}{S'} Has Exactly \texorpdfstring{$p^k$}{p\textasciicircum k} Elements and Gives a Valid \texorpdfstring{$G$}{G}-Action]
-Going beyond the lecture, which only says that moving each element gives \qt{another element of $p^k$ elements} (a student asks about this after the break, below):
+The lecture says here only that moving each element gives \qt{another element of $p^k$ elements}; after the break, a student asks about this, and the lecturer answers that every group element acts by a bijection, since it has an inverse. In detail:
 \begin{enumerate}[label=\textbf{\arabic*.}]
     \item \textbf{Cardinality preservation ($S' \in T$):} For any fixed $\alpha \in \faktor{\mathbb{Z}}{p^k\mathbb{Z}}$, the map $\phi(\alpha, \cdot) \colon \widehat{T} \to \widehat{T}$ is a bijection (its inverse is $\phi(-\alpha, \cdot)$). Therefore, distinct elements of $S$ map to distinct elements in $\widehat{T}$, so $|S'| = |S| = p^k$ and indeed $S' \in T$.
     \item \textbf{Action axioms on $T$:} Acting by $0 \in \faktor{\mathbb{Z}}{p^k\mathbb{Z}}$ fixes every $s \in S$ ($\phi(0, s) = s$), hence fixes $S$; and by the associativity of $\phi$ on $\widehat{T}$, acting by $\alpha_1$ after $\alpha_2$ maps each $s \in S$ to $\phi(\alpha_1, \phi(\alpha_2, s)) = \phi(\alpha_1 + \alpha_2, s)$, agreeing with the action of $\alpha_1 + \alpha_2$.

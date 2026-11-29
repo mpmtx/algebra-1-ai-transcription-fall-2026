@@ -826,7 +826,7 @@ As the lecturer notes, solving a Rubik's Cube is a hands-on exercise in non-abel
 \end{insight}
 
 \begin{aiNote}[Beyond the Lecture: Commutators and the Rubik's Cube]
-In a group $G$, the \emph{commutator} of two elements $g, h \in G$ is the element $g h g^{-1} h^{-1}$ (which equals the identity $e$ if and only if $g$ and $h$ commute). On a Rubik's Cube, the moves generate a large permutation group of the colored facelets, and commutators allow one to alter just a small subset of pieces (for instance, permuting three corners or flipping two edges) while restoring the rest of the cube.
+The lecturer names the commutators as the main issue with the Rubik's Cube. In a group $G$, the \emph{commutator} of two elements $g, h \in G$ is the element $g h g^{-1} h^{-1}$ (which equals the identity $e$ if and only if $g$ and $h$ commute). On a Rubik's Cube, the moves generate a large permutation group of the colored facelets, and commutators allow one to alter just a small subset of pieces (for instance, permuting three corners or flipping two edges) while restoring the rest of the cube.
 \end{aiNote}
 
 \section{Comparing Infinite Groups Up to Isomorphism}
@@ -1463,8 +1463,8 @@ is defined by evaluating the permutation $\gamma \in S_n$ on $t \in \{1, 2, \dot
 \]
 \end{example}
 
-\begin{proof}[Verification of Axioms \textbf{(i)} and \textbf{(ii)} (beyond the lecture)]
-The lecture notes verbally and on the board (\qt{Check $\mathbf{(i)} + \mathbf{(ii)}$}) that both group action axioms follow directly from the definitions of the neutral element $e$ and group composition $\circ$ in $S_n$:
+\begin{proof}[Verification of Axioms \textbf{(i)} and \textbf{(ii)}]
+The lecturer checks both group action axioms (\qt{Check $\mathbf{(i)} + \mathbf{(ii)}$} on the board): they follow directly from the definitions of the neutral element $e$ and group composition $\circ$ in $S_n$.
 
 \textbf{(i) Identity:} The neutral element $e \in S_n$ is the identity bijection $\operatorname{Id} \colon \{1, \dots, n\} \to \{1, \dots, n\}$, so for every $t \in \{1, \dots, n\}$:
 \[
@@ -2144,7 +2144,7 @@ Okay, good. We stop here.
 Although both the left multiplication action and the conjugation action use only the group operation on $G$ itself, they behave completely differently:
 \begin{itemize}
     \item \textbf{Faithfulness of left multiplication:} Every non-neutral element $x \neq e$ moves $e$ to $x$, so $\ker(\sigma) = \{e\}$ and \cref{thm:cayley} always embeds $G$ injectively into $S_{|G|}$. (Going beyond the lecture: left multiplication is also \emph{transitive}, since for any $h_1, h_2 \in G$, the element $g = h_2 h_1^{-1}$ maps $h_1$ to $h_2$.)
-    \item \textbf{Non-faithfulness of conjugation:} Conjugation detects non-abelianness; for an abelian group, $\sigma_g = \operatorname{Id}_G$ for every $g \in G$ (so $\ker(\sigma) = G$), and conjugation cannot be used in the same way to embed $G$ into $S_n$. (Going beyond the lecture: in general, the kernel of conjugation is the \newterm{center} $Z(G) = \{ g \in G \mid ghg^{-1} = h \ \forall h \in G \}$ studied in \cref{def:center-of-group,prop:center-as-kernel}, and its orbits partition $G$ into conjugacy classes.)
+    \item \textbf{Non-faithfulness of conjugation:} Conjugation detects non-abelianness; for an abelian group, $\sigma_g = \operatorname{Id}_G$ for every $g \in G$ (so $\ker(\sigma) = G$), and conjugation cannot be used in the same way to embed $G$ into $S_n$. (In general, the kernel of conjugation is the center $Z(G) = \{ g \in G \mid ghg^{-1} = h \ \forall h \in G \}$ of \cref{def:center-of-group,prop:center-as-kernel}, and its orbits partition $G$ into the conjugacy classes of Week~8.)
 \end{itemize}
 In the remaining lectures on group theory, the theory of group actions is developed next via orbits, stabilizers, and the Orbit--Stabilizer Theorem (\cref{thm:orbit-stabilizer,prop:orbit-decomposition}), and will serve as the primary tool for proving the \newterm{Sylow theorems} concerning $p$-subgroups.
 \end{insight}

@@ -157,7 +157,7 @@ If such a morphism $g$ exists, it is uniquely determined, called the \newterm{in
 \end{tikzpicture}\par}
 
 \begin{steps}[Consistency across Concrete Categories]
-Going beyond the lecture: in concrete categories where objects are sets endowed with structure and morphisms are structure-preserving maps (homomorphisms):
+In concrete categories where objects are sets endowed with structure and morphisms are structure-preserving maps (homomorphisms):
 \begin{itemize}
     \item In the category $\mathbf{Set}$ (objects: all sets; morphisms: all maps between them), isomorphisms are precisely bijective functions (\cref{fact:pre-inverse-map}).
     \item In $\mathbf{Grp}$, $\mathbf{Ring}$, and $\mathbf{Vect}_K$, isomorphisms are bijective homomorphisms (for groups: \cref{prop:isomorphism-inverse-characterization}).
@@ -331,7 +331,7 @@ However, their product in the ring is:
 \end{example}
 
 \begin{steps}[Zero Divisors vs. Invertibility]
-Going beyond the lecture: non-zero elements whose product is zero are called \newterm{zero divisors}. If an element $a \in R$ is a zero divisor (with $a \cdot b = 0$ for some $b \neq 0$), it can never possess a multiplicative inverse $a^{-1}$:
+The lecturer remarks that there is no hope of a multiplicative inverse for an element that multiplies something non-zero to zero. Going beyond the lecture: non-zero elements whose product is zero are called \newterm{zero divisors}, and the reason is a one-line computation. If an element $a \in R$ is a zero divisor (with $a \cdot b = 0$ for some $b \neq 0$) and had a multiplicative inverse $a^{-1}$, then
 \[
 b = 1 \cdot b = (a^{-1} \cdot a) \cdot b = a^{-1} \cdot (a \cdot b) = a^{-1} \cdot 0 = 0,
 \]
@@ -860,7 +860,7 @@ The order of the unit group is $|\operatorname{Unit}(\faktor{\mathbb{Z}}{7\mathb
 \end{example}
 \end{content}
 
-\begin{aiNote}[Beyond the Lecture: Euler's Totient Function]
+\begin{aiNote}[Euler's Totient Function]
 The order of $\mathcal{U}_{\faktor{\mathbb{Z}}{m\mathbb{Z}}}$ is Euler's totient function $\phi(m)$, which the lecturer names in Week~3 (\cref{def:eulers-totient}). For example, $\phi(7) = 7 - 1 = 6$.
 \end{aiNote}
 

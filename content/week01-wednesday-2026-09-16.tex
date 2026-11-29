@@ -83,7 +83,7 @@ In an integral domain (\cref{def:integral-domain}, Week~2), a non-zero element t
 \end{definition}
 
 \begin{steps}[Algebraic Intuition: The Concept of Associates]
-Going beyond the lecture: in a unique factorization domain (such as $\mathbb{Z}$, by \cref{fact:pre-unique-factorization}, or $\mathbb{Z}[i]$, as the course shows later), factorizations into irreducible elements are unique up to multiplication by units and order. Two elements $x, y \in R$ are called \newterm{associates} if $x = u \cdot y$ for some unit $u \in \mathcal{U}_R$.
+Going beyond the lecture: in a unique factorization domain (such as $\mathbb{Z}$, by \cref{fact:pre-unique-factorization}, or $\mathbb{Z}[i]$, as the course shows later), factorizations into irreducible elements are unique up to multiplication by units and order. Two elements $x, y \in R$ are called \newterm{associates} if $x = u \cdot y$ for some unit $u \in \mathcal{U}_R$; the lecture defines the term in Week~6 (\cref{def:associate-elements}).
 \begin{itemize}
     \item \textbf{Associates in $\mathbb{Z}$:} The only units are $\pm 1$, meaning every prime $p$ has two associates: $p$ and $-p$. (\Cref{def:primes-associates} counts $-p$ as a prime of the ring $\mathbb{Z}$, too; an integer prime without further comment is positive, $p \ge 2$, as in \cref{def:pre-divisibility}.)
     \item \textbf{Associates in {$\mathbb{Z}[i]$}:} Since $i \cdot (-i) = 1$ (i.e., $(-i) \cdot i = 1$), the imaginary units $i$ and $-i$ are also units. Consequently, every non-zero Gaussian integer $q$ has four associates:
@@ -193,7 +193,7 @@ p = a^2 + b^2.
 \begin{itemize}
     \item If an integer prime $p$ factors non-trivially in $\mathbb{Z}[i]$, then $p$ must be a sum of two integer squares: $p = a^2 + b^2$.
     \item By contrapositive, if $p$ cannot be expressed as the sum of two squares, it cannot factor non-trivially in $\mathbb{Z}[i]$, and hence, $p$ must stay prime in $\mathbb{Z}[i]$.
-    \item Going beyond the lecture: conversely, $p = a^2 + b^2$ gives the factorization $p = (a + bi)(a - bi)$, and neither factor is a unit, since the units $\pm 1, \pm i$ have length $1$ while $|a \pm bi| = \sqrt{p} > 1$. Hence, $p$ stays prime in $\mathbb{Z}[i]$ \emph{if and only if} $p$ is not a sum of two squares.
+    \item Conversely, and this completes the lecture's answer, $p = a^2 + b^2$ gives the factorization $p = (a + bi)(a - bi)$, and neither factor is a unit, since the units $\pm 1, \pm i$ have length $1$ while $|a \pm bi| = \sqrt{p} > 1$. Hence, $p$ stays prime in $\mathbb{Z}[i]$ \emph{if and only if} $p$ is not a sum of two squares.
 \end{itemize}
 \end{steps}
 \end{content}
@@ -251,7 +251,7 @@ The lecture calls part (i) easy and leaves it open. Squares modulo $4$ are only 
 \begin{aiNote}[{Beyond the Lecture: The Three Kinds of Primes in $\mathbb{Z}[i]$}]
 The representation in part (ii) of \cref{thm:fermat-two-squares} is unique up to sign and order.
 
-The even prime is not covered by the theorem. Every integer prime falls into one of three classes in $\mathbb{Z}[i]$:
+For the odd primes, the lecture's answer is the split by $p \bmod 4$. The even prime is not covered by the theorem. With it, every integer prime falls into one of three classes in $\mathbb{Z}[i]$, which carry the following names:
 \begin{description}
     \item[Ramified Prime:] \textbf{$p = 2$:} $2 = 1^2 + 1^2 = (1 + i)(1 - i)$, and since $1 - i = -i(1 + i)$, in fact $2 = -i \, (1 + i)^2$.
     \item[Split Primes:] \textbf{$p \equiv 1 \pmod 4$:} $p = a^2 + b^2 = (a + bi)(a - bi)$ splits into two distinct non-associate Gaussian primes (e.g., $5, 13, 17, 29$).
@@ -304,7 +304,7 @@ A \newterm{ring} is a tuple $(R, +, \cdot, 0, 1)$ consisting of a set $R$, two b
 \begin{steps}[Structural Synthesis of the Ring Axioms]
 Summarizing the additive structure compactly as an abelian group $(R, +, 0)$ packages four standard axioms (associativity, commutativity, neutral element, and inverses) into a single standard algebraic concept. The distributive laws are the only link between the additive structure and the multiplicative structure.
 
-Going beyond the lecture: two words are easy to mix up. \emph{Abelian} refers to the addition ($a + b = b + a$ is part of the axioms), whereas \emph{commutative ring} refers to the multiplication. The definition above does not require $a \cdot b = b \cdot a$; the standing convention of this course adds it (\cref{rem:ring-convention}). Nor does it require $1 \neq 0$: the case $1 = 0$ is allowed and treated in \cref{prop:zero-ring}.
+Two words are easy to mix up. \emph{Abelian} refers to the addition ($a + b = b + a$ is part of the axioms), whereas \emph{commutative ring} refers to the multiplication. The definition above does not require $a \cdot b = b \cdot a$; the standing convention of this course adds it (\cref{rem:ring-convention}). Nor does it require $1 \neq 0$: the case $1 = 0$ is allowed and treated in \cref{prop:zero-ring}.
 \end{steps}
 \end{content}
 
@@ -644,7 +644,7 @@ So, it's not a good idea to think about this, but the fact of the matter is: we 
 One might wonder why $f(1) = 1$ is required as an explicit axiom in \cref{def:ring-homomorphism}, whereas $f(0) = 0$ is a provable theorem.
 \begin{itemize}
     \item \textbf{Additive Case:} In the additive group $(R_2, +)$, every element has an additive inverse. Hence, from $f(0) = f(0) + f(0)$, we can subtract $f(0)$ to obtain $f(0) = 0$.
-    \item \textbf{Multiplicative Case:} Using multiplicativity, we know that $f(1) = f(1 \cdot 1) = f(1) \cdot f(1)$. However, in a general ring $R_2$, $f(1)$ does not necessarily possess a multiplicative inverse! Going beyond the lecture: while $x^2 = x$ in a field implies $x \in \{0, 1\}$, in a general ring there can be non-trivial \emph{idempotents} ($e^2 = e$ with $e \neq 0, 1$), or $f(1)$ could simply equal $0$.
+    \item \textbf{Multiplicative Case:} Using multiplicativity, we know that $f(1) = f(1 \cdot 1) = f(1) \cdot f(1)$. However, in a general ring $R_2$, $f(1)$ does not necessarily possess a multiplicative inverse! Indeed, $f(1)$ could simply equal $0$, as in the lecturer's bad example that maps every element to zero. Going beyond the lecture: while $x^2 = x$ in a field implies $x \in \{0, 1\}$, in a general ring there can also be non-trivial \emph{idempotents} ($e^2 = e$ with $e \neq 0, 1$).
 \end{itemize}
 No cleverer argument can help either: the zero map in \cref{ex:zero-map-non-unital} satisfies the first two conditions but not $f(1) = 1$.
 \end{steps}
@@ -770,7 +770,7 @@ with additive identity $\bar{0}$ and multiplicative identity $\bar{1}$. Here $\b
 \end{definition}
 
 \begin{proof}[Why the Operations Are Well-Defined (beyond the lecture)]
-The lecture states this without proof. The formulas use representatives $a, b$ of the classes, so they must not depend on that choice. If $\bar{a} = \bar{a}'$ and $\bar{b} = \bar{b}'$, say $a' = a + kn$ and $b' = b + \ell n$, then
+The lecture states this here without proof; Week~4 proves it for every quotient ring $\faktor{R}{I}$ (\cref{prop:quotient-addition-well-defined,prop:multiplication-well-defined}), which covers $\faktor{\mathbb{Z}}{n\mathbb{Z}}$. The formulas use representatives $a, b$ of the classes, so they must not depend on that choice. If $\bar{a} = \bar{a}'$ and $\bar{b} = \bar{b}'$, say $a' = a + kn$ and $b' = b + \ell n$, then
 \[
 a' + b' = (a + b) + (k + \ell) n, \qquad a' b' = ab + (a \ell + k b + k \ell n) n,
 \]
@@ -852,7 +852,7 @@ For the homomorphism $f \colon \mathbb{Z} \to \faktor{\mathbb{Z}}{n\mathbb{Z}}$ 
 \end{example}
 
 \begin{steps}[The Kernel as a Group Kernel]
-Going beyond the lecture: since $f$ respects addition and $f(0_{R_1}) = 0_{R_2}$ (\cref{prop:homomorphism-preserves-zero}), $\ker(f)$ is the kernel of the group homomorphism $f \colon (R_1, +, 0) \to (R_2, +, 0)$ in the sense of Week~2 (\cref{def:kernel}). The multiplication is what makes the ring kernel special, see \cref{prop:properties-of-kernel}.
+Going beyond the lecture: since $f$ respects addition and $f(0_{R_1}) = 0_{R_2}$ (\cref{prop:homomorphism-preserves-zero}), $\ker(f)$ is the kernel of the group homomorphism $f \colon (R_1, +, 0) \to (R_2, +, 0)$ in the sense of Week~2 (\cref{def:kernel}). The multiplication is what makes the ring kernel special, see \cref{prop:properties-of-kernel}. Week~2 makes this remark itself, in the proof that the kernel is an ideal (\cref{prop:kernel-is-ideal-w2}).
 \end{steps}
 \end{content}
 
@@ -972,11 +972,11 @@ Let $R = (R, +, \cdot, 0, 1)$ be a commutative ring with unit. A subset $I \subs
 \end{center}
 
 \begin{steps}[Ideals as the Ring-Theoretic Analogue of Normal Subgroups and Subspaces]
-Going beyond the lecture: in linear algebra, kernels of linear maps are vector subspaces ($T(u + v) = T(u) + T(v)$ and $T(c v) = c T(v)$). A vector subspace $W \subset V$ is closed under vector addition ($w_1 + w_2 \in W$) and scalar multiplication by field scalars ($\lambda \cdot w \in W$ for $\lambda \in k$).
-
-In group theory, kernels of group homomorphisms are normal subgroups ($g N g^{-1} \subset N$).
+The lecturer compares ideals with the subspaces of linear algebra. There, kernels of linear maps are vector subspaces ($T(u + v) = T(u) + T(v)$ and $T(c v) = c T(v)$). A vector subspace $W \subset V$ is closed under vector addition ($w_1 + w_2 \in W$) and scalar multiplication by field scalars ($\lambda \cdot w \in W$ for $\lambda \in k$).
 
 In ring theory, kernels of ring homomorphisms are \newterm{ideals}: they are closed under addition ($a + b \in I$) and absorb multiplication by \emph{any} element from the entire ambient ring $R$ ($r \cdot a \in I$ for all $r \in R$).
+
+Going beyond the lecture: in group theory, kernels of group homomorphisms are normal subgroups ($g N g^{-1} \subset N$); the lecture comes to them in Week~8 (\cref{def:normal-subgroup,prop:kernel-normal}).
 \end{steps}
 \end{content}
 

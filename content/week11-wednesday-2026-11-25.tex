@@ -785,7 +785,7 @@ and $\alpha \in E \subset F_k$. (The lecture names the fields from the top down,
 \end{center}
 
 \begin{steps}[Why Only Quadratic Extensions Arise]
-Going beyond the lecture: Each new constructible point is obtained by intersecting two lines, a line and a circle, or two circles defined using previously constructed coordinates in a field $F_m$:
+The lecturer's reason is that each step solves either a linear or a quadratic equation. In detail, each new constructible point is obtained by intersecting two lines, a line and a circle, or two circles defined using previously constructed coordinates in a field $F_m$:
 \begin{itemize}
     \item \textbf{Line $\cap$ Line:} Solving two linear equations over $F_m$ yields coordinates already in $F_m$ (degree $1$).
     \item \textbf{Line $\cap$ Circle:} Substituting a linear equation into a quadratic circle equation $(x - a)^2 + (y - b)^2 = r^2$ (with $a, b, r^2 \in F_m$) yields a quadratic equation over $F_m$. By the quadratic formula, its solutions lie in $F_m$ if its discriminant $d \in F_m$ has a square root in $F_m$, and otherwise in the degree-$2$ extension $F_{m+1} = F_m(\sqrt{d})$.
@@ -796,7 +796,7 @@ By the Tower Law (\cref{prop:tower-law}), iterating $k$ such steps yields a fiel
 \end{content}
 
 \begin{aiNote}[Beyond the Lecture: The Field \texorpdfstring{$E$}{E} and Degrees That Are Powers of \texorpdfstring{$2$}{2}]
-For $E$ one may always take $\mathbb{Q}(\alpha)$, the smallest subfield of $\mathbb{R}$ containing $\alpha$ (\cref{def:subfield-generated-by-beta}), since it lies in every subfield of $\mathbb{R}$ that contains $\alpha$. By the Tower Law for $\mathbb{Q} \subset \mathbb{Q}(\alpha) \subset F_k$, $\dim_{\mathbb{Q}} \mathbb{Q}(\alpha)$ then divides $2^k$, so it is a power of $2$. This condition is necessary but not sufficient: there are real numbers $\alpha$ with $\dim_{\mathbb{Q}} \mathbb{Q}(\alpha) = 4$ that cannot be constructed (Galois theory shows this). This is why the characterization asks for a tower of quadratic steps, and not only for a dimension.
+For $E$ one may always take $\mathbb{Q}(\alpha)$, the smallest subfield of $\mathbb{R}$ containing $\alpha$ (\cref{def:subfield-generated-by-beta}), since it lies in every subfield of $\mathbb{R}$ that contains $\alpha$. The divisibility is the lecturer's argument (for $\cos 20^\circ$ he uses it with degree $3$, which can never divide a power of $2$): by the Tower Law for $\mathbb{Q} \subset \mathbb{Q}(\alpha) \subset F_k$, $\dim_{\mathbb{Q}} \mathbb{Q}(\alpha)$ then divides $2^k$, so it is a power of $2$. This condition is necessary but not sufficient: there are real numbers $\alpha$ with $\dim_{\mathbb{Q}} \mathbb{Q}(\alpha) = 4$ that cannot be constructed (Galois theory shows this). This is why the characterization asks for a tower of quadratic steps, and not only for a dimension.
 \end{aiNote}
 
 \subsection{Impossibility of Trisecting an Angle}

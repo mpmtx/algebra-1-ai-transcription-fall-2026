@@ -223,7 +223,7 @@ For each $\sigma \in S_n$, the linear map (matrix) $\Phi_{\text{mat}}(\sigma) \i
 \end{definition}
 
 \begin{steps}[Why \texorpdfstring{$\Phi_{\text{mat}}(\sigma)$}{Phi\_mat(sigma)} Is Invertible]
-Going beyond the lecture: since $\sigma \colon [n] \to [n]$ is a bijection, the assignment $v_i \mapsto v_{\sigma(i)}$ maps the basis $\{v_1, \dots, v_n\}$ bijectively onto itself. A linear map that takes a basis to a basis is an isomorphism $\mathbb{Q}^n \to \mathbb{Q}^n$ (with inverse $\Phi_{\text{mat}}(\sigma^{-1})$), so its matrix lies in $\operatorname{GL}_n(\mathbb{Q})$.
+Since $\sigma \colon [n] \to [n]$ is a bijection, the assignment $v_i \mapsto v_{\sigma(i)}$ maps the basis $\{v_1, \dots, v_n\}$ bijectively onto itself. A linear map that takes a basis to a basis is an isomorphism $\mathbb{Q}^n \to \mathbb{Q}^n$ (with inverse $\Phi_{\text{mat}}(\sigma^{-1})$), so its matrix lies in $\operatorname{GL}_n(\mathbb{Q})$.
 \end{steps}
 \end{content}
 
@@ -413,7 +413,7 @@ Since the composition of two group homomorphisms is again a group homomorphism, 
 is a group homomorphism. Furthermore, since $|S_n| = n!$ is finite, the image $\operatorname{Im}(\hat{\Phi}_{\text{mat}}) \subset \mathbb{Q}^*$ must be a finite subgroup of $\mathbb{Q}^*$.
 
 \begin{steps}[Why a Composition of Homomorphisms Is a Homomorphism]
-Going beyond the lecture: to verify this property directly, take any $\sigma, \tau \in S_n$:
+To verify this property directly, take any $\sigma, \tau \in S_n$:
 \begin{align*}
 \hat{\Phi}_{\text{mat}}(\sigma \circ \tau) &= \det\bigl(\Phi_{\text{mat}}(\sigma \circ \tau)\bigr) \\
 &= \det\bigl(\Phi_{\text{mat}}(\sigma) \cdot \Phi_{\text{mat}}(\tau)\bigr) && \text{($\Phi_{\text{mat}}$ is a homomorphism)} \\
@@ -853,8 +853,8 @@ Thus, $A_4 \subset S_4$ has order $1 + 3 + 8 = 12$, which divides $|S_4| = 24$.
 
 \recap{The fact that the order of a subgroup $H \subset G$ divides $|G|$ was established in the previous lecture (\cref{thm:lagrange}, Lagrange's Theorem).}
 
-\begin{aiNote}[Beyond the Lecture: Lagrange's Theorem]
-The theorem from the previous week cited by the lecturer --- that the order of a subgroup $H \subset G$ divides the order of a finite group $G$ --- is known as \emph{Lagrange's Theorem} (\cref{thm:lagrange}).
+\begin{aiNote}[Lagrange's Theorem]
+The theorem from the previous week cited by the lecturer --- that the order of a subgroup $H \subset G$ divides the order of a finite group $G$ --- is \emph{Lagrange's Theorem}, as he named it there (\cref{thm:lagrange}).
 \end{aiNote}
 
 \subsubsection{Rotational Symmetries of the Tetrahedron}
@@ -1089,7 +1089,7 @@ Let $G$ be a group. A subset $N \subset G$ is called a \newterm{normal subgroup}
 \end{definition}
 \end{content}
 
-\begin{aiNote}[Beyond the Lecture: Normal Subgroups in Abelian Groups]
+\begin{aiNote}[Normal Subgroups in Abelian Groups]
 If $G$ is abelian, then $x n x^{-1} = x x^{-1} n = n \in N$ automatically for every subgroup $N \subset G$, so every subgroup of an abelian group is normal (proved in the following lecture, \cref{cor:abelian-subgroups-normal}). In a non-abelian group, however, $x$ and $n$ need not commute, making invariance under conjugation a genuine extra requirement.
 \end{aiNote}
 
@@ -1098,7 +1098,7 @@ The lecturer writes \qt{$N \subset G$ is a normal subgroup} in words, and these 
 \end{aiNote}
 
 \begin{aiNote}[Beyond the Lecture: Other Forms of Normality]
-Textbooks often state the condition for all of $N$ at once: $x N x^{-1} \subset N$ for every $x \in G$, where $x N x^{-1} = \{x n x^{-1} \mid n \in N\}$. Applied to $x^{-1}$ as well, this gives $x N x^{-1} = N$, which is equivalent to $x N = N x$. Thus, a subgroup is normal precisely when every left coset $x N$ (\cref{def:coset-set}) equals the corresponding right coset $N x$ (verified in Week~9, \cref{prop:normal-left-right-cosets}). \Cref{lem:commutation-normality} uses this equality one element at a time: $n_1 y \in N y = y N$.
+Textbooks often state the condition for all of $N$ at once: $x N x^{-1} \subset N$ for every $x \in G$, where $x N x^{-1} = \{x n x^{-1} \mid n \in N\}$. Applied to $x^{-1}$ as well, this gives $x N x^{-1} = N$, which is equivalent to $x N = N x$. Thus, a subgroup is normal precisely when every left coset $x N$ (\cref{def:coset-set}) equals the corresponding right coset $N x$ (Week~9 proves that a normal subgroup has this property, \cref{prop:normal-left-right-cosets}). \Cref{lem:commutation-normality} uses this equality one element at a time: $n_1 y \in N y = y N$.
 \end{aiNote}
 
 \subsection{Kernels Are Normal Subgroups}
@@ -1788,7 +1788,7 @@ Consider the general linear group $(\operatorname{GL}_n(\mathbb{C}), \cdot, \ope
 \]
 
 \begin{steps}[Indexing by Jordan Normal Form]
-Going beyond the lecture: every invertible complex $n \times n$ matrix $A$ is conjugate in $\operatorname{GL}_n(\mathbb{C})$ to a Jordan normal form (with non-zero eigenvalues on the diagonal), and this Jordan normal form is unique up to permuting the Jordan blocks. Thus, the invertible Jordan normal forms, up to the order of their blocks, index the conjugacy classes of $\operatorname{GL}_n(\mathbb{C})$.
+As the lecturer answers, the conjugacy classes of $\operatorname{GL}_n(\mathbb{C})$ correspond to Jordan normal forms: every invertible complex $n \times n$ matrix $A$ is conjugate in $\operatorname{GL}_n(\mathbb{C})$ to a Jordan normal form (with non-zero eigenvalues on the diagonal). Going beyond the lecture: this Jordan normal form is unique up to permuting the Jordan blocks, so the invertible Jordan normal forms, up to the order of their blocks, index the conjugacy classes of $\operatorname{GL}_n(\mathbb{C})$.
 \end{steps}
 \end{content}
 

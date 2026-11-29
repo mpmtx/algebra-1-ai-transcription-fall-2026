@@ -366,11 +366,11 @@ Since $\operatorname{GCD}(p_i^{k_i}, p_j^{k_j}) = 1$ for all $i \neq j$, inducti
 \end{corollary}
 
 \begin{steps}[Why Prime Powers Cannot Be Split Further]
-Going beyond the lecture: while distinct prime powers $p_i^{k_i}$ and $p_j^{k_j}$ are coprime and can be separated, factors involving the same prime cannot be split via the Chinese Remainder Theorem. For example:
+As the lecturer says, distinct prime powers $p_i^{k_i}$ and $p_j^{k_j}$ are coprime and can be separated, while factors involving the same prime cannot be split via the Chinese Remainder Theorem, because $\operatorname{GCD}(p, p) = p \neq 1$. Going beyond the lecture: no other isomorphism splits them either. For example:
 \[
-\faktor{\mathbb{Z}}{p^2\mathbb{Z}} \not\cong \faktor{\mathbb{Z}}{p\mathbb{Z}} \times \faktor{\mathbb{Z}}{p\mathbb{Z}},
+\faktor{\mathbb{Z}}{p^2\mathbb{Z}} \not\cong \faktor{\mathbb{Z}}{p\mathbb{Z}} \times \faktor{\mathbb{Z}}{p\mathbb{Z}}.
 \]
-because $\operatorname{GCD}(p, p) = p \neq 1$. The ring $\faktor{\mathbb{Z}}{p^2\mathbb{Z}}$ contains non-zero nilpotent elements ($p + p^2\mathbb{Z} \neq 0$, but $(p + p^2\mathbb{Z})^2 = 0$), whereas $\faktor{\mathbb{Z}}{p\mathbb{Z}} \times \faktor{\mathbb{Z}}{p\mathbb{Z}}$ is a direct product of fields and has no non-zero nilpotents.
+The ring $\faktor{\mathbb{Z}}{p^2\mathbb{Z}}$ contains non-zero nilpotent elements ($p + p^2\mathbb{Z} \neq 0$, but $(p + p^2\mathbb{Z})^2 = 0$), whereas $\faktor{\mathbb{Z}}{p\mathbb{Z}} \times \faktor{\mathbb{Z}}{p\mathbb{Z}}$ is a direct product of fields and has no non-zero nilpotents.
 \end{steps}
 \end{content}
 
@@ -465,7 +465,7 @@ B_{12} = -\frac{691}{2730}.
 \end{example}
 
 \begin{steps}[Irreversibility of Euler's Totient Function]
-Going beyond the lecture: even though the prime factorization of $n$ determines $\phi^{\text{tot}}(n)$ via formula \eqref{eq:euler-general-formula}, one cannot generally reconstruct $n$ from $\phi^{\text{tot}}(n)$. The presence of the terms $(p_i - 1)$ mixes new prime factors (such as $23$ appearing in $\phi(691) = 690$) that have no relation to the original prime $p = 691$. In modern cryptography (e.g., the RSA cryptosystem), the computational difficulty of finding $\phi^{\text{tot}}(n) = (p - 1)(q - 1)$ without knowing the prime factors $p$ and $q$ of a large integer $n = pq$ provides the trapdoor mechanism for secure encryption.
+As the lecturer points out, even though the prime factorization of $n$ determines $\phi^{\text{tot}}(n)$ via formula \eqref{eq:euler-general-formula}, one cannot generally reconstruct $n$ from $\phi^{\text{tot}}(n)$: the terms $(p_i - 1)$ bring in new prime factors (such as $23$ in his example $\phi(691) = 690$) that have no relation to the original prime $p = 691$. Going beyond the lecture: in modern cryptography (e.g., the RSA cryptosystem), the computational difficulty of finding $\phi^{\text{tot}}(n) = (p - 1)(q - 1)$ without knowing the prime factors $p$ and $q$ of a large integer $n = pq$ provides the trapdoor mechanism for secure encryption.
 \end{steps}
 \end{content}
 
@@ -556,7 +556,7 @@ Some textbooks set $\deg(0) := -\infty$, so that the degree formula $\deg(f \cdo
 \end{aiNote}
 
 \begin{aiNote}[Beyond the Lecture: Monic Polynomials]
-A non-zero polynomial whose leading coefficient is $1$ is called \newterm{monic}; dividing by its leading coefficient makes any non-zero polynomial in $k[x]$ monic. The term appears on the board in Week 11.
+A non-zero polynomial whose leading coefficient is $1$ is called \newterm{monic}; dividing by its leading coefficient makes any non-zero polynomial in $k[x]$ monic. The term appears on the board in Week~11, in the standard setup for root-finding just before \cref{prop:root-linear-factor}.
 \end{aiNote}
 
 \subsection{Polynomial Long Division}
@@ -824,7 +824,7 @@ An integral domain $R$ is called a \newterm{principal ideal domain} (abbreviated
 \end{content}
 
 \begin{aiNote}[Beyond the Lecture: The Ideals of $\faktor{\mathbb{Z}}{6\mathbb{Z}}$]
-Every ideal of $\faktor{\mathbb{Z}}{6\mathbb{Z}}$ is principal. The ring fails to be a PID only because it is not an integral domain.
+The lecturer's reason why $\faktor{\mathbb{Z}}{6\mathbb{Z}}$ is not a PID is that it is not an integral domain, and it is the only reason: every ideal of $\faktor{\mathbb{Z}}{6\mathbb{Z}}$ is principal.
 \end{aiNote}
 
 \subsection{Rings that are Not Principal Ideal Domains}
