@@ -288,19 +288,45 @@ pdfauthor={Prof. Rahul Pandharipande}
 \newif\ifinsideproof
 \insideprooffalse
 
+% Drop shadows of the boxes, the Q.E.D. badge and the proof-subsection label. 2026-11-30: off, so
+% the pages are flat like the rules and bars around them (the fuzzy shadow also banded when zoomed
+% in, and stood out past the right edge of the text). \boxshadowstrue, anywhere before
+% \begin{document}, brings every shadow back, together with the white patches below.
+\newif\ifboxshadows
+\boxshadowsfalse
+\tikzset{if box shadows/.code={\ifboxshadows\pgfkeysalso{#1}\fi}}
+
 \tcbset{
+  % No shadow at a page break: the parts of a broken box get their shadow along the cut edges
+  % too, so white patches cover it there (underlays are drawn after the shadow). They come with
+  % the shadow; until 2026-11-30 every box had them (\tcbsetforeverylayer).
+  shadow break patches/.style={
+    underlay first={%
+      \fill[white] ([xshift=-15pt]frame.south west) rectangle ([xshift=15pt,yshift=-15pt]frame.south east);},
+    underlay middle={%
+      \fill[white] ([xshift=-15pt]frame.south west) rectangle ([xshift=15pt,yshift=-15pt]frame.south east);
+      \fill[white] ([xshift=-15pt]frame.north west) rectangle ([xshift=15pt,yshift=15pt]frame.north east);},
+    underlay last={%
+      \fill[white] ([xshift=-15pt]frame.north west) rectangle ([xshift=15pt,yshift=15pt]frame.north east);}
+  },
   dynamic shadow/.code={
-    \ifinsideproof
-      \tcbset{drop fuzzy shadow=ShadowProof} 
-    \else
-      \tcbset{drop fuzzy shadow=ShadowNormal}
+    \ifboxshadows
+      \ifinsideproof
+        \tcbset{drop fuzzy shadow=ShadowProof}
+      \else
+        \tcbset{drop fuzzy shadow=ShadowNormal}
+      \fi
+      \tcbset{shadow break patches}
     \fi
   },
   dynamic color shadow/.code={
-    \ifinsideproof
-      \tcbset{drop fuzzy shadow=ShadowProof} 
-    \else
-      \tcbset{drop fuzzy shadow=#1}
+    \ifboxshadows
+      \ifinsideproof
+        \tcbset{drop fuzzy shadow=ShadowProof}
+      \else
+        \tcbset{drop fuzzy shadow=#1}
+      \fi
+      \tcbset{shadow break patches}
     \fi
   }
 }
@@ -320,16 +346,8 @@ pdfauthor={Prof. Rahul Pandharipande}
   % It takes coltitle (white by default), so a box that colours its title with \textcolor
   % also sets coltitle to that colour (speech, insight, content, note, student, pause);
   % otherwise \textbf and \newterm in its title print white on white (2026-11-18).
-  before title app={\colorlet{TextBoldColor}{.}},
-  % No shadow at a page break: the parts of a broken box get their shadow along the cut edges
-  % too, so white patches cover it there (underlays are drawn after the shadow).
-  underlay first={%
-    \fill[white] ([xshift=-15pt]frame.south west) rectangle ([xshift=15pt,yshift=-15pt]frame.south east);},
-  underlay middle={%
-    \fill[white] ([xshift=-15pt]frame.south west) rectangle ([xshift=15pt,yshift=-15pt]frame.south east);
-    \fill[white] ([xshift=-15pt]frame.north west) rectangle ([xshift=15pt,yshift=15pt]frame.north east);},
-  underlay last={%
-    \fill[white] ([xshift=-15pt]frame.north west) rectangle ([xshift=15pt,yshift=15pt]frame.north east);}
+  before title app={\colorlet{TextBoldColor}{.}}
+  % The white patches over the shadow at a page break: see shadow break patches above.
 }
 
 % ==========================================
@@ -603,6 +621,9 @@ pdfauthor={Prof. Rahul Pandharipande}
 % more room above the footnote rule, which touched displayed equations and tall fractions.
 \interfootnotelinepenalty=10000
 \setlength{\skip\footins}{16pt plus 4pt minus 2pt}
+% 2026-11-30: the rule above the footnotes is 1pt like every line of the page, in the colour of the
+% footer rule (before, LaTeX's 0.4pt in black). The kerns keep its height at zero, as in LaTeX.
+\renewcommand{\footnoterule}{\kern-3pt{\color{HeaderFooterLine}\hrule width 0.4\columnwidth height 1pt}\kern2pt}
 
 \renewcommand{\chaptermark}[1]{}
 \renewcommand{\sectionmark}[1]{%
@@ -933,9 +954,35 @@ pdfauthor={Prof. Rahul Pandharipande}
 \setSpeaker{Prof. Rahul Pandharipande}
 
 % Width of the left bar of the speech, insight, student and content boxes (the first three
-% end in a curved tail). 2026-11-27: 2pt, twice the 1pt rule under the header and over the
-% footer (\headrule, \footrule); before, 3pt.
-\newcommand{\boxbarwidth}{2pt}
+% end in a curved tail). 2026-11-30: 1pt, so that every line of the page has one weight: the
+% header, footer, section and chapter rules, the box frames, the Q.E.D. badge and these bars.
+% Before, 2pt (2026-11-27) and 3pt. At 1pt the old tail swelled into a hook, so it was redrawn.
+\newcommand{\boxbarwidth}{1pt}
+
+% The bar with its curved tail (an unbroken box, or the last part of a broken one) and the plain
+% bar (first and middle parts), in colour #1. 2026-11-30: the bar and its tail are one outline.
+% Drawn as two pieces (2026-10-26 to 11-30: a rectangle above the tail), they met in a faint light
+% seam across the bar, or in a small notch where the viewer snapped the rectangle to whole pixels
+% (poppler does that with any filled rectangle, following Acrobat, but never with a curved
+% outline). The plain bar has a fifth point, the middle of its left edge, so that no viewer takes
+% it for a rectangle either: it is drawn like the straight part of the outline, and the bar has
+% one width in every part of a box.
+% The tail: the outer edge goes round the box's 3mm corner; the inner edge follows it at the
+% bar's width (an arc of radius 3mm minus the bar) to 70 degrees, and from there one curve with
+% the same direction and curvature runs it out into a point on the bottom edge, 6mm from the
+% corner. So the line keeps its width round the corner and thins without a kink or a swell
+% (fitted for the 1pt bar, 2026-11-30; the old tail, one curve for 2pt, swelled to almost twice
+% the width of a 1pt bar).
+\newcommand{\boxbartail}[1]{%
+  \fill[#1] (frame.north west) -- ([yshift=3mm]frame.south west) arc (180:270:3mm)
+    -- ([xshift=6mm]frame.south west)
+    .. controls ([xshift=5.88mm]frame.south west) and
+       ($(frame.south west)+(3mm,3mm)+(250:3mm-\boxbarwidth)+(-20:1.2mm)$) ..
+    ($(frame.south west)+(3mm,3mm)+(250:3mm-\boxbarwidth)$)
+    arc (250:180:3mm-\boxbarwidth) -- ([xshift=\boxbarwidth]frame.north west) -- cycle;}
+\newcommand{\boxbarstraight}[1]{%
+  \fill[#1] (frame.north west) -- (frame.west) -- (frame.south west)
+    -- ([xshift=\boxbarwidth]frame.south west) -- ([xshift=\boxbarwidth]frame.north west) -- cycle;}
 
 % 1. Spoken transcript
 \newtcolorbox{speech}[1][]{
@@ -950,33 +997,13 @@ code={
   \ifinsideproof\tcbset{coltitle=EnvSpokenProof}\else\tcbset{coltitle=EnvSpoken}\fi % bold title text: see before title app
   \ifinsideproof
     \tcbset{
-      underlay unbroken and last={
-        % 2026-10-26: Split straight vertical bar as an axis-aligned rectangle and bottom-left corner arc.
-        % This ensures uniform width across unbroken and broken boxes without pixel snapping discrepancies:
-        \fill[EnvSpokenProof] (frame.north west) rectangle ([xshift=\boxbarwidth, yshift=3mm]frame.south west);
-        \fill[EnvSpokenProof] ([yshift=3mm]frame.south west) arc (180:270:3mm) --
-          ([xshift=5.5mm]frame.south west)
-          .. controls ([xshift=3.5mm, yshift=0.2pt]frame.south west) and ([xshift=\boxbarwidth, yshift=1.2mm]frame.south west) ..
-          ([xshift=\boxbarwidth, yshift=3mm]frame.south west) -- cycle;
-      },
-      underlay first and middle={
-        \fill[EnvSpokenProof] (frame.north west) rectangle ([xshift=\boxbarwidth]frame.south west);
-      }
+      underlay unbroken and last={\boxbartail{EnvSpokenProof}},
+      underlay first and middle={\boxbarstraight{EnvSpokenProof}}
     }
   \else
     \tcbset{
-      underlay unbroken and last={
-        % 2026-10-26: Split straight vertical bar as an axis-aligned rectangle and bottom-left corner arc.
-        % This ensures uniform width across unbroken and broken boxes without pixel snapping discrepancies:
-        \fill[EnvSpoken] (frame.north west) rectangle ([xshift=\boxbarwidth, yshift=3mm]frame.south west);
-        \fill[EnvSpoken] ([yshift=3mm]frame.south west) arc (180:270:3mm) --
-          ([xshift=5.5mm]frame.south west)
-          .. controls ([xshift=3.5mm, yshift=0.2pt]frame.south west) and ([xshift=\boxbarwidth, yshift=1.2mm]frame.south west) ..
-          ([xshift=\boxbarwidth, yshift=3mm]frame.south west) -- cycle;
-      },
-      underlay first and middle={
-        \fill[EnvSpoken] (frame.north west) rectangle ([xshift=\boxbarwidth]frame.south west);
-      }
+      underlay unbroken and last={\boxbartail{EnvSpoken}},
+      underlay first and middle={\boxbarstraight{EnvSpoken}}
     }
   \fi
 },
@@ -1030,35 +1057,13 @@ code={
   \ifinsideproof\tcbset{coltitle=EnvTeacherProof}\else\tcbset{coltitle=EnvTeacherBorder}\fi % bold title text: see before title app
   \ifinsideproof
     \tcbset{
-      underlay unbroken and last={
-        % 2026-10-26: Split straight vertical bar as an axis-aligned rectangle and bottom-left corner arc.
-        % This ensures uniform width across unbroken and broken boxes without pixel snapping discrepancies:
-        \fill[EnvTeacherProof] (frame.north west) rectangle ([xshift=\boxbarwidth, yshift=3mm]frame.south west);
-        \fill[EnvTeacherProof] ([yshift=3mm]frame.south west) arc (180:270:3mm) --
-          ([xshift=5.5mm]frame.south west)
-          .. controls ([xshift=3.5mm, yshift=0.2pt]frame.south west) and ([xshift=\boxbarwidth, yshift=1.2mm]frame.south west) ..
-          ([xshift=\boxbarwidth, yshift=3mm]frame.south west) -- cycle;
-      },
-      underlay first and middle={
-        % 2026-10-25: Width matched to speech at 3pt (previously 2pt):
-        \fill[EnvTeacherProof] (frame.north west) rectangle ([xshift=\boxbarwidth]frame.south west);
-      }
+      underlay unbroken and last={\boxbartail{EnvTeacherProof}},
+      underlay first and middle={\boxbarstraight{EnvTeacherProof}}
     }
   \else
     \tcbset{
-      underlay unbroken and last={
-        % 2026-10-26: Split straight vertical bar as an axis-aligned rectangle and bottom-left corner arc.
-        % This ensures uniform width across unbroken and broken boxes without pixel snapping discrepancies:
-        \fill[EnvTeacherBorder] (frame.north west) rectangle ([xshift=\boxbarwidth, yshift=3mm]frame.south west);
-        \fill[EnvTeacherBorder] ([yshift=3mm]frame.south west) arc (180:270:3mm) --
-          ([xshift=5.5mm]frame.south west)
-          .. controls ([xshift=3.5mm, yshift=0.2pt]frame.south west) and ([xshift=\boxbarwidth, yshift=1.2mm]frame.south west) ..
-          ([xshift=\boxbarwidth, yshift=3mm]frame.south west) -- cycle;
-      },
-      underlay first and middle={
-        % 2026-10-25: Width matched to speech at 3pt (previously 2pt):
-        \fill[EnvTeacherBorder] (frame.north west) rectangle ([xshift=\boxbarwidth]frame.south west);
-      }
+      underlay unbroken and last={\boxbartail{EnvTeacherBorder}},
+      underlay first and middle={\boxbarstraight{EnvTeacherBorder}}
     }
   \fi
 },
@@ -1074,19 +1079,19 @@ colback=white,
 colupper=black,
 fonttitle=\bfseries\sffamily,
 coltitle=black,
-boxrule=1.2pt,
+boxrule=1pt, % 2026-11-30: 1pt like every line (frame before 1.2pt, title tab 0.8pt)
 arc=3.5pt,
 varwidth boxed title*=-30pt,
 code={
   \ifinsideproof
     \tcbset{
       colframe=#1!50!ProofTint,
-      boxed title style={colback=#1!5!white, colframe=#1!50!ProofTint, boxrule=0.8pt, top=2.5pt, bottom=2.5pt, left=5pt, right=5pt}
+      boxed title style={colback=#1!5!white, colframe=#1!50!ProofTint, boxrule=1pt, top=2.5pt, bottom=2.5pt, left=5pt, right=5pt}
     }
   \else
     \tcbset{
       colframe=#1,
-      boxed title style={colback=#1!5!white, colframe=#1, boxrule=0.8pt, top=2.5pt, bottom=2.5pt, left=5pt, right=5pt}
+      boxed title style={colback=#1!5!white, colframe=#1, boxrule=1pt, top=2.5pt, bottom=2.5pt, left=5pt, right=5pt}
     }
   \fi
 },
@@ -1108,7 +1113,7 @@ colback=white,
 fonttitle=\bfseries\sffamily,
 coltitle=black,
 title={\settowidth{\dimen0}{\faBox\ \ }\hangindent=\dimen0\hangafter=1\faBox\ \ ##1},
-boxrule=1.5pt,
+boxrule=1pt, % 2026-11-30: 1pt like every line (frame before 1.5pt, title tab 0.5pt)
 arc=4pt,
 dynamic color shadow=#3,
 varwidth boxed title*=-30pt,
@@ -1118,12 +1123,12 @@ code={
   \ifinsideproof
     \tcbset{
       colframe=#2!50!ProofTint,
-      boxed title style={colback=white, colframe=#2!50!ProofTint, boxrule=0.5pt, top=2pt, bottom=2pt, left=4pt, right=4pt}
+      boxed title style={colback=white, colframe=#2!50!ProofTint, boxrule=1pt, top=2pt, bottom=2pt, left=4pt, right=4pt}
     }
   \else
     \tcbset{
       colframe=#2,
-      boxed title style={colback=white, colframe=#2, boxrule=0.5pt, top=2pt, bottom=2pt, left=4pt, right=4pt}
+      boxed title style={colback=white, colframe=#2, boxrule=1pt, top=2pt, bottom=2pt, left=4pt, right=4pt}
     }
   \fi
 }
@@ -1155,7 +1160,7 @@ colback=white,
 fonttitle=\bfseries\sffamily,
 coltitle=black,
 title={\settowidth{\dimen0}{\faIcon{square-root-alt}\ \ }\hangindent=\dimen0\hangafter=1\faIcon{square-root-alt}\ \ ##1},
-boxrule=1.5pt,
+boxrule=1pt, % 2026-11-30: 1pt like every line (frame before 1.5pt, title tab 0.5pt)
 arc=4pt,
 dynamic color shadow=#3,
 varwidth boxed title*=-30pt,
@@ -1165,12 +1170,12 @@ code={
   \ifinsideproof
     \tcbset{
       colframe=#2!50!ProofTint,
-      boxed title style={colback=white, colframe=#2!50!ProofTint, boxrule=0.5pt, top=2pt, bottom=2pt, left=4pt, right=4pt}
+      boxed title style={colback=white, colframe=#2!50!ProofTint, boxrule=1pt, top=2pt, bottom=2pt, left=4pt, right=4pt}
     }
   \else
     \tcbset{
       colframe=#2,
-      boxed title style={colback=white, colframe=#2, boxrule=0.5pt, top=2pt, bottom=2pt, left=4pt, right=4pt}
+      boxed title style={colback=white, colframe=#2, boxrule=1pt, top=2pt, bottom=2pt, left=4pt, right=4pt}
     }
   \fi
 }
@@ -1195,7 +1200,7 @@ breakable,
 before upper={\setlength{\parskip}{\customparskip}\setlength{\parindent}{0pt}},
 code={
   \ifinsideproof\tcbset{coltitle=EnvSpokenProof}\else\tcbset{coltitle=EnvSpoken}\fi % bold title text: see before title app
-  % 2026-10-25: Content vertical bar matched to speech width at 3pt (previously 2pt):
+  % The bar is as wide as the speech bar (\boxbarwidth), straight, without a tail:
   \ifinsideproof
     \tcbset{borderline west={\boxbarwidth}{0pt}{EnvMathProof}}
   \else
@@ -1266,33 +1271,13 @@ code={
   \ifinsideproof\tcbset{coltitle=EnvStudentProof}\else\tcbset{coltitle=EnvStudent}\fi % bold title text: see before title app
   \ifinsideproof
     \tcbset{
-      underlay unbroken and last={
-        % 2026-10-26: Split straight vertical bar as an axis-aligned rectangle and bottom-left corner arc.
-        % This ensures uniform width across unbroken and broken boxes without pixel snapping discrepancies:
-        \fill[EnvStudentProof] (frame.north west) rectangle ([xshift=\boxbarwidth, yshift=3mm]frame.south west);
-        \fill[EnvStudentProof] ([yshift=3mm]frame.south west) arc (180:270:3mm) --
-          ([xshift=5.5mm]frame.south west)
-          .. controls ([xshift=3.5mm, yshift=0.2pt]frame.south west) and ([xshift=\boxbarwidth, yshift=1.2mm]frame.south west) ..
-          ([xshift=\boxbarwidth, yshift=3mm]frame.south west) -- cycle;
-      },
-      underlay first and middle={
-        \fill[EnvStudentProof] (frame.north west) rectangle ([xshift=\boxbarwidth]frame.south west);
-      }
+      underlay unbroken and last={\boxbartail{EnvStudentProof}},
+      underlay first and middle={\boxbarstraight{EnvStudentProof}}
     }
   \else
     \tcbset{
-      underlay unbroken and last={
-        % 2026-10-26: Split straight vertical bar as an axis-aligned rectangle and bottom-left corner arc.
-        % This ensures uniform width across unbroken and broken boxes without pixel snapping discrepancies:
-        \fill[EnvStudent] (frame.north west) rectangle ([xshift=\boxbarwidth, yshift=3mm]frame.south west);
-        \fill[EnvStudent] ([yshift=3mm]frame.south west) arc (180:270:3mm) --
-          ([xshift=5.5mm]frame.south west)
-          .. controls ([xshift=3.5mm, yshift=0.2pt]frame.south west) and ([xshift=\boxbarwidth, yshift=1.2mm]frame.south west) ..
-          ([xshift=\boxbarwidth, yshift=3mm]frame.south west) -- cycle;
-      },
-      underlay first and middle={
-        \fill[EnvStudent] (frame.north west) rectangle ([xshift=\boxbarwidth]frame.south west);
-      }
+      underlay unbroken and last={\boxbartail{EnvStudent}},
+      underlay first and middle={\boxbarstraight{EnvStudent}}
     }
   \fi
 },
@@ -1313,7 +1298,7 @@ breakable
 % 10. Subsection-like heading for proofs
 \newenvironment{proof-subsection}[1]{
 \par\vspace{0.36\textline}\noindent
-\tikz[baseline=(A.base)]\node[fill=ProofSubBg, text=ProofSubText, rounded corners=2pt, inner xsep=4pt, inner ysep=2pt, font=\sffamily\bfseries, drop shadow] (A) {#1};
+\tikz[baseline=(A.base)]\node[fill=ProofSubBg, text=ProofSubText, rounded corners=2pt, inner xsep=4pt, inner ysep=2pt, font=\sffamily\bfseries, if box shadows=drop shadow] (A) {#1};
 \vspace{0.18\textline}\par
 }{
 \par\vspace{0.36\textline}
@@ -1322,11 +1307,16 @@ breakable
 % 11. Dynamic Proof Wrappers
 \makeatletter
 
-% The badge's box includes its drop shadow and frame (the \path), so the shadow keeps a small
-% margin from the right edge of the text and from the line below.
+% The badge's box includes its frame (the \path), so the frame ends at the right edge of the text.
+% With \boxshadowstrue it also includes the drop shadow, which then keeps a small margin from the
+% right edge of the text and from the line below (2026-11-23 to 11-30).
 \newcommand{\qedbadge}{%
-  \tikz[baseline=(Q.base)]{\node[draw=ProofTint, fill=ProofQEDBg, line width=1pt, rounded corners=2pt, inner xsep=4pt, inner ysep=2pt, font=\sffamily\bfseries\small, text=ProofQEDText, drop shadow={shadow xshift=0.5ex, shadow yshift=-0.5ex, fill=ProofTint, opacity=0.4}] (Q) {Q.E.D.};%
-    \path ([xshift=0.5ex+0.5pt, yshift=-0.5ex-0.5pt]Q.south east) ([xshift=-0.5pt, yshift=0.5pt]Q.north west);}%
+  \tikz[baseline=(Q.base)]{\node[draw=ProofTint, fill=ProofQEDBg, line width=1pt, rounded corners=2pt, inner xsep=4pt, inner ysep=2pt, font=\sffamily\bfseries\small, text=ProofQEDText, if box shadows={drop shadow={shadow xshift=0.5ex, shadow yshift=-0.5ex, fill=ProofTint, opacity=0.4}}] (Q) {Q.E.D.};%
+    \ifboxshadows
+      \path ([xshift=0.5ex+0.5pt, yshift=-0.5ex-0.5pt]Q.south east) ([xshift=-0.5pt, yshift=0.5pt]Q.north west);%
+    \else
+      \path ([xshift=0.5pt, yshift=-0.5pt]Q.south east) ([xshift=-0.5pt, yshift=0.5pt]Q.north west);%
+    \fi}%
 }
 
 
@@ -1496,9 +1486,10 @@ opacityback=0,
 code={
   \ifinsideproof\tcbset{coltitle=EnvBreakProof}\else\tcbset{coltitle=EnvBreak}\fi % bold title text: see before title app
   \ifinsideproof
-    \tcbset{borderline north={0.5pt}{0pt}{EnvBreakProof, dashed}, borderline south={0.5pt}{0pt}{EnvBreakProof, dashed}}
+    % 2026-11-30: 1pt like every line (before, 0.5pt)
+    \tcbset{borderline north={1pt}{0pt}{EnvBreakProof, dashed}, borderline south={1pt}{0pt}{EnvBreakProof, dashed}}
   \else
-    \tcbset{borderline north={0.5pt}{0pt}{EnvBreak, dashed}, borderline south={0.5pt}{0pt}{EnvBreak, dashed}}
+    \tcbset{borderline north={1pt}{0pt}{EnvBreak, dashed}, borderline south={1pt}{0pt}{EnvBreak, dashed}}
   \fi
 },
 title={\sffamily\bfseries\centering\textcolor{\ifinsideproof EnvBreakProof\else EnvBreak\fi}{\faCoffee\ \ #1}},
@@ -1535,8 +1526,10 @@ breakable
 
 \newcommand{\cbar}[3]{\textcolor{#1}{\rule{#2}{#3}}\kern2.1pt}
 
+% The rules above and below a chapter title. 2026-11-30: 1pt, like the header, footer and section
+% rules and the frame of the overview box below the title; before, 1.5pt.
 \newcommand{\ChapRule}{%
-  \noindent\textcolor{ChapLine}{\rule{\textwidth}{1.5pt}}%
+  \noindent\textcolor{ChapLine}{\rule{\textwidth}{1pt}}%
 }
 
 % --- ORDINAL DATE FORMATTING (1st, 2nd, 3rd, 4th... 31st) ---
@@ -1794,8 +1787,9 @@ breakable
 \noindent\begin{minipage}{\textwidth}
     {\sffamily\fontsize{42pt}{50pt}\selectfont\bfseries\color{ThemePrimary!95!black} Algebra I \par}
     \vspace{0.8cm}
-    % Solid accent rule matching the clean design language
-    {\noindent\textcolor{ThemePrimary}{\rule{\textwidth}{1.5pt}}\par}%
+    % Solid accent rule matching the clean design language (2026-11-30: 1pt like the other rules;
+    % before, 1.5pt)
+    {\noindent\textcolor{ThemePrimary}{\rule{\textwidth}{1pt}}\par}%
     \vspace{1.8cm}
     {\sffamily\fontsize{18pt}{24pt}\selectfont\bfseries\color{ThemeSecondary!90!black} Lecture Notes \& Transcription \par}
     \vspace{0.8cm}
@@ -1811,7 +1805,7 @@ breakable
 \noindent\begin{minipage}{\textwidth}
     \begin{tcolorbox}[
         arc=6pt,
-        boxrule=0.8pt,
+        boxrule=1pt, % 2026-11-30: 1pt like every line (before, 0.8pt)
         colback=MidnightBlue!2!white,
         colframe=MidnightBlue!25!white,
         left=12pt, right=12pt, top=10pt, bottom=10pt
