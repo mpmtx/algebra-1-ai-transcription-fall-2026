@@ -945,13 +945,21 @@ pdfauthor={Prof. Rahul Pandharipande}
 % ==========================================
 
 % Speaker of the following speech blocks (guest lecturer, change mid-lecture); \setSpeaker{} clears it.
-% Shown faintly after the timestamp; without \setSpeaker nothing is shown.
+% Shown faintly after the timestamp; without \setSpeaker nothing is shown. 2026-11-30: not shown for
+% the course lecturer (\courselecturer), who gives every lecture: his name stood on all of the
+% about 1,100 speech titles. A guest or the TA set with \setSpeaker is still shown.
 \providecommand{\lecturespeaker}{}
+\providecommand{\courselecturer}{}
 \providecommand{\setSpeaker}[1]{\renewcommand{\lecturespeaker}{#1}}
-\providecommand{\speakertag}{\ifdefempty{\lecturespeaker}{}{\quad{\mdseries\footnotesize\color{black!45}\faUser\ \ \lecturespeaker}}}
+\providecommand{\speakertag}{\ifdefempty{\lecturespeaker}{}{\ifdefequal{\lecturespeaker}{\courselecturer}{}{\quad{\mdseries\footnotesize\color{black!45}\faUser\ \ \lecturespeaker}}}}
 % Every recorded lecture of this book is given by the course lecturer, so the speaker is set once
 % here rather than in each lecture file; a lecture with a guest sets its own \setSpeaker.
+\renewcommand{\courselecturer}{Prof. Rahul Pandharipande}
 \setSpeaker{Prof. Rahul Pandharipande}
+
+% The timestamp in a speech title, e.g. [00:33:08 - 00:34:58]: small, regular and grey like the
+% speaker tag, so that "Spoken Transcript" reads first (2026-11-30; before, in the bold title colour).
+\providecommand{\speechtimestamp}[1]{\enspace{\mdseries\footnotesize\color{black!45}[#1]}}
 
 % Width of the left bar of the speech, insight, student and content boxes (the first three
 % end in a curved tail). 2026-11-30: 1pt, so that every line of the page has one weight: the
@@ -1007,7 +1015,7 @@ code={
     }
   \fi
 },
-title={\sffamily\bfseries\textcolor{\ifinsideproof EnvSpokenProof\else EnvSpoken\fi}{\faMicrophone\ \ Spoken Transcript\ifblank{#1}{}{ [#1]}\speakertag}},
+title={\sffamily\bfseries\textcolor{\ifinsideproof EnvSpokenProof\else EnvSpoken\fi}{\faMicrophone\ \ Spoken Transcript\ifblank{#1}{}{\speechtimestamp{#1}}\speakertag}},
 attach title to upper={\par\setlength{\parindent}{\standardparindent}\setlength{\parskip}{\customparskip}\vspace{0.36\textline}},
 breakable
 }
@@ -1234,27 +1242,51 @@ attach title to upper=\par\vspace{0.36\textline},
 breakable
 }
 
-% 7. AI note
+% 7. AI note (also the "Beyond the Lecture" notes). 2026-11-30: drawn like the insight box, a
+% tinted box with the bar and its tail and the title in the box colour; before, a framed box with
+% a filled title bar, which looked heavy next to the other boxes:
+% \newtcolorbox{aiNote}[1][AI Note]{
+% enhanced,
+% colback=EnvAIBg,
+% dynamic shadow,
+% code={
+%   \ifinsideproof
+%     \tcbset{colframe=EnvAIProof}
+%   \else
+%     \tcbset{colframe=EnvAIBorder}
+%   \fi
+% },
+% fonttitle=\bfseries\sffamily,
+% coltitle=EnvAITitleText,
+% title={\begingroup\colorlet{QuoteRed}{EnvAITitleText}\faRobot\ \ #1\endgroup},
+% boxrule=1pt,
+% arc=3pt,
+% breakable
+% }
 \newtcolorbox{aiNote}[1][AI Note]{
 enhanced,
+frame hidden,
+boxrule=0pt,
+sharp corners=north,
+arc=3mm,
 colback=EnvAIBg,
 dynamic shadow,
 code={
+  \ifinsideproof\tcbset{coltitle=EnvAIProof}\else\tcbset{coltitle=EnvAIBorder}\fi % bold title text: see before title app
   \ifinsideproof
-    \tcbset{colframe=EnvAIProof}
+    \tcbset{
+      underlay unbroken and last={\boxbartail{EnvAIProof}},
+      underlay first and middle={\boxbarstraight{EnvAIProof}}
+    }
   \else
-    \tcbset{colframe=EnvAIBorder}
+    \tcbset{
+      underlay unbroken and last={\boxbartail{EnvAIBorder}},
+      underlay first and middle={\boxbarstraight{EnvAIBorder}}
+    }
   \fi
 },
-fonttitle=\bfseries\sffamily,
-% 2026-10-25: Title text color set to EnvAITitleText (#668F99, previously white):
-% coltitle=white,
-coltitle=EnvAITitleText,
-% 2026-11-27: \qt quote marks in the title take the title colour (QuoteRed, the heading purple, was faint on the title bar):
-% title={\faRobot\ \ #1},
-title={\begingroup\colorlet{QuoteRed}{EnvAITitleText}\faRobot\ \ #1\endgroup},
-boxrule=1pt,
-arc=3pt,
+title={\sffamily\bfseries\textcolor{\ifinsideproof EnvAIProof\else EnvAIBorder\fi}{\faRobot\ \ #1}},
+attach title to upper=\par\vspace{0.36\textline},
 breakable
 }
 
