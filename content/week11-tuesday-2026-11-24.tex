@@ -973,7 +973,7 @@ Therefore, the remainder $f(\alpha)$ vanishes if and only if $(x - \alpha) \mid 
 \end{content}
 
 \begin{speech}[00:56:32 - 00:57:30]
-So, the outcome of this is also conceptual: if we ever find something here --- if $f$ is irreducible and degree at least $2$, then there are no solutions \inlinemetanote{writes in brackets: $\bigl[\,\text{If } f \text{ is irr and } \operatorname{dg} \ge 2 \implies \text{There are no solutions!}\,\bigr]$}. Because if there were a solution, I could factor it.
+So, the outcome of this is also conceptual: if we ever find something here --- if $f$ is irreducible and degree at least $2$, then there are no solutions (i.e., no roots in $k$) \inlinemetanote{writes in brackets: $\bigl[\,\text{If } f \text{ is irr and } \operatorname{dg} \ge 2 \implies \text{There are no solutions!}\,\bigr]$}. Because if there were a solution, I could factor it.
 
 All right? So, the real input is this... The starting point here is we have this $k$, $f \in k[x]$, $f$ irreducible, and if it's degree $2$ or higher, this means there are no solutions \inlinemetanote{draws vertical divider lines and writes \qt{$k$, $f \in k[x]$, $f$ is irr.} and \qt{$\operatorname{dg}(f) \ge 2 \implies \text{No solns in } k$}}.
 \end{speech}
@@ -1083,7 +1083,7 @@ The first thing is that to be a maximal ideal, $(f)$ can't be all of the thing \
 
 The second thing we have to show is that suppose I have an ideal in between, then either $I$ is equal to $(f)$ or $I$ is equal to the whole thing \inlinemetanote{writes \qt{Suppose $(f) \subset I \subset k[x]$} and \qt{then either $I = (f)$ or $I = k[x]$}}.
 
-Those are the two conditions to be a maximal ideal. Do you remember this? That means the ideal's a champion: you cannot beat it without being the whole, right?
+Those are the two conditions to be a maximal ideal. Do you remember this? That means the ideal's a champion: you cannot beat it without being the whole (i.e., an ideal that strictly contains it is the whole ring), right?
 \end{speech}
 
 \begin{content}[Maximal Ideal Criterion and Properness]
@@ -1129,7 +1129,7 @@ Therefore, $(f)$ is a maximal ideal of $k[x]$, and consequently $K = \faktor{k[x
 \end{proofWrapper}
 
 \begin{speech}[01:08:17 - 01:09:07]
-The first step is to understand for this granting of the wish that this $\faktor{k[x]}{(f)}$ is a field. It's born a ring, but since it's maximal, it's a field. So, that's one.
+The first step is to understand for this granting of the wish that this $\faktor{k[x]}{(f)}$ is a field. It's born a ring (i.e., it is constructed as a quotient ring), but since it's maximal, it's a field. So, that's one.
 
 Okay. The second thing --- see, it's all going to be very simple and almost tautological, and you're going to regret you made this wish \inlinemetanote{erases the lower chalkboard}.
 
@@ -1143,9 +1143,9 @@ The second is that our original $k$ sits inside $K$ canonically \inlinemetanote{
 
 And the proof of this is just I give you the map: if you have an element, say $\gamma$ in little $k$, how do I get to big $K$? I just consider the quotient class of $\gamma$ in big $K$ \inlinemetanote{writes \qt{pf: $\gamma \in k$} and \qt{$\longmapsto \bar{\gamma} \in K$}}. And that's the homomorphism from little $k$ to big $K$ \inlinemetanote{writes: $\phi \colon k \to K$}. It's just you take the equivalence class, and nothing else happens.
 
-So, you have to worry: this is a homomorphism from one field to the other. So, there are only two possibilities: either it's an injection, or it's zero --- but it can't be zero because $1$ goes to $1$. Another way to say it is that if I take two constants... how could a constant that's not zero go to zero here? The only way is if that constant were in this ideal. But that's impossible, because this is some polynomial of some degree; this ideal doesn't have any constants in it. So, the constants live.
+So, you have to worry: this is a homomorphism from one field to the other. So, there are only two possibilities: either it's an injection, or it's zero --- but it can't be zero because $1$ goes to $1$. Another way to say it is that if I take two constants... how could a constant that's not zero go to zero here? The only way is if that constant were in this ideal. But that's impossible, because this is some polynomial of some degree; this ideal doesn't have any constants in it. So, the constants live (i.e., no non-zero constant $\gamma$ becomes $\bar{\gamma} = 0$ in $K$).
 
-This is a confusing way of saying something very simple: this quotient has the notion of the little field in it by taking the constants here, and they never die because a constant can't be a multiple of $f$. So, it's a little confusing, but actually nothing's gone on here.
+This is a confusing way of saying something very simple: this quotient has the notion of the little field in it by taking the constants here, and they never die (i.e., they stay non-zero in $K$) because a constant can't be a multiple of $f$. So, it's a little confusing, but actually nothing's gone on here.
 \end{speech}
 
 \begin{content}[{Canonical Embedding of \texorpdfstring{$k$}{k} into \texorpdfstring{$K$}{K}}]
@@ -1171,11 +1171,11 @@ Any non-zero element of the principal ideal $(f)$ has the form $f \cdot q$ with 
 \begin{speech}[01:11:18 - 01:13:26]
 Right, so, what we have is what's called a \newterm{field extension}. We have our little $k$, and it sits inside big $K$ \inlinemetanote{writes \qt{$k$} and writes \qt{$K$} above $k$ connected by a vertical line}. Often it's written like this. If you see this in a math book, this is called a field extension, and it just means you have one field inside another field \inlinemetanote{writes \qt{field extension} with an arrow pointing to the diagram, and writes \qt{$k \subset K$}}. That's all it means. And here, there's this identification: this field exists by itself, and we put it inside by taking the equivalence classes. All right.
 
-So, that's step two. The answer to the question: first is this production of the big field $K$, and the second is realizing our little field lives inside the big field, and of course the third is the root, the production of the root \inlinemetanote{writes: Root:}. And so, we let $\alpha$ in big $K$ be the equivalence class of $x$ \inlinemetanote{writes \qt{$\alpha \in K$} and \qt{$\alpha = \bar{x}$}}. Okay?
+So, that's step two. The answer to the question: first is this production of the big field $K$, and the second is realizing our little field lives inside the big field (i.e., $k$ is identified with the subfield of $K$ formed by the classes $\bar{\gamma}$ of the constants), and of course the third is the root, the production of the root \inlinemetanote{writes: Root:}. And so, we let $\alpha$ in big $K$ be the equivalence class of $x$ \inlinemetanote{writes \qt{$\alpha \in K$} and \qt{$\alpha = \bar{x}$}}. Okay?
 
 Now I've given you, or the genie's given you, this big field, this is the original field that you were suffering with, and also an element \inlinemetanote{writes \qt{$K$}, \qt{$k$} below $K$ connected by a vertical line, and \qt{$\ni \alpha$}}. Do you agree? And almost nothing's happened here. But do you agree with this? It's important to understand: this is $\bar{x}$, and $\bar{x}$ is a well-defined element here (i.e., in $K$), meaning it's the equivalence class of $x$.
 
-All right. And now the third thing is we check: we take this polynomial; the polynomial was born here, little $k$ \inlinemetanote{writes: $f \in k[x]$}. But we can also view it --- since this is inside big $K$ --- we can view this polynomial to be a polynomial here, because little $k$ are just some elements of big $K$, so we can just view it as a polynomial with coefficients in big $K$ \inlinemetanote{writes \qt{$\subset K[x]$}, \qt{we can view}, and \qt{$f \in K[x]$}}.
+All right. And now the third thing is we check: we take this polynomial; the polynomial was born here, little $k$ (i.e., its coefficients are in $k$) \inlinemetanote{writes: $f \in k[x]$}. But we can also view it --- since this is inside big $K$ --- we can view this polynomial to be a polynomial here, because little $k$ are just some elements of big $K$ (i.e., each $c \in k$ is identified with its class $\bar{c} \in K$), so we can just view it as a polynomial with coefficients in big $K$ \inlinemetanote{writes \qt{$\subset K[x]$}, \qt{we can view}, and \qt{$f \in K[x]$}}.
 \end{speech}
 
 \begin{content}[Field Extensions and the Element \texorpdfstring{$\alpha = \bar{x} \in K$}{alpha = x-bar in K}]

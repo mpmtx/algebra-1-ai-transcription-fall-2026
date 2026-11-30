@@ -156,7 +156,7 @@ Textbooks call this statement the Frobenius identity, informally also the Freshm
 \subsection{Polynomial Rings and Power Series Rings as Integral Domains}
 
 \begin{speech}[00:05:44 - 00:06:39]
-And then there were some definitions: if I take $R$ now to be an integral domain, \inlinemetanote{writes: $R$ int.\ domain} we had defined here $R[x]$, that's polynomials in one variable, this is also an integral domain. \inlinemetanote{writes: $R[x]$ also int. domain} We discussed that (Recall: the highest-term argument in \cref{thm:units-polynomial-ring-integral-domain}). You use the highest term, and if $R$ is an integral domain, when you multiply polynomials, the highest term lives, so it stays an integral domain.
+And then there were some definitions: if I take $R$ now to be an integral domain, \inlinemetanote{writes: $R$ int.\ domain} we had defined here $R[x]$, that's polynomials in one variable, this is also an integral domain. \inlinemetanote{writes: $R[x]$ also int. domain} We discussed that (Recall: the highest-term argument in \cref{thm:units-polynomial-ring-integral-domain}). You use the highest term, and if $R$ is an integral domain, when you multiply polynomials, the highest term lives (i.e., the highest term of the product is the product of the two highest terms, which is not $0$), so it stays an integral domain.
 
 But what I didn't say is this is also an integral domain: $R[[x]]$. \inlinemetanote{writes: $R[[x]]$ also int. domain} And one needs a different argument here, because power series don't have highest terms. And so, the answer is, well, what do you think the answer is? You can't use the highest term here, so what should you use?
 \end{speech}
@@ -684,7 +684,7 @@ How do I name an element in $R \bmod I$? One way to do it is: you take $x$ in $R
 
 Another standard way to denote it... there's kind of three ways to denote this: if $x$ is in $R$, we can take $\bar{x}$ in $R \bmod I$; \inlinemetanote{writes: $\bar{x} \in \faktor{R}{I}$} if you really want to write things out really explicitly, you can write it like that: \inlinemetanote{writes: $x + I \in \faktor{R}{I}$} because the equivalence class of $x$ is the set of things where you take... the equivalence class of $x$ is equal to all those things $x + i$ where $i$ is in $I$. \inlinemetanote{writes: $\bar{x} = \{x + i \mid i \in I\}$} Is that clear? Because if you're equivalent to $x$, your difference is in $I$. So, this is explicitly what the equivalence class is. And since it's $x$ plus something in $I$, some people will write it like this: \inlinemetanote{points to $x + I$} okay? It's kind of messy to keep that around, but in some arguments it's nice, so, that's a second way to write it.
 
-The third way to write it, which is by far the most common, is you just call it $x$. \inlinemetanote{writes: $x \in \faktor{R}{I}$} That's by far the most common, because you can see that... then if you use this, you have to be very careful. Sometimes, like in this, when $x$ was born, it was an element, and then when you put it here, it becomes an equivalence class, and you have to keep track of the data type of $x$ in your head. But I would say that that's kind of the three ways to do it. They all have their own advantages. Well, this one has limited advantage, but okay.
+The third way to write it, which is by far the most common, is you just call it $x$. \inlinemetanote{writes: $x \in \faktor{R}{I}$} That's by far the most common, because you can see that... then if you use this, you have to be very careful. Sometimes, like in this, when $x$ was born (i.e., introduced), it was an element, and then when you put it here, it becomes an equivalence class, and you have to keep track of the data type of $x$ in your head. But I would say that that's kind of the three ways to do it. They all have their own advantages. Well, this one has limited advantage, but okay.
 \end{speech}
 
 \begin{content}[Three Standard Notations for Residue Classes]
@@ -714,7 +714,7 @@ So, that's the zero here: it's the equivalence class of zero, which is not a sur
 
 Okay, so, now let us define addition. \inlinemetanote{writes: Let us define $+$} And it's still called plus. Very formally, you shouldn't call the binary operation in two different rings the same thing, because they're kind of different. But no one does that; everyone calls it plus, and it makes following the definitions... it makes you have to concentrate to follow the definitions.
 
-So, let's define plus. What does that mean? To define plus, I take an element --- this is an element of $R \bmod I$ --- and I take another element of $R \bmod I$, and I have to define this plus. I have to define it: \inlinemetanote{writes: $\bar{x} + \bar{y} \underset{\text{DEF}}{=} \overline{x+y}$} okay? This equation here is going to define it. This is the definition. And how am I going to define it? Well, I only know how to add $x$ and $y$ one way, because they were born in $R$, and it's the only thing I know how to do. So, this is the only thing possibly I could write.
+So, let's define plus. What does that mean? To define plus, I take an element --- this is an element of $R \bmod I$ --- and I take another element of $R \bmod I$, and I have to define this plus. I have to define it: \inlinemetanote{writes: $\bar{x} + \bar{y} \underset{\text{DEF}}{=} \overline{x+y}$} okay? This equation here is going to define it. This is the definition. And how am I going to define it? Well, I only know how to add $x$ and $y$ one way, because they were born in $R$ (i.e., they are elements of $R$), and it's the only thing I know how to do. So, this is the only thing possibly I could write.
 \end{speech}
 
 \begin{content}[Distinguished Elements and the Definition of Addition]
@@ -995,7 +995,7 @@ The same theorem holds for groups, with a normal subgroup in the role of the ide
 \subsection{Step 1: Construction and Well-Definedness of the Induced Map \texorpdfstring{$\bar{f}$}{fbar}}
 
 \begin{speech}[00:53:31 - 00:54:07]
-Okay, so, we have to define $\bar{f}$. What does it mean? We have to define this, this is the definition. So, define $\bar{f}$: it is a homomorphism that starts from $R \bmod \ker(f)$. So, what this thing eats is elements of $R \bmod \ker(f)$. \inlinemetanote{writes: $\bar{f}(\bar{x})$} We have to define this function, and it eats equivalence classes. \inlinemetanote{writes: $\bar{x} \in \faktor{R}{\ker(f)}$}
+Okay, so, we have to define $\bar{f}$. What does it mean? We have to define this, this is the definition. So, define $\bar{f}$: it is a homomorphism that starts from $R \bmod \ker(f)$. So, what this thing eats (i.e., takes as input) is elements of $R \bmod \ker(f)$. \inlinemetanote{writes: $\bar{f}(\bar{x})$} We have to define this function, and it eats equivalence classes. \inlinemetanote{writes: $\bar{x} \in \faktor{R}{\ker(f)}$}
 
 What do you think we're going to do here?
 \end{speech}
@@ -1093,7 +1093,7 @@ That's the additive structure. Then you also have to show that $\bar{f}$ respect
 
 Check this, and if we do that, this is defined to be... first we have the definition of the product, that's this, \inlinemetanote{writes: $\bar{f}(\overline{x y})$} and then this is the definition of $\bar{f}$, that's $f(x y)$, \inlinemetanote{writes: $= f(x y)$} and if we expand this side, this is $f(x) \cdot f(y)$. \inlinemetanote{writes: $= f(x) f(y)$} So, you see, and that's true because $f$ is a homomorphism. \inlinemetanote{writes: True because $f$ is hom $R \to S$.}
 
-So, true because $f$ was born a homomorphism. Okay.
+So, true because $f$ was born a homomorphism (i.e., $f$ is a homomorphism by assumption). Okay.
 \end{speech}
 
 \begin{speech}[01:01:57 - 01:02:41]
