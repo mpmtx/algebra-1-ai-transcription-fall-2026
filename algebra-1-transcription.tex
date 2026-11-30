@@ -945,16 +945,58 @@ pdfauthor={Prof. Rahul Pandharipande}
 % ==========================================
 
 % Speaker of the following speech blocks (guest lecturer, change mid-lecture); \setSpeaker{} clears it.
-% Shown faintly after the timestamp; without \setSpeaker nothing is shown. 2026-11-30: not shown for
-% the course lecturer (\courselecturer), who gives every lecture: his name stood on all of the
-% about 1,100 speech titles. A guest or the TA set with \setSpeaker is still shown.
+% It is shown faintly after the timestamp, on the speech blocks that \speakershow picks:
+%   lecture  the first speech block of each lecture, and every block whose speaker differs from
+%            the block before (a guest, the TA, the lecturer again after them)
+%   book     the first speech block of the whole book, and every block whose speaker changes
+%   change   only the blocks whose speaker changes (none at the start)
+%   always   every speech block
+%   never    no block
+% To try another, change the line below, or define it before the preamble is read, e.g.
+%   pdflatex -jobname=test '\def\speakershow{book}\input{algebra-1-transcription}'
+% 2026-11-30: lecture; before, always (the name stood on all 1,107 speech titles).
+\providecommand{\speakershow}{lecture}
 \providecommand{\lecturespeaker}{}
-\providecommand{\courselecturer}{}
 \providecommand{\setSpeaker}[1]{\renewcommand{\lecturespeaker}{#1}}
-\providecommand{\speakertag}{\ifdefempty{\lecturespeaker}{}{\ifdefequal{\lecturespeaker}{\courselecturer}{}{\quad{\mdseries\footnotesize\color{black!45}\faUser\ \ \lecturespeaker}}}}
+% Once per speech block, before its title is set (in the box's options), \spkstep decides whether
+% the block shows the speaker and remembers the speaker for the next block; the title only reads
+% the result (\speakertag), so setting it twice could not change it.
+\newif\ifspkfirstinbook \spkfirstinbooktrue
+\newif\ifspkfirstinlecture \spkfirstinlecturefalse % set by \lecturechapter
+\newif\ifspkhavelast \spkhavelastfalse
+\newif\ifspkshow
+\newcommand{\spktag}{}
+\newcommand{\spkstep}{%
+  \spkshowfalse
+  \ifdefempty{\lecturespeaker}{}{%
+    \ifspkhavelast
+      \ifx\lecturespeaker\spklastspeaker\else
+        \ifdefstring{\speakershow}{never}{}{\spkshowtrue}% the speaker changed
+      \fi
+    \fi
+    \ifdefstring{\speakershow}{always}{\spkshowtrue}{}%
+    \ifdefstring{\speakershow}{lecture}{\ifspkfirstinlecture\spkshowtrue\fi}{}%
+    \ifdefstring{\speakershow}{book}{\ifspkfirstinbook\spkshowtrue\fi}{}%
+  }%
+  \ifspkshow
+    \global\let\spkshownspeaker\lecturespeaker
+    \gdef\spktag{\quad{\mdseries\footnotesize\color{black!45}\faUser\ \ \spkshownspeaker}}%
+  \else
+    \gdef\spktag{}%
+  \fi
+  \global\spkfirstinbookfalse
+  \global\spkfirstinlecturefalse
+  \global\spkhavelasttrue
+  \global\let\spklastspeaker\lecturespeaker}
+\providecommand{\speakertag}{\spktag}
+\AtBeginDocument{%
+  \ifboolexpr{test {\ifdefstring{\speakershow}{lecture}} or test {\ifdefstring{\speakershow}{book}}
+    or test {\ifdefstring{\speakershow}{change}} or test {\ifdefstring{\speakershow}{always}}
+    or test {\ifdefstring{\speakershow}{never}}}{}%
+    {\PackageWarningNoLine{speech}{Unknown \string\speakershow\space `\speakershow'; use lecture,
+      book, change, always or never}}}
 % Every recorded lecture of this book is given by the course lecturer, so the speaker is set once
 % here rather than in each lecture file; a lecture with a guest sets its own \setSpeaker.
-\renewcommand{\courselecturer}{Prof. Rahul Pandharipande}
 \setSpeaker{Prof. Rahul Pandharipande}
 
 % The timestamp in a speech title, e.g. [00:33:08 - 00:34:58]: small, regular and grey like the
@@ -1002,6 +1044,7 @@ arc=3mm,
 colback=EnvSpokenBg,
 dynamic shadow,
 code={
+  \spkstep % does this block show the speaker? (\speakershow)
   \ifinsideproof\tcbset{coltitle=EnvSpokenProof}\else\tcbset{coltitle=EnvSpoken}\fi % bold title text: see before title app
   \ifinsideproof
     \tcbset{
@@ -1636,6 +1679,7 @@ breakable
 \renewcommand{\theHchapter}{\thechapter.\arabic{lecturecount}}
 
 \NewDocumentCommand{\lecturechapter}{ o m m m m }{%
+  \global\spkfirstinlecturetrue % its first speech block shows the speaker (\speakershow lecture)
   \restorelecturesubcountersfalse
   \stepcounter{lecturecount}%
   \IfValueT{#1}{%
