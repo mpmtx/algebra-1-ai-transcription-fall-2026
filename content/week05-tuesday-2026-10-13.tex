@@ -953,10 +953,10 @@ Actually, I don't like the idea that the work in math I do is dependent on these
 \begin{tikzpicture}[scale=1.3, >=Stealth]
     \node[draw, thick, rounded corners, fill=MidnightBlue!10, inner sep=6pt] (ac) at (0, 1.5) {\textbf{Axiom of Choice ($\text{AC}$)}};
     \node[draw, thick, rounded corners, fill=BurntOrange!15, inner sep=6pt] (zorn) at (4.2, 1.5) {\textbf{Zorn's Lemma}};
-    \node[draw, thick, rounded corners, fill=ForestGreen!15, inner sep=6pt] (krull) at (4.2, 0) {\textbf{Every Ring $R \neq 0$ Has a Maximal Ideal}};
+    \node[draw, thick, rounded corners, fill=ProofTint!15, inner sep=6pt] (krull) at (4.2, 0) {\textbf{Every Ring $R \neq 0$ Has a Maximal Ideal}};
 
     \draw[<->, ultra thick, MidnightBlue] (ac) -- node[above, font=\footnotesize, align=center] {$\text{ZF}$-\\equivalent} (zorn);
-    \draw[->, ultra thick, ForestGreen] (zorn) -- node[right, font=\footnotesize] {applied to $(\mathscr{I}^*(R), \subset)$} (krull);
+    \draw[->, ultra thick, ProofTint] (zorn) -- node[right, font=\footnotesize] {applied to $(\mathscr{I}^*(R), \subset)$} (krull);
 \end{tikzpicture}
 \end{center}
 \end{content}
@@ -1066,7 +1066,7 @@ Let $n \in \mathbb{Z}_{\ge 2}$. The principal ideal $(n) = n\mathbb{Z} \subset \
 
 \textbf{Boundary Cases for Principal Ideals in $\mathbb{Z}$:}
 \begin{itemize}
-    \item \textbf{The Zero Ideal $(0) \subset \mathbb{Z}$ (\textcolor{ForestGreen}{PRIME}):}
+    \item \textbf{The Zero Ideal $(0) \subset \mathbb{Z}$ (\textcolor{ProofTint}{PRIME}):}
     Since $\mathbb{Z}$ has no zero divisors ($a \neq 0 \land b \neq 0 \implies a b \neq 0$), $(0)$ satisfies \eqref{eq:prime-ideal-condition}. Moreover, $(0) \neq \mathbb{Z}$, so $(0)$ is indeed a prime ideal.
     \item \textbf{The Unit Ideal $(1) = \mathbb{Z}$ (\textcolor{BrickRed}{NOT PRIME}):}
     Since $(1) = \mathbb{Z}$, it is not a proper ideal ($(1) \notin \mathscr{I}^*(\mathbb{Z})$), violating the properness axiom.
@@ -1365,10 +1365,10 @@ Is $I$ a prime ideal of $C^\infty(\mathbb{R})$?
     \draw[ultra thick, NavyBlue] (2, 1.0) -- (4.0, 1.0);
     \node[NavyBlue, font=\bfseries] at (3.5, 1.2) {$b(x)$};
 
-    \draw[ultra thick, ForestGreen, domain=1:2, samples=50]
+    \draw[ultra thick, ProofTint, domain=1:2, samples=50]
         plot (\x, {0.25 * (1 + cos(deg(pi * (\x - 1)))) * (1 - cos(deg(pi * (\x - 1))))});
-    \node[ForestGreen, font=\bfseries, anchor=west] at (2.4, 0.4) {$(ab)(x)$};
-    \draw[->, thin, ForestGreen] (2.4, 0.38) -- (1.7, 0.19);
+    \node[ProofTint, font=\bfseries, anchor=west] at (2.4, 0.4) {$(ab)(x)$};
+    \draw[->, thin, ProofTint] (2.4, 0.38) -- (1.7, 0.19);
 \end{tikzpicture}
 \end{center}
 
@@ -1460,7 +1460,7 @@ Evaluating these candidates modulo $7$:
 7 &\equiv 0 \pmod 7 && (\text{fails}) \\
 12 &\equiv 5 \pmod 7 && (\text{fails}) \\
 17 &\equiv 3 \pmod 7 && (\text{fails}) \\
-22 &\equiv 1 \pmod 7 && (\text{\textcolor{ForestGreen}{success!}})
+22 &\equiv 1 \pmod 7 && (\text{\textcolor{ProofTint}{success!}})
 \end{align*}
 Thus, $z = 22$ is a solution.
 \end{example}

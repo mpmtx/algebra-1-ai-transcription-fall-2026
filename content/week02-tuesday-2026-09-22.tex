@@ -390,7 +390,7 @@ Do you understand this statement? This was maybe not said as clearly as possible
 
     \draw[thick, ->, gray!70] (0, 0.0) -- (2.6, 0.0) node[right, text=black] {$\mathbb{R}^*_{>0}$};
     \draw[fill=white, draw=gray!70, thick] (0, 0.0) circle (2pt);
-    \fill[ForestGreen] (1, 0.0) circle (2pt) node[above, font=\footnotesize] {$1$};
+    \fill[ProofTint] (1, 0.0) circle (2pt) node[above, font=\footnotesize] {$1$};
 
     \draw[dashed, gray!40] (0, -0.2) -- (0, 1.2);
     \node[anchor=east, font=\footnotesize, text=gray] at (-0.04, 0.62) {$0$};
@@ -906,7 +906,7 @@ Yeah, so, it's not a subring. Ideal: yes; subring: no: \inlinemetanote{writes \q
 \begin{example}[The Even Integers $2\mathbb{Z} \subset \mathbb{Z}$]\label[example]{ex:even-integers-ideal}
 Consider the set of even integers $2\mathbb{Z} := \{ 2k \mid k \in \mathbb{Z} \}$ as a subset of the ring $(\mathbb{Z}, +, \cdot, 0, 1)$.
 \begin{itemize}
-    \item \textbf{$2\mathbb{Z}$ is an ideal of $\mathbb{Z}$ (\textcolor{ForestGreen}{YES}):}
+    \item \textbf{$2\mathbb{Z}$ is an ideal of $\mathbb{Z}$ (\textcolor{ProofTint}{YES}):}
     \begin{enumerate}[label=\textbf{(\alph*)}]
         \item Additively, $2\mathbb{Z} \subset \mathbb{Z}$ is a subgroup, since $0 \in 2\mathbb{Z}$, the sum of two evens is even ($2k + 2\ell = 2(k+\ell)$), and the negative of an even is even ($-(2k) = 2(-k)$).
         \item Multiplicatively, $2\mathbb{Z}$ absorbs products from all of $\mathbb{Z}$: for any $r \in \mathbb{Z}$ and $2k \in 2\mathbb{Z}$, we have $r \cdot (2k) = 2(rk) \in 2\mathbb{Z}$.
@@ -1039,7 +1039,7 @@ These are not supposed to be hard questions; it's just about whether you have ab
 \begin{content}[Resolution: Subring vs. Ideal for $\mathbb{Z}[x^2]$]
 \begin{example}[{Polynomials in $x^2$: $\mathbb{Z}[x^2] \subset \mathbb{Z}[x]$}]\label[example]{ex:even-polynomials-subring}
 \begin{itemize}
-    \item \textbf{$\mathbb{Z}[x^2]$ is a subring of $\mathbb{Z}[x]$ (\textcolor{ForestGreen}{YES}):}
+    \item \textbf{$\mathbb{Z}[x^2]$ is a subring of $\mathbb{Z}[x]$ (\textcolor{ProofTint}{YES}):}
     \begin{enumerate}[label=\textbf{(\alph*)}]
         \item Contains $0 = 0 \cdot x^0$ and $1 = 1 \cdot x^0$.
         \item Closed under addition: The sum of two polynomials with only even powers of $x$ again has only even powers of $x$.
@@ -1461,7 +1461,7 @@ By Heine--Borel, $\operatorname{supp}(f)$ is compact if and only if it is bounde
     \draw[thick, gray] (-1.5, 0.08) -- (-1.5, -0.08);
     \draw[thick, gray] (1.5, 0.08) -- (1.5, -0.08);
 
-    \draw[thick, ForestGreen, |-|] (-1.5, -0.35) -- (1.5, -0.35) node[midway, below, font=\footnotesize] {$\operatorname{supp}(f) \subset [a, b]$};
+    \draw[thick, ProofTint, |-|] (-1.5, -0.35) -- (1.5, -0.35) node[midway, below, font=\footnotesize] {$\operatorname{supp}(f) \subset [a, b]$};
     \node[anchor=east, font=\footnotesize] at (-1.56, -0.35) {$a$};
     \node[anchor=west, font=\footnotesize] at (1.56, -0.35) {$b$};
 
@@ -1528,7 +1528,7 @@ Those are functions that look like... They do whatever they want, and then event
         .. controls (0.6, 0.3) and (0.7, 0) .. (0.8, 0) -- (2.4, 0);
 
     \node[BurntOrange, font=\bfseries] at (-0.8, 1.5) {$f \in J$};
-    \node[font=\footnotesize, ForestGreen, anchor=west] at (0.95, 0.4) {$f(x) = 0 \quad \forall x \ge M$};
+    \node[font=\footnotesize, ProofTint, anchor=west] at (0.95, 0.4) {$f(x) = 0 \quad \forall x \ge M$};
 \end{tikzpicture}
 \end{center}
 
@@ -1872,7 +1872,7 @@ A \newterm{category} $\operatorname{Cat}$ consists of:
 
     \draw[->, thick, RoyalBlue] (A) -- node[below] {$f$} (B);
     \draw[->, thick, RoyalBlue] (B) -- node[above right] {$g$} (C);
-    \draw[->, thick, ForestGreen] (A) -- node[above left] {$g \circ f$} (C);
+    \draw[->, thick, ProofTint] (A) -- node[above left] {$g \circ f$} (C);
 
     \draw[->, thick, BurntOrange] (A) to[out=150, in=210, looseness=4] node[left] {$\operatorname{Id}_A$} (A);
     \draw[->, thick, BurntOrange] (B) to[out=30, in=-30, looseness=4] node[right] {$\operatorname{Id}_B$} (B);
@@ -1950,10 +1950,10 @@ Two objects $A$ and $B$ are called \newterm{isomorphic} (written $A \cong B$) if
 \begin{center}
 \begin{tikzpicture}[scale=1.4, >=Stealth]
     \node[circle, draw=MidnightBlue, fill=MidnightBlue!10, thick, font=\bfseries] (A) at (0,0) {$A$};
-    \node[circle, draw=ForestGreen, fill=ForestGreen!10, thick, font=\bfseries] (B) at (3.5,0) {$B$};
+    \node[circle, draw=ProofTint, fill=ProofTint!10, thick, font=\bfseries] (B) at (3.5,0) {$B$};
 
     \draw[->, thick, MidnightBlue] (A) to[bend left=25] node[midway, above] {$f$} (B);
-    \draw[->, thick, ForestGreen] (B) to[bend left=25] node[midway, below] {$g$} (A);
+    \draw[->, thick, ProofTint] (B) to[bend left=25] node[midway, below] {$g$} (A);
 \end{tikzpicture}
 \end{center}
 
@@ -2038,11 +2038,11 @@ satisfying the following structural compatibility axioms:
 
     \draw[->, ultra thick, BurntOrange] (3.0, 0.75) -- node[above, font=\bfseries] {$F$} (4.4, 0.75);
 
-    \node[font=\bfseries, text=ForestGreen] at (6.35, 1.4) {$\widehat{\operatorname{Cat}}$};
-    \draw[thick, dashed, ForestGreen!40, rounded corners=8pt] (5.0, -0.2) rectangle (7.7, 1.7);
+    \node[font=\bfseries, text=ProofTint] at (6.35, 1.4) {$\widehat{\operatorname{Cat}}$};
+    \draw[thick, dashed, ProofTint!40, rounded corners=8pt] (5.0, -0.2) rectangle (7.7, 1.7);
     \node (FA) at (5.6, 0.5) {$F(A)$};
     \node (FB) at (7.1, 0.5) {$F(B)$};
-    \draw[->, thick, ForestGreen] (FA) -- node[above, font=\footnotesize] {$F(f)$} (FB);
+    \draw[->, thick, ProofTint] (FA) -- node[above, font=\footnotesize] {$F(f)$} (FB);
 \end{tikzpicture}
 \end{center}
 \end{content}
@@ -2157,7 +2157,7 @@ defined by:
 
     \node (Vss) at (0, 0.0) {$V^{**}$};
     \node (Wss) at (3.5, 0.0) {$W^{**}$};
-    \draw[->, thick, ForestGreen] (Vss) -- node[above] {$f^{**} = (f^*)^*$} (Wss);
+    \draw[->, thick, ProofTint] (Vss) -- node[above] {$f^{**} = (f^*)^*$} (Wss);
 \end{tikzpicture}
 \end{center}
 
