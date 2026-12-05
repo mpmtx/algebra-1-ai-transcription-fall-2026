@@ -101,7 +101,7 @@ Starting in the plane with two tools --- a compass and an unmarked straightedge 
 \[
 \mathcal{F} \subset \mathbb{R}, \qquad \text{the \newterm{set of constructible numbers}}.
 \]
-The classical Greek construction problems ask which real numbers belong to $\mathcal{F}$.
+The classical Greek construction problems ask which real numbers belong to $\mathcal{F}$. The previous lecture ended with a first application of field extensions to these problems (Week 11, \cref{sec:straightedge-compass}), and this lecture returns to it.
 
 \definecolor{figBlue}{HTML}{07608F}
 \definecolor{figGray}{HTML}{666665}
@@ -147,7 +147,7 @@ Starting from the points $(0, 0)$ and $(1, 0)$ in the plane $\mathbb{R}^2$ (wher
     \item Drawing a straight line through any two already constructed points.
     \item Drawing a circle whose center is an already constructed point and whose radius is the distance between two already constructed points.
 \end{enumerate}
-Any intersection of two such lines, a line and a circle, or two circles is a newly constructed point. Using the compass, any constructed point's distance from the origin can be transferred onto the real line $\mathbb{R}$. The set of all real numbers obtained in this way is the set $\mathcal{F} \subset \mathbb{R}$ of \newterm{constructible numbers}.
+Any intersection of two such lines, a line and a circle, or two circles is a newly constructed point. Using the compass, any constructed point can be brought down to the real line $\mathbb{R}$: the circle about the origin through it meets $\mathbb{R}$ on both sides of $0$. The set of all points of $\mathbb{R}$ obtained in this way is the set $\mathcal{F} \subset \mathbb{R}$ of \newterm{constructible numbers}.
 \end{definition}
 
 \definecolor{figBlue}{HTML}{07608F}
@@ -395,7 +395,7 @@ So, then the proposition: $\cos(20^\circ) \notin \mathcal{F}$ \inlinemetanote{wr
 
 \begin{content}
 \begin{proposition}\label[proposition]{prop:cos20-not-constructible}
-$\cos(20^\circ) \notin \mathcal{F}$. Consequently, a $60^\circ$ angle cannot be trisected with straightedge and compass, so the answer to \cref{q:trisect-angle} is \textcolor{BrickRed}{\emph{No}}.
+$\cos(20^\circ) \notin \mathcal{F}$. Consequently, a $60^\circ$ angle cannot be trisected with straightedge and compass, so the answer to \cref{q:trisect-angle} is \emph{\textcolor{BrickRed}{No}}.
 \end{proposition}
 \end{content}
 
@@ -563,7 +563,7 @@ And I should say that if a linear factor occurs with multiplicity --- like if yo
 \end{speech}
 
 \begin{content}[The Defect Invariant \texorpdfstring{$\Delta(f)$}{Delta(f)}]
-Let $f(x) \in k[x]$ be a polynomial of degree $\deg f = d$. Since $k[x]$ is a unique factorization domain (UFD), $f$ admits an essentially unique factorization into irreducible factors in $k[x]$:
+Let $f(x) \in k[x]$ be a polynomial of degree $\deg f = d$. Since $k[x]$ is a unique factorization domain (UFD, Week 6, \cref{def:ufd,ex:kx-ufd}), $f$ admits an essentially unique factorization into irreducible factors in $k[x]$:
 \[
 f = f_1 \cdot f_2 \cdots f_\ell.
 \]
@@ -683,7 +683,7 @@ That was the whole point of this: we're trying to break this $f_1$ term, so we f
 \begin{content}[Splitting off a Linear Factor in \texorpdfstring{$K[x]$}{K[x]}]
 Since $k \subset K$, any polynomial $f \in k[x]$ can equally be viewed as an element of $K[x]$, and its factorization $f = f_1 f_2 \cdots f_\ell$ in $k[x]$ remains a valid factorization in $K[x]$ (though the factors $f_i$ need no longer be irreducible over $K$).
 
-In particular, because $f_1(\alpha) = 0$ for $\alpha \in K$, the division algorithm in $K[x]$ yields $(x - \alpha) \mid f_1$ in $K[x]$, so we can write
+In particular, because $f_1(\alpha) = 0$ for $\alpha \in K$, the division algorithm in $K[x]$ yields $(x - \alpha) \mid f_1$ in $K[x]$ (Week 11, \cref{prop:root-linear-factor}), so we can write
 \[
 f_1 = g_1(x) \cdot (x - \alpha) \qquad \text{for some } g_1 \in K[x]
 \]
@@ -814,7 +814,7 @@ To keep all subscripts completely explicit in the proof of \cref{prop:existence-
     \[
     f = g_1 (x - \alpha) f_2 \cdots f_\ell \in K[x].
     \]
-    Although this factorization in $K[x]$ need no longer be irreducible (since $g_1, f_2, \dots, f_\ell$ might factor further in $K[x]$), every linear factor that $f$ already had in $k[x]$ persists, and $(x - \alpha)$ is a new linear factor in $K[x]$.
+    Although this factorization in $K[x]$ need no longer be irreducible (since $g_1$, $f_2$, $\dots$, $f_\ell$ might factor further in $K[x]$), every linear factor that $f$ already had in $k[x]$ persists, and $(x - \alpha)$ is a new linear factor in $K[x]$.
 \end{enumerate}
 \end{content}
 
@@ -1221,7 +1221,7 @@ Now, we have this polynomial $f$ here \inlinemetanote{writes \qt{$f \in k[x]$} a
 \end{speech}
 
 \begin{content}[Viewing \texorpdfstring{$E$ and $\hat{E}$}{E and E-hat} as Extensions of \texorpdfstring{$K$}{K}]
-Using the $k$-isomorphism $K \cong \hat{K}$ to identify $\hat{K}$ with $K$, we may view both $E$ and $\hat{E}$ as field extensions of the same intermediate field $K$ (which itself sits over $k$). Moreover, since $k \subset K$, the polynomial $f \in k[x]$ (which satisfies $\Delta_k(f) > 0$ over $k$) also lies in $K[x]$.
+Using the $k$-isomorphism $K \cong \hat{K}$ to identify $\hat{K}$ with $K$, we may view both $E$ and $\hat{E}$ as field extensions of the same intermediate field $K$ (which itself sits over $k$). Moreover, since $k \subset K$, the polynomial $f \in k[x]$ (which satisfies $\Delta_k(f) > 0$ over $k$) also lies in $K[x]$. The identification does not change $f$: the isomorphism $K \cong \hat{K}$ is the identity on $k$, which contains all coefficients of $f$, so $f$ is the same element of $K[x]$ for $E$ and for $\hat{E}$.
 
 \definecolor{figBlue}{HTML}{07608F}
 \definecolor{figGray}{HTML}{666665}
@@ -1446,7 +1446,7 @@ We denote by $\mathbb{Q}(x_1, \dots, x_n)$ the \newterm{field of rational functi
 \[
 \frac{P(x_1, \dots, x_n)}{Q(x_1, \dots, x_n)}, \qquad \text{where } P, Q \in \mathbb{Q}[x_1, \dots, x_n] \text{ are both polynomials (with } Q \neq 0\text{)}.
 \]
-Equivalently, $\mathbb{Q}(x_1, \dots, x_n)$ is the field of fractions of the polynomial ring (integral domain) $\mathbb{Q}[x_1, \dots, x_n]$.
+Equivalently, $\mathbb{Q}(x_1, \dots, x_n)$ is the field of fractions (Week 3, \cref{def:field-of-fractions}) of the polynomial ring (integral domain) $\mathbb{Q}[x_1, \dots, x_n]$.
 \end{notation}
 \end{content}
 

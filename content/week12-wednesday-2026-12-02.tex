@@ -216,6 +216,7 @@ So, I have to show you that it has no repeated roots, that all the roots are dis
     \[
     \#\text{ roots} \le q.
     \]
+    Indeed, distinct roots $\alpha$ give distinct linear factors $x - \alpha$ of $f$ (Week 11, \cref{prop:root-linear-factor}), and by unique factorization in $E[x]$ (Week 6, \cref{ex:kx-ufd}) their product divides $f$, so there are at most $\deg f = q$ of them.
     \item \textbf{Key Reduction:} Does $f$ have repeated roots? If not, then all $q$ factors $(x - \alpha_i)$ have distinct roots, so
     \[
     |\{\alpha_i\}| = q.
@@ -492,7 +493,7 @@ Let $\alpha, \beta \in S$. By the binomial theorem,
 \[
 (\alpha + \beta)^p = \sum_{k=0}^p \binom{p}{k} \alpha^{p-k} \beta^k = \alpha^p + \beta^p + \sum_{k=1}^{p-1} \binom{p}{k} \alpha^{p-k} \beta^k.
 \]
-Since $p$ is prime, $p \mid \binom{p}{k}$ for every $1 \le k \le p-1$. Because $E$ contains $\mathbb{F}_p = \faktor{\mathbb{Z}}{p\mathbb{Z}}$, we have $p = 0$ in $E$, so all intermediate terms vanish and:
+Since $p$ is prime, $p \mid \binom{p}{k}$ for every $1 \le k \le p-1$ (Week 4, \cref{lem:prime-divides-binomial}). Because $E$ contains $\mathbb{F}_p = \faktor{\mathbb{Z}}{p\mathbb{Z}}$, we have $p = 0$ in $E$, so all intermediate terms vanish (Week 4, \cref{prop:frobenius-identity}) and:
 \[
 (\alpha + \beta)^p = \alpha^p + \beta^p.
 \]
@@ -675,7 +676,7 @@ Let $F$ over $\mathbb{F}_p$ be any field of order $|F| = p^n = q$, and let $\alp
     \item \textbf{Case $\alpha = 0$:} Clearly $\alpha^{p^n} = 0^{p^n} = 0 = \alpha$.
     \item \textbf{Case $\alpha \neq 0$:} Then $\alpha \in F^*$, the multiplicative group of units of $F$, which has order $|F^*| = q - 1$. By Lagrange's theorem, $\alpha^{q - 1} = 1$. Multiplying both sides by $\alpha$ gives $\alpha^q = \alpha$.
 \end{itemize}
-Thus, all $q$ elements of $F$ are roots of $x^q - x$. Since these are $q$ distinct roots of the monic polynomial $x^q - x$ of degree $q$, it splits completely in $F[x]$ as $\prod_{\alpha \in F} (x - \alpha)$, and $F$ is trivially generated over $\mathbb{F}_p$ by all of its own elements. Therefore, $F$ is a splitting field of $x^q - x$ over $\mathbb{F}_p$. By the uniqueness of splitting fields up to $\mathbb{F}_p$-isomorphism (\cref{prop:splitting-field-uniqueness}), $F \cong E$.
+Thus, all $q$ elements of $F$ are roots of $x^q - x$. Since these are $q$ distinct roots of the monic polynomial $x^q - x$ of degree $q$, each giving a linear factor (Week 11, \cref{prop:root-linear-factor}), unique factorization in $F[x]$ (Week 6, \cref{ex:kx-ufd}) shows that it splits completely in $F[x]$ as $\prod_{\alpha \in F} (x - \alpha)$, and $F$ is trivially generated over $\mathbb{F}_p$ by all of its own elements. Therefore, $F$ is a splitting field of $x^q - x$ over $\mathbb{F}_p$. By the uniqueness of splitting fields up to $\mathbb{F}_p$-isomorphism (\cref{prop:splitting-field-uniqueness}), $F \cong E$.
 \end{proof}
 
 \begin{steps}[Why Any Field of Order $p^n$ Contains $\mathbb{F}_p$]
@@ -693,6 +694,10 @@ So, we just say it again: you can take $\mathbb{F}_p$, that's one for every prim
 You can imagine that they're going to be very interesting mathematical objects, and they are. They play an amazing role in mathematics, it's just they come usually later in the development.
 \end{speech}
 
+\begin{aiNote}[Beyond the Lecture: Every Finite Field Has Prime-Power Order]
+The classification covers the fields of order $p^n$. That there are no other finite fields rests on one more fact. In a finite field $F$, the additive order of $1$ is finite, and it is a prime $p$ because $F$ is an integral domain; so $1$ generates a copy of $\mathbb{F}_p$ inside $F$. Hence $F$ is a vector space over $\mathbb{F}_p$, of finite dimension $n$ because $F$ is finite, and $|F| = p^n$. So, no field has $6$ or $10$ elements.
+\end{aiNote}
+
 \section{Landscape of Fields and an Explicit Example}
 
 \subsection{Three Families of Fields}
@@ -709,7 +714,7 @@ And then, this what I described today is a totally third view of... family of ex
 Fields arising across mathematics fall broadly into three major families:
 \begin{enumerate}[label=\textbf{\arabic*.}]
     \item \textbf{Continuous Fields (Analysis):} Starting from $\mathbb{R}$, extending to $\mathbb{C}$, and forming fields such as the rational functions $\mathbb{C}(x)$.
-    \item \textbf{Algebraic Number Fields (Number Theory):} Starting from $\mathbb{Q}$ (which, unlike $\mathbb{R}$, has \qt{holes}), extending to fields such as $\mathbb{Q}(i)$ (the field of fractions of the Gaussian integers $\mathbb{Z}[i]$).
+    \item \textbf{Algebraic Number Fields (Number Theory):} Starting from $\mathbb{Q}$ (which, unlike $\mathbb{R}$, has \qt{holes}), extending to fields such as $\mathbb{Q}(i)$ (the field of fractions of the Gaussian integers $\mathbb{Z}[i]$, Week 3, \cref{ex:frac-gaussian-integers}).
     \item \textbf{Finite Fields:} Starting from $\mathbb{F}_p$ and extending to $\mathbb{F}_{p^n} = \mathbb{F}_q$, defined as the splitting field of $x^q - x$ over $\mathbb{F}_p$.
 \end{enumerate}
 
@@ -745,7 +750,7 @@ Fields arising across mathematics fall broadly into three major families:
 \end{content}
 
 \begin{aiNote}[Clarification on \qt{Field of Gaussian Integers}]
-In speech, the lecturer refers to $\mathbb{Q}(i)$ as \qt{the field of Gaussian integers}; strictly speaking, the Gaussian integers $\mathbb{Z}[i]$ form an integral domain whose field of fractions is $\mathbb{Q}(i) = \{ a + bi \mid a, b \in \mathbb{Q} \}$ (the Gaussian rationals).
+In speech, the lecturer refers to $\mathbb{Q}(i)$ as \qt{the field of Gaussian integers}; strictly speaking, the Gaussian integers $\mathbb{Z}[i]$ form an integral domain whose field of fractions is $\mathbb{Q}(i) = \{ a + bi \mid a, b \in \mathbb{Q} \}$ (the Gaussian rationals, Week 3, \cref{ex:frac-gaussian-integers}).
 \end{aiNote}
 
 \subsection{Explicit Example: The Field of Four Elements}
@@ -775,7 +780,7 @@ Using the first wish ($\boxed{\mathrm{W1}}$), we can also construct this field e
 \[
 \faktor{\mathbb{F}_2[x]}{(x^2 + x + 1)} \quad \text{over } \mathbb{F}_2,
 \]
-since $x^2 + x + 1 \in \mathbb{F}_2[x]$ is a quadratic polynomial with no roots in $\mathbb{F}_2$ (checking $0^2 + 0 + 1 = 1 \neq 0$ and $1^2 + 1 + 1 = 1 \neq 0$) and is therefore irreducible over $\mathbb{F}_2$. Because the extension has degree $2$ over $\mathbb{F}_2$, it is a $2$-dimensional $\mathbb{F}_2$-vector space with basis $\{1, \bar{x}\}$ and thus has $2^2 = 4$ elements:
+since $x^2 + x + 1 \in \mathbb{F}_2[x]$ is a quadratic polynomial with no roots in $\mathbb{F}_2$ (checking $0^2 + 0 + 1 = 1 \neq 0$ and $1^2 + 1 + 1 = 1 \neq 0$) and is therefore irreducible over $\mathbb{F}_2$ (Week 11, \cref{exm:irreducible-no-roots}). Because the extension has degree $2$ over $\mathbb{F}_2$ (Week 11, \cref{prop:dim-quotient-field}), it is a $2$-dimensional $\mathbb{F}_2$-vector space with basis $\{1, \bar{x}\}$ and thus has $2^2 = 4$ elements:
 \[
 0, \quad 1, \quad \bar{x}, \quad \bar{x} + 1 \qquad (\text{or } 0, \, 1, \, \alpha, \, \beta).
 \]

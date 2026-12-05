@@ -871,7 +871,7 @@ is solvable for some $y \in A$.
 \end{definition}
 
 \begin{answer}[to \cref{q:q-iso-z}]\label[answer]{ans:q-iso-z}
-\textcolor{BrickRed}{\textbf{No:}} $(\mathbb{Q}, +, 0) \not\cong (\mathbb{Z}, +, 0)$.
+\textbf{\textcolor{BrickRed}{No:}} $(\mathbb{Q}, +, 0) \not\cong (\mathbb{Z}, +, 0)$.
 \end{answer}
 
 \begin{proof}[Proof of \cref{ans:q-iso-z}]
@@ -929,7 +929,7 @@ Is $(\mathbb{Q}^*, \cdot, 1) \stackrel{?}{\cong} (\mathbb{Z}, +, 0)$?
 \end{question}
 
 \begin{answer}[to \cref{q:qstar-iso-z}]\label[answer]{ans:qstar-iso-z}
-\textcolor{BrickRed}{\textbf{No:}} $(\mathbb{Q}^*, \cdot, 1) \not\cong (\mathbb{Z}, +, 0)$.
+\textbf{\textcolor{BrickRed}{No:}} $(\mathbb{Q}^*, \cdot, 1) \not\cong (\mathbb{Z}, +, 0)$.
 \end{answer}
 
 \begin{proof}[Proof 1 of \cref{ans:qstar-iso-z} (Single Generator / Cyclic Structure)]
@@ -1007,7 +1007,7 @@ Is $\mathbb{Z} \stackrel{?}{\cong} \mathbb{Z} \oplus \mathbb{Z}$?
 \end{question}
 
 \begin{answer}[to \cref{q:z-iso-zz}]\label[answer]{ans:z-iso-zz}
-\textcolor{BrickRed}{\textbf{No:}} $\mathbb{Z} \not\cong \mathbb{Z} \oplus \mathbb{Z}$.
+\textbf{\textcolor{BrickRed}{No:}} $\mathbb{Z} \not\cong \mathbb{Z} \oplus \mathbb{Z}$.
 \end{answer}
 
 \begin{proof}[Proof of \cref{ans:z-iso-zz}]
@@ -1055,7 +1055,7 @@ Is $\mathbb{Z}^{17} \stackrel{?}{\cong} \mathbb{Z}^{691}$?
 \end{question}
 
 \begin{answer}[to \cref{q:z17-iso-z691}]\label[answer]{ans:z17-iso-z691}
-\textcolor{BrickRed}{\textbf{No:}} $\mathbb{Z}^{17} \not\cong \mathbb{Z}^{691}$.
+\textbf{\textcolor{BrickRed}{No:}} $\mathbb{Z}^{17} \not\cong \mathbb{Z}^{691}$.
 \end{answer}
 
 Because neither $\mathbb{Z}^{17}$ nor $\mathbb{Z}^{691}$ is singly generated, the single-generator argument no longer applies. Instead, we turn both abelian groups into vector spaces over the field $\faktor{\mathbb{Z}}{2\mathbb{Z}}$ by passing to quotients.
@@ -1142,7 +1142,7 @@ Are $(\mathbb{R}, +, 0) \stackrel{?}{\cong} (\mathbb{C}, +, 0)$?
 \end{question}
 
 \begin{answer}[to \cref{q:r-iso-c}]\label[answer]{ans:r-iso-c}
-\textcolor{ForestGreen}{\textbf{Yes:}} $(\mathbb{R}, +, 0) \cong (\mathbb{C}, +, 0)$ as additive groups!
+\textbf{\textcolor{ForestGreen}{Yes:}} $(\mathbb{R}, +, 0) \cong (\mathbb{C}, +, 0)$ as additive groups!
 \end{answer}
 
 \begin{proof}[Proof of \cref{ans:r-iso-c}]
@@ -2153,7 +2153,7 @@ In the remaining lectures on group theory, the theory of group actions is develo
 \begin{itemize}
     \item \textbf{Left and Right Cosets (\cref{def:left-coset,def:right-coset,prop:normal-left-right-cosets}):} Right-multiplication by $H$ ($xh = y$) partitions $G$ into left cosets $xH$, whereas left-multiplication ($hx = y$) partitions $G$ into right cosets $Hx$. When $H$ is a normal subgroup, $xH = Hx$ for every $x \in G$, so $\left(\faktor{G}{H}\right)_L = \left(\faktor{G}{H}\right)_R$ carries a single, unambiguous quotient group structure.
     \item \textbf{Subgroups of Index $2$ (\cref{def:index-2,prop:index-2-normal}):} Any subgroup $H \subset G$ of index $2$ has only two cosets ($H$ and $G \setminus H$), which forces $yH = Hy$ for all $y \in G$; hence every subgroup of index $2$ is normal.
-    \item \textbf{Correspondence Theorem and Prime-Order Groups (\cref{thm:correspondence-groups,clm:prime-order-cyclic}):} For any normal subgroup $N \subset G$ with quotient map $q \colon G \to \faktor{G}{N}$, the maps $S \mapsto q(S)$ and $\hat{S} \mapsto q^{-1}(\hat{S})$ give a normality-preserving bijection between subgroups of $G$ containing $N$ and subgroups of $\faktor{G}{N}$. Every finite group of prime order $p$ is cyclic and isomorphic to $\left(\faktor{\mathbb{Z}}{p\mathbb{Z}}, +, 0\right)$.
+    \item \textbf{Correspondence Theorem and Prime-Order Groups (\cref{thm:correspondence-groups}, \cref{clm:prime-order-cyclic}):} For any normal subgroup $N \subset G$ with quotient map $q \colon G \to \faktor{G}{N}$, the maps $S \mapsto q(S)$ and $\hat{S} \mapsto q^{-1}(\hat{S})$ give a normality-preserving bijection between subgroups of $G$ containing $N$ and subgroups of $\faktor{G}{N}$. Every finite group of prime order $p$ is cyclic and isomorphic to $\left(\faktor{\mathbb{Z}}{p\mathbb{Z}}, +, 0\right)$.
     \item \textbf{Symmetries of Platonic Solids and Regular $n$-Gons (\cref{thm:platonic-solids-symmetries,def:dihedral-group,ex:dihedral-d6-s3,ex:dihedral-d8}):} Duality equates the rotation groups of the cube and octahedron ($S_4$), and of the dodecahedron and icosahedron ($A_5$, order $60$), while the tetrahedron is self-dual ($A_4$). Planar rotations of a regular $n$-gon form $\faktor{\mathbb{Z}}{n\mathbb{Z}}$, whereas including reflections yields the dihedral group $D_{2n}$ of order $2n$ (with $D_6 \cong S_3$ and $D_8 \subset S_4$).
     \item \textbf{Comparing Infinite Groups (\cref{ans:q-iso-z,ans:qstar-iso-z,ans:z-iso-zz,ans:z17-iso-z691,ans:r-iso-c,ex:qstar-structure}):} Algebraic invariants distinguish $(\mathbb{Q},+,0) \not\cong (\mathbb{Z},+,0)$ (divisibility), $(\mathbb{Q}^*,\cdot,1) \not\cong (\mathbb{Z},+,0)$ (single generator and $-1$ of order $2$), $\mathbb{Z} \not\cong \mathbb{Z} \oplus \mathbb{Z}$ (single generator), and $\mathbb{Z}^{17} \not\cong \mathbb{Z}^{691}$ (dimension of $\faktor{A}{2A}$ over $\faktor{\mathbb{Z}}{2\mathbb{Z}}$). By contrast, $(\mathbb{R},+,0) \cong (\mathbb{C},+,0)$ as additive groups via $\mathbb{Q}$-vector space bases; proving $(\mathbb{Q}^*,\cdot,1) \cong \faktor{\mathbb{Z}}{2\mathbb{Z}} \oplus \mathbb{Z}^\infty$ is assigned as an exercise.
     \item \textbf{Group Actions and Finite-Group Embeddings (\cref{def:group-action,cor:action-bijection,prop:action-hom-equiv,thm:cayley,ex:conjugation-action,prop:conjugation-abelian-trivial}):} A group action $\phi \colon G \times T \to T$ ($g \cdot t$) satisfying $e \cdot t = t$ and $g_2 \cdot (g_1 \cdot t) = (g_2 g_1) \cdot t$ is equivalent to a group homomorphism $\sigma \colon G \to \operatorname{Sym}(T)$ ($\sigma_g(t) = g \cdot t$), so each $g \in G$ acts as a bijection on $T$. Applying this equivalence to the left multiplication action $G \curvearrowright G$ yields an injective homomorphism $\sigma \colon G \hookrightarrow S_{|G|}$, proving Cayley's theorem that every finite group of order $n$ is isomorphic to a subgroup of $S_n$; by contrast, the conjugation action $\phi(g,h) = ghg^{-1}$ is trivial whenever $G$ is abelian.
