@@ -5,14 +5,14 @@ This lecture covers the structure of finite field unit groups and the theory of 
 \begin{itemize}
     \item \textbf{Multiplicative Group of a Finite Field:} Reviews $\mathbb{F}_{p^n}$ as the splitting field of $x^{p^n} - x$ over $\mathbb{F}_p$ and proves that $\mathbb{F}_{p^n}^\times$ is cyclic using polynomial root bounds, Lagrange's theorem, and the Chinese Remainder Theorem.
     \item \textbf{Algebraic Closures and Equivalent Characterizations:} Defines algebraic extensions, algebraically closed fields, and algebraic closures, and proves that an algebraic extension $E / k$ is algebraically closed if and only if every polynomial in $k[x]$ splits into linear factors over $E$.
-    \item \textbf{Existence and Uniqueness of Algebraic Closures:} Proves the existence of an algebraic closure $\bar{k}$ as a quotient $\faktor{R}{M}$ of a universal polynomial ring and proves uniqueness up to isomorphism via Zorn's Lemma.
+    \item \textbf{Existence and Uniqueness of Algebraic Closures:} Proves the existence of an algebraic closure $\bar{k}$ as a quotient $\faktor{R}{m}$ of a universal polynomial ring and proves uniqueness up to isomorphism via Zorn's Lemma.
     \item \textbf{Examples of Algebraic Closures:} Examines the algebraic closures of $\mathbb{R}$, $\mathbb{Q}$, and $\mathbb{F}_p$, including the infinite degree of $\overline{\mathbb{Q}}/\mathbb{Q}$ and the subfield lattice of $\overline{\mathbb{F}_p}$.
 \end{itemize}
 \end{overview}
 
 \section{The Multiplicative Group of a Finite Field}
 
-\setSpeaker{Guest Lecturer}
+\setSpeaker{Jeremy Feusi}
 
 \begin{speech}[00:00:00 - 00:01:47]
 Okay, so, let's get started. So, as Rahul already told you, he's not here today, so I'm substituting for Rahul.
@@ -35,7 +35,7 @@ We consider a base field $k$ and its polynomial ring $k[x]$, motivated by two go
 
 \begin{example}[Finite Fields as Splitting Fields]
 \label[example]{ex:fpn-splitting-field}
-For a prime $p$ and $n \ge 1$, the splitting field of $x^{p^n} - x$ over $\mathbb{F}_p$ defines the finite field $\mathbb{F}_{p^n}$. By the classification established previously, $\mathbb{F}_{p^n}$ is the unique extension of $\mathbb{F}_p$ of cardinality $p^n$.
+For a prime $p$ and $n \ge 1$, the splitting field of $x^{p^n} - x$ over $\mathbb{F}_p$ defines the finite field $\mathbb{F}_{p^n}$. By the classification of the previous lecture (\cref{thm:finite-field-classification}), $\mathbb{F}_{p^n}$ is the unique extension of $\mathbb{F}_p$ of cardinality $p^n$.
 \end{example}
 \end{content}
 
@@ -58,6 +58,10 @@ Consequently, its cardinality is necessarily a power of $p$:
 \]
 Thus, no finite extension of $\mathbb{F}_p$ can have a cardinality that is not a prime power, and $[\mathbb{F}_{p^n} : \mathbb{F}_p] = n$ (as an $\mathbb{F}_p$-vector space).
 \end{content}
+
+\begin{aiNote}[Notation of the Guest Lecture: \texorpdfstring{$F/k$}{F/k} and \texorpdfstring{$F^\times$}{F*}]
+The guest lecturer writes a field extension $k \subset F$ as $F/k$, read \qt{$F$ over $k$} (on the board with a vertical bar, $F \,|\, k$, a common variant), and a tower of extensions $k \subset F \subset E$ as $E/F/k$; the slash does not denote a quotient. The earlier lectures write $k \subset F$ and draw towers vertically (see also the note on $K/k$ in Week~11). He writes the group of units of a field $F$, that is $F \setminus \{0\}$ under multiplication, as $F^\times$, where the earlier lectures write $\mathcal{U}_F$.
+\end{aiNote}
 
 \begin{speech}[00:03:24 - 00:05:22]
 So, one question that one can immediately ask, or one kind of interesting consequence of what we did last time: if I take my $\mathbb{F}_{p^n}$, I can construct a group, which is just the group of units in this field \inlinemetanote{writes: $\mathbb{F}_{p^n}^\times$}. And one natural question which you might ask is: what is this group? Right? This is some finite group, its order is $p^n - 1$ \inlinemetanote{writes: order $p^n - 1$}, and you can ask what this group is \inlinemetanote{writes: $= ?$}. And I want to start with answering this question here.
@@ -119,7 +123,7 @@ The multiplicative group $\mathbb{F}_{p^n}^\times$ is cyclic, that is:
 \]
 \end{proposition}
 
-By Lagrange's theorem, $\operatorname{ord}(\alpha) \mid |\mathbb{F}_{p^n}^\times| = p^n - 1$ for every $\alpha \in \mathbb{F}_{p^n}^\times$. Therefore, their least common multiple also satisfies $\ell \mid (p^n - 1)$, which implies $\ell \le p^n - 1$. Combined with $\ell \ge p^n - 1$, we obtain:
+By Lagrange's theorem (\cref{thm:lagrange}), $\operatorname{ord}(\alpha) \mid |\mathbb{F}_{p^n}^\times| = p^n - 1$ for every $\alpha \in \mathbb{F}_{p^n}^\times$. Therefore, their least common multiple also satisfies $\ell \mid (p^n - 1)$, which implies $\ell \le p^n - 1$. Combined with $\ell \ge p^n - 1$, we obtain:
 \[
 \ell = p^n - 1.
 \]
@@ -202,7 +206,7 @@ Prove that the Chinese Remainder Theorem holds for any finite collection of $n$ 
 \end{exercise}
 
 \begin{proof}[Proof (beyond the lecture)]
-We proceed by induction on the number of pairwise coprime moduli $m_1, \dots, m_r \in \mathbb{Z}_{>0}$. The base case $r = 2$ is the two-modulus Chinese Remainder Theorem proved previously. For the inductive step ($r \ge 3$), assume a solution $x_0$ exists for the first $r - 1$ congruences $x \equiv a_i \pmod{m_i}$ ($1 \le i \le r - 1$). Setting $M := m_1 \cdots m_{r-1}$, all solutions to the first $r - 1$ congruences are given by $x \equiv x_0 \pmod{M}$. Since $m_r$ is coprime to each $m_i$ ($i < r$), it is coprime to their product $M$. Applying the two-modulus Chinese Remainder Theorem to the pair of congruences $x \equiv x_0 \pmod{M}$ and $x \equiv a_r \pmod{m_r}$ yields a simultaneous solution to all $r$ congruences.
+The lecture leaves this exercise to the students (\qt{you can see this as an exercise}). We proceed by induction on the number of pairwise coprime moduli $m_1, \dots, m_r \in \mathbb{Z}_{>0}$. The base case $r = 2$ is the Chinese Remainder Theorem for two coprime integers (\cref{cor:crt-integers}). For the inductive step ($r \ge 3$), assume a solution $x_0$ exists for the first $r - 1$ congruences $x \equiv a_i \pmod{m_i}$ ($1 \le i \le r - 1$). Setting $M := m_1 \cdots m_{r-1}$, all solutions to the first $r - 1$ congruences are given by $x \equiv x_0 \pmod{M}$. Since $m_r$ is coprime to each $m_i$ ($i < r$), it is coprime to their product $M$. Applying the two-modulus Chinese Remainder Theorem to the pair of congruences $x \equiv x_0 \pmod{M}$ and $x \equiv a_r \pmod{m_r}$ yields a simultaneous solution to all $r$ congruences.
 \end{proof}
 \end{content}
 
@@ -272,7 +276,7 @@ Let $k$ be an arbitrary field. Prove that every finite subgroup of $k^\times$ is
 \end{exercise}
 
 \begin{proof}[Proof (beyond the lecture)]
-Let $G \subset k^\times$ be a finite subgroup of order $m := |G|$, and let $\ell := \operatorname{lcm}\{\operatorname{ord}(\alpha) \mid \alpha \in G\}$. Every $\alpha \in G$ satisfies $\alpha^\ell = 1$, so $x^\ell - 1 \in k[x]$ has at least $m$ roots in $k$. Since a polynomial of degree $\ell$ over the field $k$ has at most $\ell$ roots, we have $\ell \ge m$. By Lagrange's theorem, $\operatorname{ord}(\alpha) \mid m$ for all $\alpha \in G$, so $\ell \mid m$ and hence $\ell = m$. Writing $\ell = \prod q_i^{n_i}$ and selecting elements $\alpha_i \in G$ of order $q_i^{n_i}$, the same Chinese Remainder Theorem exponent argument shows that $\alpha := \prod_i \alpha_i \in G$ has order $\ell = m$, so $G = \langle \alpha \rangle$ is cyclic.
+The lecture leaves this exercise to the students: \qt{the same proof as up here works}. Let $G \subset k^\times$ be a finite subgroup of order $m := |G|$, and let $\ell := \operatorname{lcm}\{\operatorname{ord}(\alpha) \mid \alpha \in G\}$. Every $\alpha \in G$ satisfies $\alpha^\ell = 1$, so $x^\ell - 1 \in k[x]$ has at least $m$ roots in $k$. Since a polynomial of degree $\ell$ over the field $k$ has at most $\ell$ roots, we have $\ell \ge m$. By Lagrange's theorem, $\operatorname{ord}(\alpha) \mid m$ for all $\alpha \in G$, so $\ell \mid m$ and hence $\ell = m$. Writing $\ell = \prod q_i^{n_i}$ and selecting elements $\alpha_i \in G$ of order $q_i^{n_i}$, the same Chinese Remainder Theorem exponent argument shows that $\alpha := \prod_i \alpha_i \in G$ has order $\ell = m$, so $G = \langle \alpha \rangle$ is cyclic.
 \end{proof}
 \end{content}
 
@@ -296,6 +300,10 @@ Instead of finding a separate splitting field for each individual polynomial ($W
 More precisely, given a base field $k$, we want to find a single field extension $E / k$ such that for all $f \in k[x]$, $f$ factors into linear factors in $E$ (i.e., in $E[x]$).
 \end{content}
 
+\begin{aiNote}[\texorpdfstring{$\overline{W_2}$}{W2-bar} Is the Third Wish of Week 12]
+This goal is the third wish $\boxed{\mathrm{W3}}$ of the previous lecture (Week~12, Wednesday): factor all polynomials in $k[x]$ in one extension of $k$. The guest lecturer calls it $\overline{W_2}$ because it upgrades $W_2$; the bar presumably anticipates $\bar{k}$, the usual notation for an algebraic closure, which he introduces later in this lecture.
+\end{aiNote}
+
 \begin{speech}[00:19:56 - 00:21:36]
 So, let's see how this works, for example, for $\mathbb{F}_p$. Let's say we had such a field extension $E$ for $k$ equals $\mathbb{F}_p$ \inlinemetanote{writes: Ex: $k = \mathbb{F}_p$}. Then, in particular, we know that $x^{p^n} - x$ factors in $E[x]$ \inlinemetanote{writes: $x^{p^n} - x$ factors in $E[x]$}, right? Okay.
 
@@ -309,11 +317,11 @@ If we want to have any chance of realizing our goal $\overline{W_2}$, this alrea
 \begin{content}[Necessity of Infinite-Degree Extensions]
 \begin{example}[Infinite Degree Over \texorpdfstring{$\mathbb{F}_p$}{Fp}]
 \label[example]{ex:fp-closure-infinite}
-Take $k = \mathbb{F}_p$ and suppose $E / \mathbb{F}_p$ satisfies $\overline{W_2}$. Then for every $n \ge 1$, the polynomial $x^{p^n} - x$ factors into linear factors in $E[x]$. Consequently, the subfield of $E$ generated by the roots of $x^{p^n} - x$ is a splitting field of $x^{p^n} - x$ over $\mathbb{F}_p$, so by uniqueness of finite fields:
+Take $k = \mathbb{F}_p$ and suppose $E / \mathbb{F}_p$ satisfies $\overline{W_2}$. Then for every $n \ge 1$, the polynomial $x^{p^n} - x$ factors into linear factors in $E[x]$. Consequently, the subfield of $E$ generated by the roots of $x^{p^n} - x$ is a splitting field of $x^{p^n} - x$ over $\mathbb{F}_p$, so by uniqueness of finite fields (\cref{thm:finite-field-classification}):
 \[
 \mathbb{F}_{p^n} \subset E \quad \text{for all } n \ge 1.
 \]
-By multiplicativity of degrees in the tower $\mathbb{F}_p \subset \mathbb{F}_{p^n} \subset E$, we obtain:
+By multiplicativity of degrees in the tower $E / \mathbb{F}_{p^n} / \mathbb{F}_p$ (\cref{prop:tower-law}), we obtain:
 \[
 [E : \mathbb{F}_p] \ge [\mathbb{F}_{p^n} : \mathbb{F}_p] = n \quad \forall n \ge 1,
 \]
@@ -466,15 +474,15 @@ because if $\alpha$ is a root of some non-zero $g \in k[x]$, then splitting $g$ 
 \end{content}
 
 \begin{speech}[00:31:23 - 00:32:22]
-Ah. Yeah, one thing I forgot to say: this URL at the top here \inlinemetanote{points at the URL on the upper board} is the main reference for today. Ideally it should show up on the website at some point in the future, but I have no control over that, so... \inlinemetanote{erases the lower chalkboard}
+Ah. Yeah, one thing I forgot to say: this URL at the top here \inlinemetanote{points at the URL at the top of the board} is the main reference for today. Ideally it should show up on the website at some point in the future, but I have no control over that, so... \inlinemetanote{erases the lower chalkboard}
 \end{speech}
 
-\begin{note}[Course Reference URL on the Upper Board]
-The URL written across the top of the upper chalkboard since the start of the lecture is:
-\[
-\texttt{https://conrad.math.uconn.edu/u/blurbs/galois-theory/algclosureshorter.pdf}
-\]
-Note: the character between \texttt{edu/} and \texttt{/blurbs/} on the chalkboard is somewhat ambiguous in the video frame (resembling \texttt{u}, \texttt{4}, or \texttt{\textasciitilde}).
+\begin{note}[Reference for This Lecture]
+The address written across the top of the board since the start of the lecture:
+\begin{center}
+\url{https://kconrad.math.uconn.edu/blurbs/galoistheory/algclosureshorter.pdf}
+\end{center}
+The board reads \texttt{konrad.math.uconn.edu}, a slip for \texttt{kconrad}; the address above is the working one.
 \end{note}
 
 \subsubsection{Helper Lemmas on Algebraic Elements and Finite Extensions}
@@ -488,7 +496,7 @@ Okay. So, how do we show that something is algebraic without constructing an equ
 \end{speech}
 
 \begin{content}
-\begin{lemma}[Finite Extensions Are Algebraic]
+\begin{lemma}[Lemma 1: Finite Extensions Are Algebraic]
 \label[lemma]{lem:finite-ext-algebraic}
 Let $F / k$ be a finite field extension. Then every $\alpha \in F$ is algebraic over $k$.
 \end{lemma}
@@ -527,7 +535,7 @@ And for this we need a second lemma. Lemma 2 \inlinemetanote{writes: Lemma 2:} i
 \end{speech}
 
 \begin{content}
-\begin{lemma}[Finite Subextension Containing an Algebraic Element]
+\begin{lemma}[Lemma 2: Finite Subextension Containing an Algebraic Element]
 \label[lemma]{lem:alg-in-finite-ext}
 Let $E / k$ be an arbitrary field extension and let $\alpha \in E$ be algebraic over $k$. Then there exists an intermediate field $F$ (forming a tower $E / F / k$) such that:
 \[
@@ -549,7 +557,7 @@ Consider again the evaluation homomorphism:
 \[
 \phi \colon k[x] \to E, \qquad x \mapsto \alpha.
 \]
-Since $\alpha$ is algebraic over $k$, there exists a non-zero irreducible polynomial $f \in k[x]$ with $f(\alpha) = 0$ (for example, an irreducible factor of any non-zero polynomial vanishing at $\alpha$). Because $f \in \ker(\phi)$, the map $\phi$ factors through the quotient $\faktor{k[x]}{(f)}$ by the First Isomorphism Theorem, yielding a ring homomorphism:
+Since $\alpha$ is algebraic over $k$, there exists a non-zero irreducible polynomial $f \in k[x]$ with $f(\alpha) = 0$ (for example, an irreducible factor of any non-zero polynomial vanishing at $\alpha$). Because $f \in \ker(\phi)$, the map $\phi$ factors through the quotient $\faktor{k[x]}{(f)}$ by the First Isomorphism Theorem (\cref{thm:first-isomorphism-theorem-w4wed}), yielding a ring homomorphism:
 \[
 \bar{\phi} \colon \faktor{k[x]}{(f)} \to E.
 \]
@@ -567,7 +575,7 @@ And you can see there are really no new ideas except using this map over and ove
 
 \begin{content}
 \begin{proof}[Proof of \cref{lem:alg-in-finite-ext}]
-Using the factored homomorphism $\bar{\phi} \colon \faktor{k[x]}{(f)} \to E$ constructed above, since $f \in k[x]$ is irreducible, $\faktor{k[x]}{(f)}$ is a field. Moreover, writing $f = \sum_{i=0}^d c_i x^i$ with $c_d \neq 0$ (and $d = \deg(f) \ge 1$), $\faktor{k[x]}{(f)}$ is a finite extension of $k$ of dimension $d$: the residue classes of $1, x, \dots, x^{d-1}$ form a $k$-basis, since any higher power of $x$ can be reduced modulo $f$.
+Using the factored homomorphism $\bar{\phi} \colon \faktor{k[x]}{(f)} \to E$ constructed above, since $f \in k[x]$ is irreducible, $\faktor{k[x]}{(f)}$ is a field (\cref{clm:quotient-is-field}). Moreover, writing $f = \sum_{i=0}^d c_i x^i$ with $c_d \neq 0$ (and $d = \deg(f) \ge 1$), $\faktor{k[x]}{(f)}$ is a finite extension of $k$ of dimension $d$: the residue classes of $1, x, \dots, x^{d-1}$ form a $k$-basis (\cref{prop:dim-quotient-field}), since any higher power of $x$ can be reduced modulo $f$.
 
 Since $\faktor{k[x]}{(f)}$ is a field, any ring homomorphism out of it (such as $\bar{\phi}$, which sends $1 \mapsto 1 \neq 0$) is injective. Setting
 \[
@@ -577,8 +585,8 @@ we obtain a subfield $F \subset E$ containing $k$ (so $E / F / k$) with $F \cong
 \end{proof}
 \end{content}
 
-\begin{aiNote}[Board Slip in Summation Lower Limit]
-On the board, the lecturer writes $f = \sum_{i=1}^d c_i x^i$ (starting at $i=1$ rather than $i=0$), omitting the constant term $c_0$. In general, $f = \sum_{i=0}^d c_i x^i$ with $c_0 \neq 0$ (unless $f$ is a scalar multiple of $x$).
+\begin{aiNote}[Board Slip: The Sum Starts at \texorpdfstring{$i = 0$}{i = 0}]
+Here, and again at the end of the proof below, the board has $f = \sum_{i=1}^d c_i x^i$, and the lecturer says \qt{$i$ is equal to $1$ to $d$}. This is a slip for $f = \sum_{i=0}^d c_i x^i$: the constant term $c_0$ is needed (an irreducible $f$ has $c_0 \neq 0$ unless $f$ is a multiple of $x$), and at the end of the proof he adjoins $c_0$ first. The boxes write the sum from $i = 0$.
 \end{aiNote}
 
 \subsubsection{Completion of \texorpdfstring{$(2'') \implies (2')$}{(2'') => (2')}}
@@ -586,7 +594,7 @@ On the board, the lecturer writes $f = \sum_{i=1}^d c_i x^i$ (starting at $i=1$ 
 \begin{speech}[00:40:49 - 00:42:21]
 Okay. So, now we want to use Lemma 1 and Lemma 2 to prove that \textbf{(2'')} implies \textbf{(2')}.
 
-We wanted $\alpha$ to be algebraic over $k$, but we only knew that $f(\alpha)$ is zero, where $f$ is equal to some $\sum_{i=1}^d c_i x^i$ --- let's say $i = 1$ to $d$, $c_i x^i$ --- and the $c_i$'s are all contained in $E$, right \inlinemetanote{writes: $\mathbf{(2'')} \implies \mathbf{(2')}$: $f(\alpha) = 0$, $f = \sum_{i=0}^d c_i x^i$, $c_i \in E$}? $f$ is a polynomial with coefficients in $E$.
+We wanted $\alpha$ to be algebraic over $k$, but we only knew that $f(\alpha)$ is zero, where $f$ is equal to some $\sum_{i=1}^d c_i x^i$ --- let's say $i = 1$ to $d$, $c_i x^i$ --- and the $c_i$'s are all contained in $E$, right \inlinemetanote{writes: $\mathbf{(2'')} \implies \mathbf{(2')}$: $f(\alpha) = 0$, $f = \sum_{i=1}^d c_i x^i$, $c_i \in E$}? $f$ is a polynomial with coefficients in $E$.
 
 Okay. Now we're going to start using Lemma 2 \inlinemetanote{writes: Lemma 2:}. So, we start with our field $k$ \inlinemetanote{writes: $k$}, okay, and with Lemma 2 we can find a finite extension, let's say $F_0$, such that $c_0$ is contained in it \inlinemetanote{writes: $F_0 / k$ with $c_0 \in F_0$}, right? $c_0$ is in $E$, so by condition \textbf{(1)} on our algebraic closure we know that $c_0$ is algebraic over $k$, so we can find such a field extension $F_0$.
 
@@ -604,9 +612,9 @@ Note that since $E / k$ is algebraic by condition \textbf{1)} of \cref{def:algeb
     \item Since $c_1 \in E$ is algebraic over $k$ (and thus over $F_0$), there is an intermediate field $F_1$ with $E / F_1 / F_0$, $[F_1 : F_0] < \infty$, and $c_1 \in F_1$.
     \item Continuing inductively, we obtain a finite tower of finite extensions inside $E$:
     \[
-    k \subset F_0 \subset F_1 \subset \dots \subset F_d \subset E,
+    E / F_d / \dots / F_1 / F_0 / k,
     \]
-    such that $[F_i : F_{i-1}] < \infty$ and $c_i \in F_i$ for each $i$.
+    such that $[F_0 : k] < \infty$, $[F_i : F_{i-1}] < \infty$ for $i \ge 1$, and $c_i \in F_i$ for each $i$.
 \end{itemize}
 In particular, all coefficients $c_0, c_1, \dots, c_d$ lie in $F_d$.
 \end{content}
@@ -626,7 +634,7 @@ Since $f(\alpha) = 0$ with $f \in F_d[x]$, the element $\alpha$ is algebraic ove
 \[
 F / F_d / \dots / F_1 / F_0 / k.
 \]
-By multiplicativity of the field extension degree (for any tower $E / F / k$, $[E : k] = [E : F] \cdot [F : k]$), the total degree $[F : k]$ is the product of the finite step degrees:
+By multiplicativity of the field extension degree (\cref{prop:tower-law}: for any tower $E / F / k$, $[E : k] = [E : F] \cdot [F : k]$), the total degree $[F : k]$ is the product of the finite step degrees:
 \[
 [F : k] = [F : F_d] \cdot [F_d : F_{d-1}] \cdots [F_1 : F_0] \cdot [F_0 : k] < \infty.
 \]
@@ -755,7 +763,7 @@ We can construct a map from $R$ into $F$ \inlinemetanote{writes: $R \to F$} by j
 \end{speech}
 
 \begin{content}[Splitting Field \texorpdfstring{$F$}{F} and Evaluation Homomorphism]
-Since the index set $\Lambda$ is finite, the product $\prod_{\lambda \in \Lambda} f_\lambda$ is a well-defined polynomial in $k[x]$. Let $F / k$ be a splitting field of $\prod_{\lambda \in \Lambda} f_\lambda$. In $F[x]$, each factor $f_\lambda$ splits completely into linear factors:
+Since the index set $\Lambda$ is finite, the product $\prod_{\lambda \in \Lambda} f_\lambda$ is a well-defined polynomial in $k[x]$. Let $F / k$ be a splitting field of $\prod_{\lambda \in \Lambda} f_\lambda$ (\cref{def:splitting-field}). In $F[x]$, each factor $f_\lambda$ splits completely into linear factors:
 \[
 f_\lambda(x) = \prod_{i=1}^{\deg(f_\lambda)} (x - \alpha_{f_\lambda, i}), \qquad \alpha_{f_\lambda, i} \in F.
 \]
@@ -801,7 +809,7 @@ contradicting $1_F \neq 0_F$ in the field $F$. Hence $1 \notin I$, so $I$ is a p
 \end{content}
 
 \begin{speech}[00:57:24 - 00:58:11]
-Okay. Now I claim \inlinemetanote{writes: Claim:} there exists $M \subset R$ maximal with $I \subset M$ \inlinemetanote{writes: There exists $M \subset R$ maximal with $I \subset M$}. Okay. So, why is this the case? \inlinemetanote{pauses and waits for an answer}
+Okay. Now I claim \inlinemetanote{writes: Claim:} there exists $m \subset R$ maximal with $I \subset m$ \inlinemetanote{writes: There exists $m \subset R$ maximal with $I \subset m$}. Okay. So, why is this the case? \inlinemetanote{pauses and waits for an answer}
 
 Yeah.
 \end{speech}
@@ -813,21 +821,21 @@ Doesn't this hold for any ideal?
 \begin{speech}[00:58:14 - 00:58:51]
 It's true for any proper ideal, right? So, the whole point is that we showed... \inlinemetanote{inaudible response from the student} ...exactly. Perfect. Yes.
 
-Earlier in the lecture (i.e., earlier in the course) you showed that every non-zero ring has a maximal ideal, right? This was an important theorem. And so, if we apply this to $R$ modulo $I$ \inlinemetanote{writes: $\faktor{R}{I}$}, then there is a maximal ideal in this ring here, and if you take its preimage in $R$, then you get $M$ \inlinemetanote{writes: $M$ over $R$ and draws arrow from $\faktor{R}{I}$ to $R$}. Right? You take its preimage under the projection map in $R$, and you get exactly such an $M$. Exactly.
+Earlier in the lecture (i.e., earlier in the course) you showed that every non-zero ring has a maximal ideal, right? This was an important theorem. And so, if we apply this to $R$ modulo $I$ \inlinemetanote{writes: $\faktor{R}{I}$}, then there is a maximal ideal in this ring here, and if you take its preimage in $R$, then you get $m$ \inlinemetanote{writes: $R \to \faktor{R}{I}$}. Right? You take its preimage under the projection map in $R$, and you get exactly such an $m$. Exactly.
 \end{speech}
 
-\begin{content}[Existence of a Maximal Ideal \texorpdfstring{$M$}{M} Containing \texorpdfstring{$I$}{I}]
+\begin{content}[Existence of a Maximal Ideal \texorpdfstring{$m$}{m} Containing \texorpdfstring{$I$}{I}]
 \begin{claim}[Maximal Ideal Extending $I$]
 \label[claim]{clm:max-ideal-m}
-There exists a maximal ideal $M \subset R$ such that $I \subset M$.
+There exists a maximal ideal $m \subset R$ such that $I \subset m$.
 \end{claim}
 \begin{proof}
-Since $1 \notin I$, the quotient ring $\faktor{R}{I}$ is a non-zero commutative ring with unity. By the theorem proved earlier in the course (every non-zero commutative ring with $1$ has at least one maximal ideal), $\faktor{R}{I}$ possesses a maximal ideal $\overline{M} \subset \faktor{R}{I}$. Let $\pi \colon R \to \faktor{R}{I}$ be the canonical projection map, and set $M := \pi^{-1}(\overline{M})$. By the correspondence theorem for ideals, $M$ is a maximal ideal of $R$ containing $\ker(\pi) = I$.
+Since $1 \notin I$, the quotient ring $\faktor{R}{I}$ is a non-zero commutative ring with unity. By the theorem proved earlier in the course (every non-zero commutative ring with $1$ has at least one maximal ideal, \cref{thm:krulls-theorem-maximal-ideals}), $\faktor{R}{I}$ possesses a maximal ideal $\overline{m} \subset \faktor{R}{I}$. Let $\pi \colon R \to \faktor{R}{I}$ be the canonical projection map, and set $m := \pi^{-1}(\overline{m})$. By the correspondence theorem for ideals, $m$ is a maximal ideal of $R$ containing $\ker(\pi) = I$.
 \end{proof}
 \end{content}
 
 \begin{speech}[00:58:51 - 00:59:54]
-Okay. So, we're going to define $\bar{k}$ to be $R$ modulo $M$ \inlinemetanote{writes: Def: $\bar{k} := \faktor{R}{M}$}, and we claim that this is an algebraic closure \inlinemetanote{writes: (alg. closure)}.
+Okay. So, we're going to define $\bar{k}$ to be $R$ modulo $m$ \inlinemetanote{writes: Def: $\bar{k} := \faktor{R}{m}$}, and we claim that this is an algebraic closure \inlinemetanote{writes: (alg. closure)}.
 
 This is the first point at which the Axiom of Choice shows up. You remember that when you proved this theorem that every non-zero ring has a maximal ideal, there was some discussion about Martians and their view on the Axiom of Choice. And so, here we're secretly using the Axiom of Choice.
 
@@ -837,9 +845,9 @@ And in fact, in this theorem here, both the existence of an algebraic closure an
 \begin{content}[Construction of the Candidate Field \texorpdfstring{$\bar{k}$}{k-bar}]
 We define:
 \begin{equation}\label{eq:kbar-quotient}
-\bar{k} := \faktor{R}{M}.
+\bar{k} := \faktor{R}{m}.
 \end{equation}
-Because $M$ is a maximal ideal of the commutative ring $R$, the quotient $\bar{k}$ is a field. Moreover, the composite ring homomorphism $k \hookrightarrow R \twoheadrightarrow \faktor{R}{M} = \bar{k}$ maps $1 \mapsto 1 \neq 0$, so it is injective and makes $\bar{k} / k$ a field extension. We claim that $\bar{k}$ is an algebraic closure of $k$.
+Because $m$ is a maximal ideal of the commutative ring $R$, the quotient $\bar{k}$ is a field. Moreover, the composite ring homomorphism $k \hookrightarrow R \twoheadrightarrow \faktor{R}{m} = \bar{k}$ maps $1 \mapsto 1 \neq 0$, so it is injective and makes $\bar{k} / k$ a field extension. We claim that $\bar{k}$ is an algebraic closure of $k$.
 \end{content}
 
 \begin{insight}[Dependence on the Axiom of Choice]
@@ -851,13 +859,13 @@ Okay. So, we want to show that $\bar{k}$ is an algebraic closure. We have two pr
 
 \textbf{2)} is easier to show. Ah, sorry, not \textbf{2)}, but \textbf{(2'')} \inlinemetanote{writes: $2'')$}. Right, this is where we're using that we showed \textbf{(2'')}: we need to show that $f$ in $k[x]$ splits into linear factors \inlinemetanote{writes: $f \in k[x]$ splits into linear factors}. So, this was the statement of \textbf{(2'')}, and we need to show that this holds.
 
-Well, okay, we can always assume our $f$ to be monic, right, by just dividing by the leading coefficient. And in that case we know that $f$ is equal to the product over $i$ of $x - \bar{T}_{f, i}$ \inlinemetanote{writes: $f = \prod_i (x - \bar{T}_{f, i})$}, where $\bar{T}_{f, i}$ is the image of $T_{f, i}$ inside this quotient here \inlinemetanote{points at $\bar{k} = \faktor{R}{M}$}. Right? Just because all of the coefficients of this polynomial lie in $I$, so they all vanish (in $\bar{k}$, since $I \subset M$). So, we immediately get that \textbf{(2'')} holds \inlinemetanote{writes: $\implies 2'')$ holds}. Okay.
+Well, okay, we can always assume our $f$ to be monic, right, by just dividing by the leading coefficient. And in that case we know that $f$ is equal to the product over $i$ of $x - \bar{T}_{f, i}$ \inlinemetanote{writes: $f = \prod_i (x - \bar{T}_{f, i})$}, where $\bar{T}_{f, i}$ is the image of $T_{f, i}$ inside this quotient here \inlinemetanote{points at $\bar{k} = \faktor{R}{m}$}. Right? Just because all of the coefficients of this polynomial lie in $I$, so they all vanish (in $\bar{k}$, since $I \subset m$). So, we immediately get that \textbf{(2'')} holds \inlinemetanote{writes: $\implies 2'')$ holds}. Okay.
 \end{speech}
 
 \begin{content}[Verification of \texorpdfstring{$\mathbf{(2'')}$}{(2'')}: Splitting of Polynomials in \texorpdfstring{$k[x]$}{k[x]}]
 To verify condition $\mathbf{(2'')}$ of \cref{prop:alg-closed-equiv} for $\bar{k} / k$, let $f \in k[x]$ be any non-constant polynomial. Dividing by its leading coefficient $c \in k^\times$ if necessary, write $f = c \tilde{f}$ with $\tilde{f} \in k[x]$ monic; it suffices to factor $\tilde{f}$ (so without loss of generality assume $f$ is monic).
 
-Let $\bar{T}_{f, i} \in \bar{k} = \faktor{R}{M}$ denote the residue class of $T_{f, i} \in R$ modulo $M$. By construction of $I$ in \eqref{eq:relation-ideal-I}, all coefficients of $f(x) - \prod_{i=1}^{\deg(f)} (x - T_{f, i})$ lie in $I \subset M$, so they vanish modulo $M$. Hence in $\bar{k}[x]$:
+Let $\bar{T}_{f, i} \in \bar{k} = \faktor{R}{m}$ denote the residue class of $T_{f, i} \in R$ modulo $m$. By construction of $I$ in \eqref{eq:relation-ideal-I}, all coefficients of $f(x) - \prod_{i=1}^{\deg(f)} (x - T_{f, i})$ lie in $I \subset m$, so they vanish modulo $m$. Hence in $\bar{k}[x]$:
 \[
 f(x) = \prod_{i=1}^{\deg(f)} (x - \bar{T}_{f, i}).
 \]
@@ -876,7 +884,7 @@ And also we know that the $\bar{T}_{f, i}$ generate $E$ as a $k$-extension \inli
 We now verify condition \textbf{1)} of \cref{def:algebraic-closure} (that $\bar{k} / k$ is algebraic):
 \begin{itemize}
     \item Each residue class $\bar{T}_{f, i} \in \bar{k}$ satisfies $f(\bar{T}_{f, i}) = 0$ for the corresponding non-zero monic polynomial $f \in k[x]$, so every $\bar{T}_{f, i}$ is algebraic over $k$.
-    \item Because the indeterminates $T_{f, i}$ generate $R$ as a $k$-algebra, their images $\bar{T}_{f, i}$ generate $\bar{k} = \faktor{R}{M}$ as a $k$-algebra and hence as a field extension over $k$.
+    \item Because the indeterminates $T_{f, i}$ generate $R$ as a $k$-algebra, their images $\bar{T}_{f, i}$ generate $\bar{k} = \faktor{R}{m}$ as a $k$-algebra and hence as a field extension over $k$.
 \end{itemize}
 \end{content}
 
@@ -895,7 +903,7 @@ Prove that for every field extension $E / k$, the set of elements of $E$ that ar
 \end{exercise}
 
 \begin{proof}[Proof (beyond the lecture)]
-Let $A := \{ \alpha \in E \mid \alpha \text{ is algebraic over } k \}$. First, every $c \in k$ is a root of $x - c \in k[x]$, so $k \subset A$ (and in particular $0, 1 \in A$).
+The lecture leaves this exercise to the students, with the hint \qt{use Lemma 1 and Lemma 2}. Let $A := \{ \alpha \in E \mid \alpha \text{ is algebraic over } k \}$. First, every $c \in k$ is a root of $x - c \in k[x]$, so $k \subset A$ (and in particular $0, 1 \in A$).
 
 Now let $\alpha, \beta \in A$. By \cref{lem:alg-in-finite-ext}, there exists a subextension $F_1 / k$ inside $E$ with $[F_1 : k] < \infty$ and $\alpha \in F_1$. Since $\beta$ is algebraic over $k$, it is also algebraic over $F_1$; applying \cref{lem:alg-in-finite-ext} to $E / F_1$ gives a subextension $F_2 / F_1$ inside $E$ with $[F_2 : F_1] < \infty$ and $\beta \in F_2$. By multiplicativity of degrees,
 \[
@@ -1001,7 +1009,7 @@ For every $i \in I$, we have $K'_i \subset K'$, $E'_i \subset E'$, and $\phi|_{K
 \[
 (K'_i, E'_i, \phi_i) \le (K', E', \phi) \quad \forall i \in I.
 \]
-Thus $(K', E', \phi) \in S$ is an upper bound for the chain, showing that $S$ is inductively ordered. By Zorn's Lemma, $S$ contains a maximal element $(K', E', \phi) \in S$.
+Thus $(K', E', \phi) \in S$ is an upper bound for the chain, showing that $S$ is inductively ordered. By Zorn's Lemma (\cref{lem:zorns-lemma}), $S$ contains a maximal element $(K', E', \phi) \in S$.
 \end{content}
 
 \begin{speech}[01:12:24 - 01:13:56]
@@ -1017,7 +1025,7 @@ We want to prove that the maximal triple $(K', E', \phi)$ satisfies:
 \[
 K' = \bar{k} \qquad \text{and} \qquad E' = E.
 \]
-Assume for contradiction that $K' \neq \bar{k}$, so there exists $\alpha \in \bar{k} \setminus K'$. Since $\bar{k}$ is an algebraic closure of $k$, $\alpha$ is algebraic over $k$ and therefore also algebraic over the intermediate field $K' \supset k$. Hence there exists an irreducible polynomial $f \in K'[x]$ (noted without $[x]$ on the board as a slip) such that $f(\alpha) = 0$.
+Assume for contradiction that $K' \neq \bar{k}$, so there exists $\alpha \in \bar{k} \setminus K'$. Since $\bar{k}$ is an algebraic closure of $k$, $\alpha$ is algebraic over $k$ and therefore also algebraic over the intermediate field $K' \supset k$. Hence there exists an irreducible polynomial $f \in K'[x]$ such that $f(\alpha) = 0$.
 \end{content}
 
 \begin{speech}[01:13:56 - 01:15:56]
@@ -1061,7 +1069,7 @@ This is a contradiction to maximality \inlinemetanote{writes: $\lightning$}. Rig
 Let $F' \subset E$ be the image of $\faktor{E'[x]}{(\phi(f))} \to E$. Because $\phi(f) \in E'[x]$ is irreducible, this map is also an isomorphism onto $F' \supset E'$. Applying $\phi$ coefficientwise induces an isomorphism $\faktor{K'[x]}{(f)} \xrightarrow{\sim} \faktor{E'[x]}{(\phi(f))}$, fitting into the diagram:
 \begin{center}
 \begin{tikzcd}[row sep=large, column sep=large]
-\faktor{K'[x]}{(f)} \arrow[r, "\sim"] \arrow[d, "\cong" description, phantom] & F \subset \bar{k} \arrow[d, "\psi"', "\sim"] \\
+\faktor{K'[x]}{(f)} \arrow[r, "\sim"] \arrow[d, "\phi"', "\sim"] & F \subset \bar{k} \arrow[d, "\psi"', "\sim"] \\
 \faktor{E'[x]}{(\phi(f))} \arrow[r, "\sim"] & F' \subset E
 \end{tikzcd}
 \end{center}
@@ -1183,7 +1191,7 @@ Okay, but $\mathbb{Q}$ adjoined the $n$-th root of $2$ is always going to be con
 \begin{content}[Infinite Degree of \texorpdfstring{$\overline{\mathbb{Q}} / \mathbb{Q}$}{Q-bar / Q}]
 More generally, for every integer $n \ge 2$, we have $\sqrt[n]{2} \in \overline{\mathbb{Q}} \setminus \mathbb{Q}$:
 \begin{itemize}
-    \item Consider $x^n - 2 \in \mathbb{Z}[x]$. By Eisenstein's criterion with the prime $p = 2$, $x^n - 2$ is irreducible in $\mathbb{Z}[x]$, and hence by Gauss's Lemma it is irreducible in $\mathbb{Q}[x]$.
+    \item Consider $x^n - 2 \in \mathbb{Z}[x]$. By Eisenstein's criterion with the prime $p = 2$, $x^n - 2$ is irreducible in $\mathbb{Z}[x]$, and hence by Gauss's Lemma (\cref{lem:gauss-lemma}) it is irreducible in $\mathbb{Q}[x]$.
     \item Thus $x^n - 2$ is the minimal polynomial of $\sqrt[n]{2}$ over $\mathbb{Q}$, so the simple extension $\mathbb{Q}(\sqrt[n]{2}) / \mathbb{Q}$ has degree:
     \[
     [\mathbb{Q}(\sqrt[n]{2}) : \mathbb{Q}] = n.
@@ -1212,7 +1220,7 @@ The second one is that $\overline{\mathbb{F}_p}$ is actually the union of all of
 
 And the third statement is that in this inclusion here, $\mathbb{F}_{p^n}$ is contained in $\mathbb{F}_{p^m}$ if and only if $n$ divides $m$ \inlinemetanote{writes: \textbf{3)} $\mathbb{F}_{p^n} \subset \mathbb{F}_{p^m} \iff n \mid m$}. Okay.
 
-So, these two statements you're going to prove on the exercise sheet --- this is, I think, Exercise Sheet $13$ or $12$, one of these \inlinemetanote{brackets \textbf{2)} and \textbf{3)} and writes: (Ex. sh. 12)}.
+So, these two statements you're going to prove on the exercise sheet --- this is, I think, Exercise Sheet $13$ or $12$, one of these \inlinemetanote{brackets \textbf{2)} and \textbf{3)} and writes: ES 13}.
 \end{speech}
 
 \begin{content}[Subfield Lattice of \texorpdfstring{$\overline{\mathbb{F}_p}$}{Fp-bar}]
@@ -1228,7 +1236,7 @@ For any prime $p$:
 \end{enumerate}
 \end{proposition}
 
-\begin{exercise}[Subfields of \texorpdfstring{$\overline{\mathbb{F}_p}$}{Fp-bar} (Exercise Sheet 12)]
+\begin{exercise}[Subfields of \texorpdfstring{$\overline{\mathbb{F}_p}$}{Fp-bar} (Exercise Sheet 13)]
 \label[exercise]{exer:fp-bar-2-3}
 Prove parts \textbf{2)} and \textbf{3)} of \cref{prop:fp-bar-structure}.
 \end{exercise}
@@ -1247,7 +1255,7 @@ This means that every $\alpha$ is actually already contained in the set of all o
 \end{speech}
 
 \begin{content}
-\textbf{Existence:} Because $\overline{\mathbb{F}_p}$ is algebraically closed, the polynomial $x^{p^n} - x \in \mathbb{F}_p[x]$ splits into linear factors in $\overline{\mathbb{F}_p}[x]$. As shown in the previous lecture, the set of all roots of $x^{p^n} - x$ in $\overline{\mathbb{F}_p}$ forms a subfield of $\overline{\mathbb{F}_p}$ that is a splitting field of $x^{p^n} - x$ over $\mathbb{F}_p$ and is therefore isomorphic to $\mathbb{F}_{p^n}$.
+\textbf{Existence:} Because $\overline{\mathbb{F}_p}$ is algebraically closed, the polynomial $x^{p^n} - x \in \mathbb{F}_p[x]$ splits into linear factors in $\overline{\mathbb{F}_p}[x]$. As shown in the previous lecture (\cref{thm:finite-field-classification}), the set of all roots of $x^{p^n} - x$ in $\overline{\mathbb{F}_p}$ forms a subfield of $\overline{\mathbb{F}_p}$ that is a splitting field of $x^{p^n} - x$ over $\mathbb{F}_p$ and is therefore isomorphic to $\mathbb{F}_{p^n}$.
 
 \textbf{Uniqueness:} Let $F \subset \overline{\mathbb{F}_p}$ be any subfield isomorphic to $\mathbb{F}_{p^n}$. For any $\alpha \in F$, since $|F^\times| = p^n - 1$, Lagrange's theorem gives $\alpha^{p^n - 1} = 1$ for $\alpha \neq 0$, and hence $\alpha^{p^n} = \alpha$ for all $\alpha \in F$ (including $\alpha = 0$). Thus every $\alpha \in F$ is a root of $x^{p^n} - x$, which means $F$ is contained in the root set $\mathbb{F}_{p^n} \subset \overline{\mathbb{F}_p}$. Since $|F| = p^n = |\mathbb{F}_{p^n}|$, it follows that $F = \mathbb{F}_{p^n}$.
 \end{content}
@@ -1256,9 +1264,11 @@ This means that every $\alpha$ is actually already contained in the set of all o
 
 \begin{content}
 \begin{proof}[Proof of \textbf{2)} and \textbf{3)} (beyond the lecture)]
-\textbf{Proof of \textbf{2)}:} Every element $\alpha \in \overline{\mathbb{F}_p}$ is algebraic over $\mathbb{F}_p$, so by \cref{lem:alg-in-finite-ext} it lies in a finite extension $F / \mathbb{F}_p$ inside $\overline{\mathbb{F}_p}$. Setting $n := [F : \mathbb{F}_p]$, we have $|F| = p^n$, so $F \cong \mathbb{F}_{p^n}$ by uniqueness of finite fields of cardinality $p^n$. By part \textbf{1)}, $F = \mathbb{F}_{p^n} \subset \overline{\mathbb{F}_p}$, hence $\alpha \in \mathbb{F}_{p^n}$.
+The lecture leaves these to Exercise Sheet~13.
 
-\textbf{Proof of \textbf{3)}:} If $\mathbb{F}_{p^n} \subset \mathbb{F}_{p^m}$, then multiplicativity of degrees in the tower $\mathbb{F}_p \subset \mathbb{F}_{p^n} \subset \mathbb{F}_{p^m}$ gives $m = [\mathbb{F}_{p^m} : \mathbb{F}_{p^n}] \cdot n$, so $n \mid m$. Conversely, if $n \mid m$, then $(p^n - 1) \mid (p^m - 1)$, so $x^{p^n - 1} - 1$ divides $x^{p^m - 1} - 1$ in $\mathbb{F}_p[x]$ and thus $x^{p^n} - x$ divides $x^{p^m} - x$. Every root of $x^{p^n} - x$ in $\overline{\mathbb{F}_p}$ is therefore a root of $x^{p^m} - x$, yielding $\mathbb{F}_{p^n} \subset \mathbb{F}_{p^m}$.
+\textbf{Proof of \textbf{2)}:} Every element $\alpha \in \overline{\mathbb{F}_p}$ is algebraic over $\mathbb{F}_p$, so by \cref{lem:alg-in-finite-ext} it lies in a finite extension $F / \mathbb{F}_p$ inside $\overline{\mathbb{F}_p}$. Setting $n := [F : \mathbb{F}_p]$, we have $|F| = p^n$, so $F \cong \mathbb{F}_{p^n}$ by uniqueness of finite fields of cardinality $p^n$ (\cref{thm:finite-field-classification}). By part \textbf{1)}, $F = \mathbb{F}_{p^n} \subset \overline{\mathbb{F}_p}$, hence $\alpha \in \mathbb{F}_{p^n}$.
+
+\textbf{Proof of \textbf{3)}:} If $\mathbb{F}_{p^n} \subset \mathbb{F}_{p^m}$, then multiplicativity of degrees in the tower $\mathbb{F}_{p^m} / \mathbb{F}_{p^n} / \mathbb{F}_p$ (\cref{prop:tower-law}) gives $m = [\mathbb{F}_{p^m} : \mathbb{F}_{p^n}] \cdot n$, so $n \mid m$. Conversely, if $n \mid m$, then $(p^n - 1) \mid (p^m - 1)$, so $x^{p^n - 1} - 1$ divides $x^{p^m - 1} - 1$ in $\mathbb{F}_p[x]$ and thus $x^{p^n} - x$ divides $x^{p^m} - x$. Every root of $x^{p^n} - x$ in $\overline{\mathbb{F}_p}$ is therefore a root of $x^{p^m} - x$, yielding $\mathbb{F}_{p^n} \subset \mathbb{F}_{p^m}$.
 \end{proof}
 \end{content}
 
@@ -1271,7 +1281,9 @@ Okay. That's it, what I wanted to say for today. So, tomorrow Rahul will be back
     \item \textbf{Finite Extensions of $\mathbb{F}_p$ and Cyclicity of $\mathbb{F}_{p^n}^\times$:} Every finite extension $F / \mathbb{F}_p$ has degree $n = [F : \mathbb{F}_p]$ and cardinality $p^n$. Using the bound that a polynomial of degree $k$ over a field has at most $k$ roots, Lagrange's theorem, and the Chinese Remainder Theorem, one shows that $\mathbb{F}_{p^n}^\times \cong \mathbb{Z}/(p^n - 1)\mathbb{Z}$ is cyclic (and the same argument proves that every finite subgroup of $k^\times$ for any field $k$ is cyclic).
     \item \textbf{Algebraic Extensions and Algebraic Closures:} An extension $E / k$ is \emph{algebraic} if every element of $E$ is algebraic over $k$, and $E$ is \emph{algebraically closed} if every non-constant polynomial in $E[x]$ splits into linear factors in $E[x]$. An \emph{algebraic closure} of $k$ is an algebraic extension $E / k$ that is algebraically closed.
     \item \textbf{Equivalent Characterizations:} When $E / k$ is algebraic, $E$ being algebraically closed is equivalent to every non-constant $f \in E[x]$ having a root in $E$, and also equivalent to every non-constant $f \in k[x]$ splitting into linear factors in $E[x]$ (proved using the facts that finite extensions are algebraic and every algebraic element lies in a finite subextension).
-    \item \textbf{Existence and Uniqueness of Algebraic Closures:} Every field $k$ admits an algebraic closure $\bar{k}$, constructed as $\faktor{R}{M}$ where $R = k[T_{f, i}]$ adjoins formal roots for all monic $f \in k[x]$ and $M$ is a maximal ideal containing the relation ideal $I$ (with $1 \notin I$ via splitting fields). Moreover, $\bar{k}$ is unique up to isomorphism, proved using Zorn's Lemma on partial subfield isomorphisms; both existence and uniqueness depend on the Axiom of Choice.
+    \item \textbf{Existence and Uniqueness of Algebraic Closures:} Every field $k$ admits an algebraic closure $\bar{k}$, constructed as $\faktor{R}{m}$ where $R = k[T_{f, i}]$ adjoins formal roots for all monic $f \in k[x]$ and $m$ is a maximal ideal containing the relation ideal $I$ (with $1 \notin I$ via splitting fields). Moreover, $\bar{k}$ is unique up to isomorphism, proved using Zorn's Lemma on partial subfield isomorphisms; both existence and uniqueness depend on the Axiom of Choice.
     \item \textbf{Examples:} $\overline{\mathbb{R}} = \mathbb{C}$ has finite degree $2$ over $\mathbb{R}$; $\overline{\mathbb{Q}}$ (the countable field of algebraic numbers) has infinite degree over $\mathbb{Q}$ (via $\sqrt[n]{2}$ and Eisenstein's criterion) and omits transcendental numbers such as $e$ and $\pi$; and $\overline{\mathbb{F}_p}$ has infinite degree over $\mathbb{F}_p$, contains a unique subfield isomorphic to $\mathbb{F}_{p^n}$ for each $n \ge 1$, satisfies $\overline{\mathbb{F}_p} = \bigcup_{n \ge 1} \mathbb{F}_{p^n}$, and satisfies $\mathbb{F}_{p^n} \subset \mathbb{F}_{p^m} \iff n \mid m$.
 \end{itemize}
 \end{overview}
+
+\setSpeaker{Prof. Rahul Pandharipande}
