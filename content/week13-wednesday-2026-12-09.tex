@@ -5,7 +5,7 @@ With the study of fields concluded, this lecture introduces the notion of an $R$
 \begin{itemize}
     \item \textbf{Definition and Axioms of $R$-Modules:} Developing $R$-modules (over commutative rings with $1$) in direct parallel to $F$-vector spaces.
     \item \textbf{Examples of $R$-Modules:} Exploring modules over fields, a ring over itself, free modules $R^n$, ideals (such as $(x, y) \subset \mathbb{C}[x, y]$), abelian groups as canonical $\mathbb{Z}$-modules, and finite-dimensional $\mathbb{C}$-vector spaces equipped with a linear endomorphism $T$ as $\mathbb{C}[x]$-modules.
-    \item \textbf{Finite Generation and Classification over PIDs:} Defining finitely generated $R$-modules and stating the classification theorem for finitely generated modules over a principal ideal domain (in both ideal-chain and invariant-factor forms).
+    \item \textbf{Finite Generation and Classification over PIDs:} Defining finitely generated $R$-modules and stating the classification theorem for finitely generated modules over a principal ideal domain (with a chain of ideals, and in the standard form with $a_1 \mid a_2 \mid \dots \mid a_m$).
     \item \textbf{Applications:} Applying the classification theorem to finitely generated abelian groups (contrasted with $(\mathbb{Q}, +)$) and using it to show that the multiplicative group $(F^*, \cdot, 1)$ of any finite field of size $q = p^n$ is cyclic of order $q - 1$.
 \end{itemize}
 \end{overview}
@@ -198,7 +198,7 @@ We check the data and axioms of \cref{def:r-module} for $M = I$.
 
 \textbf{Additive structure:} By definition of an ideal, $I$ is an additive subgroup of $(R, +, 0)$, so $(I, +, 0)$ is an abelian group.
 
-\textbf{Scalar multiplication:} We define $R \times I \to I$ by $(r, i) \mapsto r \cdot i$ using ring multiplication in $R$. By the absorption property of an ideal, $r \cdot i \in I$ for all $r \in R$ and $i \in I$, so the map is well-defined.
+\textbf{Scalar multiplication:} We define $R \times I \to I$ by $(r, i) \mapsto r \cdot i$ using ring multiplication in $R$. By the definition of an ideal, $r \cdot i \in I$ for all $r \in R$ and $i \in I$, so the map is well-defined.
 
 \textbf{Module axioms:} Since addition and multiplication are inherited from $R$, associativity \eqref{eq:r-mod-assoc}, distributivity \eqref{eq:r-mod-d1}--\eqref{eq:r-mod-d2}, and the unit axiom \eqref{eq:r-mod-unit} hold automatically from the ring axioms of $R$.
 \end{proof}
@@ -224,7 +224,7 @@ Unlike finite-dimensional vector spaces over a field, which are always isomorphi
 For $R = \mathbb{C}[x, y]$ and $M = (x, y)$, is $M = R \oplus R$ (i.e., is $M$ isomorphic as an $R$-module to $R \oplus R$)?
 \end{question}
 
-As the lecturer notes, the answer is \textcolor{BrickRed}{\emph{no}}.
+As the lecturer notes, the answer is \emph{\textcolor{BrickRed}{no}}.
 \end{content}
 
 \begin{aiNote}[Beyond the Lecture: Why \texorpdfstring{$(x, y) \subset \mathbb{C}[x, y]$}{(x, y) in C[x, y]} Is Not Free]
@@ -334,11 +334,11 @@ Let $R := \mathbb{C}[x]$, let $M := V$ be a finite-dimensional $\mathbb{C}$-vect
 \[
 \mathbb{C}[x] \times V \to V, \qquad \bigl(f(x), v\bigr) \mapsto f(T)v,
 \]
-where, for $f(x) = \sum_{k=0}^d c_k x^k \in \mathbb{C}[x]$, the operator $f(T)$ is given by $f(T) = \sum_{k=0}^d c_k T^k$ (with $T^0 = \id_V$). Unlike \cref{ex:abelian-group-z-module}, this module structure is \emph{not} canonical because it depends on the choice of $T$.
+where, for $f(x) = \sum_{k=0}^d c_k x^k \in \mathbb{C}[x]$, the operator $f(T)$ is given by $f(T) = \sum_{k=0}^d c_k T^k$ (with $T^0 = \operatorname{Id}_V$). Unlike \cref{ex:abelian-group-z-module}, this module structure is \emph{not} canonical because it depends on the choice of $T$.
 \end{example}
 
 \begin{steps}[Verifying the Module Axioms for \texorpdfstring{$f(T)v$}{f(T)v}]
-Because $T$ is $\mathbb{C}$-linear, powers $T^k$ and their $\mathbb{C}$-linear combinations $f(T)$ are also $\mathbb{C}$-linear maps $V \to V$. Associativity \eqref{eq:r-mod-assoc} follows from $(fg)(T) = f(T) \circ g(T)$, \textbf{D1} follows from the linearity of $f(T)$, \textbf{D2} follows from $(f + g)(T) = f(T) + g(T)$, and \textbf{Unit} holds because $1(T) = \id_V$.
+Because $T$ is $\mathbb{C}$-linear, powers $T^k$ and their $\mathbb{C}$-linear combinations $f(T)$ are also $\mathbb{C}$-linear maps $V \to V$. Associativity \eqref{eq:r-mod-assoc} follows from $(fg)(T) = f(T) \circ g(T)$, \textbf{D1} follows from the linearity of $f(T)$, \textbf{D2} follows from $(f + g)(T) = f(T) + g(T)$, and \textbf{Unit} holds because $1(T) = \operatorname{Id}_V$.
 \end{steps}
 \end{content}
 
@@ -361,11 +361,11 @@ There were some questions about the exam. And the answer is mostly \qt{I don't k
 
 And oh, yeah, someone else asked --- yeah, another question, these questions are very hard for me --- but the question was: is it possible to take this exam in German? And the actual answer is no. We looked somewhere and, anyway, the answer is no, you can't take it in German.
 
-Personally, I wouldn't have cared, but anyway, that's the rule. You can't take it in any other language either. Hold off this question. You can take it in Czech or something like...
+Personally, I wouldn't have cared, but anyway, that's the rule. You can't take it in any other language either. \inlinemetanote{laughter} I can hold off this question. So, you can take it in Czech or something like... \inlinemetanote{laughter}
 \end{speech}
 
 \begin{note}[Administrative Remarks: Exam Preparation and Language]
-The lecturer advises students to review the list of roughly $20$ oral-exam preparation problems from the previous course webpage, noting that the exam will be at that level (though not using the same problems). He also clarifies that the exam cannot be taken in German or any language other than English.
+The lecturer advises students to review the list of roughly $20$ oral-exam preparation problems from the previous course webpage, noting that the exam will be at that level (though not using the same problems). The lecturer also clarifies that the exam cannot be taken in German or in any language other than English.
 \end{note}
 
 \section{Classification of Finitely Generated Modules over PIDs}
@@ -402,9 +402,9 @@ For a vector space, if we say a vector space is finitely generated, it's exactly
 \begin{content}
 \begin{definition}[Finitely Generated \texorpdfstring{$R$}{R}-Module]
 \label[definition]{def:finitely-generated-module}
-Let $R$ be a ring and $M$ an $R$-module. We say that $M$ is \newterm{finitely generated} if there exist finitely many elements $m_1, \dots, m_k \in M$ (on the board, $m_1, \dots, m_{17} \in M$ as an illustration) such that for all $m \in M$, there exist scalars $r_1, \dots, r_k \in R$ (board: $\forall m \in M, \ \exists r_1, \dots, r_{17} \in R$) such that
+Let $R$ be a ring and $M$ an $R$-module. We say that $M$ is \newterm{finitely generated} if there exist finitely many elements $m_1, \dots, m_k \in M$ (the board takes $k = 17$ as an illustration) such that for every $m \in M$ there exist scalars $r_1, \dots, r_k \in R$ with
 \[
-m = \sum_{i=1}^k r_i m_i \qquad \Bigl(\text{board: } m = \sum r_i m_i\Bigr).
+m = \sum_{i=1}^k r_i m_i.
 \]
 \end{definition}
 
@@ -479,11 +479,11 @@ As the lecturer clarifies shortly after, the equality sign \qt{$=$} here denotes
 \begin{speech}[00:29:48 - 00:31:48]
 So, that's one way of stating it, and there are two other ways of stating it. But are there questions about this?
 
-When I say they get smaller, that means they start somewhere and they get smaller. They could end up in zero, so, for example, it could be --- this is now not part of the statement --- it could be that at some point they become zero, because zero is an ideal \inlinemetanote{writes: It could be that some $J_k = 0$}. Once they become zero, they have to stay zero, because you can't be smaller than zero, right? So, it could look like this: it could be that some $J_k$ equals zero, and then this implies that all $J$'s that are bigger stay zero \inlinemetanote{writes: $\implies J_{k+1} = \dots = 0$}.
+When I say they get smaller, that means they start somewhere and they get smaller. They could end up in zero, so, for example, it could be --- this is now not part of the statement --- it could be that at some point they become zero, because zero is an ideal \inlinemetanote{writes: It could be that some $J_k = 0$}. Once they become zero, they have to stay zero, because you can't be smaller than zero, right? So, it could look like this: it could be that some $J_k$ equals zero, and then this implies that all $J$'s that are bigger stay zero \inlinemetanote{writes: $\implies J_{k'} = 0$ for $k' > k$}.
 
 So, another way to think about this, which is very common, is to take the zeros out... Another way to do it is to write the same statement, and we take the zeros out. This is a pretty cool statement. It takes a while to understand it, and we have a week, so it's enough time, I think.
 
-If we take the zeros out, then we can write it as this: $M$ is equal to $\faktor{R}{J_1} \oplus \dots \oplus \faktor{R}{J_m}$ \inlinemetanote{writes: $M = \faktor{R}{J_1} \oplus \dots \oplus \faktor{R}{J_m}$}, where $m$ is less than $n$ there \inlinemetanote{writes: $m \le n$}, and these $J_i$'s are not the zero ideal \inlinemetanote{writes: $J_1, \dots, J_m \neq 0$}. And then all the ones after that are all the zero ideals. And so, when you quotient by zero, it's just $R$'s. And so, you can write this as $R^{n - m}$ \inlinemetanote{writes: $\oplus R^{n-m}$}. Okay?
+If we take the zeros out, then we can write it as this: $M$ is equal to $\faktor{R}{J_1} \oplus \dots \oplus \faktor{R}{J_m}$ \inlinemetanote{writes: $M = \faktor{R}{J_1} \oplus \dots \oplus \faktor{R}{J_m}$}, where $m$ is less than $n$ there \inlinemetanote{writes: $m < n$; in general $m \le n$}, and these $J_i$'s are not the zero ideal \inlinemetanote{writes: $J_1, \dots, J_m \neq 0$}. And then all the ones after that are all the zero ideals. And so, when you quotient by zero, it's just $R$'s. And so, you can write this as $R^{n - m}$ \inlinemetanote{writes: $\oplus R^{n-m}$}. Okay?
 
 So, this is often written this way where we take out the free part, because the zeros here... this is a funny way to write $\faktor{R}{0}$: you just write it's just $R$. So, this is another way of writing it.
 \end{speech}
@@ -528,7 +528,7 @@ There's this part that is called the \newterm{torsion part} --- it's up to $m$ -
 \end{speech}
 
 \begin{content}
-\begin{theorem}[Classification of Finitely Generated Modules over a PID --- Invariant Factor Form]
+\begin{theorem}[Classification of Finitely Generated Modules over a PID --- Standard Form (in textbooks: Invariant Factors)]
 \label[theorem]{thm:classification-pid-invariant-factors}
 Let $R$ be a principal ideal domain and let $M$ be a finitely generated $R$-module. Then there exist integers $n \ge m \ge 0$ and non-zero elements $a_1, \dots, a_m \in R \setminus \{0\}$ such that
 \[
@@ -588,17 +588,17 @@ We can consider its group of units, the group of non-zero elements: that's $F^*$
 
 What is the size of this group? This has cardinality $q - 1$ \inlinemetanote{writes: Card $= q - 1$}, because we started with something with $q$ and we just threw one out, okay? So, this is an abelian group of size $q - 1$, so it must be one of these \inlinemetanote{points at the abelian group decomposition on the upper board}. It's a finite group --- every finite group is obviously finitely generated, because you just take every element of the group.
 
-So, which is it? By classification, this $F^*$ is equal to this --- exactly what I wrote there: $\faktor{\mathbb{Z}}{a_1\mathbb{Z}} \oplus \dots \oplus \faktor{\mathbb{Z}}{a_m\mathbb{Z}}$ \inlinemetanote{writes \qt{By classific.:} and \qt{$F^* = \faktor{\mathbb{Z}}{a_1\mathbb{Z}} \oplus \dots \oplus \faktor{\mathbb{Z}}{a_m\mathbb{Z}}$}}. This is now somewhat confusing... there's no infinite part because it's a finite group. So, let's just put it here, to $a_m$. So, it's equal to that.
+So, which is it? By classification, this $F^*$ is equal to this --- exactly what I wrote there: $\faktor{\mathbb{Z}}{a_1\mathbb{Z}} \oplus \dots \oplus \faktor{\mathbb{Z}}{a_m\mathbb{Z}}$ \inlinemetanote{writes \qt{By classific.:} and \qt{$F^* \cong \faktor{\mathbb{Z}}{a_1\mathbb{Z}} \oplus \dots \oplus \faktor{\mathbb{Z}}{a_m\mathbb{Z}}$}}. This is now somewhat confusing... there's no infinite part because it's a finite group. So, let's just put it here, to $a_m$. So, it's equal to that.
 
 And now, the thing that's confusing about this is that this is an abelian group, but the group operation is multiplication \inlinemetanote{writes \qt{$\cdot$} above $F^*$}. This is an abelian group, but the group operation is plus \inlinemetanote{writes \qt{$+$} below $\oplus$}. It's okay, you know, but this equality is isomorphism. The neutral element here is $1$ \inlinemetanote{writes \qt{$1$} below $F^*$}, and the neutral element here is $0$ \inlinemetanote{writes \qt{$0$} below $+$}. But anyway, that classification says that this abelian group is that. So, you could wonder: what are these $a$'s? That's a very reasonable thing to wonder.
 \end{speech}
 
 \begin{content}[Multiplicative Group of a Finite Field via Classification]
-Let $F$ be a finite field of cardinality $|F| = p^n =: q$ (where $p$ is prime). Its group of units (non-zero elements) $(F^*, \cdot, 1)$ is a finite abelian group of cardinality $\operatorname{Card}(F^*) = q - 1$.
+Let $F$ be a finite field of cardinality $|F| = p^n =: q$ (where $p$ is prime; \cref{thm:finite-field-classification}). Its group of units (non-zero elements) $(F^*, \cdot, 1)$ is a finite abelian group of cardinality $\operatorname{Card}(F^*) = q - 1$.
 
 Because every finite group is finitely generated, applying \cref{ex:fg-abelian-groups} gives an isomorphism (with no free $\mathbb{Z}$-summands, since $F^*$ is finite):
 \[
-F^* = \faktor{\mathbb{Z}}{a_1\mathbb{Z}} \oplus \dots \oplus \faktor{\mathbb{Z}}{a_m\mathbb{Z}},
+F^* \cong \faktor{\mathbb{Z}}{a_1\mathbb{Z}} \oplus \dots \oplus \faktor{\mathbb{Z}}{a_m\mathbb{Z}},
 \]
 for non-zero integers $a_1 \mid a_2 \mid \dots \mid a_m$. Here $(F^*, \cdot, 1)$ is written multiplicatively with identity $1$, whereas the direct sum $\faktor{\mathbb{Z}}{a_1\mathbb{Z}} \oplus \dots \oplus \faktor{\mathbb{Z}}{a_m\mathbb{Z}}$ is written additively ($+$) with identity $0$.
 \end{content}
@@ -615,10 +615,10 @@ But a field only has at most $a_m$ elements... right? This thing (i.e., $x^{a_m}
 So, we have $a_m$ divides $q - 1$, and it's less than or equal to $q - 1$... wait, $q - 1$ is less than or equal to $a_m$, so, the only possibility is $a_m$ equals $q - 1$ \inlinemetanote{writes: $a_m = q - 1$}.
 \end{speech}
 
-\begin{content}[Determining the Largest Invariant Factor \texorpdfstring{$a_m$}{a\_m}]
+\begin{content}[Determining \texorpdfstring{$a_m$}{a\_m}]
 We determine $a_m$ by combining divisibility with a polynomial root bound in $F$:
 \begin{enumerate}[label=\textbf{\arabic*.}]
-    \item \textbf{Upper bound from Lagrange's theorem:} Since $a_1 \mid a_2 \mid \dots \mid a_m$ and $\prod_{i=1}^m |a_i| = |F^*| = q - 1$, each $a_i$ divides $q - 1$; in particular,
+    \item \textbf{Upper bound from Lagrange's theorem:} Each summand $\faktor{\mathbb{Z}}{a_i\mathbb{Z}}$ is a subgroup of order $|a_i|$, so by Lagrange's theorem (\cref{thm:lagrange}) each $a_i$ divides $|F^*| = q - 1$; in particular,
     \[
     a_m \mid q - 1.
     \]
@@ -626,7 +626,7 @@ We determine $a_m$ by combining divisibility with a polynomial root bound in $F$
     \[
     x^{a_m} = 1 \implies x^{a_m} - 1 = 0.
     \]
-    Because $F$ is a field and $a_m \ge 1$ (choosing positive invariant-factor representatives $a_i \ge 1$), the polynomial $x^{a_m} - 1 \in F[x]$ can have at most $a_m$ roots in $F$. Since every one of the $q - 1$ elements of $F^*$ is a root, we obtain
+    Because $F$ is a field and $a_m \ge 1$ (taking the generators $a_i \ge 1$, as one may since $(a_i) = (-a_i)$), the polynomial $x^{a_m} - 1 \in F[x]$ can have at most $a_m$ roots in $F$. Since every one of the $q - 1$ elements of $F^*$ is a root, we obtain
     \[
     q - 1 \le a_m.
     \]
@@ -638,7 +638,7 @@ a_m = q - 1.
 \end{content}
 
 \begin{speech}[00:41:25 - 00:42:22]
-And that means that all of this stuff is gone --- it's only the last one. And this is a really basic result, which is not an obvious result. It says if you take any field and you look at its multiplicative group, this is isomorphic to $\faktor{\mathbb{Z}}{(q - 1)\mathbb{Z}}$ \inlinemetanote{writes and circles: $(F^*, \cdot, 1) \cong \faktor{\mathbb{Z}}{(q-1)\mathbb{Z}}$} --- that it's a cyclic group. It's not at all an obvious result.
+And that means that all of this stuff is gone \inlinemetanote{crosses out the summands before $\faktor{\mathbb{Z}}{a_m\mathbb{Z}}$} --- it's only the last one. And this is a really basic result, which is not an obvious result. It says if you take any field and you look at its multiplicative group, this is isomorphic to $\faktor{\mathbb{Z}}{(q - 1)\mathbb{Z}}$ \inlinemetanote{writes and circles: $(F^*, \cdot, 1) \cong \faktor{\mathbb{Z}}{(q-1)\mathbb{Z}}$} --- that it's a cyclic group. It's not at all an obvious result.
 
 And it's proven here --- well, it's not really proven here, because I used classification. I used the classification result. But once I prove this classification result, I'll have proven it for you.
 
@@ -660,11 +660,11 @@ As shown above, $F^* \cong \faktor{\mathbb{Z}}{a_1\mathbb{Z}} \oplus \dots \oplu
 \end{content}
 
 \begin{aiNote}[Note on Statement Scope]
-In the closing sentence (\qt{pick any field, the group of units is the cyclic additive group}), the lecturer is still referring to any \emph{finite} field $F$ of size $q$ (as set up on the board). As he also notes, \cref{thm:finite-field-units-cyclic} can be proved directly without the PID classification theorem.
+In the closing sentence (\qt{pick any field, the group of units is the cyclic additive group}), the lecturer is still referring to a \emph{finite} field $F$ of size $q$, as set up on the board.
 \end{aiNote}
 
-\begin{aiNote}[Beyond the Lecture: Direct Proof of \cref{thm:finite-field-units-cyclic}]
-A standard direct proof without the PID classification theorem counts elements of each order $d \mid q - 1$ in $F^*$ using Euler's totient function $\varphi(d)$ and the fact that $x^d - 1 \in F[x]$ has at most $d$ roots in $F$ (so at most $\varphi(d)$ elements of order $d$), combined with $\sum_{d \mid q - 1} \varphi(d) = q - 1$.
+\begin{aiNote}[Proofs of \cref{thm:finite-field-units-cyclic} Without the Classification]
+The previous lecture proved this directly (\cref{prop:fpn-cyclic}, with $\mathbb{F}_{p^n}^\times$ for $F^*$), from the same root bound for $x^\ell - 1$, Lagrange's theorem and the Chinese Remainder Theorem. Going beyond the lecture, another standard proof counts the elements of each order $d \mid q - 1$ in $F^*$ with Euler's function $\phi^{\text{tot}}$ (\cref{def:euler-totient}): since $x^d - 1 \in F[x]$ has at most $d$ roots in $F$, there are at most $\phi^{\text{tot}}(d)$ elements of order $d$, and $\sum_{d \mid q - 1} \phi^{\text{tot}}(d) = q - 1$ forces equality, in particular for $d = q - 1$.
 \end{aiNote}
 
 \begin{speech}[00:42:22 - 00:42:30]
