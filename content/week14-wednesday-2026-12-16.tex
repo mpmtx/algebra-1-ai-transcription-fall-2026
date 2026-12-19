@@ -4,8 +4,8 @@
 In the final lecture of the course, we complete the proof of the classification theorem for finitely generated modules over a principal ideal domain (PID), sketch the uniqueness argument, and apply the result to linear algebra:
 \begin{itemize}
     \item \textbf{Setup and Basis Form:} Reformulating the classification of a finitely generated $R$-module $M$ as the geometry of a submodule $S \subset F = R^n$ with $\faktor{F}{S} \cong M$, illustrated over $R = \mathbb{Z}$, and stating the aligned basis theorem (\cref{thm:aligned-basis}).
-    \item \textbf{Existence Proof:} Completing the induction step on $n = \operatorname{rk}(F)$ using the triple $(a_1, \hat{e}_1, e_1)$ and functional $\mu \colon F \to R$ from the previous lecture to split $F = R e_1 \oplus \ker(\mu)$ and $S = R \hat{e}_1 \oplus (\ker(\mu) \cap S)$, apply the induction hypothesis, and deduce $a_1 \mid a_2$ from the maximality of $I_1 = (a_1)$.
-    \item \textbf{Uniqueness and Prime-Power Table:} Stating existence and uniqueness up to units in quotient-sum form (\cref{thm:classification-pid}), reformulating the decomposition via the Chinese Remainder Theorem as a finitely supported prime-power multiplicity table, and sketching uniqueness using the $\faktor{R}{qR}$-vector-space dimensions $\dim_{\faktor{R}{qR}}\bigl(\faktor{q^c M}{q^{c+1} M}\bigr)$.
+    \item \textbf{Existence Proof:} Completing the induction step on $n = \operatorname{rk}(F)$ using the triple $(a_1, \hat{e}_1, e_1)$ and the homomorphism $\mu \colon F \to R$ from the previous lecture to split $F = R e_1 \oplus \ker(\mu)$ and $S = R \hat{e}_1 \oplus (\ker(\mu) \cap S)$, apply the induction hypothesis, and deduce $a_1 \mid a_2$ from the maximality of $I_1 = (a_1)$.
+    \item \textbf{Uniqueness and Prime-Power Table:} Stating existence and uniqueness up to units in quotient-sum form (\cref{thm:classification-pid}), reformulating the decomposition via the Chinese Remainder Theorem as a finitely supported prime-power multiplicity table, and sketching uniqueness using the $\faktor{R}{qR}$-vector-space dimensions $\dim_{\faktor{R}{qR}}\bigl(\faktor{q^r M}{q^{r+1} M}\bigr)$.
     \item \textbf{Jordan Normal Form:} Viewing a complex linear endomorphism $T \colon \mathbb{C}^n \to \mathbb{C}^n$ as a finitely generated $\mathbb{C}[x]$-module via $p(x) \cdot v = p(T) v$ to recover its decomposition into lower Jordan blocks.
 \end{itemize}
 \end{overview}
@@ -15,21 +15,21 @@ In the final lecture of the course, we complete the proof of the classification 
 \subsection{Setup and Geometric Intuition}
 
 \begin{speech}[00:00:00 - 00:01:16]
-Okay, so, today I finish the proof of this classification theorem. $R$ is a PID \inlinemetanote{writes: $R$ a PID}. $M$ is a finitely generated $R$-module \inlinemetanote{writes: $M$ a f.g. $R$-module, double-underlines $M$}.
+Okay, so, today I finish the proof of this classification theorem. $R$ is a PID \inlinemetanote{writes: $R$ is PID}. $M$ is a finitely generated $R$-module \inlinemetanote{writes \qt{$M$ is f.g. $R$-module} and double-underlines $M$}.
 
-And for classification, we had already changed the problem. Since $F$ (i.e., $M$) is a finitely generated $R$-module, that means that there's a free module $F$, which is some number of copies of $R$ --- here $n$ copies --- that surjects onto $M$ \inlinemetanote{writes: $F = R^n \xrightarrow{\text{onto}} M$}. And it has a kernel of the surjection here \inlinemetanote{writes \qt{$S = \ker \subset$} to the left of $F = R^n$}.
+And for classification, we had already changed the problem. Since $F$ (i.e., $M$) is a finitely generated $R$-module, that means that there's a free module $F$, which is some number of copies of $R$ --- here $n$ copies --- that surjects onto $M$ \inlinemetanote{writes: $F = R^n \xrightarrow{\text{surj}} M$}. And it has a kernel of the surjection here \inlinemetanote{writes \qt{$S = \ker \subset$} to the left of $F = R^n$}.
 
-And we already yesterday switched the perspective of the classification: instead of thinking about $M$, focusing on the way that $S$ sits inside here. So, we have $S$ sitting inside here, and $M$ is isomorphic --- let's write it this way --- $F$ mod $S$ is isomorphic to $M$ \inlinemetanote{writes \qt{$S \subset F$} and \qt{$\faktor{F}{S} \cong M$} below, then circles $S \subset F$}. So, we focus on classifying this geometry, where we have... this is our free $R$-module, and we have a submodule.
+And we already yesterday switched the perspective of the classification (Recall: \cref{thm:first-iso-modules}): instead of thinking about $M$, focusing on the way that $S$ sits inside here. So, we have $S$ sitting inside here, and $M$ is isomorphic --- let's write it this way --- $F$ mod $S$ is isomorphic to $M$ \inlinemetanote{writes \qt{$S \subset F$} and \qt{$\faktor{F}{S} \cong M$} below, then circles $S \subset F$}. So, we focus on classifying this geometry, where we have... this is our free $R$-module, and we have a submodule.
 \end{speech}
 
 \begin{content}[Reformulating Classification as a Pair \texorpdfstring{$(S \subset F)$}{(S subset F)}]
 Let $R$ be a principal ideal domain (PID), and let $M$ be a finitely generated $R$-module.
 
-Because $M$ is finitely generated, there exists an integer $n \ge 0$ and a surjective $R$-module homomorphism from the free module $F := R^n$ onto $M$:
+Because $M$ is finitely generated, there are an integer $n \ge 0$ and a surjective $R$-module homomorphism $\delta$ from the free module $F := R^n$ onto $M$, by \eqref{eq:fg-equiv-surjection} in the previous lecture:
 \[
-S := \ker(\pi) \subset F = R^n \xrightarrow{\text{onto}} M.
+S := \ker(\delta) \subset F = R^n \xrightarrow{\;\delta\;} M.
 \]
-(Here $\pi \colon F \to M$ denotes the chosen surjection.) By the First Isomorphism Theorem for modules, we obtain an isomorphism
+By the First Isomorphism Theorem for modules (\cref{thm:first-iso-modules}), we obtain an isomorphism
 \[
 \faktor{F}{S} \cong M.
 \]
@@ -52,7 +52,7 @@ Sometimes in the woods, if you spend time --- especially in Germany, there's a l
 
 \begin{content}[Motivating Example over \texorpdfstring{$R = \mathbb{Z}$}{R = Z}]
 \begin{example}[A Submodule of \texorpdfstring{$\mathbb{Z}^4$}{Z^4}]\label[example]{ex:z4-submodule}
-For $R = \mathbb{Z}$, take the free module $F := \mathbb{Z}^4$, and consider the submodule generated by two arbitrary vectors:
+For $R = \mathbb{Z}$, take the free module $F := \mathbb{Z}^4$, and consider the submodule generated by two arbitrary vectors (the outer parentheses mean \qt{generated by}, as for ideals):
 \[
 S := \bigl((12, 3, 7, 8), (17, 12, 1, 14)\bigr) \subset \mathbb{Z}^4.
 \]
@@ -60,12 +60,8 @@ While $F = \mathbb{Z}^4$ is easy to visualize in standard coordinates, the embed
 \end{example}
 \end{content}
 
-\begin{aiNote}[Notation and Handwriting Check for \cref{ex:z4-submodule}]
-On the board, the lecturer writes parentheses $S = \bigl((12, 3, 7, 8), (17, 12, 1, 14)\bigr)$ for the submodule generated by those two tuples (many texts write $\langle \dots \rangle$ or $\operatorname{span}_{\mathbb{Z}}\{\dots\}$). In the video, the last entry of the first tuple is slightly ambiguous in the chalk (resembling $4$ or an open $8$), and the first entry of the second tuple slightly resembles $13$, but the lecturer clearly reads them aloud as \qt{$(12, 3, 7, 8)$} and \qt{$(17, 12, 1, 14)$}.
-\end{aiNote}
-
 \begin{insight}[The Crystal and Planted-Forest Analogy]
-The lecturer compares the pair $S \subset F$ to a crystal or to planted trees in the \qt{Schwarzwald} (Black Forest): in an arbitrary coordinate frame, the lattice points of $S$ look disordered inside $F$, yet viewing the exact same geometric structure from the right angle (choosing an adapted basis $e_1, \dots, e_n$ of $F$) makes the submodule line up cleanly along the coordinate directions.
+The lecturer compares the pair $S \subset F$ to a crystal or to planted trees in the \qt{Schwarzwald} (Black Forest): in an arbitrary coordinate frame, the lattice points of $S$ look disordered inside $F$, yet viewing the exact same geometric structure from the right angle (choosing the right basis $e_1, \dots, e_n$ of $F$) makes the submodule line up cleanly along the coordinate directions.
 \end{insight}
 
 \subsection{Statement of the Classification Theorem (Basis Form)}
@@ -85,7 +81,7 @@ And there was more for the classification: since we're in a principal ideal doma
 Let $R$ be a PID, let $F = R^n$ be a free $R$-module of finite rank $n$, and let $S \subset F$ be a submodule. Then there exists a basis $e_1, \dots, e_n$ of $F$ and an integer $0 \le m \le n$ such that
 \begin{align*}
 F &= R e_1 \oplus R e_2 \oplus \dots \oplus R e_m \oplus \dots \oplus R e_n, \\
-  &\phantom{=}\;\rotatebox[origin=c]{90}{$\subset$} \\
+\rotatebox[origin=c]{90}{$\subset$}\; & \\
 S &= I_1 e_1 \oplus I_2 e_2 \oplus \dots \oplus I_m e_m,
 \end{align*}
 where each $I_i = (a_i) \subset R$ is a nonzero principal ideal ($1 \le i \le m$) satisfying the divisibility chain
@@ -95,14 +91,12 @@ a_1 \mid a_2 \mid a_3 \mid \dots \mid a_m
 (equivalently, the descending chain of ideals $I_1 \supset I_2 \supset \dots \supset I_m$).
 \end{theorem}
 
+This is \cref{thm:classification-restatement} of the previous lecture again.
+
 \begin{steps}[Reading the Divisibility Chain as Ideal Inclusion]
 In a commutative ring $R$, $a_i \mid a_{i+1}$ holds if and only if $a_{i+1} \in (a_i)$, which is equivalent to $(a_{i+1}) \subset (a_i)$. Hence, $a_1 \mid a_2 \mid \dots \mid a_m$ expresses the descending chain of nonzero ideals $I_1 \supset I_2 \supset \dots \supset I_m$. The remaining basis elements $e_{m+1}, \dots, e_n$ contribute zero ideals to $S$ and therefore yield the free summand $R^{n-m}$ of the quotient $\faktor{F}{S}$.
 \end{steps}
 \end{content}
-
-\begin{aiNote}[Visual Notation Note]
-Between the lines for $F$ and $S$, the board draws a vertical inclusion sign opening upward toward $F$ (meaning $S \subset F$), which is rendered here with \texttt{\textbackslash rotatebox[origin=c]\{90\}\{\$\textbackslash subset\$\}}. Notice also that the lecturer says $I_i$ are generated by the nonzero $a_i$ (so $m = 0$ corresponds to $S = 0$), and implicitly excludes $S = 0$ when later picking $a_1$ and cancelling it.
-\end{aiNote}
 
 \section{Proof of Existence (Aligned Basis Form)}
 
@@ -119,23 +113,14 @@ So, the first step was: find $a_1$, which is the very first --- that's to do wit
 \end{speech}
 
 \begin{content}[Induction Setup and the Family of Ideals]
-The proof proceeds by induction on $n := \operatorname{rk}(F)$ (the base case having been discussed in the previous lecture). In the induction step, the core construction from the previous lecture selects a triple of elements $(a_1, \hat{e}_1, e_1)$:
-\[
-\text{Hard part:} \quad
-\begin{cases}
-a_1, \\
-\hat{e}_1, \\
-e_1.
-\end{cases}
-\]
-To choose $a_1$ and its principal ideal $(a_1) = I_1$, we consider the collection of ideals of $R$ obtained by applying all $R$-linear functionals (elements of the dual module $\operatorname{Hom}_R(F, R)$, where $F = R^n$) to the submodule $S$:
+The proof proceeds by induction on $n := \operatorname{rk}(F)$; the previous lecture did the base case. In the induction step, the hard part is to choose three elements: $a_1$, $\hat{e}_1$, and $e_1$. To choose $a_1$ and its principal ideal $(a_1) = I_1$, we consider the collection of ideals of $R$ obtained by applying all elements $\phi$ of the dual space $\operatorname{Hom}_R(F, R)$, where $F = R^n$, to the submodule $S$:
 \[
 \bigl\{ \phi(S) \;\big|\; \phi \in \operatorname{Hom}_R(F, R) \bigr\} = \{ \phi(S) \}_{\phi \in \operatorname{Hom}_R(F, R)}.
 \]
 \end{content}
 
 \begin{speech}[00:06:31 - 00:08:29]
-Okay, and inside this set of ideals, we choose $I_1$ as a maximal element, which we know exists \inlinemetanote{writes: we chose $I_1$ as max elmt}. So, that was the choice of $I_1$, and that chooses $a_1$, and also picks out one of these. Since $I$ (i.e., $I_1$) is an element here \inlinemetanote{points at $\{ \phi(S) \}_{\phi \in \operatorname{Hom}_R(F, R)}$}, there exists some element of the dual space such that $\mu(S)$ is equal to $I_1$ \inlinemetanote{writes \qt{$\exists \, \mu \colon F \to R$} and \qt{$\mu(S) = I_1$}}, because it is in here \inlinemetanote{points at $\{ \phi(S) \}_{\phi \in \operatorname{Hom}_R(F, R)}$}.
+Okay, and inside this set of ideals, we choose $I_1$ as a maximal element, which we know exists \inlinemetanote{writes: We choose $I_1$ as max elmt}. So, that was the choice of $I_1$, and that chooses $a_1$, and also picks out one of these. Since $I$ (i.e., $I_1$) is an element here \inlinemetanote{points at $\{ \phi(S) \}_{\phi \in \operatorname{Hom}_R(F, R)}$}, there exists some element of the dual space such that $\mu(S)$ is equal to $I_1$ \inlinemetanote{writes \qt{$\exists \, \mu \colon F \to R$} and \qt{$\mu(S) = I_1$}}, because it is in here \inlinemetanote{points at $\{ \phi(S) \}_{\phi \in \operatorname{Hom}_R(F, R)}$}.
 
 And using this, we get the $\hat{e}_1$: since $a_1$ is here \inlinemetanote{points at $I_1$}, and $\mu(S)$ is this whole thing, there must be an $\hat{e}_1$. So, then we have: there exists this $\hat{e}_1$ in $S$ such that $\mu(\hat{e}_1)$ is equal to $a_1$ \inlinemetanote{writes: $\exists \, \hat{e}_1 \in S$ s.t. $\mu(\hat{e}_1) = a_1$}.
 
@@ -144,37 +129,24 @@ So, that's this $a_1$ we chose inside $R$ \inlinemetanote{writes \qt{$\in R$} af
 And then to prove that there exists this $e_1$ in $F$ such that --- the equation that's very important is it divides that --- $a_1 e_1$ is equal to $\hat{e}_1$: this requires an argument \inlinemetanote{writes \qt{$\in F$} after $e_1$, and writes \qt{$a_1 e_1 = \hat{e}_1$} and draws a box around it}. That argument is a slightly technical argument at the end of the last lecture. I'm not going to repeat it, but we did all of this. All right, so, this is the hard part of the induction step, to find these three things.
 \end{speech}
 
-\begin{content}[The Chosen Triple \texorpdfstring{$(a_1, \hat{e}_1, e_1)$}{(a1, e1-hat, e1)} and Functional \texorpdfstring{$\mu$}{mu}]
-\recap{From the end of the previous lecture, choosing $I_1$ as a maximal element in $\{ \phi(S) \}_{\phi \in \operatorname{Hom}_R(F, R)}$ (which exists because $R$ is a PID) and picking a generator $a_1 \in R$ with $(a_1) = I_1$ yields:
+\begin{content}[The Chosen Triple \texorpdfstring{$(a_1, \hat{e}_1, e_1)$}{(a1, e1-hat, e1)} and the Homomorphism \texorpdfstring{$\mu$}{mu}]
+\recap{In the previous lecture, we chose $I_1$ as a maximal element in $\{ \phi(S) \}_{\phi \in \operatorname{Hom}_R(F, R)}$ (which exists by \cref{cor:maximal-ideal-element}) and a generator $a_1 \in R$ with $(a_1) = I_1$. This gave:
 \begin{enumerate}[label=\textbf{\arabic*.}]
-    \item A functional $\mu \colon F \to R$ in $\operatorname{Hom}_R(F, R)$ such that $\mu(S) = I_1$.
-    \item An element $\hat{e}_1 \in S$ such that $\mu(\hat{e}_1) = a_1$.
-    \item An element $e_1 \in F$ such that $\hat{e}_1$ is divisible by $a_1$ in $F$:
+    \item A homomorphism $\mu \colon F \to R$ in $\operatorname{Hom}_R(F, R)$ such that $\mu(S) = I_1$, see \eqref{eq:I1-eq-mu-S}.
+    \item An element $\hat{e}_1 \in S$ such that $\mu(\hat{e}_1) = a_1$, see \eqref{eq:mu-e1hat-eq-a1}.
+    \item An element $e_1 \in F$ (by \cref{lem:a1-divides-dual}, $a_1$ divides every coordinate of $\hat{e}_1$) such that
     \begin{equation}\label{eq:a1-e1-ehat1}
     \boxed{a_1 e_1 = \hat{e}_1.}
     \end{equation}
 \end{enumerate}
 }
 
-Summary of the data carried forward into the rest of the induction step:
-\[
-\begin{cases}
-a_1 \in R, \\
-\hat{e}_1 \in S, \\
-e_1 \in F,
-\end{cases}
-\qquad
-\text{with} \quad \boxed{a_1 e_1 = \hat{e}_1.}
-\]
+So, $a_1 \in R$, $\hat{e}_1 \in S$, and $e_1 \in F$.
 
-\begin{steps}[Why \texorpdfstring{$\mu(S)$}{mu(S)} Is an Ideal and Why \texorpdfstring{$I_1$}{I1} Exists]
-For every $\phi \in \operatorname{Hom}_R(F, R)$, the image $\phi(S)$ is an $R$-submodule of $R$, which is the exact same thing as an ideal of $R$. Going beyond the lecture: the family $\{ \phi(S) \}_{\phi \in \operatorname{Hom}_R(F, R)}$ is non-empty (it always contains the zero ideal $0(S) = (0)$), and because every PID is Noetherian, every non-empty set of ideals has a maximal element with respect to inclusion (otherwise we could form a strictly ascending chain of ideals $J_1 \subsetneq J_2 \subsetneq \dots$, whose union would be a non-finitely-generated ideal, contradicting that $R$ is a PID). Note also that the proof below assumes $S \neq 0$ (so that $I_1 \neq (0)$ and $a_1 \neq 0$); if $S = 0$, the theorem holds trivially with $m = 0$ and any basis of $F$.
+\begin{steps}[The Case \texorpdfstring{$S = 0$}{S = 0}]
+The proof below assumes $S \neq 0$, so that $I_1 \neq (0)$ and $a_1 \neq 0$. If $S = 0$, the theorem holds with $m = 0$ and any basis of $F$.
 \end{steps}
 \end{content}
-
-\begin{aiNote}[Note on the Letter \texorpdfstring{$\phi$}{phi} and the Omitted Argument]
-On the board, the lecturer writes the straight letter $\phi$ (not looped $\varphi$) in $\{ \phi(S) \}_{\phi \in \operatorname{Hom}_R(F, R)}$, and cites the proof of $a_1 e_1 = \hat{e}_1$ as given at the end of the previous lecture. For reference, one argument showing $a_1 \mid \hat{e}_1$ in $F$ (when $a_1 \neq 0$, i.e., $a_1$ divides every coordinate of $\hat{e}_1$ in a basis $f_1, \dots, f_n$ of $F$): for any basis projection $\mathrm{pr}_j \colon F \to R$ ($1 \le j \le n$), writing $c_j := \mathrm{pr}_j(\hat{e}_1)$ and $d := \gcd(a_1, c_j)$, Bézout's identity in the PID $R$ gives $r, s \in R$ with $r a_1 + s c_j = d$, so the functional $\psi := r \mu + s \mathrm{pr}_j \in \operatorname{Hom}_R(F, R)$ satisfies $d = \psi(\hat{e}_1) \in \psi(S)$; hence, $I_1 = (a_1) \subset (d) \subset \psi(S)$, and maximality of $I_1$ forces $(a_1) = (d)$, so $a_1 \mid c_j$ for all $1 \le j \le n$. Writing $c_j = a_1 q_j$ with $q_j \in R$ and setting $e_1 := \sum_{j=1}^n q_j f_j \in F$ then yields $a_1 e_1 = \hat{e}_1$.
-\end{aiNote}
 
 \subsection{Claim 1: Splitting off \texorpdfstring{$R e_1$}{Re1} from \texorpdfstring{$F$}{F}}
 
@@ -185,11 +157,11 @@ And how to do that is... the first claim is that once I have these three, in fac
 
 So, remember we have here $e_1$ is in $F$, that's part of the construction, and $\mu$ is an element of the dual space --- it's on the board somewhere here \inlinemetanote{writes \qt{$e_1 \in F$} and \qt{$\mu \colon F \to R$}}. So, these two things make sense: $R_1 e_1$ (i.e., $R e_1$) is already in $F$, and the kernel of $\mu$ is already in $F$ \inlinemetanote{writes \qt{$R e_1 \subset F$} and \qt{$\ker(\mu) \subset F$}}.
 
-All right? So, when I say equal, you can say maybe it's better to put isomorphic. So, to prove this isomorphism, I need to make a map from this plus that to $F$ \inlinemetanote{writes: $R e_1 \oplus \ker(\mu) \to F$}. I want to prove it's an isomorphism, and what is this map going to be \inlinemetanote{writes \qt{$\Psi \colon$} in front}? I have to take a person here (that's $r$ times $e_1$), and I have to take a person here (which is just some element of the module), and I have to put it here, and that's just going to be this \inlinemetanote{writes: $\Psi(r e_1, z) = r e_1 + z$}, which is not surprising because they're already both inside the module. Okay? And I'm going to prove it's an isomorphism.
+All right? So, when I say equal, you can say maybe it's better to put isomorphic \inlinemetanote{changes \qt{$=$} in the claim to \qt{$\cong$}}. So, to prove this isomorphism, I need to make a map from this plus that to $F$ \inlinemetanote{writes: $R e_1 \oplus \ker(\mu) \to F$}. I want to prove it's an isomorphism, and what is this map going to be \inlinemetanote{writes \qt{$\Psi \colon$} in front}? I have to take a person here (that's $r$ times $e_1$), and I have to take a person here (which is just some element of the module), and I have to put it here, and that's just going to be this \inlinemetanote{writes: $\Psi(r e_1, z) = r e_1 + z$}, which is not surprising because they're already both inside the module. Okay? And I'm going to prove it's an isomorphism.
 \end{speech}
 
 \begin{content}[Statement of Claim 1 and the Addition Map \texorpdfstring{$\Psi$}{Psi}]
-\begin{claim}\label[claim]{clm:split-F}
+\begin{claim}[Claim~1: $F$ Splits]\label[claim]{clm:split-F}
 With $e_1 \in F$ and $\mu \colon F \to R$ as constructed above, $F$ splits as an internal direct sum:
 \[
 F = R e_1 \oplus \ker(\mu).
@@ -203,10 +175,6 @@ Both summands are already submodules of $F$: $R e_1 \subset F$ (since $e_1 \in F
 \end{align*}
 and show that $\Psi$ is an isomorphism (i.e., $\ker(\Psi) = 0$ and $\operatorname{Im}(\Psi) = F$).
 \end{content}
-
-\begin{aiNote}[Minor Spoken/Board Slip]
-At 00:09:24 the lecturer briefly writes $R_1 e_1$ (and says \qt{$R_1 e_1$}) as a slip for $R e_1$, where $R e_1 := \{ r e_1 \mid r \in R \}$ is the cyclic submodule generated by $e_1$. The claim line and the map $\Psi$ correctly write $R e_1$. Also note that in defining $\Psi$, $(r e_1, z)$ is a general element of the external direct sum $R e_1 \oplus \ker(\mu)$ with $r \in R$ and $z \in \ker(\mu)$.
-\end{aiNote}
 
 \begin{speech}[00:10:09 - 00:11:00]
 \inlinemetanote{pushes the lower board up and erases the new lower board} So, to prove it's an isomorphism, there are two steps: one has to think about the kernel and think about the image.
@@ -241,14 +209,14 @@ Equating the two expressions gives $a_1 \cdot 1 = a_1 \mu(e_1)$. Since $R$ is an
 \[
 r e_1 + z = 0 \implies r e_1 = -z.
 \]
-Since $\ker(\mu)$ is a submodule of $F$, we have $-z \in \ker(\mu)$, and hence, $r e_1 \in \ker(\mu)$. Applying $\mu$ and using $R$-linearity together with \eqref{eq:mu-e1-eq-1}:
+Since $\ker(\mu)$ is a submodule of $F$, we have $-z \in \ker(\mu)$, and hence $r e_1 \in \ker(\mu)$. Applying $\mu$ and using $R$-linearity together with \eqref{eq:mu-e1-eq-1}:
 \[
 0 = \mu(r e_1) = r \mu(e_1) = r \cdot 1 = r.
 \]
 Thus, $r = 0$. Substituting back into $r e_1 = -z$ gives $z = 0$ (and $r e_1 = 0$). Therefore, $(r e_1, z) = (0, 0)$, so $\ker(\Psi) = 0$.
 
 \begin{steps}[Edge Case \texorpdfstring{$a_1 = 0$}{a1 = 0}]
-Notice that left cancellation in $a_1 \cdot 1 = a_1 \mu(e_1)$ requires $a_1 \neq 0$. Going beyond the lecture: if $a_1 = 0$, then $I_1 = (0)$ is maximal among all $\phi(S)$, which means $\phi(S) = 0$ for every $\phi \in \operatorname{Hom}_R(F, R)$; applying the coordinate projections shows $S = 0$, in which case \cref{thm:aligned-basis} holds immediately with $m = 0$ and any basis of $F$.
+Left cancellation in $a_1 \cdot 1 = a_1 \mu(e_1)$ requires $a_1 \neq 0$. Going beyond the lecture: if $a_1 = 0$, then $I_1 = (0)$ is maximal among all $\phi(S)$, which means $\phi(S) = 0$ for every $\phi \in \operatorname{Hom}_R(F, R)$; applying the coordinate projections shows $S = 0$, in which case \cref{thm:aligned-basis} holds immediately with $m = 0$ and any basis of $F$.
 \end{steps}
 \end{content}
 
@@ -259,15 +227,15 @@ How am I going to do that? I have to write $x$ as something times $e_1$ \inlinem
 
 And then I have to write something in the kernel, and again, at this point, the cards are played, because we have to write something that makes this equation work, and there's only one thing that makes this equation work: it's this \inlinemetanote{writes: $+ (x - \mu(x) e_1)$}. Okay? Now I've written an equation where $x$ is an arbitrary element in $F$. It's a sum of something here plus something else. You can't disagree with that, because it's kind of stupid that this thing adds up to $x$.
 
-So, then I just have to check: this \inlinemetanote{points at $\mu(x) e_1$} is in $R e_1$ \inlinemetanote{writes \qt{$R e_1$} under $\mu(x) e_1$}. That's true, because it's something times $e_1$. So, the exciting part of this check is that this thing --- this I have to check --- is in the kernel of $\mu$ \inlinemetanote{writes \qt{$\ker(\mu)$} under $(x - \mu(x) e_1)$}.
+So, then I just have to check: this \inlinemetanote{points at $\mu(x) e_1$} is in $R e_1$ \inlinemetanote{writes \qt{$R e_1$} under $\mu(x) e_1$}. That's true, because it's something times $e_1$. So, the exciting part of this check is that this thing --- this I have to check --- is in the kernel of $\mu$ \inlinemetanote{writes \qt{$\ker(\mu)$} with a question mark under $(x - \mu(x) e_1)$}.
 
-How do I do that? Well, I apply $\mu$. So, I apply $\mu$ to $x$ minus $\mu(x) e_1$ \inlinemetanote{writes: $\mu\bigl(x - \mu(x) e_1\bigr)$}. $\mu$ is an element of the dual space, so it's linear, so this is $\mu(x)$ minus $\mu$ of $\mu(x) e_1$ \inlinemetanote{writes: $= \mu(x) - \mu\bigl(\mu(x) e_1\bigr)$}. But that's again linear, so it's $\mu(x)$ --- this $\mu(x)$ is just a scalar, so it comes out --- $\mu(x) \mu(e_1)$ \inlinemetanote{writes: $= \mu(x) - \mu(x) \mu(e_1)$}. But then we use the equation: this one is $1$, which is very fortunate for us, so this is $0$, because this is $1$ \inlinemetanote{writes \qt{$1$} under $\mu(e_1)$ and \qt{$= 0$} below}.
+How do I do that? Well, I apply $\mu$. So, I apply $\mu$ to $x$ minus $\mu(x) e_1$ \inlinemetanote{writes: $\mu\bigl(x - \mu(x) e_1\bigr)$}. $\mu$ is an element of the dual space, so it's linear, so this is $\mu(x)$ minus $\mu$ of $\mu(x) e_1$ \inlinemetanote{writes: $= \mu(x) - \mu\bigl(\mu(x) e_1\bigr)$}. But that's again linear, so it's $\mu(x)$ --- this $\mu(x)$ is just a scalar, so it comes out --- $\mu(x) \mu(e_1)$ \inlinemetanote{writes: $= \mu(x) - \mu(x) \mu(e_1)$}. But then we use the equation: this one is $1$, which is very fortunate for us, so this is $0$, because this is $1$ \inlinemetanote{writes \qt{$1$} with an arrow to $\mu(e_1)$, and \qt{$= 0$} below}.
 
 So, that's it. That means the image of this is everything \inlinemetanote{writes \qt{$= F$} after $\operatorname{Im}(\Psi)$}. I've just taken anybody in $x$ (i.e., $F$) and written it as someone, $r$ times $e_1$, and in the kernel. All right? So, that proves that, by finding this triple of data with these special properties, it allows me to break off the $e_1$ in $F$, which is really good news.
 \end{speech}
 
 \begin{content}[Surjectivity of \texorpdfstring{$\Psi$}{Psi} (Completing Claim 1)]
-To show $\operatorname{Im}(\Psi) = F$, let $x \in F$ be arbitrary. We trivially decompose $x$ as
+To show $\operatorname{Im}(\Psi) = F$, let $x \in F$ be arbitrary. We decompose $x$ as
 \[
 x = \underbrace{\mu(x) e_1}_{\in\, R e_1} + \underbrace{\bigl(x - \mu(x) e_1\bigr)}_{\in\, \ker(\mu)}.
 \]
@@ -291,11 +259,11 @@ F = R e_1 \oplus \ker(\mu).
 
 But it's not good enough for us, because we have to show that $S$ somehow breaks off along with this breaking of $F$, so we can go to the induction step. And for that, we need... the first claim, \textbf{Claim 1}, which we've already proven, was that $F$ is equal to $R e_1$ plus the kernel of $\mu$ \inlinemetanote{writes: Claim 1: $F = R e_1 \oplus \ker(\mu)$}. \textbf{Claim 2}, the next claim, is we need $S$ to break up in a compatible way \inlinemetanote{writes: Claim 2: $S =$}. This is $\hat{e}_1$ now \inlinemetanote{writes: $R \hat{e}_1$}. And you see this $\hat{e}_1$ is $a$ (i.e., $a_1$) times $e_1$, so it's sitting here, inside here \inlinemetanote{points at $R e_1$ above}. And then who knows what this is, but we just say it's $\mu$ (i.e., $\ker(\mu)$) intersect $S$ \inlinemetanote{writes: $\oplus (\ker(\mu) \cap S)$}.
 
-Okay? So, this is the second claim: we've already proven that this data shatters $F$, but we need to break $S$ in a compatible way. And this is the claim, and you see it'd be very nice for us because then we've broken off the first part $R$, and this thing here, this $R e_1$ (i.e., $R \hat{e}_1$) \inlinemetanote{points at $R \hat{e}_1$}, is $I_1$ times $e_1$, because this $\hat{e}_1$ has an $a$ (i.e., $a_1$) in it \inlinemetanote{writes \qt{$I_1 e_1$} under $R \hat{e}_1$}. Is that clear? So, this is exactly the form we want.
+Okay? So, this is the second claim: we've already proven that this data shatters $F$ (i.e., $F = R e_1 \oplus \ker(\mu)$), but we need to break $S$ in a compatible way. And this is the claim, and you see it'd be very nice for us because then we've broken off the first part $R$, and this thing here, this $R e_1$ (i.e., $R \hat{e}_1$) \inlinemetanote{points at $R \hat{e}_1$}, is $I_1$ times $e_1$, because this $\hat{e}_1$ has an $a$ (i.e., $a_1$) in it \inlinemetanote{writes \qt{$I_1 e_1$} under $R \hat{e}_1$}. Is that clear? So, this is exactly the form we want.
 \end{speech}
 
 \begin{content}[Statement of Claim 2]
-\begin{claim}\label[claim]{clm:split-S}
+\begin{claim}[Claim~2: $S$ Splits in a Compatible Way]\label[claim]{clm:split-S}
 The submodule $S \subset F$ decomposes compatibly with $F = R e_1 \oplus \ker(\mu)$ as
 \[
 S = R \hat{e}_1 \oplus (\ker(\mu) \cap S).
@@ -323,7 +291,7 @@ So, it's perfect! This proof is perfect. It more or less is the perfect proof of
 
 \begin{content}
 \begin{proof}[Proof of \cref{clm:split-S}]
-First, both summands lie inside $S$: we have $\hat{e}_1 \in S$, hence, $R \hat{e}_1 \subset S$, and trivially $\ker(\mu) \cap S \subset S$.
+First, both summands lie inside $S$: we have $\hat{e}_1 \in S$, hence $R \hat{e}_1 \subset S$, and $\ker(\mu) \cap S \subset S$.
 
 Second, their intersection is trivial because $R \hat{e}_1 \subset R e_1$ and $\ker(\mu) \cap S \subset \ker(\mu)$, so
 \[
@@ -361,7 +329,7 @@ R \hat{e}_1 = \underbrace{R a_1}_{I_1} e_1 = I_1 e_1.
 \subsection{Applying the Induction Hypothesis and Proving \texorpdfstring{$a_1 \mid a_2$}{a1 | a2}}
 
 \begin{speech}[00:19:15 - 00:21:20]
-We're not quite done --- we're almost done, though. What do we do with this kernel of $\mu$ and this kernel of $\mu$ intersect $S$ \inlinemetanote{points at $\ker(\mu)$ and $\ker(\mu) \cap S$ in Claims 1 and 2}? We are extremely happy about this, because this is a submodule of $F$, so it's in its own merit a free module, and it's a free module of rank lower than $F$ because we've already taken one off. This is already free --- actually, it's free of rank $n - 1$ \inlinemetanote{writes \qt{$\cong R^{n-1}$} above $\ker(\mu)$}. And this inside that is another free module inside that. So, we can use the induction hypothesis here. It's perfect. And if you do that, we almost finish the theorem.
+We're not quite done --- we're almost done, though. What do we do with this kernel of $\mu$ and this kernel of $\mu$ intersect $S$ \inlinemetanote{points at $\ker(\mu)$ and $\ker(\mu) \cap S$ in Claims 1 and 2}? We are extremely happy about this, because this is a submodule of $F$, so it's in its own merit a free module, and it's a free module of rank lower than $F$ because we've already taken one off. This is already free --- actually, it's free of rank $n - 1$ \inlinemetanote{writes \qt{$\cong R^{n-1}$} above $\ker(\mu)$}. And this inside that is another free module inside that \inlinemetanote{writes \qt{$\hat{S}$} under $R^{n-1}$, with $\hat{S} \subset R^{n-1}$}. So, we can use the induction hypothesis here. It's perfect. And if you do that, we almost finish the theorem.
 
 In some sense I could have finished yesterday, but it seemed unnecessary since I have a whole extra lecture to do. Once you have these three, you just break it off, and then the induction hypothesis just falls into place. And there's one more little thing to say, which I'll say.
 
@@ -378,19 +346,18 @@ F & R e_1 & \ker(\mu), \\
 S & R \hat{e}_1 & \bigl(\ker(\mu) \cap S\bigr),
 \end{array}
 \]
-where $\ker(\mu)$ is a submodule of the free $R$-module $F = R^n$ over the PID $R$, and hence, is itself a free $R$-module of rank $n - 1$:
+where $\ker(\mu)$ is a submodule of the free $R$-module $F = R^n$ over the PID $R$. Hence, it is itself a free $R$-module (\cref{lem:submodule-free}), and it has rank $n - 1$:
 \[
 \ker(\mu) \cong R^{n-1}.
 \]
-(Similarly, $\ker(\mu) \cap S$ is a submodule of $\ker(\mu)$.)
 \end{content}
 
 \begin{aiNote}[Beyond the Lecture: Why \texorpdfstring{$\ker(\mu) \cong R^{n-1}$}{ker(mu) is isomorphic to R^(n-1)}]
-Over a PID $R$, every submodule of a free $R$-module of finite rank $n$ is free of rank at most $n$ (a standard preliminary lemma in the proof of the classification theorem). Since $R e_1 \cong R$ (as $\mu(e_1) = 1 \neq 0$ implies $r e_1 = 0 \implies r = 0$), the direct sum $F = R e_1 \oplus \ker(\mu)$ gives $n = \operatorname{rk}(F) = 1 + \operatorname{rk}(\ker(\mu))$ (uniqueness of rank holds over any non-zero commutative ring), so $\operatorname{rk}(\ker(\mu)) = n - 1$.
+By \cref{lem:submodule-free}, $\ker(\mu) \cong R^\ell$ for some $\ell \le n$. Moreover, $R e_1 \cong R$, since $r e_1 = 0$ implies $r = \mu(r e_1) = 0$. So, \cref{clm:split-F} gives $R^n \cong R \oplus R^\ell \cong R^{1 + \ell}$, and $\ell = n - 1$, because the rank of a free module is unique over every non-zero commutative ring.
 \end{aiNote}
 
 \begin{speech}[00:21:20 - 00:23:28]
-But we're not done yet, so, let us now apply the induction \inlinemetanote{writes: Apply induction:}. The induction says that... we have $F$ and $S$, and we've already broken off the first one: $R_1 e_1$ (i.e., $R e_1$), and inside here, I'm just going to write it as $(a_1)$ times $e_1$ --- that's the ideal, that's exactly what's written there \inlinemetanote{writes \qt{$F = R_1 e_1 \oplus$} and \qt{$S = (a_1) e_1 \oplus$} below}.
+But we're not done yet, so, let us now apply the induction \inlinemetanote{writes: Apply induction $\implies$}. The induction says that... we have $F$ and $S$, and we've already broken off the first one: $R_1 e_1$ (i.e., $R e_1$), and inside here, I'm just going to write it as $(a_1)$ times $e_1$ --- that's the ideal, that's exactly what's written there \inlinemetanote{writes \qt{$F = R_1 e_1 \oplus$}, a slip for $R e_1$, and \qt{$S = (a_1) e_1 \oplus$} below}.
 
 Okay, and now we apply induction to what's left after we broke off, and induction says there that we can just find the whole classification statement we're aiming for, for this whole thing. And what that means is now it's $e_2$ times something, plus $e_3$... so, this is all induction here. In the induction statement this would be called $e_1$, but, you know, I shift it by one because I want... \inlinemetanote{writes \qt{$[R e_2 \oplus R e_3 \oplus \dots \oplus R e_m \oplus \dots \oplus R e_n]$} on the top line and \qt{$[(a_2) e_2 \oplus (a_3) e_3 \oplus \dots \oplus (a_m) e_m]$} on the bottom line}.
 
@@ -404,7 +371,7 @@ $a_1$ divides $a_2$.
 \end{student}
 
 \begin{speech}[00:23:29 - 00:23:47]
-Exactly! So, what's missing? Only one thing: we need $a_1$ divides $a_2$ \inlinemetanote{writes: Miss: We need $a_1 \mid a_2$}. That's the only part that's missing. And how do you propose to prove that, by the way? \inlinemetanote{brief silence, light laughter in the room}
+Exactly! So, what's missing? Only one thing: we need $a_1$ divides $a_2$ \inlinemetanote{writes: Missing: We need $a_1 \mid a_2$}. That's the only part that's missing. And how do you propose to prove that, by the way? \inlinemetanote{brief silence, light laughter in the room}
 \end{speech}
 
 \begin{student}[Student Answer]
@@ -421,7 +388,7 @@ with the divisibility chain
 \[
 a_2 \mid a_3 \mid \dots \mid a_m.
 \]
-(Note: on the board the lecturer briefly writes $R_1 e_1$ for the first summand $R e_1$.) Together with $e_1$, the elements $e_1, e_2, \dots, e_n$ form a basis of $F$. All that remains to prove is:
+Together with $e_1$, the elements $e_1, e_2, \dots, e_n$ form a basis of $F$. All that remains to prove is:
 \[
 a_1 \mid a_2.
 \]
@@ -429,7 +396,7 @@ a_1 \mid a_2.
 \end{content}
 
 \begin{speech}[00:23:49 - 00:25:11]
-Okay, so, $a_1$ --- everything about $a_1$ has to do with the fact that the ideal generated by $a_1$ is maximal for this set \inlinemetanote{writes: $(a_1) = I_1$ max in $\{ \phi(S) \}_{\phi \in \operatorname{Hom}_R(F, R)}$}. There's no other property about $a_1$. This is the only property $a_1$ has. So, if we're going to prove anything about $a_1$, just by, you know, logic, we have to use this property, all right? And really the only way you use this property is to find some other homomorphism, all right?
+Okay, so, $a_1$ --- everything about $a_1$ has to do with the fact that the ideal generated by $a_1$ is maximal for this set \inlinemetanote{writes: $(a_1) = I_1$ is max in $\{ \phi(S) \}_{\phi \in \operatorname{Hom}_R(F, R)}$}. There's no other property about $a_1$. This is the only property $a_1$ has. So, if we're going to prove anything about $a_1$, just by, you know, logic, we have to use this property, all right? And really the only way you use this property is to find some other homomorphism, all right?
 
 So, we have to use the property here. Now, the thing in question is we want $a_1$ divides $a_2$. So, we want $a_2$ to be in the ideal generated by $a_1$, right? And $S$ is already broken up here. So, all we have to do is find some interesting homomorphism from $F$ that involves these first two coefficients. And you can imagine what that is: we have one homomorphism projecting on the first coefficient --- that's bad because it doesn't involve the second. We also have a homomorphism that projects on the second, but doesn't involve the first. But we can add them up, that's all.
 \end{speech}
@@ -473,7 +440,7 @@ Since $a_2 \in \gamma(S) = I_1 = (a_1)$, we conclude that $a_1 \mid a_2$. Togeth
 
 \section{Uniqueness and the Prime-Power Classification}
 
-\subsection{Uniqueness of the Invariant Factor Decomposition}
+\subsection{The Uniqueness Statement}
 
 \begin{speech}[00:26:25 - 00:28:05]
 \inlinemetanote{pushes the lower board up and erases the new lower board} Okay, so, the next thing to say is something about uniqueness. I'll say a few words, but uniqueness is pretty boring: it's mostly accounting --- some kind of bookkeeping.
@@ -486,7 +453,7 @@ The first thing that's kind of silly is you could have some of these $a_i$'s bei
 \end{speech}
 
 \begin{content}[Existence in Quotient-Sum Form]
-Passing to the quotient $M \cong \faktor{F}{S}$ in \cref{thm:aligned-basis} (with $k := n - m$, and then discarding any unit terms and re-indexing $m$) gives the existence part of the classification:
+Passing to the quotient $M \cong \faktor{F}{S}$ in \cref{thm:aligned-basis} (with $k := n - m$, and then discarding any unit terms and re-indexing) gives the existence part of the classification (\cref{thm:classification-pid-existence}), now without units:
 \[
 M \cong \faktor{R}{a_1 R} \oplus \dots \oplus \faktor{R}{a_m R} \oplus R^k,
 \]
@@ -495,7 +462,7 @@ where the elements $a_1, \dots, a_m \in R$ satisfy:
 &a_1 \mid a_2 \mid \dots \mid a_m, \\
 &a_i \neq 0 \quad \text{and} \quad a_i \text{ not units} \quad (1 \le i \le m).
 \end{align*}
-(Any summand $\faktor{R}{a_i R}$ with $a_i$ a unit satisfies $a_i R = R$, hence, $\faktor{R}{a_i R} = 0$, and can be discarded without changing $M$ or violating the divisibility chain.)
+(Any summand $\faktor{R}{a_i R}$ with $a_i$ a unit satisfies $a_i R = R$, hence $\faktor{R}{a_i R} = 0$, and can be discarded without changing $M$ or violating the divisibility chain.)
 \end{content}
 
 \begin{speech}[00:28:05 - 00:29:45]
@@ -503,7 +470,7 @@ And then the answer is we have uniqueness \inlinemetanote{draws an arrow and wri
 
 So, that's another presentation. The uniqueness says that then these things are the same. So, then --- this is the uniqueness --- first of all, the free part is the same: $k = \hat{k}$ \inlinemetanote{writes: Then $k = \hat{k}$}. That part is the same as that \inlinemetanote{points between $R^{\hat{k}}$ and $R^k$}. The second is the number of these factors is the same: $m = \hat{m}$ \inlinemetanote{writes: $m = \hat{m}$}. So, you just have the same list.
 
-And I would very much like to write $a_i = b_i$, but annoyingly you can't, because they're only well-defined up to units. So, this is true up to units \inlinemetanote{writes: $a_i \stackrel{\text{unit}}{=} b_i$}. I mean, of course you can always change like $+7$ to $-7$, so that's the uniqueness statement, okay? Let me write that: $a_i = b_i$ up to units \inlinemetanote{rewrites \qt{$a_i \stackrel{\text{unit}}{=} b_i$} more clearly}, meaning that $a_i$ is equal to a unit times $b_i$. You know, whenever you have factorization, there's always that issue about the units, and it doesn't go away here.
+And I would very much like to write $a_i = b_i$, but annoyingly you can't, because they're only well-defined up to units. So, this is true up to units \inlinemetanote{writes: $a_i \stackrel{\text{units}}{=} b_i$}. I mean, of course you can always change like $+7$ to $-7$, so that's the uniqueness statement, okay? Let me write that: $a_i = b_i$ up to units \inlinemetanote{rewrites \qt{$a_i \stackrel{\text{units}}{=} b_i$} more clearly}, meaning that $a_i$ is equal to a unit times $b_i$. You know, whenever you have factorization, there's always that issue about the units, and it doesn't go away here.
 \end{speech}
 
 \begin{content}
@@ -522,15 +489,15 @@ Let $R$ be a PID and $M$ a finitely generated $R$-module.
     \begin{align*}
     k &= \hat{k}, \\
     m &= \hat{m}, \\
-    a_i &\stackrel{\text{unit}}{=} b_i \quad \text{for all } 1 \le i \le m
+    a_i &\stackrel{\text{units}}{=} b_i \quad \text{for all } 1 \le i \le m
     \end{align*}
     (meaning $a_i = u_i b_i$ for some unit $u_i \in R$, i.e., $(a_i) = (b_i)$).
 \end{enumerate}
 \end{theorem}
 \end{content}
 
-\begin{aiNote}[Beyond the Lecture: Standard Terminology (\qt{Invariant Factors})]
-The elements $a_1, \dots, a_m$ (well-defined up to multiplication by units, i.e., as ideals $(a_i)$) are commonly called the \newterm{invariant factors} of $M$, and $k$ is called the (free) \newterm{rank} of $M$. The lecturer refers to this form as the \qt{dividing factors} presentation.
+\begin{aiNote}[Beyond the Lecture: Invariant Factors and Elementary Divisors]
+In textbooks, the elements $a_1, \dots, a_m$ (well-defined up to units, i.e., as ideals $(a_i)$) are called the \newterm{invariant factors} of $M$, and $k$ is called the (free) \newterm{rank} of $M$. The prime powers of the second presentation, in the next two subsections, are called the \newterm{elementary divisors} of $M$. The lecturer speaks of \qt{the dividing factors} and \qt{these prime powers}.
 \end{aiNote}
 
 \subsection{Reformulation via the Chinese Remainder Theorem}
@@ -538,45 +505,41 @@ The elements $a_1, \dots, a_m$ (well-defined up to multiplication by units, i.e.
 \begin{speech}[00:29:45 - 00:31:28]
 This is one way to write the uniqueness statement. There's another way, which is more useful in the proof of it --- I haven't told you how to prove it. But the way to prove it is: in a different accounting table, it is a little bit better. And that different accounting table is to use everywhere this Chinese Remainder Theorem \inlinemetanote{writes: Chinese Remainder}: to transform this by Chinese Remainder.
 
-And what that means is we know that if $a$ factors --- because PID is a unique factorization domain --- if $a$ factors in primes, $p_1$ to the $c_1$, $p_2$ to the $c_2$, $p_r$ to the $c_r$ \inlinemetanote{writes: $a = p_1^{c_1} p_2^{c_2} \cdots p_r^{c_r}$}, so if we take any element in this unique factorization domain, we can factor it in terms of primes, and, you know, there's a unit aspect to it, which can be absorbed, so let me just stop talking about the units, it's just annoying. So, we can factor this into these primes.
+And what that means is we know that if $a$ factors --- because PID is a unique factorization domain (Recall: \cref{thm:pid-implies-ufd}) --- if $a$ factors in primes, $p_1$ to the $c_1$, $p_2$ to the $c_2$, $p_r$ to the $c_r$ \inlinemetanote{writes: $a = p_1^{c_1} p_2^{c_2} \cdots p_r^{c_r}$}, so if we take any element in this unique factorization domain, we can factor it in terms of primes, and, you know, there's a unit aspect to it, which can be absorbed, so let me just stop talking about the units, it's just annoying. So, we can factor this into these primes.
 
-And then Chinese Remainder says that this module, the one that comes up here \inlinemetanote{points at $\faktor{R}{a_1 R}$}, is isomorphic to the direct sum of these \inlinemetanote{writes: $\faktor{R}{aR} \cong \faktor{R}{p_1^{c_1}} \oplus \faktor{R}{p_2^{c_2}} \oplus \dots \oplus \faktor{R}{p_r^{c_r}}$}, if you remember Chinese Remainder, because these are relatively prime. So, do you remember this, that you can just factor it out, that they direct sum?
+And then Chinese Remainder says that this module, the one that comes up here \inlinemetanote{points at $\faktor{R}{a_1 R}$}, is isomorphic to the direct sum of these \inlinemetanote{writes: $\faktor{R}{aR} \cong \faktor{R}{p_1^{c_1}} \oplus \faktor{R}{p_2^{c_2}} \oplus \dots \oplus \faktor{R}{p_r^{c_r}}$}, if you remember Chinese Remainder (Recall: \cref{thm:crt-two-ideals}), because these are relatively prime. So, do you remember this, that you can just factor it out, that they direct sum?
 
 So, that means we could rewrite all of this in terms of the modules which are of the form a single prime to some power, okay? And if you do that, there's a kind of nice table way to do this. It's equivalent. It takes a little thought to understand why it's equivalent.
 \end{speech}
 
 \begin{content}[Prime-Power Splitting by the Chinese Remainder Theorem]
-Because every PID is a unique factorization domain (UFD), any nonzero non-unit $a \in R$ factors (up to a unit, which does not affect the ideal $aR$) into powers of pairwise non-associate primes $p_1, \dots, p_r \in R$ ($r \ge 1$) with $c_i \ge 1$ for all $1 \le i \le r$:
+Because every PID is a unique factorization domain (\cref{thm:pid-implies-ufd}), any nonzero non-unit $a \in R$ factors (up to a unit, which does not affect the ideal $aR$) into powers of pairwise non-associate primes $p_1, \dots, p_r \in R$ ($r \ge 1$) with $c_i \ge 1$ for all $1 \le i \le r$:
 \[
 a = p_1^{c_1} p_2^{c_2} \cdots p_r^{c_r}.
 \]
-Since the ideals $(p_i^{c_i})$ are pairwise comaximal, the Chinese Remainder Theorem yields an isomorphism of rings (and hence of $R$-modules):
+Since the ideals $(p_i^{c_i})$ are pairwise coprime, the Chinese Remainder Theorem (\cref{thm:crt-two-ideals}, applied $r - 1$ times) yields an isomorphism of rings (and hence of $R$-modules):
 \[
 \faktor{R}{aR} \cong \faktor{R}{p_1^{c_1}} \oplus \faktor{R}{p_2^{c_2}} \oplus \dots \oplus \faktor{R}{p_r^{c_r}},
 \]
-where $\faktor{R}{p_i^{c_i}}$ is shorthand for $\faktor{R}{p_i^{c_i} R}$. Applying this to every cyclic summand $\faktor{R}{a_j R}$ in \cref{thm:classification-pid} rewrites the torsion part of $M$ as a direct sum of primary cyclic modules $\faktor{R}{p^c R}$.
+where $\faktor{R}{p_i^{c_i}}$ is shorthand for $\faktor{R}{p_i^{c_i} R}$. Applying this to every cyclic summand $\faktor{R}{a_j R}$ in \cref{thm:classification-pid} rewrites the torsion part of $M$ as a direct sum of modules of the form $\faktor{R}{p^c R}$ with $p$ prime.
 \end{content}
-
-\begin{aiNote}[Notation and Implicit Hypothesis]
-On the board, the lecturer writes $\faktor{R}{p_i^{c_i}}$ as shorthand for the quotient module $\faktor{R}{p_i^{c_i} R}$. The Chinese Remainder Theorem also requires that $p_1, \dots, p_r$ be pairwise non-associate primes (distinct up to units), so that $(p_i^{c_i}) + (p_j^{c_j}) = R$ for $i \neq j$. (Notice that the lecturer chooses one representative per associate class of primes when forming the rows of the table in the next subsection.)
-\end{aiNote}
 
 \subsection{The Prime-Power Multiplicity Table and Sketch of Uniqueness}
 
-\begin{speech}[00:31:28 - 00:32:30]
+\begin{speech}[00:31:28 - 00:32:45]
 \inlinemetanote{pushes the lower board up and erases the new lower board} So, we can record the data of this $M$ in a different format. But basically we take $M$, we write it in terms of these factors, $R$ mod $a_i R$, and then each one we express in terms of this prime power, and what happens then is you get a nice little table.
 
 We represent $M$ in the following way \inlinemetanote{writes: Represent $M$:}: we make this table \inlinemetanote{draws a large rectangular table grid}. So, here we list the primes: $p_1, p_2, q$ (this because we're going to concentrate on this one, but it was really $p_3$), $p_4, p_5$ \inlinemetanote{writes $p_1, p_2, q, p_4, p_5$ down the left edge}. We list all the primes, there could be a lot of them, whatever. Then we list the exponents: $1, 2, 3$, again, infinitely many \inlinemetanote{writes $1, 2, 3$ across the top}. So, this is kind of an infinite-by-infinite table, but you shouldn't get worried because we're only going to populate a finite amount of spaces in this table \inlinemetanote{draws horizontal and vertical grid lines}. I told you it's kind of accounting --- some bookkeeping here.
 \end{speech}
 
-\begin{speech}[00:32:30 - 00:34:02]
-And then there's one other piece of data, which is the free part \inlinemetanote{writes: $R^k$}. You know, this $M$ has a free part and it has the part... and then for every entry here, we put a number that tells you... so, if I put a number $6$ here \inlinemetanote{writes $6$ in row $p_2$, column $2$}, that means when I finish all of this, $M$ is equal to... I write the free part first now \inlinemetanote{writes $M = R^k$ and circles $R^k$}, then direct sum. If I put a $6$ here, that means I get $R$ mod $p_2$ --- let's put the $6$ here so it looks a little better \inlinemetanote{erases $6$ from column $2$ and writes $6$ in row $p_2$, column $3$} --- $p_2$, and then the power here is the third power, so I get this module, and I get it three times (i.e., to the third power, six times): one way to put it is put a $3$ here, $6$ here \inlinemetanote{writes $\oplus \bigl(\faktor{R}{p_2}\bigr)^3$, then changes it to $\oplus \bigl(\faktor{R}{p_2^3}\bigr)^6$ and circles the summand}.
+\begin{speech}[00:32:45 - 00:34:02]
+And then there's one other piece of data, which is the free part \inlinemetanote{writes: $R^k$}. You know, this $M$ has a free part and it has the part... and then for every entry here, we put a number that tells you... so, if I put a number $6$ here \inlinemetanote{writes $6$ in row $p_2$, column $2$}, that means when I finish all of this, $M$ is equal to... I write the free part first now \inlinemetanote{writes $M = R^k$ and circles $R^k$}, then direct sum. If I put a $6$ here, that means I get $R$ mod $p_2$ --- let's put the $6$ here so it looks a little better \inlinemetanote{erases $6$ from column $2$ and writes $6$ in row $p_2$, column $3$} --- $p_2$, and then the power here is the third power, so I get this module, and I get it three times (i.e., six times): one way to put it is put a $3$ here, $6$ here \inlinemetanote{writes and circles $\oplus \faktor{R}{p_2^3}$, then adds the exponent $3$ outside and replaces it by $6$}.
 
-Okay? That just means that... I look at this table, I take $M$ first in terms of the $a$'s, I write all the $a$'s into the $p$'s powers, but the same $p$ power could occur for different $a$'s, like $a_1$ and $a_3$, so that we could have some more copies here. So, we just transfer all the data here and we get this table with some numbers, which is how many times the various $p$-th powers occur \inlinemetanote{writes $7$ at $(q, 2)$, $0$ at $(q, 3)$, and $7$ at $(p_4, 3)$}. That's just another way of writing it. Are there questions about that?
+Okay? That just means that... I look at this table, I take $M$ first in terms of the $a$'s, I write all the $a$'s into the $p$'s powers, but the same $p$ power could occur for different $a$'s, like $a_1$ and $a_3$, so that we could have some more copies here. So, we just transfer all the data here and we get this table with some numbers, which is how many times the various $p$-th powers occur \inlinemetanote{writes $7$ in row $p_2$, column $2$, and $3$ in row $q$, column $3$}. That's just another way of writing it. Are there questions about that?
 \end{speech}
 
 \begin{content}[Representing \texorpdfstring{$M$}{M} by a Prime-Power Multiplicity Table]
-Collecting like primary cyclic summands from the Chinese Remainder decomposition, every finitely generated $R$-module $M$ can be encoded by a free rank $k \ge 0$ (corresponding to the free summand $R^k$) together with an infinite-by-infinite matrix of non-negative integers $(m_{p, j})$ with only finitely many nonzero entries, where rows are indexed by representatives $p_1, p_2, q, p_4, p_5, \dots$ of the associate classes of primes in $R$ (here $q$ stands for $p_3$) and columns by exponents $j = 1, 2, 3, \dots$:
+Collecting equal summands from the Chinese Remainder decomposition, every finitely generated $R$-module $M$ can be encoded by a free rank $k \ge 0$ (corresponding to the free summand $R^k$) together with an infinite-by-infinite matrix of non-negative integers $(m_{p, j})$ with only finitely many nonzero entries, where rows are indexed by representatives $p_1, p_2, q, p_4, p_5, \dots$ of the associate classes of primes in $R$ (here $q$ stands for $p_3$) and columns by exponents $j = 1, 2, 3, \dots$:
 
 \begin{center}
 \begin{tabular}{r|c|c|c|c}
@@ -584,11 +547,11 @@ Collecting like primary cyclic summands from the Chinese Remainder decomposition
     \hline
     $p_1$ & & & & \\
     \hline
-    $p_2$ & & & $6$ & \\
+    $p_2$ & & $7$ & $6$ & \\
     \hline
-    $q$   & & $7$ & $0$ & \\
+    $q$   & $3$ & $4$ & $3$ & \\
     \hline
-    $p_4$ & & & $7$ & \\
+    $p_4$ & & & & \\
     \hline
     $p_5$ & & & & \\
     \hline
@@ -596,16 +559,12 @@ Collecting like primary cyclic summands from the Chinese Remainder decomposition
 \end{tabular}
 \end{center}
 
-An entry $m_{p, j}$ in row $p$ and column $j$ records the multiplicity of $\faktor{R}{p^j R}$ as a direct summand of $M$. For instance, placing $6$ in row $p_2$, column $3$ means that $M$ contains the summand $\left(\faktor{R}{p_2^3}\right)^6$:
+An entry $m_{p, j}$ in row $p$ and column $j$ records how often $\faktor{R}{p^j R}$ occurs as a direct summand of $M$. For instance, the $6$ in row $p_2$, column $3$ means that $M$ contains the summand $\bigl(\faktor{R}{p_2^3}\bigr)^6$:
 \[
-M \cong \boxed{R^k} \oplus \left(\faktor{R}{p_2^3}\right)^6 \oplus \cdots.
+M \cong R^k \oplus \left(\faktor{R}{p_2^3}\right)^6 \oplus \cdots.
 \]
-(On the board, both $R^k$ and $\bigl(\faktor{R}{p_2^3}\bigr)^6$ are circled to highlight the correspondence with the table; the lecturer briefly writes $\bigl(\faktor{R}{p_2}\bigr)^3$ before correcting it to $\bigl(\faktor{R}{p_2^3}\bigr)^6$.)
+The entries are the ones on the board; the lecturer fills in columns $1$ and $2$ of row $q$ a little later, when adding up the numbers of this line.
 \end{content}
-
-\begin{aiNote}[Reading the Handwritten Table Entries]
-The table entries filled in at 00:33:46--00:33:48 are read from the board as $6$ at $(p_2, 3)$, $7$ at $(q, 2)$, $0$ at $(q, 3)$ (slightly resembling a small $6$ or $0$ in chalk; noticeably shorter than the $6$ above it), and $7$ at $(p_4, 3)$. They serve purely as illustrative placeholder numbers.
-\end{aiNote}
 
 \begin{speech}[00:34:02 - 00:35:01]
 It's literally just transforming the original data using the Chinese Remainder Theorem. And now something that usually takes a little thought is: if you're given a table with a finite amount of data --- by finite amount of data, this is an infinite-by-infinite table, when I say finite amount of data I mean that there are only finitely many entries that are not zero --- given such a table, then you can reconstruct the $a$ data. That's like going bookkeeping in the other direction, and you should think about that.
@@ -616,59 +575,75 @@ But it's an equivalent way to state the theorem that every finitely generated $A
 \begin{speech}[00:35:01 - 00:36:35]
 And so, there's a trick, that's why I kept this $q$. There's a trick to do this --- I don't know if it's a trick, but there's a standard way, and it's related to this Jordan block thing and probably you've seen this idea one way or the other. But the way to do this --- I'm not going to say much about this --- is that you first take $M$ mod $qM$ \inlinemetanote{writes: $\faktor{M}{qM}$}. All right?
 
-And you say, what does $M$ mod $qM$ do? This is a vector space \inlinemetanote{writes: $=$ vector space}. It's a module, but it's a module over the ring $R$ mod $qR$ \inlinemetanote{writes: $\faktor{R}{qR}$}. That's a ring, but since $q$ is a prime, that's a field for a principal ideal domain. So, that's a vector space. And so, you can calculate its dimension: it is some number \inlinemetanote{writes: $\dim \faktor{M}{qM} = k$}. And that doesn't depend on the presentation, that's some invariant number.
+And you say, what does $M$ mod $qM$ do? This is a vector space \inlinemetanote{writes: $\leftarrow$ vector space}. It's a module, but it's a module over the ring $R$ mod $qR$ \inlinemetanote{writes: $\faktor{R}{qR}$}. That's a ring, but since $q$ is a prime, that's a field for a principal ideal domain. So, that's a vector space. And so, you can calculate its dimension: it is some number \inlinemetanote{writes: $\dim \faktor{M}{qM} = k$}. And that doesn't depend on the presentation, that's some invariant number.
 
-And you could say, what is this number in this table? Well, since $q$ is relatively prime to all the other ones, what that number does, it only looks at this line \inlinemetanote{draws a horizontal rectangle around row $q$ of the table}. Meaning this construction $M / qM$ will kill all the things not in that line. And what it will do in this line, it'll turn out it'll add up all the numbers --- so this is $3, 4$ --- it'll add up all the numbers in this line. So, it'll take the infinite part $k$, and then add numbers in the line \inlinemetanote{writes: $+ \text{add numbers in line}$}. So, this is something that doesn't depend on the presentation that gives you information about these numbers.
+And you could say, what is this number in this table? Well, since $q$ is relatively prime to all the other ones, what that number does, it only looks at this line \inlinemetanote{draws a horizontal rectangle around row $q$ of the table}. Meaning this construction $M / qM$ will kill all the things not in that line (i.e., those summands become $0$). And what it will do in this line, it'll turn out it'll add up all the numbers --- so this is $3, 4$ \inlinemetanote{writes $3$ and $4$ in columns $1$ and $2$ of row $q$} --- it'll add up all the numbers in this line. So, it'll take the infinite part $k$, and then add numbers in the line \inlinemetanote{writes: $+ \text{add numbers in line}$}. So, this is something that doesn't depend on the presentation that gives you information about these numbers.
 \end{speech}
 
 \begin{content}[First Invariant: \texorpdfstring{$\dim_{\faktor{R}{qR}} \bigl(\faktor{M}{qM}\bigr)$}{dim (M / qM)}]
-To prove uniqueness of the table, fix any prime $q \in R$. Because $R$ is a PID and $q$ is prime, the quotient ring $\faktor{R}{qR}$ is a field. For any $R$-module $M$, the quotient $\faktor{M}{qM}$ is annihilated by $q$, making it a vector space over $\faktor{R}{qR}$ whose dimension depends only on the isomorphism class of $M$.
+To prove uniqueness of the table, fix any prime $q \in R$. Because $R$ is a PID and $q$ is prime, the quotient ring $\faktor{R}{qR}$ is a field (by the argument of \cref{clm:quotient-is-field}). For any $R$-module $M$, the quotient $\faktor{M}{qM}$ is annihilated by $q$, making it a vector space over $\faktor{R}{qR}$ whose dimension depends only on the isomorphism class of $M$.
 
-Examining its action on each summand of $M$:
+We look at each summand of $M$:
 \begin{itemize}
-    \item \textbf{Free summand $R^k$:} $\faktor{R^k}{qR^k} \cong \bigl(\faktor{R}{qR}\bigr)^k$, contributing $k$ to the dimension.
-    \item \textbf{Other primes $p \neq q$:} Since $q$ and $p^j$ are relatively prime in $R$ (for distinct prime row representatives $p \neq q$), multiplication by $q$ is surjective on $\faktor{R}{p^j R}$, so $q \cdot \bigl(\faktor{R}{p^j R}\bigr) = \faktor{R}{p^j R}$ and the quotient is $0$.
-    \item \textbf{Same prime $q$, exponent $j \ge 1$:} Since $q \cdot \bigl(\faktor{R}{q^j R}\bigr) = \faktor{qR}{q^j R}$, the Third Isomorphism Theorem gives $\faktor{(R/q^j R)}{(qR/q^j R)} \cong \faktor{R}{qR}$, contributing $1$ for every copy of $\faktor{R}{q^j R}$.
+    \item \textbf{Free summand $R^k$:} $R^k / q R^k \cong (R / qR)^k$, which contributes $k$ to the dimension.
+    \item \textbf{Other primes $p \neq q$:} Since $q$ and $p^j$ are relatively prime, multiplication by $q$ is surjective on $R / p^j R$. So, $q \cdot (R / p^j R) = R / p^j R$, and the quotient is $0$.
+    \item \textbf{Same prime $q$, exponent $j \ge 1$:} Here $q \cdot (R / q^j R) = q R / q^j R$, and
+    \[
+    \faktor{(R / q^j R)}{(q R / q^j R)} \cong \faktor{R}{qR},
+    \]
+    as in \cref{thm:third-isomorphism-theorem}. So, every copy of $R / q^j R$ contributes $1$.
 \end{itemize}
 Writing $m_{q, j}$ for the entry in row $q$ and column $j$ of the table:
 \[
 \dim_{\faktor{R}{qR}} \left(\faktor{M}{qM}\right) = k + \text{(add numbers in line $q$)} = k + \sum_{j \ge 1} m_{q, j}.
 \]
+For the line $q$ of the table on the board, this is $k + 3 + 4 + 3 = k + 10$.
 \end{content}
 
 \begin{speech}[00:36:35 - 00:38:04]
-Okay, but that's obviously not good enough, so we need to do something more. We should now do this: dimension of $qM$ mod $q M^2$ (i.e., $q^2 M$) \inlinemetanote{writes \qt{$\dim \faktor{qM}{qM^2} = k + \text{add more}$}, a slip for $\dim \faktor{qM}{q^2 M}$}. What does this do? The infinite part $k$ stays there, and it adds the numbers except for the first one, because the first one would be $R$ mod $q$, and when you multiply this by $q^2$ (actually by $q$), it kills everything, so...
+Okay, but that's obviously not good enough, so we need to do something more. We should now do this: dimension of $qM$ mod $q M^2$ (i.e., $q^2 M$) \inlinemetanote{writes: $\dim \faktor{qM}{q^2 M} = k + \text{add num.}$}. What does this do? The infinite part $k$ stays there, and it adds the numbers except for the first one, because the first one would be $R$ mod $q$ \inlinemetanote{writes \qt{$\faktor{R}{qR}$} to the left of row $q$}, and when you multiply this by $q^2$, it kills everything (i.e., already $q \cdot \faktor{R}{qR} = 0$), so...
 
-So, when you multiply this one by $q$, it kills the first one. So, this will give you all the numbers besides the first one \inlinemetanote{draws a curved box around columns $2, 3, \dots$ of row $q$}. And then you just keep doing it --- you just get all the numbers. But have you seen this before? It's related to how you prove uniqueness of Jordan normal form, also. Anyway, you can think about this argument.
+So, when you multiply this one by $q$, it kills the first one. So, this will give you all the numbers besides the first one. And then you just keep doing it --- you just get all the numbers. But have you seen this before? It's related to how you prove uniqueness of Jordan normal form, also. Anyway, you can think about this argument.
 
-But the idea is that if you just calculate the dimensions of these vector spaces \inlinemetanote{writes: $\dim \faktor{q^c M}{q^{c+1} M}$} --- if you calculate the dimensions over this field, which has nothing to do with the presentation --- this is a set of numbers, and this set of numbers uniquely determines this table as $q$ varies. So, I leave that to you to think about. It's kind of fun, but it's mostly bookkeeping.
+But the idea is that if you just calculate the dimensions of these vector spaces \inlinemetanote{writes: $\dim_{\faktor{R}{qR}} \faktor{q^r M}{q^{r+1} M}$} --- if you calculate the dimensions over this field, which has nothing to do with the presentation --- this is a set of numbers, and this set of numbers uniquely determines this table as $q$ varies. So, I leave that to you to think about. It's kind of fun, but it's mostly bookkeeping.
 \end{speech}
 
-\begin{content}[Higher Invariants: \texorpdfstring{$\dim_{\faktor{R}{qR}}\bigl(\faktor{q^c M}{q^{c+1} M}\bigr)$}{dim (q^c M / q^(c+1) M)}]
-In general, for each integer $c \ge 0$, the quotient $\faktor{q^c M}{q^{c+1} M}$ is an $\faktor{R}{qR}$-vector space whose dimension is an isomorphism invariant of $M$. Since $q^c \cdot \faktor{R}{q^j R} = 0$ for $1 \le j \le c$, while for $j \ge c + 1$ the Third Isomorphism Theorem gives $\faktor{(q^c R / q^j R)}{(q^{c+1} R / q^j R)} \cong \faktor{q^c R}{q^{c+1} R} \cong \faktor{R}{qR}$ (and the free summand contributes $\faktor{q^c R^k}{q^{c+1} R^k} \cong \bigl(\faktor{R}{qR}\bigr)^k$, while distinct prime rows vanish as before), we obtain:
+\begin{content}[Higher Invariants: \texorpdfstring{$\dim_{\faktor{R}{qR}}\bigl(\faktor{q^r M}{q^{r+1} M}\bigr)$}{dim (q^r M / q^(r+1) M)}]
+In general, for each integer $r \ge 0$, the quotient $q^r M / q^{r+1} M$ is a vector space over $\faktor{R}{qR}$ whose dimension depends only on the isomorphism class of $M$. Again, we look at each summand:
+\begin{itemize}
+    \item The free summand $R^k$ contributes $k$, because $q^r R / q^{r+1} R \cong R / qR$.
+    \item The summands $R / p^j R$ with $p \neq q$ contribute $0$, as before.
+    \item A summand $R / q^j R$ with $j \le r$ contributes $0$, because $q^r \cdot (R / q^j R) = 0$.
+    \item A summand $R / q^j R$ with $j \ge r + 1$ contributes $1$, because
+    \[
+    \faktor{(q^r R / q^j R)}{(q^{r+1} R / q^j R)} \cong \faktor{q^r R}{q^{r+1} R} \cong \faktor{R}{qR}.
+    \]
+\end{itemize}
+Adding up, we obtain:
 \[
-\dim_{\faktor{R}{qR}} \left(\faktor{q^c M}{q^{c+1} M}\right) = k + \sum_{j \ge c + 1} m_{q, j}.
+d_r := \dim_{\faktor{R}{qR}} \left(\faktor{q^r M}{q^{r+1} M}\right) = k + \sum_{j \ge r + 1} m_{q, j}.
 \]
-In particular, for $c = 1$:
+In particular, for $r = 1$:
 \[
-\dim_{\faktor{R}{qR}} \left(\faktor{qM}{q^2 M}\right) = k + \sum_{j \ge 2} m_{q, j},
+d_1 = \dim_{\faktor{R}{qR}} \left(\faktor{qM}{q^2 M}\right) = k + \sum_{j \ge 2} m_{q, j},
 \]
-which adds all entries in row $q$ strictly to the right of column $1$ (since $q \cdot \faktor{R}{qR} = 0$, the first column is killed).
+which adds all entries in row $q$ to the right of column $1$ (since $q \cdot \faktor{R}{qR} = 0$, the first column contributes nothing). For the line $q$ on the board, this is $k + 4 + 3 = k + 7$.
 
 \begin{steps}[Recovering Every Table Entry and the Free Rank]
-For any $c \ge 1$, subtracting consecutive dimensions isolates the exact multiplicity in row $q$, column $c$:
+The lecture leaves the details to the students (\qt{I leave that to you to think about}). For any $r \ge 1$, subtracting consecutive dimensions isolates the entry in row $q$, column $r$:
 \[
-m_{q, c} = \dim_{\faktor{R}{qR}} \left(\faktor{q^{c-1} M}{q^c M}\right) - \dim_{\faktor{R}{qR}} \left(\faktor{q^c M}{q^{c+1} M}\right).
+m_{q, r} = d_{r-1} - d_r.
 \]
-Furthermore, since only finitely many entries $m_{q, j}$ are nonzero, taking $c$ sufficiently large makes the sum $\sum_{j \ge c+1} m_{q, j}$ vanish, leaving $\dim_{\faktor{R}{qR}} \bigl(\faktor{q^c M}{q^{c+1} M}\bigr) = k$. Varying $q$ over all prime classes determines the entire table and the free rank $k$ uniquely. Going beyond the lecture: in the degenerate case where $R$ is a field, there are no prime elements and no table; then $M \cong R^k$ is simply a finite-dimensional $R$-vector space, whose dimension $k$ is unique.
+Since only finitely many entries $m_{q, j}$ are nonzero, $d_r = k$ for all sufficiently large $r$. So, the numbers $d_0, d_1, d_2, \dots$ for all prime classes $q$ determine the entire table and the free rank $k$. Going beyond the lecture: in the degenerate case where $R$ is a field, there are no prime elements and no table; then $M \cong R^k$ is simply a finite-dimensional $R$-vector space, whose dimension $k$ is unique.
 \end{steps}
 \end{content}
 
-\begin{aiNote}[Slip in Denominator: \texorpdfstring{$q M^2$ vs. $q^2 M$}{qM^2 vs. q^2M}]
-On the board and in speech at 00:36:40--00:36:44, the lecturer writes and says $\faktor{qM}{qM^2}$, which is a slip for $\faktor{qM}{q^2 M}$ (as reflected immediately afterward in the general expression $\dim \faktor{q^c M}{q^{c+1} M}$ for $c = 1$). Also note that the lecturer leaves the full verification of uniqueness (including how to reconstruct the invariant factors $a_1, \dots, a_m$ from the prime-power table) to the reader.
+\begin{aiNote}[Beyond the Lecture: From the Table Back to \texorpdfstring{$a_1 \mid \dots \mid a_m$}{a\_1 | ... | a\_m}]
+The lecturer leaves this \qt{bookkeeping in the other direction} to the students. For each prime, list the powers in its row with repetitions, the largest first. Then $a_m$ is the product of the first entries of all lists, $a_{m-1}$ the product of the second entries, and so on, where a list that has run out contributes $1$; so $m$ is the length of the longest list. By construction $a_1 \mid a_2 \mid \dots \mid a_m$, and the Chinese Remainder Theorem turns $\faktor{R}{a_1 R} \oplus \dots \oplus \faktor{R}{a_m R}$ back into the summands of the table. With the entries on the board, the list of $p_2$ has $6 + 7 = 13$ entries and the list of $q$ has $3 + 4 + 3 = 10$, so $m = 13$, with $a_{13} = p_2^3 q^3$ and $a_1 = p_2^2$.
 \end{aiNote}
 
 \section{Application: Jordan Normal Form}
+\label{sec:jordan-normal-form}
 
 \begin{speech}[00:38:04 - 00:40:00]
 \inlinemetanote{pushes the lower board up and erases the new lower board} And I wanted to maybe just say one thing in the last moment. It's my belief you've seen this argument when you studied Jordan normal form, but probably with better handwriting or something --- that's why you don't recognize it.
@@ -677,11 +652,11 @@ So, let me just say one thing about Jordan normal form. Actually, the one thing 
 
 So, let's try in the last few minutes to say something to connect to actual Jordan normal form. Jordan normal form has to do... if I have some endomorphism of this vector space \inlinemetanote{writes: $T \colon \mathbb{C}^n \to \mathbb{C}^n$}. All right? And as I said, this is just a complex endomorphism from whatever year, first year or something like this. And Jordan normal form puts this in a kind of nice form by changing basis.
 
-And so, how to think about it for us now is that, I said, we take this to be our ring $R$ \inlinemetanote{writes \qt{$\mathbb{C}[x]$} and \qt{$R$} below it}. And we have the $\mathbb{C}[x]$-module structure on the vector space \inlinemetanote{writes: $\mathbb{C}[x]\text{-module} = \mathbb{C}^n$} given by the equation I said: that if I have some polynomial in $x$ acting on a vector (where this is a vector in the sense of linear algebra, this is a polynomial, so this is an element of this ring, and to give the module structure I have to do this), and I told you this is just $p$: you put this linear transformation inside the polynomial and apply to $v$ \inlinemetanote{writes: $p(x) \cdot v = p(T) v \in \mathbb{C}^n$, with $R$ under $p(x)$ and $\mathbb{C}^n$ under $v$}. So, you have to accept that this is a module structure, all right?
+And so, how to think about it for us now is that, I said, we take this to be our ring $R$ \inlinemetanote{writes \qt{$\mathbb{C}[x]$} and \qt{$R$} below it}. And we have the $\mathbb{C}[x]$-module structure on the vector space \inlinemetanote{writes: $\mathbb{C}[x]$-module on $\mathbb{C}^n$} given by the equation I said (Recall: \cref{ex:cx-module-operator}): that if I have some polynomial in $x$ acting on a vector (where this is a vector in the sense of linear algebra, this is a polynomial, so this is an element of this ring, and to give the module structure I have to do this), and I told you this is just $p$: you put this linear transformation inside the polynomial and apply to $v$ \inlinemetanote{writes \qt{$p(x) \cdot v = p(T) \cdot v \in \mathbb{C}^n$}, with \qt{$\mathbb{C}[x]$} under $p(x)$ and \qt{$\mathbb{C}^n$} under $v$}. So, you have to accept that this is a module structure, all right?
 \end{speech}
 
 \begin{content}[Viewing a Complex Endomorphism as a \texorpdfstring{$\mathbb{C}[x]$}{C[x]}-Module]
-Let $T \colon \mathbb{C}^n \to \mathbb{C}^n$ be a $\mathbb{C}$-linear endomorphism. Take our PID to be the polynomial ring $R := \mathbb{C}[x]$, and equip the vector space $M := \mathbb{C}^n$ with a $\mathbb{C}[x]$-module structure via evaluation at $T$:
+Let $T \colon \mathbb{C}^n \to \mathbb{C}^n$ be a $\mathbb{C}$-linear endomorphism. Take our PID to be the polynomial ring $R := \mathbb{C}[x]$, and equip the vector space $M := \mathbb{C}^n$ with a $\mathbb{C}[x]$-module structure via evaluation at $T$, as in \cref{ex:cx-module-operator}:
 \[
 \underbrace{p(x)}_{\in\, R = \mathbb{C}[x]} \cdot \underbrace{v}_{\in\, \mathbb{C}^n} := p(T)v \in \mathbb{C}^n.
 \]
@@ -689,20 +664,20 @@ Let $T \colon \mathbb{C}^n \to \mathbb{C}^n$ be a $\mathbb{C}$-linear endomorphi
 \end{content}
 
 \begin{speech}[00:40:00 - 00:42:21]
-And then this is... by the classification theorem, this $\mathbb{C}^n$ --- that was $M$ in our lecture --- is a direct sum of finitely many things. It has no infinite part: there's no parts like this, because this is infinite-dimensional over $\mathbb{C}$, and this is $\mathbb{C}^n$ \inlinemetanote{writes \qt{$\mathbb{C}^n = \bigoplus$} with $M$ under $\mathbb{C}^n$, points at $R^k$ on the upper board and writes \qt{$\mathbb{C}[x]$} to the right}. So, there's only finite parts. And the finite parts look like this mod $a$ \inlinemetanote{writes: $\faktor{\mathbb{C}[x]}{a \mathbb{C}[x]}$}, where $a$ is an element of $\mathbb{C}[x]$ \inlinemetanote{writes \qt{$a \in \mathbb{C}[x]$} below}. That's what the finite parts look like in the classification.
+And then this is... by the classification theorem, this $\mathbb{C}^n$ --- that was $M$ in our lecture --- is a direct sum of finitely many things. It has no infinite part: there's no parts like this, because this is infinite-dimensional over $\mathbb{C}$, and this is $\mathbb{C}^n$ \inlinemetanote{writes \qt{$\mathbb{C}^n =$} with \qt{$= M$} below it, then \qt{$\mathbb{C}[x]$} on the right for an infinite part, and wipes it away}. So, there's only finite parts. And the finite parts look like this mod $a$ \inlinemetanote{writes: $\oplus \faktor{\mathbb{C}[x]}{a \mathbb{C}[x]} \oplus$}, where $a$ is an element of $\mathbb{C}[x]$ \inlinemetanote{writes \qt{$a \in \mathbb{C}[x]$} below}. That's what the finite parts look like in the classification.
 
-And now if we switch to the prime ones --- because there were two ways to present it, one in terms of the dividing factors and the other in terms of these prime powers --- if we switch to the prime powers, we are in really good shape, because we know what the prime elements of $\mathbb{C}[x]$ are: those are the polynomials that are irreducible. Everything's reducible except this polynomial, for some $\lambda$ --- that's the only thing that's irreducible \inlinemetanote{draws a curved arrow and writes: $\faktor{\mathbb{C}[x]}{(x - \lambda) \mathbb{C}[x]}$}. Those are the irreducible. And this is a prime power, so it's this \inlinemetanote{adds exponent $d$: $\faktor{\mathbb{C}[x]}{(x - \lambda)^d \mathbb{C}[x]}$}.
+And now if we switch to the prime ones --- because there were two ways to present it, one in terms of the dividing factors and the other in terms of these prime powers --- if we switch to the prime powers, we are in really good shape, because we know what the prime elements of $\mathbb{C}[x]$ are: those are the polynomials that are irreducible. Everything's reducible except this polynomial, for some $\lambda$ --- that's the only thing that's irreducible \inlinemetanote{draws a curved arrow and writes: $\faktor{\mathbb{C}[x]}{(x - \lambda)}$}. Those are the irreducible. And this is a prime power, so it's this \inlinemetanote{adds the exponent $e$: $\faktor{\mathbb{C}[x]}{(x - \lambda)^e \mathbb{C}[x]}$}.
 
-So, it says that the blocks of this are that thing: it's the $\mathbb{C}[x, y]$-module (i.e., $\mathbb{C}[x]$-module) structure on that \inlinemetanote{writes \qt{$\mathbb{C}[x]\text{-mod}$} beneath $\mathbb{C}[x]$}. And what is the $\mathbb{C}[x, y]$-module structure on that? Well, we can have $(x - \lambda)$ act on it \inlinemetanote{writes: $(x - \lambda)$}, and we need a basis for that. The standard basis for this is $1$, $(x - \lambda)$, $(x - \lambda)^2$, dots, $(x - \lambda)^{d-1}$ \inlinemetanote{writes: $1, (x - \lambda), (x - \lambda)^2, \dots, (x - \lambda)^{d-1}$}.
+So, it says that the blocks of this are that thing: it's the $\mathbb{C}[x, y]$-module (i.e., $\mathbb{C}[x]$-module) structure on that \inlinemetanote{writes \qt{$\mathbb{C}[x]\text{-mod}$} beneath $\mathbb{C}[x]$}. And what is the $\mathbb{C}[x, y]$-module (i.e., $\mathbb{C}[x]$-module) structure on that? Well, we can have $(x - \lambda)$ act on it \inlinemetanote{writes \qt{$(x - \lambda)$} with an arrow to the right}, and we need a basis for that. The standard basis for this is $1$, $(x - \lambda)$, $(x - \lambda)^2$, dots, $(x - \lambda)^{e-1}$ \inlinemetanote{writes: $1, (x - \lambda), (x - \lambda)^2, \dots, (x - \lambda)^{e-1}$}.
 
-So, that's the standard basis, and how does this act? It just moves things: it takes this one to that, it takes that one to that, and this one it kills \inlinemetanote{draws curved arrows from $1$ to $(x-\lambda)$ and from $(x-\lambda)$ to $(x-\lambda)^2$}. So, it's this lower Jordan form: it's exactly Jordan normal form \inlinemetanote{writes the $d \times d$ matrix with $0$'s on the diagonal and $1$'s on the subdiagonal}.
+So, that's the standard basis, and how does this act? It just moves things: it takes this one to that, it takes that one to that, and this one it kills (i.e., sends to $0$) \inlinemetanote{points from $1$ to $(x - \lambda)$, from there to $(x - \lambda)^2$, and at $(x - \lambda)^{e-1}$}. So, it's this lower Jordan form: it's exactly Jordan normal form \inlinemetanote{writes the $e \times e$ matrix with $0$'s on the diagonal and $1$'s on the subdiagonal}.
 
-Except... well, what about $x$? Well, this is how $x - \lambda$ acts, like this, so the way $x$ acts is exactly the Jordan form \inlinemetanote{writes $x$ followed by the $d \times d$ matrix with $\lambda$'s on the diagonal and $1$'s on the subdiagonal}. So, it just exactly is Jordan normal form. It's just literally Jordan normal form.
+Except... well, what about $x$? Well, this is how $x - \lambda$ acts, like this, so the way $x$ acts is exactly the Jordan form \inlinemetanote{writes \qt{$x =$} and the $e \times e$ matrix with $\lambda$'s on the diagonal and $1$'s on the subdiagonal}. So, it just exactly is Jordan normal form. It's just literally Jordan normal form.
 
 Okay. That's the last moment, the end of the course.
 \end{speech}
 
-\begin{content}[Recovering Jordan Normal Form from Primary Cyclic Blocks]
+\begin{content}[Recovering Jordan Normal Form from the Prime-Power Blocks]
 Applying the classification theorem (\cref{thm:classification-pid}) to the $\mathbb{C}[x]$-module $M = \mathbb{C}^n$:
 \begin{enumerate}[label=\textbf{\arabic*.}]
     \item \textbf{No free summand:} Since $\mathbb{C}[x]$ is infinite-dimensional over $\mathbb{C}$ while $\dim_{\mathbb{C}} \mathbb{C}^n = n < \infty$, the free rank must be $k = 0$. Hence,
@@ -710,15 +685,15 @@ Applying the classification theorem (\cref{thm:classification-pid}) to the $\mat
     \mathbb{C}^n \cong \bigoplus \faktor{\mathbb{C}[x]}{a \mathbb{C}[x]}, \qquad a \in \mathbb{C}[x]
     \]
     (with each $a$ nonzero and non-constant, i.e., a non-unit in $\mathbb{C}[x]$).
-    \item \textbf{Prime-power decomposition over $\mathbb{C}$:} By the Fundamental Theorem of Algebra, the irreducible (prime) elements of $\mathbb{C}[x]$ (up to nonzero scalar units) are precisely the linear polynomials $x - \lambda$ for $\lambda \in \mathbb{C}$. Applying the Chinese Remainder Theorem breaks every summand $\faktor{\mathbb{C}[x]}{a \mathbb{C}[x]}$ into primary cyclic $\mathbb{C}[x]$-modules of the form
+    \item \textbf{Prime-power decomposition over $\mathbb{C}$:} Since $\mathbb{C}$ is algebraically closed (\cref{ex:c-alg-closed}), the irreducible (prime) elements of $\mathbb{C}[x]$ (up to nonzero scalar units) are precisely the linear polynomials $x - \lambda$ for $\lambda \in \mathbb{C}$. Applying the Chinese Remainder Theorem breaks every summand $\faktor{\mathbb{C}[x]}{a \mathbb{C}[x]}$ into $\mathbb{C}[x]$-modules of the form
     \[
-    B_{\lambda, d} := \faktor{\mathbb{C}[x]}{(x - \lambda)^d \mathbb{C}[x]} \qquad (\lambda \in \mathbb{C}, \; d \ge 1).
+    B_{\lambda, e} := \faktor{\mathbb{C}[x]}{(x - \lambda)^e \mathbb{C}[x]} \qquad (\lambda \in \mathbb{C}, \; e \ge 1).
     \]
-    \item \textbf{Matrix on the standard basis:} Choose the $\mathbb{C}$-basis of $B_{\lambda, d}$ given by the cosets of
+    \item \textbf{Matrix on the standard basis:} Choose the $\mathbb{C}$-basis of $B_{\lambda, e}$ given by the cosets of
     \[
-    1, \; (x - \lambda), \; (x - \lambda)^2, \; \dots, \; (x - \lambda)^{d-1}.
+    1, \; (x - \lambda), \; (x - \lambda)^2, \; \dots, \; (x - \lambda)^{e-1}.
     \]
-    Multiplication by $(x - \lambda)$ shifts each basis element to the next and sends $(x - \lambda)^{d-1}$ to $(x - \lambda)^d \equiv 0$, so its matrix representation is
+    Multiplication by $(x - \lambda)$ shifts each basis element to the next and sends $(x - \lambda)^{e-1}$ to $(x - \lambda)^e \equiv 0$, so its matrix representation is
     \[
     \begin{pmatrix}
     0 &        &        &        &   \\
@@ -728,7 +703,7 @@ Applying the classification theorem (\cref{thm:classification-pid}) to the $\mat
       &        &        & 1      & 0
     \end{pmatrix}.
     \]
-    Since $x = \lambda + (x - \lambda)$, the action of $x$ (i.e., the action of $T$ restricted to this invariant block) is represented by adding $\lambda I_d$, yielding the lower Jordan block:
+    Since $x = \lambda + (x - \lambda)$, the action of $x$ (i.e., the action of $T$ restricted to this invariant block) is represented by adding $\lambda I_e$, yielding the lower Jordan block:
     \[
     x \;\longleftrightarrow\;
     \begin{pmatrix}
@@ -740,28 +715,28 @@ Applying the classification theorem (\cref{thm:classification-pid}) to the $\mat
     \end{pmatrix}.
     \]
 \end{enumerate}
-Putting the bases of all primary cyclic summands together produces a basis of $\mathbb{C}^n$ in which $T$ is in Jordan normal form (up to the convention of lower vs.\ upper Jordan blocks).
+Putting the bases of all these summands together produces a basis of $\mathbb{C}^n$ in which $T$ is in Jordan normal form (up to the convention of lower vs.\ upper Jordan blocks).
 
 \begin{steps}[Why the Action of \texorpdfstring{$x$}{x} Gives the Jordan Block]
-Checking on each basis vector $v_j := \overline{(x - \lambda)^j}$ ($0 \le j \le d - 1$):
+Checking on each basis vector $v_j := \overline{(x - \lambda)^j}$ ($0 \le j \le e - 1$):
 \begin{itemize}
-    \item \textbf{For $0 \le j \le d - 2$:} $x \cdot v_j = \bigl(\lambda + (x - \lambda)\bigr) v_j = \lambda v_j + v_{j+1}$, so column $j+1$ has $\lambda$ on the diagonal and $1$ immediately below it.
-    \item \textbf{For $j = d - 1$:} $x \cdot v_{d-1} = \lambda v_{d-1} + \overline{(x - \lambda)^d} = \lambda v_{d-1}$, so the last column has only $\lambda$ on the diagonal.
+    \item \textbf{For $0 \le j \le e - 2$:} $x \cdot v_j = \bigl(\lambda + (x - \lambda)\bigr) v_j = \lambda v_j + v_{j+1}$, so column $j+1$ has $\lambda$ on the diagonal and $1$ immediately below it.
+    \item \textbf{For $j = e - 1$:} $x \cdot v_{e-1} = \lambda v_{e-1} + \overline{(x - \lambda)^e} = \lambda v_{e-1}$, so the last column has only $\lambda$ on the diagonal.
 \end{itemize}
 \end{steps}
 \end{content}
 
-\begin{aiNote}[Minor Remarks on the Closing Board]
-On the board, the lecturer writes the lower Jordan block (with $1$'s on the subdiagonal rather than the superdiagonal); reversing the order of the basis $(x-\lambda)^{d-1}, \dots, (x-\lambda), 1$ yields the upper Jordan block convention. Also, in the speech at 00:41:18 there is a brief verbal slip \qt{$\mathbb{C}[x, y]$-module} corrected by the board text $\mathbb{C}[x]\text{-mod}$, and the empty entries above the diagonal and below the subdiagonal in the two matrices represent $0$.
+\begin{aiNote}[Lower and Upper Jordan Blocks]
+The board has the lower Jordan block, with the $1$'s below the diagonal. In the reversed basis $(x-\lambda)^{e-1}, \dots, (x-\lambda), 1$, the same map has the upper Jordan block, with the $1$'s above the diagonal. The empty entries of both matrices are $0$.
 \end{aiNote}
 
 \begin{overview}[Summary of Key Concepts]
 \begin{itemize}
     \item \textbf{Pair Reformulation ($S \subset F$):} Presenting a finitely generated module $M$ over a PID $R$ as a quotient $M \cong \faktor{F}{S}$ of a free module $F = R^n$ reduces classification to choosing a basis of $F$ aligned with the submodule $S$.
     \item \textbf{Aligned Basis Form (\cref{thm:aligned-basis}):} There exist a basis $e_1, \dots, e_n$ of $F$ and an integer $0 \le m \le n$ such that $F = R e_1 \oplus \dots \oplus R e_n$ and $S = I_1 e_1 \oplus \dots \oplus I_m e_m$, where $I_i = (a_i)$ are nonzero principal ideals with $a_1 \mid a_2 \mid \dots \mid a_m$.
-    \item \textbf{Existence Proof by Induction on $n$:} Using the data $(a_1, \hat{e}_1, e_1)$ and functional $\mu \colon F \to R$ from the previous lecture (with $I_1 = (a_1) = \mu(S)$ maximal in $\{ \phi(S) \}_{\phi \in \operatorname{Hom}_R(F, R)}$, $\mu(\hat{e}_1) = a_1$, and $a_1 e_1 = \hat{e}_1$), cancellation gives $\mu(e_1) = 1$, yielding the compatible splittings $F = R e_1 \oplus \ker(\mu)$ (\cref{clm:split-F}) and $S = R \hat{e}_1 \oplus (\ker(\mu) \cap S)$ (\cref{clm:split-S}). Applying the induction hypothesis to $(\ker(\mu) \cap S) \subset \ker(\mu)$ gives $e_2, \dots, e_n$ and $a_2 \mid \dots \mid a_m$, and applying $\gamma := \mathrm{pr}_1 + \mathrm{pr}_2$ gives $I_1 \subset \gamma(S)$, hence, $I_1 = \gamma(S)$ and $a_1 \mid a_2$.
+    \item \textbf{Existence Proof by Induction on $n$:} Using the data $(a_1, \hat{e}_1, e_1)$ and the homomorphism $\mu \colon F \to R$ from the previous lecture (with $I_1 = (a_1) = \mu(S)$ maximal in $\{ \phi(S) \}_{\phi \in \operatorname{Hom}_R(F, R)}$, $\mu(\hat{e}_1) = a_1$, and $a_1 e_1 = \hat{e}_1$), cancellation gives $\mu(e_1) = 1$, yielding the compatible splittings $F = R e_1 \oplus \ker(\mu)$ (\cref{clm:split-F}) and $S = R \hat{e}_1 \oplus (\ker(\mu) \cap S)$ (\cref{clm:split-S}). Applying the induction hypothesis to $(\ker(\mu) \cap S) \subset \ker(\mu)$ gives $e_2, \dots, e_n$ and $a_2 \mid \dots \mid a_m$, and applying $\gamma := \mathrm{pr}_1 + \mathrm{pr}_2$ gives $I_1 \subset \gamma(S)$, hence $I_1 = \gamma(S)$ and $a_1 \mid a_2$.
     \item \textbf{Quotient-Sum Classification (\cref{thm:classification-pid}):} Every finitely generated $R$-module decomposes as $M \cong \faktor{R}{a_1 R} \oplus \dots \oplus \faktor{R}{a_m R} \oplus R^k$ with nonzero non-units $a_1 \mid \dots \mid a_m$; the integers $k, m$ are unique, and the elements $a_i$ are unique up to units.
-    \item \textbf{Chinese Remainder Reformulation and Uniqueness Sketch:} Factoring each $a_i$ into prime powers encodes $M$ by its free rank $k$ and a finitely supported infinite-by-infinite multiplicity table $(m_{p, j})$ of summands $\faktor{R}{p^j R}$. For each prime $q$, the $\faktor{R}{qR}$-vector-space dimensions $\dim_{\faktor{R}{qR}}\bigl(\faktor{q^c M}{q^{c+1} M}\bigr)$ ($c \ge 0$) are invariants of $M$ equal to $k + \sum_{j \ge c+1} m_{q, j}$, determining the table and $k$.
-    \item \textbf{Jordan Normal Form:} Making $\mathbb{C}^n$ a finitely generated $\mathbb{C}[x]$-module via $p(x) \cdot v = p(T) v$ for a $\mathbb{C}$-linear endomorphism $T \colon \mathbb{C}^n \to \mathbb{C}^n$ forces $k = 0$ and splits $\mathbb{C}^n$ into primary cyclic blocks $\faktor{\mathbb{C}[x]}{(x - \lambda)^d \mathbb{C}[x]}$. In the basis $1, (x - \lambda), \dots, (x - \lambda)^{d-1}$, the action of $x$ (i.e., $T$) is given by a lower Jordan block with $\lambda$ on the diagonal and $1$'s on the subdiagonal.
+    \item \textbf{Chinese Remainder Reformulation and Uniqueness Sketch:} Factoring each $a_i$ into prime powers encodes $M$ by its free rank $k$ and a finitely supported infinite-by-infinite multiplicity table $(m_{p, j})$ of summands $\faktor{R}{p^j R}$. For each prime $q$, the $\faktor{R}{qR}$-vector-space dimensions $\dim_{\faktor{R}{qR}}\bigl(\faktor{q^r M}{q^{r+1} M}\bigr)$ ($r \ge 0$) are invariants of $M$ equal to $k + \sum_{j \ge r+1} m_{q, j}$, determining the table and $k$.
+    \item \textbf{Jordan Normal Form:} Making $\mathbb{C}^n$ a finitely generated $\mathbb{C}[x]$-module via $p(x) \cdot v = p(T) v$ for a $\mathbb{C}$-linear endomorphism $T \colon \mathbb{C}^n \to \mathbb{C}^n$ forces $k = 0$ and splits $\mathbb{C}^n$ into blocks $\faktor{\mathbb{C}[x]}{(x - \lambda)^e \mathbb{C}[x]}$. In the basis $1, (x - \lambda), \dots, (x - \lambda)^{e-1}$, the action of $x$ (i.e., $T$) is given by a lower Jordan block with $\lambda$ on the diagonal and $1$'s on the subdiagonal.
 \end{itemize}
 \end{overview}
