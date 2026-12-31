@@ -17,11 +17,11 @@ This lecture covers the structure of finite field unit groups and the theory of 
 \begin{speech}[00:00:00 - 00:01:47]
 Okay, so, let's get started. So, as Rahul already told you, he's not here today, so I'm substituting for Rahul.
 
-And so, I'd like to start with the setup that we had last week. Last week, the setup was we had some field $k$ \inlinemetanote{writes: $k$}, right, and we were looking at polynomials with coefficients in $k$ \inlinemetanote{writes: $k[x]$}.
+And so, I'd like to start with the setup that we had last week. Last week, the setup was we had some field $k$ \inlinemetanote{writes: $k$}, right, and we were looking at polynomials with coefficients in $k$ \inlinemetanote{writes: $f \in k[x]$}.
 
 And we had two wishes, which were called $W_1$ and $W_2$ \inlinemetanote{writes \qt{$W_1$} and \qt{$W_2$}}. So, $W_1$ was: solve $f(\alpha) = 0$ \inlinemetanote{writes: $W_1$: solve $f(\alpha) = 0$}, and $W_2$ was: factor $f$ into linear factors \inlinemetanote{writes: $W_2$: factor $f$ into linear factors}.
 
-Those were the two goals that we had, and the study of the second goal led to this concept of a splitting field. And last week we used this, where we studied the splitting field of $x^{p^n} - x$ over $\mathbb{F}_p$ \inlinemetanote{writes: Ex: $x^{p^n} - x$, $\mathbb{F}_p$}, and this led to the study of these fields called $\mathbb{F}_{p^n}$ \inlinemetanote{writes: $\mathbb{F}_{p^n}$}, which is by definition the splitting field of this polynomial here \inlinemetanote{points at $x^{p^n} - x$}.
+Those were the two goals that we had, and the study of the second goal led to this concept of a splitting field. And last week we used this, where we studied the splitting field of $x^{p^n} - x$ over $\mathbb{F}_p$ \inlinemetanote{writes: $x^{p^n} - x$ over $\mathbb{F}_p$}, and this led to the study of these fields called $\mathbb{F}_{p^n}$ \inlinemetanote{writes: $\mathbb{F}_{p^n}$}, which is by definition the splitting field of this polynomial here \inlinemetanote{points at $x^{p^n} - x$}.
 
 Right? So, last week they were called $\mathbb{F}_q$, where $q$ is $p^n$. I'm just gonna write $\mathbb{F}_{p^n}$. And we showed that this is the unique extension of $\mathbb{F}_p$ of cardinality $p^n$ \inlinemetanote{writes: $\mathbb{F}_{p^n}$ unique extension of $\mathbb{F}_p$ of cardinality $p^n$}. Right? This was one consequence of what we did last week.
 \end{speech}
@@ -42,9 +42,9 @@ For a prime $p$ and $n \ge 1$, the splitting field of $x^{p^n} - x$ over $\mathb
 \begin{speech}[00:01:47 - 00:03:24]
 So, one thing you might wonder: what about different cardinalities? What if I put, like, some number here which is not a prime power, and you can ask: does a field extension of $\mathbb{F}_p$ exist which has a cardinality which is not a prime power? So, can anyone tell me whether such a field extension can exist, if I put some integer here which is not a prime power?
 
-The point is that if I have a field extension \inlinemetanote{writes: $F / \mathbb{F}_p$}, right, so I have some field extension $\mathbb{F}_p$ (i.e., $F / \mathbb{F}_p$), then, in particular, $\mathbb{F}_{p^n}$ (i.e., $F$) has to be a vector space over $\mathbb{F}_p$, right? A finite-dimensional vector space over $\mathbb{F}_p$ is always going to be isomorphic to $\mathbb{F}_p$ direct sum $n$ times \inlinemetanote{writes: $\mathbb{F}_p^n$}, as a vector space, for some $n$, and in particular its cardinality will just be the cardinality of $\mathbb{F}_p$ to the power $n$ \inlinemetanote{writes: $|\mathbb{F}_p^n| = p^n$}, right? So, its cardinality will always be some $p^n$.
+The point is that if I have a field extension \inlinemetanote{writes: $\mathbb{F}_{p^n} / \mathbb{F}_p$}, right, so I have some field extension $\mathbb{F}_p$ (i.e., $F / \mathbb{F}_p$), then, in particular, $\mathbb{F}_{p^n}$ (i.e., $F$) has to be a vector space over $\mathbb{F}_p$, right? A finite-dimensional vector space over $\mathbb{F}_p$ is always going to be isomorphic to $\mathbb{F}_p$ direct sum $n$ times \inlinemetanote{writes: $\mathbb{F}_p^{\oplus n}$}, as a vector space, for some $n$, and in particular its cardinality will just be the cardinality of $\mathbb{F}_p$ to the power $n$ \inlinemetanote{writes \qt{$\sim p^n$} next to it}, right? So, its cardinality will always be some $p^n$.
 
-So, what we did last time actually characterizes all finite extensions of $\mathbb{F}_{p^n}$ (i.e., $\mathbb{F}_p$) because they have to all have cardinality $p^n$ for some $n$. In particular, what this shows is that the degree of $\mathbb{F}_{p^n}$ over $\mathbb{F}_p$ is equal to $n$ \inlinemetanote{writes: $[\mathbb{F}_{p^n} : \mathbb{F}_p] = n$}, right? This is the dimension of $\mathbb{F}_{p^n}$ as an $\mathbb{F}_p$-vector space \inlinemetanote{writes: ($\mathbb{F}_p$-v.sp.)}.
+So, what we did last time actually characterizes all finite extensions of $\mathbb{F}_{p^n}$ (i.e., $\mathbb{F}_p$) because they have to all have cardinality $p^n$ for some $n$. In particular, what this shows is that the degree of $\mathbb{F}_{p^n}$ over $\mathbb{F}_p$ is equal to $n$ \inlinemetanote{writes: $[\mathbb{F}_{p^n} : \mathbb{F}_p] = n$}, right? This is the dimension of $\mathbb{F}_{p^n}$ as an $\mathbb{F}_p$-vector space.
 \end{speech}
 
 \begin{content}[Cardinality and Degree of Finite Extensions of \texorpdfstring{$\mathbb{F}_p$}{Fp}]
@@ -64,7 +64,7 @@ The guest lecturer writes a field extension $k \subset F$ as $F/k$, read \qt{$F$
 \end{aiNote}
 
 \begin{speech}[00:03:24 - 00:05:22]
-So, one question that one can immediately ask, or one kind of interesting consequence of what we did last time: if I take my $\mathbb{F}_{p^n}$, I can construct a group, which is just the group of units in this field \inlinemetanote{writes: $\mathbb{F}_{p^n}^\times$}. And one natural question which you might ask is: what is this group? Right? This is some finite group, its order is $p^n - 1$ \inlinemetanote{writes: order $p^n - 1$}, and you can ask what this group is \inlinemetanote{writes: $= ?$}. And I want to start with answering this question here.
+So, one question that one can immediately ask, or one kind of interesting consequence of what we did last time: if I take my $\mathbb{F}_{p^n}$, I can construct a group, which is just the group of units in this field \inlinemetanote{writes: $\mathbb{F}_{p^n}^\times$}. And one natural question which you might ask is: what is this group? Right? This is some finite group, its order is $p^n - 1$ \inlinemetanote{writes \qt{$p^n - 1$} below it}, and you can ask what this group is. And I want to start with answering this question here.
 
 And so, we need to use something about this group which makes it special because it's a multiplicative group of a field. So, how are we gonna use that? The idea is that this is contained in some field $\mathbb{F}_{p^n}$ \inlinemetanote{writes: $\subset \mathbb{F}_{p^n}$}, right? We're going to use this in the way that fields have the special property that a polynomial of degree $k$ has at most $k$ roots \inlinemetanote{writes and boxes: A polynomial of deg $k$ has at most $k$ roots.}.
 
@@ -82,11 +82,11 @@ Applying this to polynomials of the form $x^k - 1$ bounds the number of elements
 \end{content}
 
 \begin{speech}[00:05:22 - 00:07:07]
-Okay, so, how are we gonna do this? Let's define $\ell$ to be the $\operatorname{lcm}$ of all of the orders of $\alpha$ for $\alpha$ an element of $\mathbb{F}_{p^n}^\times$ \inlinemetanote{writes: $\ell := \operatorname{lcm}\{\operatorname{ord}(\alpha) \mid \alpha \in \mathbb{F}_{p^n}^\times\}$}. Okay?
+Okay, so, how are we gonna do this? Let's define $\ell$ to be the $\operatorname{lcm}$ of all of the orders of $\alpha$ for $\alpha$ an element of $\mathbb{F}_{p^n}^\times$ \inlinemetanote{writes: $\ell = \operatorname{lcm}(\{\operatorname{ord}(\alpha) \mid \alpha \in \mathbb{F}_{p^n}^\times\})$}. Okay?
 
-So, what can we say about $\ell$? Well, we know that every $\alpha$ in $\mathbb{F}_{p^n}^\times$ is a root of $x^\ell - 1$, right? So, if we put here $\alpha^\ell = 1$ for every $\alpha$ in $\mathbb{F}_{p^n}^\times$ \inlinemetanote{writes: $\alpha^\ell = 1$ for every $\alpha \in \mathbb{F}_{p^n}^\times$}. Why is that? Well, it's the $\operatorname{lcm}$ of all of the orders, so the order of $\alpha$ divides $\ell$, so it's $1$. Okay? So, $\alpha^\ell$ is $1$.
+So, what can we say about $\ell$? Well, we know that every $\alpha$ in $\mathbb{F}_{p^n}^\times$ is a root of $x^\ell - 1$, right? So, if we put here $\alpha^\ell = 1$ for every $\alpha$ in $\mathbb{F}_{p^n}^\times$ \inlinemetanote{writes \qt{$\alpha^\ell - 1$ for every $\alpha \in \mathbb{F}_{p^n}^\times$}, meaning $\alpha^\ell - 1 = 0$}. Why is that? Well, it's the $\operatorname{lcm}$ of all of the orders, so the order of $\alpha$ divides $\ell$, so it's $1$. Okay? So, $\alpha^\ell$ is $1$.
 
-Okay. Now we're going to use our sentence here \inlinemetanote{points at the boxed root-bound statement}: there exist at most $\ell$ elements, or roots, of $x^\ell - 1$ \inlinemetanote{writes: $\implies$ at most $\ell$ roots of $x^\ell - 1$}. But we know that every $\alpha$ here is a root, so we also have at least $p^n - 1$ roots \inlinemetanote{writes: and at least $p^n - 1$ roots}, right? So, this implies that my $\ell$ is at least $p^n - 1$ \inlinemetanote{writes and boxes: $\implies \ell \ge p^n - 1$}.
+Okay. Now we're going to use our sentence here \inlinemetanote{points at the boxed root-bound statement}: there exist at most $\ell$ elements, or roots, of $x^\ell - 1$ \inlinemetanote{writes: $\exists \le \ell$ roots of $x^\ell - 1$}. But we know that every $\alpha$ here is a root, so we also have at least $p^n - 1$ roots \inlinemetanote{writes: $\ge p^n - 1$ roots}, right? So, this implies that my $\ell$ is at least $p^n - 1$ \inlinemetanote{writes and boxes: $\implies \ell \ge p^n - 1$}.
 
 This is the main inequality that we need.
 \end{speech}
@@ -109,9 +109,9 @@ Thus, every element of $\mathbb{F}_{p^n}^\times$ is a root of $x^\ell - 1$. On t
 \subsection{Cyclicity of \texorpdfstring{$\mathbb{F}_{p^n}^\times$}{Fp\textasciicircum n*}}
 
 \begin{speech}[00:07:07 - 00:08:18]
-So, this is the only place at which we're going to use that $\mathbb{F}_{p^n}^\times$ is a multiplicative group of a field. Everything from now on will be completely formal in terms of any abelian group. If I give you an arbitrary finite abelian group, and I start with this inequality --- that the $\operatorname{lcm}$ of these orders is at least the order of the group --- then it'll always turn out that the group is cyclic, right? So, this will show that $\mathbb{F}_{p^n}^\times$ is cyclic, so it's isomorphic to $\mathbb{Z}$ modulo $p^n - 1$ $\mathbb{Z}$ \inlinemetanote{writes: want: $\mathbb{F}_{p^n}^\times \cong \mathbb{Z}/(p^n - 1)\mathbb{Z}$ and underlines \qt{want}}. Okay?
+So, this is the only place at which we're going to use that $\mathbb{F}_{p^n}^\times$ is a multiplicative group of a field. Everything from now on will be completely formal in terms of any abelian group. If I give you an arbitrary finite abelian group, and I start with this inequality --- that the $\operatorname{lcm}$ of these orders is at least the order of the group --- then it'll always turn out that the group is cyclic, right? So, this will show that $\mathbb{F}_{p^n}^\times$ is cyclic, so it's isomorphic to $\mathbb{Z}$ modulo $p^n - 1$ $\mathbb{Z}$ \inlinemetanote{writes \qt{want: $\mathbb{F}_{p^n}^\times \cong \mathbb{Z}/(p^n - 1)\mathbb{Z}$} and underlines the formula}. Okay?
 
-One immediate upgrade from this inequality: well, all of the orders of $\alpha$, they all have to divide the order of the group by Lagrange, right? So, the $\operatorname{lcm}$ also has to divide $p^n$ (i.e., $p^n - 1$), so we immediately get that $\ell$ is equal to $p^n - 1$ \inlinemetanote{writes: $\implies \ell = p^n - 1$}. This is a consequence of Lagrange. Okay.
+One immediate upgrade from this inequality: well, all of the orders of $\alpha$, they all have to divide the order of the group by Lagrange, right? So, the $\operatorname{lcm}$ also has to divide $p^n$ (i.e., $p^n - 1$), so we immediately get that $\ell$ is equal to $p^n - 1$ \inlinemetanote{writes: $\ell = p^n - 1$}. This is a consequence of Lagrange. Okay.
 \end{speech}
 
 \begin{content}[Goal and Exact Value of \texorpdfstring{$\ell$}{l}]
@@ -155,7 +155,7 @@ Write $\operatorname{ord}(\alpha_i) = m_i \cdot q_i^{n_i}$ for an integer $m_i \
 \end{content}
 
 \begin{speech}[00:09:50 - 00:11:05]
-So, from all of these different elements we need to somehow construct some $\alpha$ which has order $p^n - 1$, right, which is this product of all of the $q_i^{n_i}$. And, well, the idea is: if I take the product of all of these $\alpha_i$'s \inlinemetanote{writes: $\alpha := \prod \alpha_i$}, right, you can imagine that if I have $\alpha^d$ is equal to $1$ \inlinemetanote{writes: $\alpha^d = 1$}, well, for all of the individual factors to become $1$, you would need that $d$ divides all of these $q_i^{n_i}$, so $d$ will have to divide $\ell$, which is $p^n - 1$.
+So, from all of these different elements we need to somehow construct some $\alpha$ which has order $p^n - 1$, right, which is this product of all of the $q_i^{n_i}$. And, well, the idea is: if I take the product of all of these $\alpha_i$'s \inlinemetanote{writes: $\alpha := \prod \alpha_i$}, right, you can imagine that if I have $\alpha^d$ is equal to $1$ \inlinemetanote{writes: $\alpha^d = 1$}, well, for all of the individual factors to become $1$, you would need that $d$ divides all of these $q_i^{n_i}$ (i.e., that all of these $q_i^{n_i}$ divide $d$), so $d$ will have to divide $\ell$ (i.e., $\ell$ will have to divide $d$), which is $p^n - 1$.
 
 And so, this is a natural kind of guess, that this element here has order exactly $\ell$. But one in some sense has to show that there's no cancellation between the $\alpha_i$'s, right? Because a priori in this product, like, there's not even any guarantee that $\alpha$ itself is not $1$ a priori. And to show this we use that their orders are all coprime, to show that they're in some sense independent inside this group. So, how are we gonna do that?
 \end{speech}
@@ -221,11 +221,11 @@ Make them bigger? Okay, sure. \inlinemetanote{walks to the right board and picks
 \begin{speech}[00:14:08 - 00:16:07]
 So, we have this $e$ with these properties from the Chinese Remainder Theorem. What are we gonna do? We have our equation $\alpha^d = 1$ \inlinemetanote{writes: $\alpha^d = 1$}. So, we can raise this additionally to the $e$-th power, so we get $\alpha$ to the... ah, sorry \inlinemetanote{erases the small $\alpha^d = 1$ and rewrites it larger}. Is that better? Is this readable? Okay.
 
-We can raise this additionally to the $e$-th power \inlinemetanote{writes: $\implies \alpha^{de} = 1$}. And if we expand this out, then we get in our product here $\alpha_i$ to the $de$ here \inlinemetanote{writes: $= \prod_i \alpha_i^{de}$}. Okay.
+We can raise this additionally to the $e$-th power \inlinemetanote{writes: $\alpha^{de}$}. And if we expand this out, then we get in our product here $\alpha_i$ to the $de$ here \inlinemetanote{writes: $= \prod_i \alpha_i^{de}$}. Okay.
 
 But now remember that the order of $\alpha_i$ is equal to $q_i^{n_i}$ \inlinemetanote{writes: $\operatorname{ord}(\alpha_i) = q_i^{n_i}$}, right? So, this value here only depends on the value of the exponent modulo $q_i^{n_i}$, right, because if I raise $\alpha_i$ to the $q_i^{n_i}$, then I get $1$.
 
-Right, so, we can also write this as product $i$ --- let's say first $i$ not equal to $i_0$: well, in that case we have $\alpha_i$ to the $d$ times $0$, so this is just going to be $1$. And then for the $i_0$ case I'm gonna get $\alpha_{i_0}$ to the $d$ times $1$ \inlinemetanote{writes: $= \prod_{i \neq i_0} \alpha_i^{d \cdot 0} \cdot \alpha_{i_0}^{d \cdot 1}$}. Right? So, from this equality we get that $\alpha_{i_0}^d$ has to be equal to $1$ \inlinemetanote{writes: $\implies \alpha_{i_0}^d = 1$}, so $q_{i_0}^{n_{i_0}}$ has to divide $d$ \inlinemetanote{writes: $\implies q_{i_0}^{n_{i_0}} \mid d$}. So, this is the upshot of this calculation here.
+Right, so, we can also write this as product $i$ --- let's say first $i$ not equal to $i_0$: well, in that case we have $\alpha_i$ to the $d$ times $0$, so this is just going to be $1$ \inlinemetanote{writes $= \prod_{i \neq i_0} \alpha_i^{d \cdot 0}$, strikes it out, and puts a $1$ above it}. And then for the $i_0$ case I'm gonna get $\alpha_{i_0}$ to the $d$ times $1$ \inlinemetanote{writes: $\cdot \, \alpha_{i_0}^{d \cdot 1}$}. Right? So, from this equality we get that $\alpha_{i_0}^d$ has to be equal to $1$ \inlinemetanote{writes: $\implies \alpha_{i_0}^d = 1$}, so $q_{i_0}^{n_{i_0}}$ has to divide $d$ \inlinemetanote{writes and boxes: $\implies q_{i_0}^{n_{i_0}} \mid d$}. So, this is the upshot of this calculation here.
 \end{speech}
 
 \begin{content}[Isolating Each Prime-Power Factor]
@@ -244,9 +244,9 @@ q_{i_0}^{n_{i_0}} \mid d.
 \end{content}
 
 \begin{speech}[00:16:07 - 00:16:56]
-Okay, but now this holds for any of these $i_0$'s, right? So, because the $q_i^{n_i}$ are exactly the prime factors of $\ell$, we get that actually $\ell$ has to divide $d$, right \inlinemetanote{writes: $\implies \ell \mid d$}? Which means that $\ell$ divides the order of $\alpha$ \inlinemetanote{writes: $\implies \ell \mid \operatorname{ord}(\alpha)$}.
+Okay, but now this holds for any of these $i_0$'s, right? So, because the $q_i^{n_i}$ are exactly the prime factors of $\ell$, we get that actually $\ell$ has to divide $d$, right \inlinemetanote{writes: $\ell \mid d$}? Which means that $\ell$ divides the order of $\alpha$ \inlinemetanote{writes: $\implies \ell \mid \operatorname{ord}(\alpha)$}.
 
-But also $\ell$ is the order of the group (i.e., $\ell = p^n - 1$, the order of $\mathbb{F}_{p^n}^\times$). So, by Lagrange, we also have that the order of $\alpha$ divides $\ell$ \inlinemetanote{writes: and $\operatorname{ord}(\alpha) \mid \ell$}. And so, here we have an element (whose order) is equal to $\ell$, which is $p^n - 1$ \inlinemetanote{writes: $\implies \operatorname{ord}(\alpha) = \ell = p^n - 1$}. So, this finishes the proof.
+But also $\ell$ is the order of the group (i.e., $\ell = p^n - 1$, the order of $\mathbb{F}_{p^n}^\times$). So, by Lagrange, we also have that the order of $\alpha$ divides $\ell$ \inlinemetanote{extends the line to $\ell \mid \operatorname{ord}(\alpha) \mid \ell$}. And so, here we have an element (whose order) is equal to $\ell$, which is $p^n - 1$ \inlinemetanote{writes: $\implies \operatorname{ord}(\alpha) = \ell = p^n - 1$}. So, this finishes the proof.
 \end{speech}
 
 \begin{content}[Conclusion of the Cyclicity Proof]
@@ -285,9 +285,9 @@ The lecture leaves this exercise to the students: \qt{the same proof as up here 
 \begin{speech}[00:18:10 - 00:19:56]
 Okay. So, this is it with what I wanted to say about what we discussed last week. If you have any questions about this still, then now would be the time, and if not, I want to move on with the topic of this week, which is algebraic closures.
 
-This week we want to be a bit more greedy in the way we state our wishes. We want to upgrade our $W_2$ to a stronger statement, which I'm going to call $\overline{W_2}$ \inlinemetanote{writes: $\underline{\overline{W_2}}$} --- you might catch why I'm calling it $\overline{W_2}$ by the end of the lecture. And $\overline{W_2}$ says that I don't only want to factor one polynomial, I want to factor all polynomials. So, we want to factor all polynomials \inlinemetanote{writes: Want to factor all poly's.}.
+This week we want to be a bit more greedy in the way we state our wishes. We want to upgrade our $W_2$ to a stronger statement, which I'm going to call $\overline{W_2}$ \inlinemetanote{writes: $\overline{W_2}$} --- you might catch why I'm calling it $\overline{W_2}$ by the end of the lecture. And $\overline{W_2}$ says that I don't only want to factor one polynomial, I want to factor all polynomials. So, we want to factor all polynomials \inlinemetanote{writes: Want to factor all $f \in k[x]$.}.
 
-Okay, so, what do I mean with that? What I mean is I want to find some field extension of my $k$ \inlinemetanote{writes: $E / k$}, such that whenever I take a polynomial in $k[x]$ \inlinemetanote{writes: $\forall f \in k[x]$}, then $f$ factors into linear factors in $E$ \inlinemetanote{writes: $f$ factors into linear factors in $E$}.
+Okay, so, what do I mean with that? What I mean is I want to find some field extension of my $k$ \inlinemetanote{writes $E$ above $k$ and joins them by a line}, such that whenever I take a polynomial in $k[x]$ \inlinemetanote{writes: $f \in k[x]$}, then $f$ factors into linear factors in $E$ \inlinemetanote{writes: $f$ factors into linear factors in $E$}.
 
 Right. This is the more greedy wish. In comparison to $W_2$: for $W_2$ we had to pick a field extension for every polynomial separately. Here I'm saying I want to just fix some field extension in which all of my $f$'s factor simultaneously. So, this is definitely a more greedy version of $W_2$. Yeah.
 \end{speech}
@@ -305,11 +305,11 @@ This goal is the third wish $\boxed{\mathrm{W3}}$ of the previous lecture (Week~
 \end{aiNote}
 
 \begin{speech}[00:19:56 - 00:21:36]
-So, let's see how this works, for example, for $\mathbb{F}_p$. Let's say we had such a field extension $E$ for $k$ equals $\mathbb{F}_p$ \inlinemetanote{writes: Ex: $k = \mathbb{F}_p$}. Then, in particular, we know that $x^{p^n} - x$ factors in $E[x]$ \inlinemetanote{writes: $x^{p^n} - x$ factors in $E[x]$}, right? Okay.
+So, let's see how this works, for example, for $\mathbb{F}_p$. Let's say we had such a field extension $E$ for $k$ equals $\mathbb{F}_p$ \inlinemetanote{writes: $k = \mathbb{F}_p$}. Then, in particular, we know that $x^{p^n} - x$ factors in $E[x]$ \inlinemetanote{writes: $x^{p^n} - x$ factors in $E[x]$}, right? Okay.
 
-In particular, $E$ contains a splitting field of $x^{p^n} - x$, right? We know that the splitting field is $\mathbb{F}_{p^n}$, and it has to be contained in $E$ \inlinemetanote{writes: $\implies \mathbb{F}_{p^n} \subset E$}. You just take the subfield generated by all of the roots of $x^{p^n} - x$. You get a splitting field contained in $E$.
+In particular, $E$ contains a splitting field of $x^{p^n} - x$, right? We know that the splitting field is $\mathbb{F}_{p^n}$, and it has to be contained in $E$ \inlinemetanote{writes: $\mathbb{F}_{p^n} \subset E$}. You just take the subfield generated by all of the roots of $x^{p^n} - x$. You get a splitting field contained in $E$.
 
-Okay. From this we get that the degree of $E$ over $\mathbb{F}_p$ \inlinemetanote{writes: $\implies [E : \mathbb{F}_p]$} has to be at least the degree of $\mathbb{F}_{p^n}$, so it has to be at least $n$ \inlinemetanote{writes: $\ge n$}, well, for all $n$ \inlinemetanote{writes: $\forall n$}. So, this shows that $E$ over $\mathbb{F}_p$ has to be infinite \inlinemetanote{writes: $\implies [E : \mathbb{F}_p] = \infty$}.
+Okay. From this we get that the degree of $E$ over $\mathbb{F}_p$ \inlinemetanote{writes: $[E : \mathbb{F}_p]$} has to be at least the degree of $\mathbb{F}_{p^n}$, so it has to be at least $n$ \inlinemetanote{writes: $\ge n$}, well, for all $n$ \inlinemetanote{writes: $\forall n$}. So, this shows that $E$ over $\mathbb{F}_p$ has to be infinite \inlinemetanote{writes: $\implies [E : \mathbb{F}_p] = \infty$}.
 
 If we want to have any chance of realizing our goal $\overline{W_2}$, this already tells us that we need to leave this realm of finite extensions, and we have to allow extensions which have infinite degree, so $E$ has infinite dimension as an $\mathbb{F}_p$-vector space. Okay.
 \end{speech}
@@ -447,7 +447,7 @@ And it's also easy to see that \textbf{(2)} implies \textbf{(2'')}, right? If ev
 \subsubsection{Setup for \texorpdfstring{$(2'') \implies (2')$}{(2'') => (2')}}
 
 \begin{speech}[00:28:46 - 00:29:51]
-So, how do we prove this thing? Okay, we need to start out with some $f$ in $E[x]$ \inlinemetanote{writes: Take $f \in E[x]$}, and we want to show that it has a root in $E$. We don't know yet that it has a root in $E$, but we can always take an extension $E'$ of $E$ \inlinemetanote{writes: $E' / E$} and an $\alpha$ in $E'$ such that $f(\alpha) = 0$ \inlinemetanote{writes: $\exists \, \alpha \in E'$ s.t. $f(\alpha) = 0$}. We can definitely always do this. For example, you can take $E'$ to be the splitting field of $f$ as an element in $E[x]$.
+So, how do we prove this thing? Okay, we need to start out with some $f$ in $E[x]$ \inlinemetanote{writes: $f \in E[x]$}, and we want to show that it has a root in $E$. We don't know yet that it has a root in $E$, but we can always take an extension $E'$ of $E$ \inlinemetanote{writes: $E' / E$} and an $\alpha$ in $E'$ such that $f(\alpha) = 0$ \inlinemetanote{writes: $\alpha \in E'$ s.t. $f(\alpha) = 0$}. We can definitely always do this. For example, you can take $E'$ to be the splitting field of $f$ as an element in $E[x]$.
 
 Our goal will be to show: want $\alpha$ lies in $E$ \inlinemetanote{writes: Want: $\alpha \in E$}. Okay. This is our goal.
 \end{speech}
@@ -473,7 +473,7 @@ From hypothesis $\mathbf{(2'')}$, the only property of $E$ we directly know is t
 because if $\alpha$ is a root of some non-zero $g \in k[x]$, then splitting $g$ in $E[x]$ will force $\alpha$ to equal one of the roots in $E$.
 \end{content}
 
-\begin{speech}[00:31:23 - 00:32:22]
+\begin{speech}[00:30:50 - 00:32:22]
 Ah. Yeah, one thing I forgot to say: this URL at the top here \inlinemetanote{points at the URL at the top of the board} is the main reference for today. Ideally it should show up on the website at some point in the future, but I have no control over that, so... \inlinemetanote{erases the lower chalkboard}
 \end{speech}
 
@@ -507,7 +507,7 @@ So, how can one prove this \inlinemetanote{writes: Proof:}? The proof is: what d
 
 We're trying to show that this thing has non-zero kernel. Okay, but this is a map of $k$-vector spaces, right? This is a finite field extension, so this is a finite-dimensional $k$-vector space \inlinemetanote{writes \qt{finite-dimensional $k$-vector space} below $F$}. And this here is a polynomial algebra, so it has a basis which just consists of all of the powers of $x$, so this is an infinite-dimensional $k$-vector space \inlinemetanote{writes \qt{infinite-dimensional $k$-vector space} below $k[x]$}.
 
-Well, if I have a linear map from an infinite-dimensional $k$-vector space to a finite-dimensional vector space, then it better have a kernel, right? So, this means that the kernel of $\phi$ is not zero \inlinemetanote{writes: $\implies \ker(\phi) \neq (0)$}. And if we pick some non-zero $f$ in this kernel --- $\phi$ is the evaluation at $\alpha$ --- then we get that $\phi$ of $\alpha$ (i.e., $f(\alpha)$) is equal to zero, with $f$ not equal to zero \inlinemetanote{writes: $\implies \exists \, f \neq 0, \; f(\alpha) = 0$}. Right, so, this is the proof of Lemma 1 \inlinemetanote{draws the QED square}.
+Well, if I have a linear map from an infinite-dimensional $k$-vector space to a finite-dimensional vector space, then it better have a kernel, right? So, this means that the kernel of $\phi$ is not zero \inlinemetanote{writes: $\implies \ker(\phi) \neq (0)$}. And if we pick some non-zero $f$ in this kernel --- $\phi$ is the evaluation at $\alpha$ --- then we get that $\phi$ of $\alpha$ (i.e., $f(\alpha)$) is equal to zero, with $f$ not equal to zero \inlinemetanote{writes: $f \neq 0, \; f(\alpha) = 0$}. Right, so, this is the proof of Lemma 1 \inlinemetanote{draws the QED square}.
 
 So, you see, if you want to extract this $f$ from this proof, it's very hard. Like, I'm not constructing this $f$ forever. I'm just saying: well, I have a finite-dimensional vector space and a map from an infinite-dimensional vector space, so there has to exist some polynomial $f$ which satisfies this equation. Yeah. This is a very, very typical proof for modern-day algebra.
 \end{speech}
@@ -547,7 +547,7 @@ Let $E / k$ be an arbitrary field extension and let $\alpha \in E$ be algebraic 
 \begin{speech}[00:38:05 - 00:39:25]
 And the proof of this \inlinemetanote{writes: Proof:} is again, there's no more idea than using this map, right? So, we are again going to consider this map here: $k[x]$ into $E$, which sends $x$ to $\alpha$, and I'm gonna call this $\phi$ again \inlinemetanote{writes: $\phi \colon k[x] \to E, \; x \mapsto \alpha$}.
 
-Now we know that $\alpha$ is algebraic, so we can find $f$ in $k[x]$ irreducible such that $f(\alpha)$ is zero \inlinemetanote{writes: $\exists \, f \in k[x]$ irreducible, $f(\alpha) = 0$}, right? This is what it means for it to be algebraic, so in particular $f$ is non-zero. Yeah.
+Now we know that $\alpha$ is algebraic, so we can find $f$ in $k[x]$ irreducible such that $f(\alpha)$ is zero \inlinemetanote{writes: $f \in k[x]$ irreducible, $f(\alpha) = 0$}, right? This is what it means for it to be algebraic, so in particular $f$ is non-zero. Yeah.
 
 Okay, so, then this map here will factor into a map $k[x]$ modulo $f$ into $E$ \inlinemetanote{writes: $\faktor{k[x]}{(f)} \to E$} by the First Isomorphism Theorem.
 \end{speech}
@@ -566,7 +566,7 @@ Since $\alpha$ is algebraic over $k$, there exists a non-zero irreducible polyno
 \begin{speech}[00:39:25 - 00:40:49]
 Okay. But now you've seen in previous lectures that this here \inlinemetanote{points at $\faktor{k[x]}{(f)}$} is a field, and it's also a finite $k$-extension \inlinemetanote{writes: field, finite $k$-ext.}.
 
-For example, if my $f$ is of the form $\sum_{i=0}^d c_i x^i$ --- up to $d$, so $i$ is equal to $1$ to $d$ \inlinemetanote{writes: $f = \sum_{i=1}^d c_i x^i$} --- then a basis of this field as a vector space over $k$ is just going to be $1$ all the way up to $x^{d-1}$ \inlinemetanote{writes: basis: $1, x, \dots, x^{d-1}$}, because if I have a higher power I can use this relation to get rid of the corresponding monomial, right?
+For example, if my $f$ is of the form $\sum_{i=0}^d c_i x^i$ --- up to $d$, so $i$ is equal to $1$ (i.e., $0$) to $d$ \inlinemetanote{writes: $f = \sum_{i=1}^d c_i x^i$} --- then a basis of this field as a vector space over $k$ is just going to be $1$ all the way up to $x^{d-1}$ \inlinemetanote{writes: $1, \dots, x^{d-1}$}, because if I have a higher power I can use this relation to get rid of the corresponding monomial, right?
 
 So, let's call this here $\bar{\phi}$ \inlinemetanote{labels the arrow $\faktor{k[x]}{(f)} \to E$ with $\bar{\phi}$}. If we set $F$ to be the image of $\bar{\phi}$ \inlinemetanote{writes: $F := \operatorname{Im}(\bar{\phi})$}, then $F$ is exactly a field which is an extension of $k$ and is contained in $E$ \inlinemetanote{writes: $E / F / k$}, and also by construction, well, $x$ is mapped to $\alpha$, so $\alpha$ is contained in $F$ \inlinemetanote{writes \qt{$\alpha \in F$} and draws the QED square}. Right? So, this is the proof of Lemma 2.
 
@@ -594,7 +594,7 @@ Here, and again at the end of the proof below, the board has $f = \sum_{i=1}^d c
 \begin{speech}[00:40:49 - 00:42:21]
 Okay. So, now we want to use Lemma 1 and Lemma 2 to prove that \textbf{(2'')} implies \textbf{(2')}.
 
-We wanted $\alpha$ to be algebraic over $k$, but we only knew that $f(\alpha)$ is zero, where $f$ is equal to some $\sum_{i=1}^d c_i x^i$ --- let's say $i = 1$ to $d$, $c_i x^i$ --- and the $c_i$'s are all contained in $E$, right \inlinemetanote{writes: $\mathbf{(2'')} \implies \mathbf{(2')}$: $f(\alpha) = 0$, $f = \sum_{i=1}^d c_i x^i$, $c_i \in E$}? $f$ is a polynomial with coefficients in $E$.
+We wanted $\alpha$ to be algebraic over $k$, but we only knew that $f(\alpha)$ is zero, where $f$ is equal to some $\sum_{i=1}^d c_i x^i$ --- let's say $i = 1$ (i.e., $i = 0$) to $d$, $c_i x^i$ --- and the $c_i$'s are all contained in $E$, right \inlinemetanote{writes: $f(\alpha)$, $f = \sum_{i=1}^d c_i x^i$, $c_i \in E$}? $f$ is a polynomial with coefficients in $E$.
 
 Okay. Now we're going to start using Lemma 2 \inlinemetanote{writes: Lemma 2:}. So, we start with our field $k$ \inlinemetanote{writes: $k$}, okay, and with Lemma 2 we can find a finite extension, let's say $F_0$, such that $c_0$ is contained in it \inlinemetanote{writes: $F_0 / k$ with $c_0 \in F_0$}, right? $c_0$ is in $E$, so by condition \textbf{(1)} on our algebraic closure we know that $c_0$ is algebraic over $k$, so we can find such a field extension $F_0$.
 
@@ -626,7 +626,7 @@ We just used Lemma 2 many, many times to construct a huge tower of finite field 
 
 By the multiplicativity of the degree, which you had a while ago, if I have some field extension like this \inlinemetanote{writes: $E / F / k$}, then the degree of $E$ over $k$ is the degree of $E$ over $F$ times the degree of $F$ over $k$ \inlinemetanote{writes: $[E : k] = [E : F] \cdot [F : k]$}, right? This was the multiplicativity of the degree.
 
-In particular, if each one of these is a finite-degree extension, this one here is finite over $k$, right? So, $F$ over $k$ is finite \inlinemetanote{writes: $[F : k] < \infty$}. And then we use Lemma 1 \inlinemetanote{writes: $\xrightarrow{\text{Lemma 1}}$}: Lemma 1 says that $\alpha$, which is in $F$, is algebraic over $k$ \inlinemetanote{writes: $\alpha$ algebraic over $k$}. Okay? So, this is the proof that $\alpha$ is algebraic over $k$.
+In particular, if each one of these is a finite-degree extension, this one here is finite over $k$, right? So, $F$ over $k$ is finite \inlinemetanote{writes: $[F : k] < \infty$}. And then we use Lemma 1 \inlinemetanote{writes: Lem 1 $\implies$}: Lemma 1 says that $\alpha$, which is in $F$, is algebraic over $k$ \inlinemetanote{writes: $\alpha$ algebraic over $k$}. Okay? So, this is the proof that $\alpha$ is algebraic over $k$.
 \end{speech}
 
 \begin{content}[Algebraicity of \texorpdfstring{$\alpha$}{alpha} over \texorpdfstring{$k$}{k}]
@@ -634,6 +634,50 @@ Since $f(\alpha) = 0$ with $f \in F_d[x]$, the element $\alpha$ is algebraic ove
 \[
 F / F_d / \dots / F_1 / F_0 / k.
 \]
+
+\definecolor{figBlue}{HTML}{07608F}
+\definecolor{figRed}{HTML}{B5251C}
+\begin{center}
+\begin{tikzpicture}
+    \coordinate (k) at (0, 0.0);
+    \coordinate (F0) at (0, 1.25);
+    \coordinate (F1) at (0, 2.5);
+    \coordinate (dots) at (0, 3.5);
+    \coordinate (Fd) at (0, 4.5);
+    \coordinate (E) at (-1.9, 5.9);
+    \coordinate (F) at (1.9, 5.9);
+    \coordinate (Ep) at (0, 7.3);
+
+    \draw[thick, figBlue, shorten >=0.35cm, shorten <=0.35cm] (k) -- (F0);
+    \draw[thick, figBlue, shorten >=0.35cm, shorten <=0.35cm] (F0) -- (F1);
+    \draw[thick, figBlue, shorten >=0.35cm, shorten <=0.35cm] (F1) -- (dots);
+    \draw[thick, figBlue, shorten >=0.35cm, shorten <=0.35cm] (dots) -- (Fd);
+    \draw[thick, figRed, shorten >=0.4cm, shorten <=0.4cm] (Fd) -- (F);
+    \draw[thick, shorten >=0.4cm, shorten <=0.4cm] (Fd) -- (E);
+    \draw[thick, shorten >=0.4cm, shorten <=0.4cm] (E) -- (Ep);
+    \draw[thick, shorten >=0.4cm, shorten <=0.4cm] (F) -- (Ep);
+
+    \node[inner sep=0.15cm] at (k) {$k$};
+    \node[inner sep=0.15cm, figBlue] at (F0) {$F_0$};
+    \node[inner sep=0.15cm, figBlue] at (F1) {$F_1$};
+    \node[inner sep=0.15cm, figBlue] at (dots) {$\vdots$};
+    \node[inner sep=0.15cm, figBlue] at (Fd) {$F_d$};
+    \node[inner sep=0.15cm] at (E) {$E$};
+    \node[inner sep=0.15cm, figRed] at (F) {$F$};
+    \node[inner sep=0.15cm] at (Ep) {$E'$};
+
+    \node[anchor=west, inner sep=0.15cm, figBlue] at (0.3, 1.25) {$\ni c_0$};
+    \node[anchor=west, inner sep=0.15cm, figBlue] at (0.3, 2.5) {$\ni c_1$};
+    \node[anchor=west, inner sep=0.15cm, figBlue] at (0.3, 4.5) {$\ni c_d$};
+    \node[anchor=west, inner sep=0.15cm, figRed] at (2.15, 5.9) {$\ni \alpha$};
+
+    \node[anchor=east, inner sep=0.15cm] at (-0.1, 0.62) {\small finite};
+    \node[anchor=east, inner sep=0.15cm] at (-0.1, 1.87) {\small finite};
+    \node[anchor=west, inner sep=0.15cm] at (1.05, 5.05) {\small finite};
+\end{tikzpicture}
+\end{center}
+The fields $F_0 \subset F_1 \subset \dots \subset F_d$ all lie in $E$, but $F$ is at first only a subfield of $E'$: that $\alpha$ already lies in $E$ is what the last step of the proof has to show.
+
 By multiplicativity of the field extension degree (\cref{prop:tower-law}: for any tower $E / F / k$, $[E : k] = [E : F] \cdot [F : k]$), the total degree $[F : k]$ is the product of the finite step degrees:
 \[
 [F : k] = [F : F_d] \cdot [F_d : F_{d-1}] \cdots [F_1 : F_0] \cdot [F_0 : k] < \infty.
@@ -641,10 +685,10 @@ By multiplicativity of the field extension degree (\cref{prop:tower-law}: for an
 Since $F / k$ is a finite extension and $\alpha \in F$, \cref{lem:finite-ext-algebraic} implies that $\alpha$ is algebraic over $k$.
 \end{content}
 
-\begin{speech}[00:43:56 - 00:45:21]
-So, this means we can find some $g$ in $k[x]$ \inlinemetanote{writes: $\implies \exists \, g \in k[x]$} with $g(\alpha)$ is zero \inlinemetanote{writes: $g(\alpha) = 0$}, right? So that $\alpha$ is a root of $g$.
+\begin{speech}[00:43:56 - 00:45:32]
+So, this means we can find some $g$ in $k[x]$ \inlinemetanote{writes: $g \in k[x]$} with $g(\alpha)$ is zero \inlinemetanote{writes: $g(\alpha) = 0$}, right? So that $\alpha$ is a root of $g$.
 
-Well, we know that $g$, by the assumption in \textbf{(2'')}, factors in $E$ into linear factors, right? So, we can write $g$ as, let's say, some forefactor, here $\prod (x - a_i)$ \inlinemetanote{writes: $g = c \prod (x - a_i)$}, where $a_i$ are now all elements in $E$ \inlinemetanote{writes: $a_i \in E$}. Okay?
+Well, we know that $g$, by the assumption in \textbf{(2'')}, factors in $E$ into linear factors, right? So, we can write $g$ as, let's say, some forefactor $a$ here, product $(x - a_i)$ \inlinemetanote{writes: $g = a \prod (x - a_i)$}, where $a_i$ are now all elements in $E$ \inlinemetanote{writes: $a_i \in E$}. Okay?
 
 But then if $g(\alpha)$ is equal to zero, then $\alpha$ has to be equal to one of these $a_i$'s, right? So, this $\alpha$ has to be equal to $a_i$ \inlinemetanote{writes: $\implies \alpha = a_i$}, which shows that $\alpha$ actually lies in $E$ \inlinemetanote{writes: $\implies \alpha \in E$}, right? And therefore $f$ has a root in $E$ \inlinemetanote{writes: $\implies f$ has a root in $E$}, namely $\alpha$, which proves \textbf{(2')} \inlinemetanote{draws the QED square}.
 
@@ -695,42 +739,42 @@ There exists an algebraic closure of $k$, and it is unique up to isomorphism.
 \begin{speech}[00:47:28 - 00:49:37]
 So, how are we gonna do that? What we want is, let's say, we take some $f$ in $k[x]$ \inlinemetanote{writes: $f \in k[x]$}, and we can always assume that it's monic \inlinemetanote{writes: monic}. From now on, all of my polynomials are going to be monic, which means the leading coefficient is $1$, right? Splitting into linear factors doesn't care about dividing by constants.
 
-We want that I can write this $f$ as a product over some --- I'll call them $T_{f, i}$ --- where $T_{f, i}$ are supposed to be some elements of my field $E$ that I need to construct in my algebraic closure \inlinemetanote{writes: want $f = \prod (x - T_{f, i}), \; T_{f, i} \in E$}. Right? So, this is what we want.
+We want that I can write this $f$ as a product over some --- I'll call them $t_{f, i}$ --- where $t_{f, i}$ are supposed to be some elements of my field $E$ that I need to construct in my algebraic closure \inlinemetanote{writes: want $f = \prod (x - t_{f, i}), \; t_{f, i} \in E$}. Right? So, this is what we want.
 
-Okay. And so, what we're going to do is we're just going to create kind of the maximally general ring which has such elements, and we're going to enforce the minimal amount of relations we need to make this equality true. We start out by creating a huge polynomial ring: I adjoin a bunch of variables $T_{f, i}$, where $i$ goes from $1$ to the degree of $f$, right? So, I'm just going to adjoin one formal variable for every $f$ in $k[x]$ monic, and, let's say, $1 \le i \le \deg(f)$ \inlinemetanote{writes: $R = k\bigl[T_{f, i} \;\big|\; f \in k[x] \text{ monic}, \, 1 \le i \le \deg(f)\bigr]$}.
+Okay. And so, what we're going to do is we're just going to create kind of the maximally general ring which has such elements, and we're going to enforce the minimal amount of relations we need to make this equality true. We start out by creating a huge polynomial ring: I adjoin a bunch of variables $t_{f, i}$, where $i$ goes from $1$ to the degree of $f$, right? So, I'm just going to adjoin one formal variable for every $f$ in $k[x]$ monic, and, let's say, $1 \le i \le \deg(f)$ \inlinemetanote{writes: $R = k\bigl[t_{f, i} \;\big|\; f \in k[x] \text{ monic}, \, 1 \le i \le \deg(f)\bigr]$}.
 
-Right, so, this is a huge polynomial ring with infinitely many polynomial generators, these $T_{f, i}$'s, for every single polynomial that can appear in my $k[x]$. This is, in almost all of the cases --- or in all of the cases --- going to be an infinite set. And the idea is that we're going to formally enforce that these things are going to be the roots of my $f$ in the field extension.
+Right, so, this is a huge polynomial ring with infinitely many polynomial generators, these $t_{f, i}$'s, for every single polynomial that can appear in my $k[x]$. This is, in almost all of the cases --- or in all of the cases --- going to be an infinite set. And the idea is that we're going to formally enforce that these things are going to be the roots of my $f$ in the field extension.
 \end{speech}
 
 \begin{content}[Construction of the Universal Polynomial Ring \texorpdfstring{$R$}{R}]
-For any non-constant polynomial $f \in k[x]$, dividing by its leading coefficient does not affect whether $f$ splits into linear factors, so we may restrict to monic polynomials $f \in k[x]$. For each monic $f \in k[x]$, we want to find elements $T_{f, i}$ in an algebraic closure $E$ such that:
+For any non-constant polynomial $f \in k[x]$, dividing by its leading coefficient does not affect whether $f$ splits into linear factors, so we may restrict to monic polynomials $f \in k[x]$. For each monic $f \in k[x]$, we want to find elements $t_{f, i}$ in an algebraic closure $E$ such that:
 \[
-f = \prod_i (x - T_{f, i}), \qquad T_{f, i} \in E.
+f = \prod_i (x - t_{f, i}), \qquad t_{f, i} \in E.
 \]
-To realize this universally, define the polynomial ring over $k$ in infinitely many formal variables $T_{f, i}$:
+To realize this universally, define the polynomial ring over $k$ in infinitely many formal variables $t_{f, i}$:
 \begin{equation}\label{eq:universal-poly-ring}
-R := k\bigl[ T_{f, i} \;\big|\; f \in k[x] \text{ monic}, \; 1 \le i \le \deg(f) \bigr].
+R := k\bigl[ t_{f, i} \;\big|\; f \in k[x] \text{ monic}, \; 1 \le i \le \deg(f) \bigr].
 \end{equation}
 
 \begin{steps}[Meaning of the Ring $R$]
-Every element of $R$ is a finite $k$-linear combination of finite products of the formal indeterminates $T_{f, i}$. Even though $R$ has infinitely many generators (since there are infinitely many monic polynomials in $k[x]$ over any field $k$), each individual element of $R$ involves only finitely many variables $T_{f, i}$.
+Every element of $R$ is a finite $k$-linear combination of finite products of the formal indeterminates $t_{f, i}$. Even though $R$ has infinitely many generators (since there are infinitely many monic polynomials in $k[x]$ over any field $k$), each individual element of $R$ involves only finitely many variables $t_{f, i}$.
 \end{steps}
 \end{content}
 
 \begin{speech}[00:49:37 - 00:51:50]
-So, I want to force this equation here \inlinemetanote{points at $f = \prod (x - T_{f, i})$} to hold. I'm going to mod out by an ideal \inlinemetanote{writes: $I = ($}, and the ideal will be exactly designed so that it forces this equation.
+So, I want to force this equation here \inlinemetanote{points at $f = \prod (x - t_{f, i})$} to hold. I'm going to mod out by an ideal \inlinemetanote{writes: $I = ($}, and the ideal will be exactly designed so that it forces this equation.
 
-This is a polynomial in $x$. A polynomial in $x$ vanishes if and only if all of its coefficients do. So, we're going to let $I$ be the ideal generated by coefficients of $f$ minus the product $i$ to the degree of $f$ of $x - T_{f, i}$ \inlinemetanote{writes: coefficients of $f - \prod_i^{\deg f} (x - T_{f, i})$)}. Right? This is a polynomial in $x$, and I'm just saying: take all of its coefficients and put them into this one huge ideal here. This is the minimal ideal that I need to quotient out by if I want to force this equation here to be true, right?
+This is a polynomial in $x$. A polynomial in $x$ vanishes if and only if all of its coefficients do. So, we're going to let $I$ be the ideal generated by coefficients of $f$ minus the product $i$ to the degree of $f$ of $x - t_{f, i}$ \inlinemetanote{writes: coefficients of $f - \prod_i^{\deg f} (x - t_{f, i})$)}. Right? This is a polynomial in $x$, and I'm just saying: take all of its coefficients and put them into this one huge ideal here. This is the minimal ideal that I need to quotient out by if I want to force this equation here to be true, right?
 
 If one looks at this ring here \inlinemetanote{writes: $\faktor{R}{I}$}, the idea is that this is the most general ring in which each $f$ splits into different linear factors, because I just freely adjoined roots of $f$ and then forced this equation here to hold, right? So, one expects, for example, that if I had an algebraic closure, then I would get a non-zero map to $E$ \inlinemetanote{writes: $\to E$}.
 
-And what we'll show is that actually we can construct an algebraic closure as a quotient of this ring here. But the only way that this can work is if this ring is not zero \inlinemetanote{writes: $\neq 0$}. This is the most important step that we need to show. This ring not being zero is exactly equivalent to these conditions here \inlinemetanote{points at the definition of $I$} not reaching any contradiction, right? So, $R$ mod $I$ is not zero if and only if $1$ lies in $I$ (i.e., $1 \notin I$) \inlinemetanote{writes: $\iff 1 \notin I$}, which you should think of as saying that these conditions here already lead to a contradiction (when $1 \in I$), so there's no ring where all of these conditions here hold. We want to exclude that, because we hope to construct at least one ring, namely the algebraic closure, which satisfies all of these properties.
+And what we'll show is that actually we can construct an algebraic closure as a quotient of this ring here. But the only way that this can work is if this ring is not zero \inlinemetanote{writes: $\neq 0$}. This is the most important step that we need to show. This ring not being zero is exactly equivalent to these conditions here \inlinemetanote{points at the definition of $I$} not reaching any contradiction, right? So, $R$ mod $I$ is not zero if and only if $1$ lies in $I$ (i.e., $1 \notin I$) \inlinemetanote{writes \qt{$\iff 1 \in I$}, a slip for $1 \notin I$}, which you should think of as saying that these conditions here already lead to a contradiction (when $1 \in I$), so there's no ring where all of these conditions here hold. We want to exclude that, because we hope to construct at least one ring, namely the algebraic closure, which satisfies all of these properties.
 \end{speech}
 
 \begin{content}[The Relation Ideal \texorpdfstring{$I$}{I} and Non-Triviality Criterion]
-For each monic polynomial $f \in k[x]$, the difference $f(x) - \prod_{i=1}^{\deg(f)} (x - T_{f, i})$ is a polynomial in $R[x]$; forcing it to vanish in a quotient of $R$ is equivalent to forcing all of its coefficients in $R$ to vanish. Define the ideal $I \subset R$ by:
+For each monic polynomial $f \in k[x]$, the difference $f(x) - \prod_{i=1}^{\deg(f)} (x - t_{f, i})$ is a polynomial in $R[x]$; forcing it to vanish in a quotient of $R$ is equivalent to forcing all of its coefficients in $R$ to vanish. Define the ideal $I \subset R$ by:
 \begin{equation}\label{eq:relation-ideal-I}
-I := \left( \text{coefficients of } f(x) - \prod_{i=1}^{\deg(f)} (x - T_{f, i}) \;\middle|\; f \in k[x] \text{ monic} \right).
+I := \left( \text{coefficients of } f(x) - \prod_{i=1}^{\deg(f)} (x - t_{f, i}) \;\middle|\; f \in k[x] \text{ monic} \right).
 \end{equation}
 To construct a field extension from a quotient of $\faktor{R}{I}$, we must first ensure that $\faktor{R}{I}$ is not the zero ring:
 \[
@@ -741,17 +785,17 @@ To construct a field extension from a quotient of $\faktor{R}{I}$, we must first
 \begin{speech}[00:51:50 - 00:53:24]
 Okay, so, by contradiction \inlinemetanote{writes: by contradiction}: assume that $1$ lies in $I$ \inlinemetanote{writes: assume $1 \in I$}. Okay. We want to lead this to a contradiction.
 
-And the trick is always the same thing in these cases: if this is the case, then we can write $1$ as a finite linear combination of things here, where $r_\lambda$ --- $\lambda$ is just some index, I don't want to use $i$ because we're using $i$ all over the place --- is an element of $R$, and $c_\lambda$ is a coefficient of $f_\lambda$ minus product $x - T_{f_\lambda, i}$ \inlinemetanote{writes: $1 = \sum_\lambda r_\lambda c_\lambda$, $r_\lambda \in R$, $c_\lambda$ coeff of $f_\lambda - \prod (x - T_{f_\lambda, i})$}. Okay?
+And the trick is always the same thing in these cases: if this is the case, then we can write $1$ as a finite linear combination of things here, where $r_\lambda$ --- $\lambda$ is just some index, I don't want to use $i$ because we're using $i$ all over the place --- is an element of $R$, and $c_\lambda$ is a coefficient of $f_\lambda$ minus product $x - t_{f_\lambda, i}$ \inlinemetanote{writes: $1 = \sum_\lambda r_\lambda c_\lambda$, $r_\lambda \in R$, $c_\lambda$ coeff of $f_\lambda - \prod (x - t_{f_\lambda, i})$}. Okay?
 
 This is what it means that $1$ lies in $I$: these $c_\lambda$'s generate $I$, so we can write $1$ in this form here. And the strategy is always this, that you can write it as a finite linear combination. So, if $1$ was contained in $I$, then already after adding finitely many of these conditions here, we would already reach a contradiction. And this we know cannot happen because of our proof that there exist splitting fields of $f$. Right? So, this is what we're going to do now.
 \end{speech}
 
 \begin{content}[Proof That \texorpdfstring{$1 \notin I$}{1 not in I}: Contradiction Setup]
-Suppose for contradiction that $1 \in I$. Because $I$ is generated by the coefficients of $f(x) - \prod_{i=1}^{\deg(f)} (x - T_{f, i})$ as $f$ ranges over monic polynomials in $k[x]$, any element of $I$ is a \emph{finite} $R$-linear combination of generators. Thus there exist finitely many indices $\lambda$ (say $\lambda \in \Lambda$ finite), elements $r_\lambda \in R$, and generators $c_\lambda$ such that:
+Suppose for contradiction that $1 \in I$. Because $I$ is generated by the coefficients of $f(x) - \prod_{i=1}^{\deg(f)} (x - t_{f, i})$ as $f$ ranges over monic polynomials in $k[x]$, any element of $I$ is a \emph{finite} $R$-linear combination of generators. Thus there exist finitely many indices $\lambda$ (say $\lambda \in \Lambda$ finite), elements $r_\lambda \in R$, and generators $c_\lambda$ such that:
 \begin{equation}\label{eq:one-in-I-sum}
 1 = \sum_{\lambda \in \Lambda} r_\lambda c_\lambda,
 \end{equation}
-where each $c_\lambda$ is a coefficient of $f_\lambda(x) - \prod_{i=1}^{\deg(f_\lambda)} (x - T_{f_\lambda, i})$ for some monic $f_\lambda \in k[x]$.
+where each $c_\lambda$ is a coefficient of $f_\lambda(x) - \prod_{i=1}^{\deg(f_\lambda)} (x - t_{f_\lambda, i})$ for some monic $f_\lambda \in k[x]$.
 \end{content}
 
 \begin{speech}[00:53:24 - 00:55:10]
@@ -759,7 +803,7 @@ Okay, so, we want to show that these conditions here don't lead to a contradicti
 
 In $F$ --- uppercase $F$ --- we now know that all of these $f_\lambda$'s split into linear factors, right? So, we can write $f_\lambda$ as a product over $x - \alpha_{f_\lambda, i}$, where now my $\alpha_{f_\lambda, i}$'s are elements of this field $F$ \inlinemetanote{writes: $f_\lambda = \prod_i (x - \alpha_{f_\lambda, i}), \; \alpha_{f_\lambda, i} \in F$}. Right? This is what we get from $F$ being a splitting field.
 
-We can construct a map from $R$ into $F$ \inlinemetanote{writes: $R \to F$} by just saying that we take these $T_{f_\lambda, i}$'s to $\alpha_{f_\lambda, i}$ \inlinemetanote{writes: $T_{f_\lambda, i} \mapsto \alpha_{f_\lambda, i}$}, and all of the other ones we'll just send to zero \inlinemetanote{writes: $T_{f, i} \mapsto 0$ if $f \neq f_\lambda$}. Okay. So, this defines a ring map to $F$.
+We can construct a map from $R$ into $F$ \inlinemetanote{writes: $R \to F$} by just saying that we take these $t_{f_\lambda, i}$'s to $\alpha_{f_\lambda, i}$ \inlinemetanote{writes: $t_{f_\lambda, i} \mapsto \alpha_{f_\lambda, i}$}, and all of the other ones we'll just send to zero \inlinemetanote{writes: $t_{f, i} \mapsto 0$ if $f \neq f_\lambda$}. Okay. So, this defines a ring map to $F$.
 \end{speech}
 
 \begin{content}[Splitting Field \texorpdfstring{$F$}{F} and Evaluation Homomorphism]
@@ -767,25 +811,25 @@ Since the index set $\Lambda$ is finite, the product $\prod_{\lambda \in \Lambda
 \[
 f_\lambda(x) = \prod_{i=1}^{\deg(f_\lambda)} (x - \alpha_{f_\lambda, i}), \qquad \alpha_{f_\lambda, i} \in F.
 \]
-By the universal property of the polynomial ring $R = k[T_{f, i}]$, there is a unique $k$-algebra (in particular, ring) homomorphism $\phi \colon R \to F$ defined on the indeterminates by:
+By the universal property of the polynomial ring $R = k[t_{f, i}]$, there is a unique $k$-algebra (in particular, ring) homomorphism $\phi \colon R \to F$ defined on the indeterminates by:
 \[
-\phi(T_{f, i}) := \begin{cases}
+\phi(t_{f, i}) := \begin{cases}
 \alpha_{f_\lambda, i} & \text{if } f = f_\lambda \text{ for some } \lambda \in \Lambda, \\
 0 & \text{otherwise.}
 \end{cases}
 \]
 
 \begin{steps}[Well-Definedness When Two $f_\lambda$ Coincide]
-If two generators $c_\lambda$ and $c_{\lambda'}$ come from the same monic polynomial $f_\lambda = f_{\lambda'}$, we pick the factorization $\prod_i (x - \alpha_{f, i})$ once per distinct polynomial $f$ appearing among the $f_\lambda$ ($\lambda \in \Lambda$), so that $\phi(T_{f, i})$ is unambiguously defined.
+If two generators $c_\lambda$ and $c_{\lambda'}$ come from the same monic polynomial $f_\lambda = f_{\lambda'}$, we pick the factorization $\prod_i (x - \alpha_{f, i})$ once per distinct polynomial $f$ appearing among the $f_\lambda$ ($\lambda \in \Lambda$), so that $\phi(t_{f, i})$ is unambiguously defined.
 \end{steps}
 \end{content}
 
 \begin{speech}[00:55:10 - 00:57:24]
-Let's call this one here --- I like calling my ring maps $\phi$ \inlinemetanote{writes \qt{$\phi$} over $R \to F$}. Now we have a map $\phi$, and $\phi$ is not zero, right? Because $\phi$ of $1$ is $1$, which is not zero in $F$. So, this is not the zero map.
+Let's call this one here --- I like calling my ring maps $\phi$ \inlinemetanote{writes \qt{$\phi$} over $R \to F$}. Now we have a map $\phi$, and $\phi$ is not zero, right? Because $\phi$ of $1$ is $1$, which is not zero in $F$ \inlinemetanote{writes: $\phi(1) = 1 \neq 0$}. So, this is not the zero map.
 
-Okay. But moreover, we know that if I take $c_\lambda$, it's a coefficient of this equation here \inlinemetanote{points at $f_\lambda - \prod (x - T_{f_\lambda, i})$}. If I take this equation and I apply $\phi$, then I end up with the equation that $f_\lambda$ minus $\prod_i (x - \alpha_{f_\lambda, i})$ equals $0$ \inlinemetanote{writes: $f_\lambda - \prod_i (x - \alpha_{f_\lambda, i}) = 0$}. And we know that this equation holds, because that's how we defined our $\alpha_{f_\lambda, i}$'s, right? So, this equation holds.
+Okay. But moreover, we know that if I take $c_\lambda$, it's a coefficient of this equation here \inlinemetanote{points at $f_\lambda - \prod (x - t_{f_\lambda, i})$}. If I take this equation and I apply $\phi$, then I end up with the equation that $f_\lambda$ minus $\prod_i (x - \alpha_{f_\lambda, i})$ equals $0$ \inlinemetanote{writes: $f_\lambda - \prod_i (x - \alpha_{f_\lambda, i}) = 0$}. And we know that this equation holds, because that's how we defined our $\alpha_{f_\lambda, i}$'s, right? So, this equation holds.
 
-In particular, $c_\lambda$ is in the kernel of $\phi$ \inlinemetanote{writes: $\implies c_\lambda \in \ker(\phi)$}, right? All of the coefficients of this polynomial vanish, and the coefficients of these polynomials here, if you apply $\phi$, they all vanish. Okay?
+In particular, $c_\lambda$ is in the kernel of $\phi$ \inlinemetanote{writes: $c_\lambda \in \ker(\phi)$}, right? All of the coefficients of this polynomial vanish, and the coefficients of these polynomials here, if you apply $\phi$, they all vanish. Okay?
 
 Okay. But then we get: $1$ is equal to $\phi(1)$, which is equal to $\phi$ of this sum here, $r_\lambda c_\lambda$ \inlinemetanote{writes: $1 = \phi(1) = \phi\bigl(\sum_\lambda r_\lambda c_\lambda\bigr)$}. But now $\phi$ applied to each $c_\lambda$ is $0$, so this thing here is $0$ \inlinemetanote{writes: $= 0$}, which is a contradiction \inlinemetanote{writes: $\lightning$}. In a field $F$, we cannot have $1$ equal to $0$, right?
 
@@ -793,7 +837,7 @@ So, this shows that $1$ is not in $I$ \inlinemetanote{writes: $\implies 1 \notin
 \end{speech}
 
 \begin{content}[Derivation of the Contradiction and \texorpdfstring{$1 \notin I$}{1 not in I}]
-Applying the $k$-algebra homomorphism $\phi \colon R \to F$ coefficientwise to $f_\lambda(x) - \prod_i (x - T_{f_\lambda, i}) \in R[x]$ yields:
+Applying the $k$-algebra homomorphism $\phi \colon R \to F$ coefficientwise to $f_\lambda(x) - \prod_i (x - t_{f_\lambda, i}) \in R[x]$ yields:
 \[
 f_\lambda(x) - \prod_{i=1}^{\deg(f_\lambda)} (x - \alpha_{f_\lambda, i}) = 0 \quad \text{in } F[x],
 \]
@@ -859,15 +903,15 @@ Okay. So, we want to show that $\bar{k}$ is an algebraic closure. We have two pr
 
 \textbf{2)} is easier to show. Ah, sorry, not \textbf{2)}, but \textbf{(2'')} \inlinemetanote{writes: $2'')$}. Right, this is where we're using that we showed \textbf{(2'')}: we need to show that $f$ in $k[x]$ splits into linear factors \inlinemetanote{writes: $f \in k[x]$ splits into linear factors}. So, this was the statement of \textbf{(2'')}, and we need to show that this holds.
 
-Well, okay, we can always assume our $f$ to be monic, right, by just dividing by the leading coefficient. And in that case we know that $f$ is equal to the product over $i$ of $x - \bar{T}_{f, i}$ \inlinemetanote{writes: $f = \prod_i (x - \bar{T}_{f, i})$}, where $\bar{T}_{f, i}$ is the image of $T_{f, i}$ inside this quotient here \inlinemetanote{points at $\bar{k} = \faktor{R}{m}$}. Right? Just because all of the coefficients of this polynomial lie in $I$, so they all vanish (in $\bar{k}$, since $I \subset m$). So, we immediately get that \textbf{(2'')} holds \inlinemetanote{writes: $\implies 2'')$ holds}. Okay.
+Well, okay, we can always assume our $f$ to be monic, right, by just dividing by the leading coefficient. And in that case we know that $f$ is equal to the product over $i$ of $x - \bar{t}_{f, i}$ \inlinemetanote{writes: $f = \prod_i (x - \bar{t}_{f, i})$}, where $\bar{t}_{f, i}$ is the image of $t_{f, i}$ inside this quotient here \inlinemetanote{points at $\bar{k} = \faktor{R}{m}$}. Right? Just because all of the coefficients of this polynomial lie in $I$, so they all vanish (in $\bar{k}$, since $I \subset m$). So, we immediately get that \textbf{(2'')} holds \inlinemetanote{writes: $\implies 2'')$ holds}. Okay.
 \end{speech}
 
 \begin{content}[Verification of \texorpdfstring{$\mathbf{(2'')}$}{(2'')}: Splitting of Polynomials in \texorpdfstring{$k[x]$}{k[x]}]
 To verify condition $\mathbf{(2'')}$ of \cref{prop:alg-closed-equiv} for $\bar{k} / k$, let $f \in k[x]$ be any non-constant polynomial. Dividing by its leading coefficient $c \in k^\times$ if necessary, write $f = c \tilde{f}$ with $\tilde{f} \in k[x]$ monic; it suffices to factor $\tilde{f}$ (so without loss of generality assume $f$ is monic).
 
-Let $\bar{T}_{f, i} \in \bar{k} = \faktor{R}{m}$ denote the residue class of $T_{f, i} \in R$ modulo $m$. By construction of $I$ in \eqref{eq:relation-ideal-I}, all coefficients of $f(x) - \prod_{i=1}^{\deg(f)} (x - T_{f, i})$ lie in $I \subset m$, so they vanish modulo $m$. Hence in $\bar{k}[x]$:
+Let $\bar{t}_{f, i} \in \bar{k} = \faktor{R}{m}$ denote the residue class of $t_{f, i} \in R$ modulo $m$. By construction of $I$ in \eqref{eq:relation-ideal-I}, all coefficients of $f(x) - \prod_{i=1}^{\deg(f)} (x - t_{f, i})$ lie in $I \subset m$, so they vanish modulo $m$. Hence in $\bar{k}[x]$:
 \[
-f(x) = \prod_{i=1}^{\deg(f)} (x - \bar{T}_{f, i}).
+f(x) = \prod_{i=1}^{\deg(f)} (x - \bar{t}_{f, i}).
 \]
 Thus every polynomial in $k[x]$ splits into linear factors in $\bar{k}[x]$, establishing $\mathbf{(2'')}$.
 \end{content}
@@ -875,23 +919,23 @@ Thus every polynomial in $k[x]$ splits into linear factors in $\bar{k}[x]$, esta
 \begin{speech}[01:01:22 - 01:02:19]
 This is the easier one. For \textbf{1)}, we need to show that every $\alpha$ in $E$ (i.e., $\bar{k}$) is algebraic.
 
-Well, one thing we know is that $T_{f, i}$ is algebraic over $k$ \inlinemetanote{writes: $\bar{T}_{f, i}$ alg. over $k$}, right? Well, sorry, $\bar{T}$ \inlinemetanote{adds the bar to $T_{f, i}$}, because, well, it's a zero of this very specific polynomial $f$.
+Well, one thing we know is that $t_{f, i}$ is algebraic over $k$ \inlinemetanote{writes: $\bar{t}_{f, i}$ alg. over $k$}, right? Well, sorry, $\bar{t}$ \inlinemetanote{adds the bar to $t_{f, i}$}, because, well, it's a zero of this very specific polynomial $f$.
 
-And also we know that the $\bar{T}_{f, i}$ generate $E$ as a $k$-extension \inlinemetanote{writes: $\bar{T}_{f, i}$ generate $E$ over $k$ as field extension} --- sorry, $\bar{k}$, $\bar{k}$ \inlinemetanote{corrects $E$ to $\bar{k}$ on the board}. $\bar{k}$ is the usual notation for an algebraic closure, so when people write $\bar{k}$, then it means an algebraic closure.
+And also we know that the $\bar{t}_{f, i}$ generate $E$ as a $k$-extension \inlinemetanote{writes: $\bar{t}_{f, i}$ generate $E$ (as a $k$-extension)} --- sorry, $\bar{k}$, $\bar{k}$ \inlinemetanote{corrects $E$ to $\bar{k}$ on the board}. $\bar{k}$ is the usual notation for an algebraic closure, so when people write $\bar{k}$, then it means an algebraic closure.
 \end{speech}
 
 \begin{content}[Algebraic Generators of \texorpdfstring{$\bar{k}$}{k-bar}]
 We now verify condition \textbf{1)} of \cref{def:algebraic-closure} (that $\bar{k} / k$ is algebraic):
 \begin{itemize}
-    \item Each residue class $\bar{T}_{f, i} \in \bar{k}$ satisfies $f(\bar{T}_{f, i}) = 0$ for the corresponding non-zero monic polynomial $f \in k[x]$, so every $\bar{T}_{f, i}$ is algebraic over $k$.
-    \item Because the indeterminates $T_{f, i}$ generate $R$ as a $k$-algebra, their images $\bar{T}_{f, i}$ generate $\bar{k} = \faktor{R}{m}$ as a $k$-algebra and hence as a field extension over $k$.
+    \item Each residue class $\bar{t}_{f, i} \in \bar{k}$ satisfies $f(\bar{t}_{f, i}) = 0$ for the corresponding non-zero monic polynomial $f \in k[x]$, so every $\bar{t}_{f, i}$ is algebraic over $k$.
+    \item Because the indeterminates $t_{f, i}$ generate $R$ as a $k$-algebra, their images $\bar{t}_{f, i}$ generate $\bar{k} = \faktor{R}{m}$ as a $k$-algebra and hence as a field extension over $k$.
 \end{itemize}
 \end{content}
 
-\begin{speech}[01:02:19 - 01:04:04]
-Okay. So, as an exercise you can prove that for every extension of a field, the set of algebraic elements of $E$ is a subfield \inlinemetanote{writes: Exercise: For every $E/k$, the set of algebraic elements of $E$ is a subfield}. And the way to prove this is to use Lemma 1 and Lemma 2 \inlinemetanote{writes: (use L1 and L2)}. So, try to imitate what we did in the first lecture with Lemma 1 and Lemma 2 to prove that this is the case.
+\begin{speech}[01:02:19 - 01:04:01]
+Okay. So, as an exercise you can prove that for every extension of a field, the set of algebraic elements of $E$ is a subfield \inlinemetanote{writes: Exercise: For every $E/k$, the set of algebraic elements of $E$ is a subfield}. And the way to prove this is to use Lemma 1 and Lemma 2 \inlinemetanote{writes: (Lem 1 and Lem 2)}. So, try to imitate what we did in the first lecture with Lemma 1 and Lemma 2 to prove that this is the case.
 
-And well, okay, if we know that $\bar{T}_{f, i}$ generate $\bar{k}$ and they're all algebraic over $k$, this means that every $\alpha$ in $\bar{k}$ is algebraic over $k$ \inlinemetanote{writes: $\implies$ every $\alpha \in \bar{k}$ is algebraic over $k$}. Okay?
+And well, okay, if we know that $\bar{t}_{f, i}$ generate $\bar{k}$ and they're all algebraic over $k$, this means that every $\alpha$ in $\bar{k}$ is algebraic over $k$ \inlinemetanote{writes: $\implies$ every $\alpha \in \bar{k}$ is algebraic over $k$}. Okay?
 
 From this we get that $\bar{k}$ is an algebraic closure of $k$ \inlinemetanote{writes: $\implies \bar{k}$ is an alg. closure of $k$}. So, this is the existence part of the theorem.
 \end{speech}
@@ -912,10 +956,10 @@ Now let $\alpha, \beta \in A$. By \cref{lem:alg-in-finite-ext}, there exists a s
 Since $F_2$ is a subfield containing $\alpha$ and $\beta$, it contains $\alpha + \beta$, $\alpha - \beta$, $\alpha \beta$, and (if $\alpha \neq 0$) $\alpha^{-1}$. By \cref{lem:finite-ext-algebraic}, every element of the finite extension $F_2 / k$ is algebraic over $k$, so $\alpha + \beta, \alpha - \beta, \alpha \beta, \alpha^{-1} \in A$. Therefore $A$ is a subfield of $E$.
 \end{proof}
 
-Applying \cref{exer:alg-elements-subfield} to $\bar{k} / k$, the subfield of elements of $\bar{k}$ algebraic over $k$ contains $k$ and every generator $\bar{T}_{f, i}$. Since the $\bar{T}_{f, i}$ generate $\bar{k}$ over $k$, this subfield equals all of $\bar{k}$; hence every $\alpha \in \bar{k}$ is algebraic over $k$. Together with $\mathbf{(2'')}$ and \cref{prop:alg-closed-equiv}, it follows that $\bar{k}$ is an algebraic closure of $k$.
+Applying \cref{exer:alg-elements-subfield} to $\bar{k} / k$, the subfield of elements of $\bar{k}$ algebraic over $k$ contains $k$ and every generator $\bar{t}_{f, i}$. Since the $\bar{t}_{f, i}$ generate $\bar{k}$ over $k$, this subfield equals all of $\bar{k}$; hence every $\alpha \in \bar{k}$ is algebraic over $k$. Together with $\mathbf{(2'')}$ and \cref{prop:alg-closed-equiv}, it follows that $\bar{k}$ is an algebraic closure of $k$.
 \end{content}
 
-\begin{speech}[01:04:04 - 01:04:37]
+\begin{speech}[01:04:11 - 01:04:37]
 So, the way to think of this proof is that we used our knowledge of splitting fields to show that we can never reach a contradiction at a finite stage, and so we just do the same thing as for the splitting field, just infinitely often, and can never reach a contradiction, because every contradiction would happen at a finite stage already. And so, this leads to this existence theorem.
 \end{speech}
 
@@ -930,7 +974,7 @@ How do we do that? We know we have one algebraic closure $\bar{k}$, and we assum
 
 And we want to show that $\bar{k}$ is isomorphic to $E$ using Zorn's Lemma. The magic in Zorn's Lemma is always defining the correct set. We want a set such that whenever I have a maximal element of that set, it'll give an isomorphism of $\bar{k}$ and $E$.
 
-So, we're going to define our set to be the set of subextensions: I have $\bar{k}$, and I have some subfield which extends $k$ \inlinemetanote{writes: $S = \{ (K', E', \phi) \mid \bar{k}/K'/k,$} --- this is the first entry of my tuple --- my second entry is a subfield of $E$ \inlinemetanote{writes: $E/E'/k,$}, and the third entry is an isomorphism from $K'$ to $E'$ \inlinemetanote{writes: $\phi \colon K' \xrightarrow{\sim} E' \}$}. So, I'm going to look at the set of all triples like this.
+So, we're going to define our set to be the set of subextensions: I have $\bar{k}$, and I have some subfield which extends $k$ \inlinemetanote{writes: $S = \{ (\bar{k}/K'/k,$} --- this is the first entry of my tuple --- my second entry is a subfield of $E$ \inlinemetanote{writes: $E/E'/k,$}, and the third entry is an isomorphism from $K'$ to $E'$ \inlinemetanote{writes: $\phi \colon K' \to E') \}$}. So, I'm going to look at the set of all triples like this.
 \end{speech}
 
 \begin{content}[Setup for Zorn's Lemma: The Poset \texorpdfstring{$S$}{S}]
@@ -979,7 +1023,7 @@ Yeah, because one has to be contained in the other.
 \begin{speech}[01:10:01 - 01:11:00]
 Exactly. In general it's not true: if I just take two random subfields, their union has no right to be a subfield, right? For example, if I take two subfields $K_1$ and $K_2$ \inlinemetanote{writes: $K_1, K_2$} and I take some $x$ in here \inlinemetanote{writes: $x \in K_1$} and some $y$ in here \inlinemetanote{writes: $y \in K_2$}, then there's no reason for $x + y$ to be contained in their union \inlinemetanote{writes: $x + y$}.
 
-But as you said correctly, in our case they're totally ordered, right? So, if I take $x$ and $y$ in $K_1$ and $K_2$, then one of these will be contained in the other one. Let's assume, for example, that $K_1$ is contained in $K_2$ \inlinemetanote{writes: $K_1 \subset K_2$}. Then $x$ and $y$ are both contained in $K_2$, so $x + y$ is contained in $K_2$ \inlinemetanote{writes: $\implies x, y \in K_2 \implies x + y \in K_2$}, so it's again contained in this union. Right? So, this is an important point: this construction only works because we have a totally ordered chain here.
+But as you said correctly, in our case they're totally ordered, right? So, if I take $x$ and $y$ in $K_1$ and $K_2$, then one of these will be contained in the other one. Let's assume, for example, that $K_1$ is contained in $K_2$ \inlinemetanote{writes: $K_1 \subset K_2$}. Then $x$ and $y$ are both contained in $K_2$, so $x + y$ is contained in $K_2$ \inlinemetanote{completes the line to $x + y \in K_2$}, so it's again contained in this union. Right? So, this is an important point: this construction only works because we have a totally ordered chain here.
 \end{speech}
 
 \begin{content}[Union of a Totally Ordered Chain of Subfields]
@@ -1029,13 +1073,13 @@ Assume for contradiction that $K' \neq \bar{k}$, so there exists $\alpha \in \ba
 \end{content}
 
 \begin{speech}[01:13:56 - 01:15:56]
-Okay. So, we get a map $k[x]$ modulo $f$ --- it's again the same idea --- into $\bar{k}$, by just sending $x$ to $\alpha$ \inlinemetanote{writes: $\faktor{k[x]}{(f)} \to \bar{k}, \; x \mapsto \alpha$}. And we're gonna call $F$ the image of this map \inlinemetanote{writes: $F := \operatorname{Im}(\text{this map})$}.
+Okay. So, we get a map $k[x]$ modulo $f$ --- it's again the same idea --- into $\bar{k}$, by just sending $x$ to $\alpha$ \inlinemetanote{writes: $\faktor{k[x]}{(f)} \to \bar{k}, \; x \mapsto \alpha$}. And we're gonna call $F$ the image of this map \inlinemetanote{writes \qt{$\supset F$} after $\bar{k}$}.
 
 But now on the $E$ side we can do the same thing, right? We have $\phi(f)$ in $E'[x]$ \inlinemetanote{writes: $\phi(f) \in E'[x]$}. This notation here means: apply $\phi$ to all of the coefficients of $f$, right? $\phi$ is an isomorphism from $K'$ to $E'$, so I can just apply $\phi$ to all of the coefficients of $f$ and I get a polynomial in $E'[x]$.
 
 Because $\phi$ is an isomorphism \inlinemetanote{writes: $\phi$ is an isomorphism}, this implies that $\phi(f)$ is also irreducible \inlinemetanote{writes: $\implies \phi(f)$ is irreducible}, right? It's just the same polynomial, just viewed in a different space.
 
-Right? So, again we get a map from $k[x]$... ah, no, sorry, $K'[x]$ --- I should have written $K'[x]$ \inlinemetanote{corrects $\faktor{k[x]}{(f)}$ to $\faktor{K'[x]}{(f)}$ on the board} --- from $E'[x]$ modulo $\phi(f)$ into $E$ \inlinemetanote{writes: $\faktor{E'[x]}{(\phi(f))} \to E$}, which just sends $x$ to some root of $f$ (i.e., $\phi(f)$), so $\beta$, where this here is some root of $\phi(f)$ \inlinemetanote{writes: $x \mapsto \beta$ ($\beta$ some root of $\phi(f)$)}. Okay? So, we get two maps like this.
+Right? So, again we get a map from $k[x]$... ah, no, sorry, $K'[x]$ --- I should have written $K'[x]$ \inlinemetanote{corrects $\faktor{k[x]}{(f)}$ to $\faktor{K'[x]}{(f)}$ on the board} --- from $E'[x]$ modulo $\phi(f)$ into $E$ \inlinemetanote{writes: $\faktor{E'[x]}{(\phi(f))} \to E$}, which just sends $x$ to some root of $f$ (i.e., $\phi(f)$), so $\beta$, where this here is some root of $\phi(f)$ \inlinemetanote{writes: $x \mapsto \beta = \text{root of } \phi(f)$}. Okay? So, we get two maps like this.
 \end{speech}
 
 \begin{content}[Extending the Domain and Codomain Fields]
@@ -1051,16 +1095,16 @@ Applying the field isomorphism $\phi \colon K' \xrightarrow{\sim} E'$ coefficien
 \]
 \end{content}
 
-\begin{speech}[01:17:16 - 01:19:30]
-Okay. So, let's let $F'$ inside this $E$ be the image of this map here \inlinemetanote{writes: $F' := \operatorname{Im}(\text{this map}) \subset E$}.
+\begin{speech}[01:17:13 - 01:19:30]
+Okay. So, let's let $F'$ inside this $E$ be the image of this map here \inlinemetanote{writes \qt{$\supset F'$} after $E$ on the upper board}.
 
-Well, then we get the following diagram: I have this $K'[x]$ modulo $f$ \inlinemetanote{writes: $\faktor{K'[x]}{(f)}$}. This is isomorphic to $E'[x]$ modulo $\phi$ of $x$ (i.e., $\phi(f)$) \inlinemetanote{writes: $\cong \faktor{E'[x]}{(\phi(f))}$ below $\faktor{K'[x]}{(f)}$}, just by applying $\phi$ on all of the coefficients. So, this is an isomorphism. This is induced by $\phi$.
+Well, then we get the following diagram: I have this $K'[x]$ modulo $f$ \inlinemetanote{writes: $\faktor{K'[x]}{(f)}$}. This is isomorphic to $E'[x]$ modulo $\phi$ of $x$ (i.e., $\phi(f)$) \inlinemetanote{writes \qt{$\faktor{E'[x]}{(\phi(x))}$} below it, a slip for $\phi(f)$, and joins the two by a line labeled $\phi$}, just by applying $\phi$ on all of the coefficients. So, this is an isomorphism. This is induced by $\phi$.
 
 But also we know that this thing here is isomorphic to its image $F$ \inlinemetanote{writes: $\xrightarrow{\sim} F \subset \bar{k}$}, and this thing here is isomorphic to its image $F'$ \inlinemetanote{writes: $\xrightarrow{\sim} F' \subset E$}, so this is contained in $\bar{k}$ and this is contained in $E$. And so, we get an isomorphism here, let's call it $\psi$ \inlinemetanote{draws downward arrow $\xrightarrow{\psi, \sim}$ from $F$ to $F'$}, which is by definition the composition inverse-map-map. Okay?
 
 We get an element $(F, F', \psi)$ \inlinemetanote{writes: $(F, F', \psi)$}: this is an element of $S$ \inlinemetanote{writes: $\in S$}, right? This is our set that we're applying Zorn to.
 
-And, well, if I restrict $\psi$ back to $K'$ \inlinemetanote{writes: $\psi|_{K'} = \phi$}, then I exactly recover $\phi$, just by definition. And moreover, we now have that $\alpha$ is contained in $F$, but it's not contained in $K'$ \inlinemetanote{writes: $\alpha \in F, \; \alpha \notin K'$}. Right? So, this means that we constructed an element in $S$ such that this thing here is strictly smaller than $(F, F', \psi)$ \inlinemetanote{writes: $\implies (K', E', \phi) \le (F, F', \psi)$} --- and it's not equal, because $\alpha$ is contained in here \inlinemetanote{writes: $\neq$}.
+And, well, if I restrict $\psi$ back to $K'$ \inlinemetanote{writes: $\psi|_{K'} = \phi$}, then I exactly recover $\phi$, just by definition. And moreover, we now have that $\alpha$ is contained in $F$, but it's not contained in $K'$ \inlinemetanote{writes: $\alpha \in F \setminus K'$}. Right? So, this means that we constructed an element in $S$ such that this thing here is strictly smaller than $(F, F', \psi)$ \inlinemetanote{writes: $(K', E', \phi) \le (F, F', \psi)$} --- and it's not equal, because $\alpha$ is contained in here \inlinemetanote{writes: $\neq$}.
 
 This is a contradiction to maximality \inlinemetanote{writes: $\lightning$}. Right? We assumed that this tuple here is maximal, so there cannot be some tuple that is strictly bigger than it in $S$.
 \end{speech}
@@ -1083,9 +1127,9 @@ So, what this means is that there cannot exist an $\alpha$ as I chose up there \
 
 And for proving that $E'$ is equal to $E$, you do the same argument with $\phi$ replaced with $\phi^{-1}$ \inlinemetanote{writes: $E' = E$: same argument with $\phi$ replaced with $\phi^{-1}$}. Right? You start instead with something in $E$, and then you do the whole thing backwards and you see that also $E'$ is equal to $E$.
 
-Okay. Now I showed that I actually have an element $(\bar{k}, E, \phi)$ in $S$ \inlinemetanote{writes: $\implies (\bar{k}, E, \phi) \in S$}. But then $\phi$ by definition is exactly an isomorphism $\bar{k}$ to $E$ \inlinemetanote{writes: $\implies \phi \colon \bar{k} \xrightarrow{\sim} E$}, right, which shows that $\bar{k}$ and $E$ are isomorphic \inlinemetanote{writes \qt{$\implies \bar{k}, E$ are isomorphic} and draws the QED square}.
+Okay. Now I showed that I actually have an element $(\bar{k}, E, \phi)$ in $S$ \inlinemetanote{writes: $(\bar{k}, E, \phi) \in S$}. But then $\phi$ by definition is exactly an isomorphism $\bar{k}$ to $E$ \inlinemetanote{writes: $\phi \colon \bar{k} \xrightarrow{\sim} E$}, right, which shows that $\bar{k}$ and $E$ are isomorphic \inlinemetanote{writes \qt{$\implies \bar{k}, E$ are isomorphic} and draws the QED square}.
 
-Okay. This finishes the proof of our theorem that algebraic closures exist and are unique. This was the uniqueness part. The existence part we finished up there \inlinemetanote{points at the lower left board}.
+Okay. This finishes the proof of our theorem that algebraic closures exist and are unique. This was the uniqueness part. The existence part we finished up there \inlinemetanote{points at the upper left board}.
 \end{speech}
 
 \begin{content}[Conclusion of the Uniqueness Proof]
@@ -1129,7 +1173,7 @@ The complex numbers.
 \end{student}
 
 \begin{speech}[01:22:09 - 01:22:44]
-Exactly. So, $\mathbb{C}$ is the algebraic closure of $\mathbb{R}$ \inlinemetanote{writes: $\mathbb{C}$ is alg. closure of $\mathbb{R}$}. And in fact, it's the splitting field of $x^2 + 1$ \inlinemetanote{writes: $x^2 + 1$}, right? In this case, the algebraic closure is actually a finite-degree extension of degree $2$. This means that $\mathbb{R}$ is very close to being algebraically closed: you only need to add a finite amount of data to get to an algebraic closure. So, in some sense $\mathbb{R}$ is much closer to being algebraically closed than $\mathbb{F}_p$, for example. Okay.
+Exactly. So, $\mathbb{C}$ is the algebraic closure of $\mathbb{R}$ \inlinemetanote{writes $\mathbb{C}$ above $\mathbb{R}$, joins them by a line, and writes \qt{alg. closure of $\mathbb{R}$} next to it}. And in fact, it's the splitting field of $x^2 + 1$ \inlinemetanote{writes: $x^2 + 1$}, right? In this case, the algebraic closure is actually a finite-degree extension of degree $2$. This means that $\mathbb{R}$ is very close to being algebraically closed: you only need to add a finite amount of data to get to an algebraic closure. So, in some sense $\mathbb{R}$ is much closer to being algebraically closed than $\mathbb{F}_p$, for example. Okay.
 \end{speech}
 
 \begin{content}
@@ -1146,7 +1190,7 @@ So, maybe the first field you learned about --- this was the second field that y
 
 And somewhat famously one has, for example, that $\pi$ is not contained in $\overline{\mathbb{Q}}$, and on the exercise sheet you'll also show that $e$ is not contained in $\overline{\mathbb{Q}}$ \inlinemetanote{writes: $e, \pi \notin \overline{\mathbb{Q}}$}. So, these are famous examples of elements not in $\overline{\mathbb{Q}}$.
 
-In some sense you could already... most of the elements of $\mathbb{C}$ are not contained in $\overline{\mathbb{Q}}$, because you can show that this thing here is countable \inlinemetanote{writes: $\overline{\mathbb{Q}}$ countable}, whereas $\mathbb{C}$ is uncountable --- it contains $\mathbb{R}$, so it's uncountable \inlinemetanote{writes: $\mathbb{C}$ uncountable}. So, if you pick a random element of $\mathbb{C}$ --- which is already something tricky to do --- it won't be contained in $\overline{\mathbb{Q}}$.
+In some sense you could already... most of the elements of $\mathbb{C}$ are not contained in $\overline{\mathbb{Q}}$, because you can show that this thing here is countable \inlinemetanote{points at $\overline{\mathbb{Q}}$}, whereas $\mathbb{C}$ is uncountable --- it contains $\mathbb{R}$, so it's uncountable. So, if you pick a random element of $\mathbb{C}$ --- which is already something tricky to do --- it won't be contained in $\overline{\mathbb{Q}}$.
 
 Okay, so, maybe let's focus more on things that are contained in $\overline{\mathbb{Q}}$ \inlinemetanote{writes: $\in \overline{\mathbb{Q}} \setminus \mathbb{Q}$}. What is your favorite element that is contained in $\overline{\mathbb{Q}}$, but not in $\mathbb{Q}$? Yeah.
 \end{speech}
@@ -1179,13 +1223,13 @@ A classic element of $\overline{\mathbb{Q}} \setminus \mathbb{Q}$ is $\sqrt{2}$ 
 \end{content}
 
 \begin{speech}[01:25:20 - 01:27:12]
-Okay. So, square root $2$ is the first number that you might have encountered that is not contained in $\overline{\mathbb{Q}}$ (i.e., $\mathbb{Q}$, while lying in $\overline{\mathbb{Q}}$). And in fact, one can show more generally that if I take any $n$-th root of $2$ with $n$ bigger or equal to $2$, then this will never be contained in $\mathbb{Q}$, so this is always going to be in $\overline{\mathbb{Q}}$ without $\mathbb{Q}$ \inlinemetanote{writes: $\sqrt[n]{2}, \; n \ge 2$}.
+Okay. So, square root $2$ is the first number that you might have encountered that is not contained in $\overline{\mathbb{Q}}$ (i.e., $\mathbb{Q}$, while lying in $\overline{\mathbb{Q}}$). And in fact, one can show more generally that if I take any $n$-th root of $2$ with $n$ bigger or equal to $2$, then this will never be contained in $\mathbb{Q}$, so this is always going to be in $\overline{\mathbb{Q}}$ without $\mathbb{Q}$ \inlinemetanote{writes: $\sqrt[n]{2} \in \overline{\mathbb{Q}} \setminus \mathbb{Q}$, $n \ge 2$}.
 
-Well, you can do the same proof by contradiction, but you now just recently learned a better way of doing this: namely, on the exercise sheet, you saw the Eisenstein criterion. So, by the Eisenstein criterion, the polynomial $x$ to the $n$ minus $2$ \inlinemetanote{writes: $x^n - 2$} is irreducible over $\mathbb{Q}$, so you apply Gauss's Lemma and the Eisenstein criterion \inlinemetanote{writes: irreducible by Eisenstein and Gauss's Lemma}.
+Well, you can do the same proof by contradiction, but you now just recently learned a better way of doing this: namely, on the exercise sheet, you saw the Eisenstein criterion. So, by the Eisenstein criterion, the polynomial $x$ to the $n$ minus $2$ \inlinemetanote{writes: $x^n - 2$} is irreducible over $\mathbb{Q}$, so you apply Gauss's Lemma and the Eisenstein criterion.
 
-In fact, this here is the minimal polynomial of the $n$-th root of $2$. So, if I take $\mathbb{Q}$ and I adjoin an $n$-th root of $2$ over $\mathbb{Q}$ \inlinemetanote{writes: $\mathbb{Q}(\sqrt[n]{2}) / \mathbb{Q}$}, then its degree is going to be equal to the degree of this polynomial, so $n$ \inlinemetanote{writes: $[\mathbb{Q}(\sqrt[n]{2}) : \mathbb{Q}] = n$}. Okay?
+In fact, this here is the minimal polynomial of the $n$-th root of $2$. So, if I take $\mathbb{Q}$ and I adjoin an $n$-th root of $2$ over $\mathbb{Q}$, then its degree is going to be equal to the degree of this polynomial, so $n$ \inlinemetanote{writes \qt{$[\mathbb{Q}[\sqrt[n]{2}] : \mathbb{Q}] = n$}, and \qt{irreducible by Eisenstein} after $x^n - 2$}. Okay? This is irreducible by Eisenstein and Gauss's Lemma.
 
-Okay, but $\mathbb{Q}$ adjoined the $n$-th root of $2$ is always going to be contained in $\overline{\mathbb{Q}}$ \inlinemetanote{writes: $\mathbb{Q}(\sqrt[n]{2}) \subset \overline{\mathbb{Q}}$}, so by the same argument as for $\mathbb{F}_p$, we have that the degree of $\overline{\mathbb{Q}}$ over $\mathbb{Q}$ is going to be infinite \inlinemetanote{writes: $\implies [\overline{\mathbb{Q}} : \mathbb{Q}] = \infty$}, right? Because it's at least $n$ for all $n$ in $\mathbb{N}$. So, $\mathbb{Q}$ is another example of a field which is very far from being algebraically closed.
+Okay, but $\mathbb{Q}$ adjoined the $n$-th root of $2$ is always going to be contained in $\overline{\mathbb{Q}}$ \inlinemetanote{writes: $\mathbb{Q}[\sqrt[n]{2}] \subset \overline{\mathbb{Q}}$}, so by the same argument as for $\mathbb{F}_p$, we have that the degree of $\overline{\mathbb{Q}}$ over $\mathbb{Q}$ is going to be infinite \inlinemetanote{writes: $\implies [\overline{\mathbb{Q}} : \mathbb{Q}] = \infty$}, right? Because it's at least $n$ for all $n$ in $\mathbb{N}$. So, $\mathbb{Q}$ is another example of a field which is very far from being algebraically closed.
 \end{speech}
 
 \begin{content}[Infinite Degree of \texorpdfstring{$\overline{\mathbb{Q}} / \mathbb{Q}$}{Q-bar / Q}]
@@ -1281,7 +1325,7 @@ Okay. That's it, what I wanted to say for today. So, tomorrow Rahul will be back
     \item \textbf{Finite Extensions of $\mathbb{F}_p$ and Cyclicity of $\mathbb{F}_{p^n}^\times$:} Every finite extension $F / \mathbb{F}_p$ has degree $n = [F : \mathbb{F}_p]$ and cardinality $p^n$. Using the bound that a polynomial of degree $k$ over a field has at most $k$ roots, Lagrange's theorem, and the Chinese Remainder Theorem, one shows that $\mathbb{F}_{p^n}^\times \cong \mathbb{Z}/(p^n - 1)\mathbb{Z}$ is cyclic (and the same argument proves that every finite subgroup of $k^\times$ for any field $k$ is cyclic).
     \item \textbf{Algebraic Extensions and Algebraic Closures:} An extension $E / k$ is \emph{algebraic} if every element of $E$ is algebraic over $k$, and $E$ is \emph{algebraically closed} if every non-constant polynomial in $E[x]$ splits into linear factors in $E[x]$. An \emph{algebraic closure} of $k$ is an algebraic extension $E / k$ that is algebraically closed.
     \item \textbf{Equivalent Characterizations:} When $E / k$ is algebraic, $E$ being algebraically closed is equivalent to every non-constant $f \in E[x]$ having a root in $E$, and also equivalent to every non-constant $f \in k[x]$ splitting into linear factors in $E[x]$ (proved using the facts that finite extensions are algebraic and every algebraic element lies in a finite subextension).
-    \item \textbf{Existence and Uniqueness of Algebraic Closures:} Every field $k$ admits an algebraic closure $\bar{k}$, constructed as $\faktor{R}{m}$ where $R = k[T_{f, i}]$ adjoins formal roots for all monic $f \in k[x]$ and $m$ is a maximal ideal containing the relation ideal $I$ (with $1 \notin I$ via splitting fields). Moreover, $\bar{k}$ is unique up to isomorphism, proved using Zorn's Lemma on partial subfield isomorphisms; both existence and uniqueness depend on the Axiom of Choice.
+    \item \textbf{Existence and Uniqueness of Algebraic Closures:} Every field $k$ admits an algebraic closure $\bar{k}$, constructed as $\faktor{R}{m}$ where $R = k[t_{f, i}]$ adjoins formal roots for all monic $f \in k[x]$ and $m$ is a maximal ideal containing the relation ideal $I$ (with $1 \notin I$ via splitting fields). Moreover, $\bar{k}$ is unique up to isomorphism, proved using Zorn's Lemma on partial subfield isomorphisms; both existence and uniqueness depend on the Axiom of Choice.
     \item \textbf{Examples:} $\overline{\mathbb{R}} = \mathbb{C}$ has finite degree $2$ over $\mathbb{R}$; $\overline{\mathbb{Q}}$ (the countable field of algebraic numbers) has infinite degree over $\mathbb{Q}$ (via $\sqrt[n]{2}$ and Eisenstein's criterion) and omits transcendental numbers such as $e$ and $\pi$; and $\overline{\mathbb{F}_p}$ has infinite degree over $\mathbb{F}_p$, contains a unique subfield isomorphic to $\mathbb{F}_{p^n}$ for each $n \ge 1$, satisfies $\overline{\mathbb{F}_p} = \bigcup_{n \ge 1} \mathbb{F}_{p^n}$, and satisfies $\mathbb{F}_{p^n} \subset \mathbb{F}_{p^m} \iff n \mid m$.
 \end{itemize}
 \end{overview}

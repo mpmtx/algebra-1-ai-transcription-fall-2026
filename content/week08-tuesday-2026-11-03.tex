@@ -894,7 +894,7 @@ The group $\operatorname{Rot}(\text{Tetrahedron})$ of rotational symmetries of t
 
 \begin{proofWrapper}[Proof that \texorpdfstring{$\operatorname{Rot}(\text{Tetrahedron}) = A_4$}{Rot(Tetrahedron) = A\_4}]
 
-\begin{speech}[00:41:16 - 00:43:02]
+\begin{speech}[00:41:16 - 00:42:56]
 But all you have to do to check it's this group (you don't have to do much actually, but let's say), to check this is our $A_4$, all you have to do is to show --- maybe \qt{see} is a better word: is to see every rotation gives an even permutation of the $4$ vertices \inlinemetanote{writes \qt{To check $\operatorname{Rot}(\triangle) = A_4$, all you have to do is see every rotation gives an even perm. of $4$ vertices.}}. And so, let's just see that. Is that clear? Because then it sits inside it and it's order $12$, and it has to be just the same. So, this is one of the basic ways this $A_4$ shows up in nature: it's the actual rotational symmetries of that tetrahedron.
 
 Why is it even? Well, there's kind of two types of symmetries \inlinemetanote{draws a tetrahedron with vertices labeled $A, B, C, D$}. If I hold the top of this tetrahedron fixed, then I can rotate it by $120$ degrees \inlinemetanote{draws a vertical rotation axis through $A$ with a curved rotation arrow}. And if you see, what is that? That's the $3$-cycle --- this is $A, B, C, D$ --- if I rotate this, that's the $B$ goes to $C$ goes to $D$ $3$-cycle, and $A$ is fixed \inlinemetanote{writes: $(B\,C\,D)$}. So, that's this type \inlinemetanote{points at the $3+1$ permutations in $A_4$}, and those are all $+1$, right? But that's only $8$. Of course, there's the one when you do nothing --- that's the rotational symmetry where you were just about to start to rotate and you decided not to do nothing, that's a legitimate symmetry --- and it's this one \inlinemetanote{points at $e$}.
@@ -908,7 +908,7 @@ To prove $\operatorname{Rot}(\text{Tetrahedron}) = A_4$, since both $\operatorna
 \end{itemize}
 \end{content}
 
-\begin{speech}[00:43:02 - 00:44:00]
+\begin{speech}[00:42:56 - 00:44:00]
 So, what is this \inlinemetanote{points at the $2+2$ elements in $A_4$}? That's the one where you take the midpoint here --- that's a cool one. You take the midpoint here, you take the midpoint here, and you draw a line through them, and you rotate it by $180$'s --- it's like a skewer, if you have like a tetrahedral kebab and you rotate it \inlinemetanote{marks midpoints of opposite edges $AB$ and $CD$ and draws the skewer axis through them}. Then these guys get flipped and those guys get flipped \inlinemetanote{points at the pairs of vertices}. Is that clear? Anyway, you should think about it. I said part of geometry is about a camera in your head. And so, that rotation flips these two and those two simultaneously, so it's of this form \inlinemetanote{points at $(1\,2)(3\,4)$}, and you can get three of them because there's three different ways to do it.
 
 So, from the point of view of mathematics I've given you a totally complete proof that the rotational symmetries is $A_4$, but there's a lot of little things you should check for yourself to make sure you believe every step of it.
@@ -1127,7 +1127,7 @@ Comparing the three settings the course has studied reveals why normal subgroups
 \begin{proofWrapper}[Proof of \cref{prop:kernel-normal}]
 
 \begin{speech}[00:48:26 - 00:48:59]
-So, what's the proof of it? There's nothing to this proof. Proof is: we have to check the kernel has this property. So, proof is let $x$ be in $G$ and let $n$ be in the kernel \inlinemetanote{writes \qt{Proof: Let $x \in G$} and \qt{and $n \in \ker(f)$}}.
+So, what's the proof of it? There's nothing to this proof. Proof is: we have to check the kernel has this property. So, proof is let $x$ be in $G$ (i.e., $G_1$) and let $n$ be in the kernel \inlinemetanote{writes \qt{Proof: Let $x \in G$} and \qt{and $n \in \ker(f)$}}.
 
 All right, so, then we have to consider this conjugation \inlinemetanote{points at $x n x^{-1} \in N$}: consider $x n x$ inverse \inlinemetanote{writes \qt{Consider $x n x^{-1} \in G$}}. That's certainly in $G$, and we have to decide whether it's in the kernel. How do we test whether it's in the kernel?
 
@@ -1267,7 +1267,7 @@ Combining \cref{prop:kernel-normal} and \cref{thm:quotient-group} gives an exact
 
 \subsubsection{Equivalence Relation and Underlying Set \texorpdfstring{$\faktor{G}{N}$}{G/N}}
 
-\begin{speech}[00:55:02 - 00:56:50]
+\begin{speech}[00:55:02 - 00:57:09]
 All right, so, Step 1 is we have to construct this \inlinemetanote{draws a vertical divider and writes \qt{Step 1: Construct quotient group $(\faktor{G}{N}, \cdot, \bar{e})$}}. And we've done this actually already: construct the quotient group $(\faktor{G}{N}, \cdot, \bar{e})$.
 
 And this is always done by an equivalence relation, and we've seen the equivalence relation before. So, remember from last week the equivalence relation with respect to a subgroup $N$. That says that $x$ is equivalent to $y$ if and only if $y$ equals $x n$ for some $n$ in $N$ \inlinemetanote{writes \qt{Remember the $\sim_N$, $x \sim_N y \iff y = x n \text{ some } n \in N$}}, okay? So, that was the equivalence relation from last week. Do you remember it?
@@ -1277,6 +1277,8 @@ And the proof that this was an equivalence relation required $N$ to be a subgrou
 So, anyway, just because it's a subgroup, we have this equivalence relation, and so we define the set $G$ mod $N$ to be the set of equivalence classes of this relation \inlinemetanote{writes \qt{Def: $\faktor{G}{N} = \text{Set of equiv. classes of } \sim_N$}}. Okay?
 
 We used this construction to prove Lagrange's theorem last time. But the discussion today is slightly different. It's different in two ways: one is that we're going to be using it for a normal subgroup, not just any subgroup; and the second is for Lagrange's theorem, the whole point of it was proving some divisibility which had to do with finite groups, and there's nothing here about finite groups. I mean, I haven't made any assumption about finite groups here.
+
+Okay, so, if you accept this definition of the set for $G \bmod N$, then I have to give you the group structure, which means I have to tell you how to do the group multiplication. So, let's try to do that.
 \end{speech}
 
 \begin{content}[Step 1: The Equivalence Relation \texorpdfstring{$\sim_N$}{tilde\_N} and Set \texorpdfstring{$\faktor{G}{N}$}{G/N}]
@@ -1380,7 +1382,7 @@ So, we're going to use the fact that $N$ is normal \inlinemetanote{writes \qt{Us
 
 And because it's normal, this thing is equal to something \inlinemetanote{writes: $\in N$}. That's using the normality: that this conjugation, this exact conjugation, is equal to something in the group (i.e., in $N$). Is that clear? Actually, this is the crucial step. And this is where the normality condition comes: we have to confront this naming problem and the well-definedness of the product, and if you want to try to address it, there's just no way to do it besides switching this order. You have to somehow be able to switch this order.
 
-And this normality gives you a sneaky way to switch the order, because normality says that this element ($y^{-1} n_1 y$), whatever it is, is some other element in $N$, $\hat{n}_1$ in $N$. So, that means I get this equation: $y^{-1} n_1 y = \hat{n}_1$ \inlinemetanote{writes: $y^{-1} n_1 y = \hat{n}_1$}. I mean, I could have called it $n_3$ or anything, I'm just calling it $\hat{n}_1$.
+And this normality gives you a sneaky way to switch the order, because normality says that this element ($y^{-1} n_1 y$), whatever it is, is some other element in $N$, $\hat{n}_1$ in $N$ \inlinemetanote{inserts $\hat{n}_1$, so that the line reads \qt{$y^{-1} n_1 y \in \hat{n}_1 \in N$}, a slip for $= \hat{n}_1 \in N$}. So, that means I get this equation: $y^{-1} n_1 y = \hat{n}_1$ \inlinemetanote{writes: $y^{-1} n_1 y = \hat{n}_1$}. I mean, I could have called it $n_3$ or anything, I'm just calling it $\hat{n}_1$.
 
 Then I can multiply by $y$ \inlinemetanote{points at the left side}. If I multiply by $y$, it's $y y^{-1}$, so that goes away, and this is $y \hat{n}_1$ \inlinemetanote{writes: $n_1 y = y \hat{n}_1$}. And this is extremely pleasant for me, because we are now allowed to switch the order. Well, it's not switching the order exactly; it's giving us a rule for switching the order. If we want to move the $y$ to this side, we can get something else which is still in $N$, that's the key.
 
@@ -1462,7 +1464,7 @@ Hence, $(\faktor{G}{N}, \cdot, \bar{e})$ is a group.
 
 \subsubsection{The Quotient Homomorphism \texorpdfstring{$q$}{q} and Its Kernel}
 
-\begin{speech}[01:06:27 - 01:07:52]
+\begin{speech}[01:06:27 - 01:07:35]
 Okay, so, we have this $G$ mod $N$, and then there's the map $G$ to $G$ mod $N$ \inlinemetanote{writes: $G \xrightarrow{q} \faktor{G}{N}$}, which takes... so, this is the definition of the quotient map, of the quotient: I have to define it, and it's $g(x)$ for $x$ in $G$... so $q$, sorry \inlinemetanote{writes \qt{def of $q$: $q(x) = \bar{x}$}}. Definition of $q$, the quotient map: I have to define it for every element of $G$, and how are you going to define this? It's again some kind of tautological definition, okay? That's the definition ($q(x) = \bar{x}$). It's actually exactly what we did for the rings and also what happened for vector spaces.
 
 And then there's the claim that $q$ is a group homomorphism, $q$ is surjective, and the kernel of $q$ is exactly $N$ \inlinemetanote{writes \qt{Claim: $q$ is a group hom, $q$ is surjective, $\ker(q) = N$}}. All right? So, those are three claims \inlinemetanote{slides the lower board up, revealing the older chalkboard at the bottom}.
@@ -1486,7 +1488,7 @@ The map $q \colon G \to \faktor{G}{N}$ satisfies:
 \end{proposition}
 \end{content}
 
-\begin{speech}[01:07:52 - 01:08:46]
+\begin{speech}[01:07:43 - 01:08:46]
 And they're proven just the same way we proved it for the rings and you proved it before for the vector spaces. So, again, maybe I leave it to you this time \inlinemetanote{erases the revealed lower chalkboard}.
 
 Okay, so, that's the construction of the quotient. I skipped some steps, but I think I did the crucial steps, and so to understand it, you have to go through all the steps of the construction of the quotient. As I said, we already went through this once with the quotient ring; it's very, very similar. The main issue is this normality, and with groups you should always remember you can't switch things around without explaining.
@@ -1571,7 +1573,7 @@ Let $f \colon V_1 \to V_2$ be a linear transformation of vector spaces over a fi
 \end{center}
 \end{content}
 
-\begin{speech}[01:10:54 - 01:11:44]
+\begin{speech}[01:10:54 - 01:11:30]
 That's for linear algebra. For the ring theory, we had the same thing: we have here $R_1$ is a ring, there's a ring homomorphism, that's the image of $f$, that's in $R_2$ \inlinemetanote{writes: $\bullet\ R_1 \to \operatorname{Im}(f) \subset R_2$}, and inside there's the kernel --- the kernel's now an ideal \inlinemetanote{writes \qt{$\ker(f) \subset$} before $R_1$ and \qt{\underline{Ideal}} below $\ker(f)$}. And since I don't want to... Then there's the quotient map from $R_1$ to the kernel of $f$ (i.e., $\faktor{R_1}{\ker(f)}$), and that's isomorphic to the image \inlinemetanote{draws arrows down-right to $\faktor{R_1}{\ker(f)}$ and up-right labeled $\cong$ to $\operatorname{Im}(f)$}. That was the First Isomorphism Theorem for rings.
 \end{speech}
 
@@ -1600,7 +1602,7 @@ For a ring homomorphism $f \colon R_1 \to R_2$, the kernel $\ker(f) \subset R_1$
 \end{center}
 \end{content}
 
-\begin{speech}[01:11:44 - 01:12:30]
+\begin{speech}[01:11:30 - 01:12:35]
 And for groups --- that's the one we're in the middle of proving --- the issue here \inlinemetanote{points at the vector spaces diagram} was the kernel is always just a vector space, it's exactly the same flavor as all the objects; here \inlinemetanote{points at the rings diagram} the kernel's different, it's an ideal, that was the twist here.
 
 For groups, again, it's the same picture here: we have $G_1$, it maps to image of $f$ inside $G_2$ \inlinemetanote{writes: $\bullet\ G_1 \to \operatorname{Im}(f) \subset G_2$}, and $G_1$ maps to $G_1$ mod kernel of $f$ \inlinemetanote{draws a diagonal arrow down-right to $\faktor{G_1}{\ker(f)}$}. Kernel of $f$ \inlinemetanote{writes \qt{$\ker(f) \subset$} before $G_1$} is a subgroup, but what's special here is it's a normal subgroup \inlinemetanote{writes \qt{\underline{Normal}} below $\ker(f)$}. And this is isomorphic \inlinemetanote{draws a diagonal arrow up-right from $\faktor{G_1}{\ker(f)}$ to $\operatorname{Im}(f)$ labeled $\cong$}.
@@ -1664,7 +1666,7 @@ Reading left-to-right shows $\bar{f}$ is well-defined; reading right-to-left sho
 \end{proof}
 \end{content}
 
-\begin{speech}[01:12:30 - 01:13:12]
+\begin{speech}[01:12:40 - 01:13:12]
 \inlinemetanote{slides the lower board up, revealing the older chalkboard at the bottom} Okay, so, maybe I leave it at this. I have one more lecture on this topic tomorrow, so I will come back to say more about the proof here \inlinemetanote{points at the First Isomorphism Theorem}. The proof is all tautological. But I want to use the last few minutes to do some example stuff, so I'll come back to...
 
 And somehow, since we already went through this path once, it seems unnecessary to spend a lot of time going through the path again \inlinemetanote{starts erasing the revealed lower chalkboard}. But I will do a little bit tomorrow.
@@ -1693,7 +1695,7 @@ A subset $N \subset G$ is a normal subgroup if and only if $N$ is a subgroup and
 \end{remark}
 \end{content}
 
-\begin{speech}[01:15:12 - 01:17:21]
+\begin{speech}[01:15:12 - 01:17:33]
 So, in every group there's a notion of \newterm{conjugacy}, and this is an equivalence relation: that $x$ --- so, maybe conjugacy $y$ --- $x$ and $y$ are conjugate in $G$ \inlinemetanote{draws a vertical divider and writes: $x \sim_{\text{conj}} y \iff x \text{ and } y \text{ are conjugate in } G$}. So, conjugacy defines an equivalence relation on $G$ \inlinemetanote{writes \qt{Conjugacy defines an equiv. relation on $G$.}}.
 
 This is a different kind of equivalence relation: we already said that if you have a subgroup, that defines an equivalence relation; if you have a normal subgroup, that defines an equivalence relation. But on the group $G$ there's just a notion of equivalence that has nothing to do with any choice of subgroups: it's just when two elements are conjugate.
@@ -1767,7 +1769,7 @@ Unlike the equivalence relation $\sim_N$ (which depended on choosing a subgroup 
 
 \subsection{Conjugacy Classes in \texorpdfstring{$\operatorname{GL}_n(\mathbb{C})$}{GL\_n(C)} and \texorpdfstring{$S_n$}{S\_n}}
 
-\begin{speech}[01:17:21 - 01:18:09]
+\begin{speech}[01:17:33 - 01:18:09]
 \inlinemetanote{slides the lower board up and begins erasing the revealed lower chalkboard} The problem in general can be hard, but the one place where there's a nice classical solution is matrices with complex coefficients, and you can ask: when are two matrices in the same conjugacy class, or how are the conjugacy classes indexed? And the answer is what? How are conjugacy classes indexed in $\operatorname{GL}_n(\mathbb{C})$? Yeah?
 \end{speech}
 

@@ -285,7 +285,7 @@ Now, this is an integral domain. \inlinemetanote{writes \qt{int. domain} under $
 \end{speech}
 
 \begin{speech}[00:13:25 - 00:15:16]
-So, now I consider $\phi(f) \cdot \phi(g)$. That's equal to, because of the homomorphism property, $\phi(fg)$. \inlinemetanote{writes: $\phi(f) \cdot \phi(g) = \phi(fg)$} And by this hypothesis that $p$ divides all the coefficients of $fg$, this is equal to zero. \inlinemetanote{writes: $= 0$ (since $p \mid$ all coeffs)} Since $p$ divides all the coefficients of $fg$, it's equal to zero.
+So, now I consider $\phi(f) \cdot \phi(g)$. That's equal to, because of the homomorphism property, $\phi(fg)$. \inlinemetanote{writes: $\phi(f) \cdot \phi(g) = \phi(fg)$} And by this hypothesis that $p$ divides all the coefficients of $fg$, this is equal to zero. \inlinemetanote{writes: $= 0$} Since $p$ divides all the coefficients of $fg$, it's equal to zero.
 
 That means, since this is an integral domain... If I take a polynomial ring in one variable over an integral domain, the whole ring is an integral domain (Recall: \cref{thm:domain-poly-power-series}). So, we have two things multiplying to zero in an integral domain; that means either $\phi(f) = 0$ or --- let me erase that --- $\phi(g) = 0$. \inlinemetanote{writes: $\implies \phi(f) = 0$ or $\phi(g) = 0$}
 
@@ -355,7 +355,7 @@ g \mid f \quad \text{in } R[x].
 \end{claim}
 \end{content}
 
-\begin{speech}[00:16:14 - 00:17:55]
+\begin{speech}[00:16:14 - 00:18:15]
 The first time you see these things, you just have to follow, but then you can think about it and understand the arguments for this. So, let us try to prove this.
 
 We know that $g$ divides $bf$. That's the assumption. This is just language: $g$ divides $bf$ means that there exists some $h$ such that $bf = gh$ --- maybe $hg$, doesn't matter, but okay. \inlinemetanote{writes: Proof: $g \mid bf \implies \exists h \in R[x]: bf = hg$} That's what it means to say that $g$ divides $bf$. All right.
@@ -365,7 +365,7 @@ And now, we take the content of both sides. Well, take the content of this side:
 Now, by the lemma of Gauss, we think about this object here: $h^* g$. $h^*$ is primitive because that's what you do when you take $h$. $h$ may not be primitive, but we took the content of $h$ out, so $h^*$ is primitive. $g$ is primitive by assumption. So, then by Gauss upstairs (Recall: \cref{lem:gauss-lemma}), $h^* \times g$ is primitive. \inlinemetanote{writes: $h^* g: h^*$ primitive, $g$ primitive $\implies h^* g$ is primitive by Gauss} Okay?
 \end{speech}
 
-\begin{speech}[00:17:55 - 00:19:24]
+\begin{speech}[00:18:15 - 00:19:24]
 So, then we look at this equation: this is primitive, and this is primitive. And I said that whenever we have such an equation where we have the primitive part times the content, then the only possibility is that the primitives are equal up to a unit (Recall: \cref{prop:primitive-decomp-uniqueness}). This is a content equation: this is a primitive times some content. That was one of the comments up there.
 
 So, this means that $f^*$, up to units, is this. \inlinemetanote{writes: $f^* \overset{\text{unit}}{=} h^* g$} The consequence is that $g$ divides $f^*$, because that's what this equation means. And this means $g$ divides $f$, since $f = C(f) f^*$ (Recall: \cref{prop:canonical-decomp}). \inlinemetanote{writes: so $g \mid f^* \implies g \mid f$ since $f = C(f) f^*$} If you divide $f^*$, you also divide $f$.
@@ -403,7 +403,7 @@ g \mid f \quad \text{in } R[x].
 \end{proof}
 \end{content}
 
-\begin{speech}[00:19:24 - 00:20:34]
+\begin{speech}[00:19:24 - 00:20:44]
 It's a new idea, this content, and I've given you the definition and various properties of it. But it takes a little bit of time to understand how to use them and how to think about them, and you have to spend that time. But the idea of the content is in some sense a very simple idea: if you have this polynomial with coefficients in a UFD, you just take out the common divisor of all the coefficients, and you put it out.
 
 And these properties I'm talking about are something about what happens to what's left. These primitive polynomials become a little bit special.
@@ -413,7 +413,7 @@ So, now we come to Theorem B, which is the second theorem for the week. And it a
 
 \section{Proof of Gauss's Theorem}
 
-\begin{speech}[00:20:34 - 00:21:44]
+\begin{speech}[00:20:50 - 00:21:44]
 Okay, so, we want to prove: $R$ is a UFD implies $R[x]$ is a UFD. \inlinemetanote{writes: Thm. $R$ UFD $\implies R[x]$ is a UFD} So, for $R[x]$, we must prove two things: we must prove the existence statement --- existence of factorization into irreducibles in $R[x]$ \inlinemetanote{writes: for $R[x]$, we must prove: $\exists$ factorization into irreducibles in $R[x]$} --- and then we must prove the uniqueness statement: uniqueness \inlinemetanote{writes: $!$ uniqueness}.
 
 There's no shortcut to that: we have to prove existence and uniqueness to prove it's a UFD.
@@ -446,7 +446,7 @@ We're going to prove existence based on induction of the degree of the polynomia
 
 So, you can imagine, in this ground case, we need to factor something in $R$. How are we going to do that? Well, we can't do that; we just assumed that from the beginning: $R$ is a unique factorization domain. So, we can just factor it.
 
-We can factor $f$, since it's a scalar, into some irreducible factors: \inlinemetanote{writes: We factor $f = q_1 \cdots q_n$, irreducible in $R$} irreducibles in $R$. And every irreducible in $R$ --- these are also irreducibles in $R[x]$, \inlinemetanote{writes: these are also irreducibles in $R[x]$} because irreducibility is a condition on what happens when you factor. And if you have a scalar, when you factor you don't get any $x$'s, because the $x$'s would never go.
+We can factor $f$, since it's a scalar, into some irreducible factors: \inlinemetanote{writes: We factor $f = q_1 \cdots q_n$, irreducible in $R$} irreducibles in $R$. And every irreducible in $R$ --- these are also irreducibles in $R[x]$, \inlinemetanote{writes: these are also irreducibles in $R[x]$} because irreducibility is a condition on what happens when you factor. And if you have a scalar, when you factor you don't get any $x$'s, because the $x$'s would never go (i.e., they never cancel, since degrees add up).
 
 All right? So, that's the ground case. In the ground case, we have degree zero, and then it's just a scalar. We don't really do anything; all we do is just take this assumption: it's a UFD, so we can factor the scalars. So, actually nothing happened in this ground case.
 \end{speech}
@@ -472,7 +472,7 @@ Thus, $g, h \in R$. Because $q$ is irreducible in $R$, either $g$ or $h$ must be
 \end{steps}
 \end{content}
 
-\begin{speech}[00:23:58 - 00:25:57]
+\begin{speech}[00:23:58 - 00:26:02]
 The induction case is slightly more interesting.
 
 In the induction case, suppose we have this $f \in R[x]$, not zero, not equal to zero or a unit. \inlinemetanote{writes: Induction case: Suppose $f \in R[x] \neq 0, \text{unit}$, $\deg(f) > 0$} And now the degree of $f$ is positive. We want to show that there exists a factorization into irreducibles in the polynomial ring. And now we actually have to do something. We didn't here, because that was just assumption.
@@ -501,7 +501,7 @@ Since $C(f)$ is a non-zero scalar, $\deg(C(f)) = 0$. By additivity of degrees in
 If $C(f) \in R$ is not a unit, the UFD property of $R$ guarantees that $C(f)$ factors into a product of irreducible elements in $R$, each of which remains irreducible in $R[x]$. Therefore, to obtain a complete factorization of $f$ into irreducibles in $R[x]$, it suffices to factor the primitive polynomial $f^*$.
 \end{content}
 
-\begin{speech}[00:25:57 - 00:27:36]
+\begin{speech}[00:26:07 - 00:27:24]
 Well, one thing that could happen, the first case, is that $f^*$ in $R[x]$ is irreducible. \inlinemetanote{writes: \textbf{(i)} $f^* \in R[x]$ is irred.} Okay?
 
 If this happens, we're in really good shape. Because suppose this is irreducible, then we look at $f = C(f) \cdot f^*$. \inlinemetanote{writes: $f = C(f) \cdot f^*$} And in this branch, this is irreducible in $R[x]$. \inlinemetanote{writes \qt{irred. in $R[x]$} under $f^*$} Now, this is a scalar, so we can apply the UFD property of $R$ and factor that into irreducibles. \inlinemetanote{writes \qt{UFD of $R$} under $C(f)$} Okay?
@@ -529,7 +529,7 @@ If $f^*$ is already irreducible in $R[x]$, then:
 In either sub-case, the existence of a factorization into irreducibles is established.
 \end{content}
 
-\begin{speech}[00:27:36 - 00:29:34]
+\begin{speech}[00:27:24 - 00:29:34]
 The other case, of course, is that $f^*$ in $R[x]$ is not irreducible. \inlinemetanote{writes: \textbf{(ii)} $f^* \in R[x]$ is not irred.} Okay, that's the case where I have to worry. And then again you can imagine what I'm going to do: if it's not irreducible, that means $f^*$ factors into some $A$ and $B$, \inlinemetanote{writes: $f^* = A \cdot B$} where $A$ and $B$ are in $R[x]$ \inlinemetanote{writes: $A, B \in R[x]$}, and $A$ is not a unit and $B$ is not a unit. \inlinemetanote{writes: $A$ is not a unit, $B$ is not a unit} Because if it's not irreducible, then there's a legitimate factorization. Okay? That's the other world: either it's irreducible, or there's a legitimate factorization.
 
 And we would like to now use induction on it. If $A$ and $B$ have degree less than $f$, we are done by induction. \inlinemetanote{writes: If $A, B$ have degree $< \deg(f)$, we are done by induction} Because we're proceeding by induction on $f$, and if these are of lower degree, then we just use the induction statement to factor them. This is how you factor integers.
@@ -562,7 +562,7 @@ So, this is the case to worry about. How can we exclude that? You tell me: how d
 \end{speech}
 
 \begin{student}[Student Answer]
-Because $f^*$ is primitive.
+We know that $f^*$ is primitive.
 \end{student}
 
 \begin{speech}[00:29:48 - 00:30:58]
@@ -695,9 +695,9 @@ This means that $p$ does not divide $a_{17}$ \inlinemetanote{writes: $p \nmid a_
 
 These are all scalars now, and we have unique factorization. So, $p$ doesn't divide that.
 
-$p$ doesn't divide the content of $f$ either, because if $p$ divided the content of $f$, then $f$ would be in this ideal \inlinemetanote{writes: $f \notin (p) \implies p \nmid C(f)$}, because $f = C(f) \cdot f^*$. If $p$ divided the content of $f$, $f$ would be in that ideal, but it's not.
+$p$ doesn't divide the content of $f$ either, because if $p$ divided the content of $f$, then $f$ would be in this ideal, because $f = C(f) \cdot f^*$ \inlinemetanote{writes \qt{$f = C(f) f^*$} below \qt{$f \notin (p)$}}. If $p$ divided the content of $f$, $f$ would be in that ideal, but it's not.
 
-So, it doesn't divide that, doesn't divide that. By unique factorization, $p$ must divide the content of $g$ \inlinemetanote{writes: $p \mid C(g)$}, and this implies $p$ divides the polynomial $g$ \inlinemetanote{writes: $\implies p \mid g$}, which says that $g$ is in the ideal. \inlinemetanote{writes: $\implies g \in (p)$}
+So, it doesn't divide that, doesn't divide that \inlinemetanote{strikes out $C(f)$ and $a_{17}$}. By unique factorization, $p$ must divide the content of $g$ \inlinemetanote{writes: $p \mid C(g)$}, and this implies $p$ divides the polynomial $g$ \inlinemetanote{writes: $\implies p \mid g$}, which says that $g$ is in the ideal. \inlinemetanote{writes: $\implies g \in (p)$}
 
 So, that handles the degree-zero case, and I have five minutes, and I will do the last case, hopefully.
 \end{speech}
@@ -788,13 +788,13 @@ Then $R[x] \subset Q[x]$, and $Q[x]$ has division with remainder.
 \end{content}
 
 \begin{speech}[00:39:16 - 00:41:26]
-What does that mean? We can write $f = \hat{q} m + \hat{r}$, \inlinemetanote{writes: $f = \hat{q} m + \hat{r}$} where these $\hat{q}, \hat{r}$ are in the field of fractions. \inlinemetanote{writes: $\hat{q}, \hat{r} \in Q[x]$} And the division algorithm has the usual properties that $\hat{r}$ is either zero or the degree of $\hat{r}$ is strictly less than the degree of $m$. \inlinemetanote{writes: $\hat{r} = 0$ or $\deg(\hat{r}) < \deg(m)$}
+What does that mean? We can write $f = \hat{q} m + \hat{r}$, \inlinemetanote{writes: $f = \hat{q} m + \hat{r}$} where these $\hat{q}, \hat{r}$ are in the field of fractions. \inlinemetanote{writes \qt{$\hat{q}, \hat{r} \in Q(R)$}, meaning polynomials in $Q[x]$} And the division algorithm has the usual properties that $\hat{r}$ is either zero or the degree of $\hat{r}$ is strictly less than the degree of $m$. \inlinemetanote{writes: $\hat{r} = 0$ or $\deg(\hat{r}) < \deg(m)$}
 
-And we can also do it with $p$: $p = \hat{\hat{q}} m + \hat{\hat{r}}$. \inlinemetanote{writes: $p = \hat{\hat{q}} m + \hat{\hat{r}}$} Same thing: $\hat{\hat{q}}, \hat{\hat{r}} \in Q[x]$. \inlinemetanote{writes: $\hat{\hat{q}}, \hat{\hat{r}} \in Q[x]$} Maybe I just call it $Q$, I don't need to put that here. And again, now with $\hat{\hat{r}} = 0$ or the degree of $\hat{\hat{r}}$ is less than the degree of $m$. \inlinemetanote{writes: $\hat{\hat{r}} = 0 \text{ or } \deg(\hat{\hat{r}}) < \deg(m)$}
+And we can also do it with $p$: $p = \hat{\hat{q}} m + \hat{\hat{r}}$. \inlinemetanote{writes: $p = \hat{\hat{q}} m + \hat{\hat{r}}$} Same thing: $\hat{\hat{q}}, \hat{\hat{r}}$ are in the field of fractions. \inlinemetanote{writes: $\hat{\hat{q}}, \hat{\hat{r}} \in Q(R)$} Maybe I just call it $Q$, I don't need to put that here. \inlinemetanote{wipes away \qt{$(R)$} in both places, so that only $Q$ is left} And again, now with $\hat{\hat{r}} = 0$ or the degree of $\hat{\hat{r}}$ is less than the degree of $m$. \inlinemetanote{writes: $\hat{\hat{r}} = 0 \text{ or } \deg(\hat{\hat{r}}) < \deg(m)$}
 
 So, that's one of the ideas: we use the division algorithm in the field of fractions.
 
-But we want to be in $R$! We want to be in the ring $R$, and these things can have denominators. And it's not a problem: we just multiply by the denominators to clear the denominators. By clearing the denominators, we will multiply by some $b \in R$. \inlinemetanote{writes: $b \in R$}
+But we want to be in $R$! We want to be in the ring $R$, and these things can have denominators. And it's not a problem: we just multiply by the denominators to clear the denominators. By clearing the denominators, we will multiply by some $b \in R$. \inlinemetanote{writes: $b$}
 
 So, if we just multiply by the denominators, I get an equation: $b' f = q' m + r'$, \inlinemetanote{writes: $b' f = q' m + r'$} and similarly $b'' p = q'' m + r''$. \inlinemetanote{writes: $b'' p = q'' m + r''$}
 

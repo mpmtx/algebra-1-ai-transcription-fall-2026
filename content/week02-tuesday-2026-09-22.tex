@@ -119,7 +119,7 @@ Axiom sets are often chosen for pedagogical simplicity rather than strict minima
 
 \subsection{Rings and Fields}
 
-\begin{speech}[00:05:05 - 00:06:54]
+\begin{speech}[00:05:05 - 00:06:51]
 Okay, so, that's the group, and the other structure we had was this ring (Recall: \cref{def:ring}), \inlinemetanote{writes \qt{$(R, +, \cdot, 0, 1)$} on the board} which I won't repeat all over again. But the way to think about this is that if I look at just the additive part, this is an abelian group, \inlinemetanote{writes: $(R, +, 0)$ abelian group} and then I have some axioms for multiplication, \inlinemetanote{writes \qt{axioms for $\cdot$}} and then two times the distributive law. \inlinemetanote{writes \qt{$2 \times$ Distr}} Those were the axioms for the ring, and we did some examples.
 
 Certainly, one part of this class is really internalizing these axioms. And there's some kind of idea about mathematics which is some kind of asymptotic understanding --- which is not just that you understand it, but the really asymptotic understanding that you hope for, which you never really achieve, is that not only do you understand it, but you cannot imagine the state of not understanding it. That's the thing you should really aim for. And you can only do that asymptotically. You can never really achieve that, but...
@@ -178,7 +178,7 @@ Algebra organizes mathematical systems by layering structural axioms:
 
 \subsection{Definition of a Group Homomorphism}
 
-\begin{speech}[00:07:18 - 00:09:02]
+\begin{speech}[00:06:51 - 00:08:44]
 Okay, so, those were the structures. And in algebra, after you have structures, there's the notion of the maps that respect the structures, which are the homomorphisms. And you've seen this before, and we discussed it a little bit last week, but I want to put them on equal footing here.
 
 If you have two groups, \inlinemetanote{writes: $G \to \hat{G}$} then we want to consider maps that respect the group structure. A map $f$ is called a group homomorphism \inlinemetanote{writes \qt{$f \colon G \to \hat{G}$}, \qt{$f$ is a group homomorphism}} if... That's the definition of this term: \qt{group homomorphism}. If $f(a \cdot b) = f(a) \cdot f(b)$ \inlinemetanote{writes: $f(a \cdot b) = f(a) \cdot f(b)$} for all $a, b \in G$. \inlinemetanote{writes: $\forall a, b \in G$}
@@ -207,7 +207,7 @@ In \eqref{eq:group-homomorphism-def}, the operation on the left-hand side ($a \c
 
 \subsection{Preservation of the Neutral Element}
 
-\begin{speech}[00:09:02 - 00:10:40]
+\begin{speech}[00:08:44 - 00:10:40]
 Okay, so, that's the definition of a group homomorphism. It respects the structure. It says you can multiply here and then go over by $f$, or you can go over separately and multiply. That's what respecting the structure means.
 
 Then you could say: What about the neutral element? Why am I not saying anything about the neutral element? I could. I could add that $f(e)$ is equal to $e$ \inlinemetanote{writes: $f(e) = \hat{e}$} --- or if I want to be clear, $\hat{e}$, the $e$ on that side. I could add that, but I don't have to. Because if I put $e$ here, if I just use this property, I put $f(e \cdot e)$... \inlinemetanote{writes: $f(e \cdot e) = f(e) \cdot f(e)$} There's only one thing you can do always.
@@ -254,7 +254,7 @@ And then there are some standard things to say: we say $f$ is a group isomorphis
 English.
 \end{student}
 
-\begin{speech}[00:11:49 - 00:12:43]
+\begin{speech}[00:11:49 - 00:13:01]
 English, okay. Well, that's no problem then.
 
 And there's another way to say this: $f$ is a group isomorphism \inlinemetanote{writes \qt{$f$ is group isom.}} if and only if \inlinemetanote{writes: $\iff$} there exists an inverse --- there exists a group homomorphism in the other direction. There exists a group homomorphism \inlinemetanote{writes: $\exists \, g \colon \hat{G} \to G$ is hom.} such that if I do $f$ first and then $g$, I get the identity on the first group; and if I do $g$ first and then $f$, I get the identity on the second group. \inlinemetanote{writes \qt{such that $g \circ f = 1_G$, $f \circ g = 1_{\hat{G}}$}}
@@ -296,7 +296,7 @@ Thus, $g$ is a group homomorphism.
 
 \subsection{Examples: Isomorphisms of the Real Numbers}
 
-\begin{speech}[00:12:43 - 00:14:43]
+\begin{speech}[00:13:01 - 00:14:43]
 All right, so, maybe an example.
 
 If I take the real numbers, one group is the real numbers with addition and zero: \inlinemetanote{writes: $(\mathbb{R}, +, 0)$}. This is a rather basic group: real numbers, zero, and you can add them.
@@ -515,7 +515,7 @@ In linear algebra, the kernel of a linear map $T \colon V \to W$ consists of all
 
 \subsection{Properties of the Kernel}
 
-\begin{speech}[00:20:55 - 00:22:06]
+\begin{speech}[00:20:55 - 00:22:09]
 Let's try to look at properties of this. Well, the neutral element itself is in here: \inlinemetanote{writes: $e \in \operatorname{ker}(f)$}. That's one property, because it's one of the properties of the homomorphism: the homomorphism takes the neutral element here to the neutral element there. So, that's there, right?
 
 The second property: suppose $a$ and $b$ are in the kernel of $f$. \inlinemetanote{writes \qt{suppose $a, b \in \operatorname{ker}(f)$, then}} What can we say? We can consider what happens to $f(ab)$. There's only one thing we can do here. These proofs at this level are kind of strong proofs, meaning that there's only one thing you can do at every stage, and you just have to do it.
@@ -538,7 +538,7 @@ f(ab) &= f(a) \cdot f(b) && (\text{homomorphism property}) \nonumber \\
 Thus, $ab \in \operatorname{ker}(f)$.
 \end{content}
 
-\begin{speech}[00:22:06 - 00:23:03]
+\begin{speech}[00:22:24 - 00:22:46]
 So, we're looking at properties of the kernel, and we have discovered that the neutral element is in the kernel, and the kernel is closed under the group law, the product.
 
 We might be curious now whether the inverses are there also. That's the third property of the kernel.
@@ -621,7 +621,7 @@ The lecturer writes $H \subset G$ and says in words that $H$ is a subgroup; thes
 
 \subsection{Kernel and Image as Subgroups}
 
-\begin{speech}[00:26:29 - 00:28:05]
+\begin{speech}[00:26:29 - 00:27:43]
 And now we've proven a little lemma here --- proposition, or however you want to call it: The kernel of $f$ is a subgroup of $G$: \inlinemetanote{writes \qt{Prop The $\operatorname{ker}(f)$ is subgroup of $G$}}. Is that clear?
 
 That's the investigation of the kernel and the notion of a subgroup, but there's also the image. And so, proposition --- and I leave this for you, you can prove it: The image of $f$ is a subgroup of $\hat{G}$, \inlinemetanote{writes \qt{Prop The $\operatorname{Im}(f)$ is subgroup of $\hat{G}$}} okay?
@@ -662,7 +662,7 @@ Thus, $\operatorname{Im}(f)$ is a subgroup of $\hat{G}$.
 
 \subsection{Pedagogical Aside: Mathematical Reading and Textbooks}
 
-\begin{speech}[00:28:05 - 00:29:38]
+\begin{speech}[00:27:43 - 00:29:38]
 This is a nice situation for groups: the understanding of the group is given by these very simple axioms. There are lots of examples --- in fact, part of this class is the examples for groups, which will come later. But anyway, there's the notion of a homomorphism, which respects the group structure; and whenever you have one, there's the kernel and the image.
 
 This one I leave to you. You can look in the books, too, but it's not worth looking in the books. Because if you read a book... Actually, I'm very much for reading books; this is maybe the wrong way to order the discussion. You should read the books --- I take it back! But the problem with reading such a simple thing in a book is that you have to learn what notation the author is using and all that. It's much simpler just to write the proof of this yourself.
@@ -683,7 +683,7 @@ The lecturer reflects on the pedagogical value of reading mathematical literatur
 \begin{speech}[00:29:39 - 00:31:07]
 Okay, so, for the ring, \inlinemetanote{writes: $(R, +, \cdot, 0, 1)$} we had also defined what a homomorphism is (Recall: \cref{def:ring-homomorphism}) --- a ring homomorphism. If I have two rings, \inlinemetanote{writes: $R \to \hat{R}$} then we had defined that $f$ is a... This is from last week: a ring hom, \inlinemetanote{writes \qt{is a ring hom}} which, as I said, I will just say \qt{hom}, and you're supposed to understand they're rings. And the axioms that a ring hom has to satisfy, if you remember: the first one is this one: $f(a + b) = f(a) + f(b)$ \inlinemetanote{writes: $f(a+b) = f(a) + f(b)$}.
 
-The interpretation of this is: the additive part of this is a group, and the additive part of that is a group, and the ring hom should be a group hom for those parts. Is that clear? In words, additively, $f$ is a group hom for the plus part, okay? \inlinemetanote{writes \qt{additively $f$ is group hom for $+$}}
+The interpretation of this is: the additive part of this (i.e., $R$) is a group, and the additive part of that (i.e., $\hat{R}$) is a group, and the ring hom should be a group hom for those parts. Is that clear? In words, additively, $f$ is a group hom for the plus part, okay? \inlinemetanote{writes \qt{additively $f$ is group hom for $+$}}
 
 Of course, we also have that it respects multiplication: $f(ab) = f(a)f(b)$, \inlinemetanote{writes: $f(ab) = f(a)f(b)$} and then we also have that the identity has to be respected: $f(1) = 1$ \inlinemetanote{writes: $f(1) = 1$}.
 
@@ -793,7 +793,7 @@ The ideal is the notion for the kernel. The image is something else: the image i
 
 \subsection{Definition of a Subring}
 
-\begin{speech}[00:36:04 - 00:38:17]
+\begin{speech}[00:36:04 - 00:38:12]
 So, what is a subring?
 
 Let $R$ be a ring: \inlinemetanote{writes \qt{Let $R$ be a ring $(R, +, \cdot, 0, 1)$}}. Whenever I say \qt{let $R$ be a ring}, that means I have in mind all the data. In this class, when I say \qt{let $R$ be a ring}, it means I have in mind the whole data --- you can ask me about it, or maybe we share the idea of which ring it is in common --- but when you say \qt{let $R$ be a ring}, it means the whole thing.
@@ -828,7 +828,7 @@ Let $f \colon R \to \hat{R}$ be a ring homomorphism. Then the image $\operatorna
 
 \subsection{Verification of the Subring Property for the Image}
 
-\begin{speech}[00:38:20 - 00:39:53]
+\begin{speech}[00:38:12 - 00:39:53]
 Formally, we should prove this. But this is again a strong proof: you get on this road and there are just no turns, you just have to go on it. So, I'm not really going to give you this proof; you should think about it. But you have to check... \inlinemetanote{writes \qt{Check:}}
 
 Let's just start --- I'm definitely not going to finish it. You just have to check that the image satisfies these properties. Does the image have $0$? The answer is yes, because on the additive structure it's a homomorphism of groups, and $0$ goes to $0$. So, the image has $0$; that's correct: \inlinemetanote{writes: $\operatorname{Im}(f) \ni \hat{0}$ (grp hom)}.
@@ -932,7 +932,7 @@ How about that? Can you do that? You have three minutes.
 \end{speech}
 
 \begin{student}[Student Proposal]
-Look at pairs of integers, and the denominator is just powers of two.
+Look at fractions of integers, with denominators being powers of two.
 \end{student}
 
 \begin{speech}[00:42:43 - 00:44:07]
@@ -1025,13 +1025,13 @@ Why is it not an ideal? Yeah?
 \end{speech}
 
 \begin{student}[Student Answer]
-Take $x^2$, and multiply by $x$.
+For example, take the polynomial $x^2$, then multiply it by just $x$...
 \end{student}
 
 \begin{speech}[00:45:48 - 00:46:21]
 $x^2$ is in this, \inlinemetanote{writes: $x^2 \in \mathbb{Z}[x^2]$} and if it were an ideal, then I should be able to take any $r$ in the ring and multiply it by this $x^2$. So, if I take any $r$ in the ring and multiply by $x^2$, it should stay in here if it were an ideal: \inlinemetanote{writes: $r \in \mathbb{Z}[x] \implies r \cdot x^2 \in \mathbb{Z}[x^2]$}.
 
-I could take $r$ to be $x$, and then this would be odd and wouldn't be in there, okay? You can check for yourself.
+I could take $r$ to be $x$, and then this would be odd (i.e., $x^3$, an odd power of $x$) and wouldn't be in there, okay? You can check for yourself.
 
 These are not supposed to be hard questions; it's just about whether you have absorbed the definitions. Which, as I said, is not an easy task.
 \end{speech}
@@ -1068,7 +1068,7 @@ We've seen that the rational numbers have lots of interesting subrings, because 
 Just $\mathbb{Z}$.
 \end{student}
 
-\begin{speech}[00:46:53 - 00:47:40]
+\begin{speech}[00:46:53 - 00:47:25]
 Yeah. There are no real interesting subrings: only $\mathbb{Z}$ in $\mathbb{Z}$. \inlinemetanote{writes \qt{Only $\mathbb{Z} \subset \mathbb{Z}$}} That's the only subring.
 
 The whole ring is always a subring, just by definition. And this is the only one. Why is that? Because the subring would have to contain $1$. Once it contains $1$, it contains every positive number. But the subring also is a subgroup, so, it has to contain the negative ones, too.
@@ -1104,12 +1104,12 @@ This result highlights the sharp contrast between subrings and ideals in the rin
 
 \subsection{Classification of Ideals in \texorpdfstring{$\mathbb{Z}$}{Z}}
 
-\begin{speech}[00:47:40 - 00:47:46]
+\begin{speech}[00:47:25 - 00:47:40]
 So, what are the ideals? \inlinemetanote{writes \qt{What are the ideals of $\mathbb{Z}$?}} What would you guess the answer to this question is? Yeah?
 \end{speech}
 
 \begin{student}[Student Answer]
-The set of multiples...
+The set of all multiples of a certain integer.
 \end{student}
 
 \begin{speech}[00:47:48 - 00:49:02]
@@ -1208,10 +1208,10 @@ for a unique integer $n \ge 0$.
 
 \begin{proofWrapper}[Proof of \cref{thm:ideals-of-z-are-principal}]
 
-\begin{speech}[00:50:43 - 00:52:00]
+\begin{speech}[00:50:43 - 00:52:20]
 \inlinemetanote{writes \qt{Proof:}} What do we have to prove? Let $I$ be an ideal in $\mathbb{Z}$: \inlinemetanote{writes \qt{Let $I \subset \mathbb{Z}$ be an ideal.}}.
 
-I want to prove it's this. What am I going to do here? Maybe you prove it.
+I want to prove it's this (i.e., $n\mathbb{Z}$ for some $n$). What am I going to do here? Maybe you prove it.
 
 I don't like proofs that much, you know. Actually, about math, what I like is truth: proof is good, but truth is better. And this stuff is true, so, you know... But anyway, we should prove it; it's a math course.
 
@@ -1230,7 +1230,7 @@ If $I$ contains only $0$, then $I = (0) \implies I = 0\mathbb{Z}$, which corresp
 There exists $x \in I$ with $x \neq 0$.
 \end{content}
 
-\begin{speech}[00:52:00 - 00:53:05]
+\begin{speech}[00:52:24 - 00:53:05]
 Now, $x$ is an integer. It has a non-zero element, so, $x$ is an integer; then we can multiply by $\pm 1$ and get a positive integer: \inlinemetanote{writes: $\to \pm 1$, get $\pm x \in \mathbb{Z}_{>0}$}. One of these is a positive integer.
 
 So, if it has a non-zero element, then $I$ has a positive integer: \inlinemetanote{writes \qt{$I$ has positive integer}}. I hope that's clear.
@@ -1292,7 +1292,7 @@ We show $I = n\mathbb{Z}$:
 \begin{speech}[00:54:50 - 00:56:10]
 Consider this element $y \in I$. Suppose it's not in $n\mathbb{Z}$: that means that it's not divisible, so, there is a remainder term. But this remainder term is equal to $y - qn$, and so, the remainder term is also in $I$. Because $y$ is in $I$, and $n$ is in $I$, so, $qn$ is in $I$; and since $I$ is an additive subgroup, this is also in $I$: \inlinemetanote{writes: $r = y - qn \in I$}.
 
-It's not here, so, we can't have zero, because otherwise it would be divisible, right? So, this $r$ is strictly between zero and $n$. That's the logic: we say \qt{suppose not}, and we use the division algorithm. It can't be zero, because otherwise it would divide. So, long division says $r$ is between zero and $n$. But then $r$ is a lesser positive integer in $I$, which is a contradiction: \inlinemetanote{writes \qt{but $r$ is a less pos. int. in $I$ (contradiction)}}.
+It's not here (i.e., $y \notin n\mathbb{Z}$), so, we can't have zero (i.e., $r \neq 0$), because otherwise it would be divisible, right? So, this $r$ is strictly between zero and $n$. That's the logic: we say \qt{suppose not}, and we use the division algorithm. It can't be zero, because otherwise it would divide. So, long division says $r$ is between zero and $n$. But then $r$ is a lesser positive integer in $I$, which is a contradiction: \inlinemetanote{writes \qt{but $r$ is a less pos. int. in $I$ (contradiction)}}.
 
 I don't know what the symbol for contradiction is. Anyway. Okay, that's the proof.
 \end{speech}
@@ -1383,7 +1383,7 @@ Yeah?
 \end{speech}
 
 \begin{student}[Student Question]
-What is written after $C^\infty(\mathbb{R})$?
+Sorry, what is written there... down there?
 \end{student}
 
 \begin{speech}[00:58:27 - 00:58:45]
@@ -1503,7 +1503,7 @@ Many textbooks write $C_c^\infty(\mathbb{R})$ for this ideal. The lecturer calls
 
 \subsection{A Strictly Larger Ideal: Functions Vanishing on a Right Half-Line}
 
-\begin{speech}[01:01:30 - 01:03:45]
+\begin{speech}[01:01:30 - 01:03:53]
 You can ask other questions in analysis about this. I'm not going to talk about that so much, but this is a kind of interesting ideal.
 
 Maybe I'll ask you a question: Is there some ideal $J$ that's bigger? \inlinemetanote{writes: $I \subsetneq J \neq C^\infty(\mathbb{R})$} Can you find an ideal that's bigger than this, and not the whole ring, of course? Because that's always an ideal that's bigger.
@@ -1553,7 +1553,7 @@ I \subsetneq J \neq C^\infty(\mathbb{R}).
 
 \subsection{The Restriction Homomorphism on Function Spaces}
 
-\begin{speech}[01:03:45 - 01:05:45]
+\begin{speech}[01:03:53 - 01:05:27]
 Maybe I'll say one more thing, just for fun. If I look at $C^\infty$ functions on $\mathbb{R}$, \inlinemetanote{writes: $C^\infty(\mathbb{R})$} there's a ring homomorphism to $C^\infty$ functions on $\mathbb{R}_{>0}$: \inlinemetanote{writes: $\to C^\infty(\mathbb{R}_{>0})$}.
 
 This is a good example of a homomorphism, and this is called restriction; maybe I'll call it $\operatorname{Res}$: \inlinemetanote{writes \qt{Res} over the arrow}.
@@ -1567,7 +1567,7 @@ For function spaces, restriction is a very useful way of making ring homomorphis
 Okay, now your analysis question: Is this surjective? That's properly a question in your analysis class. You can think about that. If you understood all the examples in your analysis class, you should be able to tell me the answer.
 \end{speech}
 
-\begin{speech}[01:05:45 - 01:06:13]
+\begin{speech}[01:05:27 - 01:06:13]
 It's just been a long time since I taught analysis --- like $25$ years, I think.
 \inlinemetanote{begins cleaning the center and left chalkboards} Are you prepared to tell me?
 
@@ -1597,7 +1597,7 @@ Is the restriction homomorphism $\operatorname{Res} \colon C^\infty(\mathbb{R}) 
 
 \subsection{Definition of a Category}
 
-\begin{speech}[01:06:13 - 01:07:09]
+\begin{speech}[01:06:13 - 01:06:42]
 All right, so, there's a topic that's in some of the reading. There are two foundational topics which I've avoided discussing, but I think I'll discuss now, and it has to do with category theory and Zorn's lemma.
 
 You had this foundations, this Grundstrukturen class. Did you discuss categories there?
@@ -1609,7 +1609,7 @@ You can say no.
 No.
 \end{student}
 
-\begin{speech}[01:07:09 - 01:07:57]
+\begin{speech}[01:06:42 - 01:07:57]
 Okay, so, category. We discuss categories: \inlinemetanote{writes \qt{Category}}.
 
 A category consists of objects and homs \inlinemetanote{writes: Category consists of Objects and Homs}.
@@ -1728,7 +1728,7 @@ Yeah, so, the answer is no, it's not surjective.
 
 I'll draw the picture. A picture is worth a thousand words!
 
-The picture is: you have an element here that's not there. This is zero, and this is this element --- that one: \inlinemetanote{draws a sketch of $\sin(1/x)$ oscillating wildly as $x \to 0^+$}.
+The picture is: you have an element here (i.e., in $C^\infty(\mathbb{R}_{>0})$) that's not there (i.e., not in the image of $\operatorname{Res}$). This is zero, and this is this element --- that one: \inlinemetanote{draws a sketch of $\sin(1/x)$ oscillating wildly as $x \to 0^+$}.
 
 You should recognize that from your analysis class, I would think. Maybe not drawn with such enthusiasm!
 
@@ -1904,7 +1904,7 @@ Sorry... \inlinemetanote{adjusts microphone wire} Oh, here we go.
 And the answer is yes, and I will explain this.
 \end{speech}
 
-\begin{speech}[01:19:18 - 01:20:08]
+\begin{speech}[01:19:18 - 01:20:00]
 In the reading section, there are a few pages on the definition of these categories --- the reading for this week.
 
 Are the readings for this week already on the website? No? Maybe they are. In any case, as I said, if you ever want to know what's on the website, you can go to $2018$; it's all there. You don't have to wait.
@@ -1914,7 +1914,7 @@ Are the readings for this week already on the website? No? Maybe they are. In an
 The lecturer reminds students that reading assignments detailing category theory are provided in the syllabus materials, which are also archived on the $2018$ course website.
 \end{note}
 
-\begin{speech}[01:20:08 - 01:21:17]
+\begin{speech}[01:20:00 - 01:21:17]
 I was in the middle of trying to explain the categorical definition of isomorphism.
 
 I have this category $\operatorname{Cat}$, \inlinemetanote{writes: $\operatorname{Cat}$} and I have two objects: $A$ and $B$ are in the objects of my $\operatorname{Cat}$: \inlinemetanote{writes: $A, B \in \operatorname{Obj}(\operatorname{Cat})$}. Definition: \inlinemetanote{writes \qt{Def:}} if I have $f \in \operatorname{Hom}(A, B)$ --- that means if I have an arrow here: \inlinemetanote{writes \qt{$f \in \operatorname{Hom}(A, B)$}, draws $A \xrightarrow{f} B$} --- then $f$ is an isomorphism (this is a definition, not a theorem) \inlinemetanote{writes \qt{then $f$ is an isomorphism}} if... \inlinemetanote{writes \qt{if}}
@@ -1927,7 +1927,7 @@ Yeah?
 \end{speech}
 
 \begin{student}[Student Answer]
-The two compositions are the identity.
+Composed with each other, they give the identity.
 \end{student}
 
 \begin{speech}[01:21:21 - 01:21:46]
@@ -1994,7 +1994,7 @@ That's part of the data of the functor. This is like, you know, if I give you a 
 \end{speech}
 
 \begin{speech}[01:23:55 - 01:25:22]
-\inlinemetanote{cleans a section of the right chalkboard} I have to tell you whenever I have a hom for $\operatorname{Cat}$, the first one: \inlinemetanote{writes: $\operatorname{Hom}(A, B)$ for $\operatorname{Cat}$}. If I have $A$ and I have an arrow here --- \inlinemetanote{writes: $A \xrightarrow{f} B$} that's on the $\operatorname{Cat}$ side --- I've already told you what these objects are, \inlinemetanote{writes: $F(A) \quad F(B)$} but I also have to tell you how this hom goes to a hom between these on the other side: \inlinemetanote{writes: $F(A) \xrightarrow{F(f)} F(B)$}.
+\inlinemetanote{cleans a section of the right chalkboard} I have to tell you whenever I have a hom for $\operatorname{Cat}$, the first one: \inlinemetanote{writes \qt{Also: $f \colon \operatorname{Hom}(A, B)$ for $\operatorname{Cat}$}}. If I have $A$ and I have an arrow here --- \inlinemetanote{writes: $A \xrightarrow{f} B$} that's on the $\operatorname{Cat}$ side --- I've already told you what these objects are, \inlinemetanote{writes: $F(A) \quad F(B)$} but I also have to tell you how this hom goes to a hom between these on the other side: \inlinemetanote{writes: $F(A) \xrightarrow{F(f)} F(B)$}.
 
 That's, again, on me to do that. So, it's a lot of things I have to tell you.
 
@@ -2054,7 +2054,7 @@ And what's an example of a functor? \inlinemetanote{erases the middle chalkboard
 
 There's one that's been staring us in the face the whole time: if I take the category of rings, there's a way to get to the category of groups. This is going to be totally underwhelming, but it's just taking the additive structure of the ring. That's a rule to go from rings to groups, and that is a functor. I'll write it.
 
-You can criticize this whole discussion, this lecture, as being basically nonsensical, and that's basically the correct point of view, I think. But it's kind of useful eventually. Maybe I should say: it's not an incorrect point of view; let's put it like that.
+You can criticize this whole discussion, this lecture, as being basically nonsensical, and that's basically the correct point of view, I think. But it's kind of useful eventually. Maybe I should say: it's not the correct point of view; it's not an \emph{incorrect} point of view, let's put it that way.
 
 The first example of a functor --- this whole direction is not really the point of this class --- I take the category of rings: \inlinemetanote{writes: $\underline{\text{Ring}}$}. Sometimes people take terminology like $\operatorname{Ring}$ to denote the category of rings, \inlinemetanote{underlines $\underline{\text{Ring}}$} and $\operatorname{Grp}$ to denote the category of groups: \inlinemetanote{writes: $\underline{\text{Group}}$}. There's a functor $F$: \inlinemetanote{writes: $\underline{\text{Ring}} \xrightarrow{F} \underline{\text{Group}}$}. This functor is defined by: if I take a ring, which is all of this data, $(R, +, \cdot, 0, 1)$, \inlinemetanote{writes: $F(R, +, \cdot, 0, 1)$} I need to make a group out of it. And so, I could just do this: $(R, +, 0)$: \inlinemetanote{writes: $= (R, +, 0)$}. Totally underwhelming, but anyway, that's definitely a group.
 

@@ -61,7 +61,7 @@ No one ever thinks about it that way. The way you think about it is: if $R$ is a
 
 And if you want to add, multiply, all of this, you just use the rules you did with rational numbers. Like if you want to add $r/s + t/w$ \inlinemetanote{writes: $\frac{r}{s} + \frac{t}{w}$}, you know how to add fractions: you just do it here. It's just the right answer; it's this \inlinemetanote{writes: $= \frac{rw+st}{sw}$}. And so on. If you multiply, then you multiply fractions; whatever rules you use to manipulate fractions, they're just correct here.
 
-In particular, why is this a field? If I take $r/s$, if this is not zero \inlinemetanote{writes: $\frac{r}{s} \neq 0$}, that implies that $r$ is not zero \inlinemetanote{writes: $\implies r \neq 0$}. If $r$ were zero, then that's the zero element of this. And you can go check by the definitions that if $r$ is zero, this is the zero element. So, if this is not zero, $r$ must not be equal to zero. And then it has an inverse, and that's the multiplicative inverse \inlinemetanote{writes: $(\frac{r}{s})^{-1} = \frac{s}{r}$}. And it's legal because $r$'s not zero, so I can put him downstairs.
+In particular, why is this a field? If I take $r/s$, if this is not zero \inlinemetanote{writes: $\frac{r}{s} \neq 0$}, that implies that $r$ is not zero \inlinemetanote{writes: $\implies r \neq 0$}. If $r$ were zero, then that's the zero element of this (i.e., $\operatorname{Frac}(R)$). And you can go check by the definitions that if $r$ is zero, this is the zero element. So, if this is not zero, $r$ must not be equal to zero. And then it has an inverse, and that's the multiplicative inverse \inlinemetanote{writes: $(\frac{r}{s})^{-1} = \frac{s}{r}$}. And it's legal because $r$'s not zero, so I can put him downstairs.
 
 Anyway, the way you think about it --- I mean, you get to think about it however you want --- the way typically people think about the field of fractions is you just write the fractions. That's why it's called the field of fractions. And you just go forward. And the rules of this formalism are designed so that this actually works. Okay.
 \end{speech}
@@ -198,7 +198,7 @@ So, how am I going to define this?
 \end{speech}
 
 \begin{student}[Student Answer]
-Evaluate the coefficients, and then replace each $x$ with $y$.
+We apply $\phi$ to the coefficients, and then we send each $x$ to $y$...
 \end{student}
 
 \begin{speech}[00:09:53 - 00:10:45]
@@ -240,7 +240,7 @@ Since every polynomial in $R[x]$ has a unique representation as a formal sum of 
 \end{itemize}
 \end{content}
 
-\begin{speech}[00:12:20 - 00:14:25]
+\begin{speech}[00:12:20 - 00:14:11]
 To check it's a homomorphism, you have to check some things about zero going to zero, and one goes to one, which it certainly does. So, the main thing to check is that $\hat{\phi}$ of two polynomials... so $f$ and $g$ now are my polynomials: \inlinemetanote{writes: $\hat{\phi}(f + g) = \hat{\phi}(f) + \hat{\phi}(g)$, $f, g \in R[x]$}.
 
 Okay? For this, you need to know... sorry, these are $f$, right? So, you need to know how to add the polynomials here, and then you need to know how to add elements of $S$. So, this addition is addition of polynomials \inlinemetanote{writes: addition of polys}, and this addition is addition in $S$ \inlinemetanote{writes: addition in $S$}, right?
@@ -252,7 +252,7 @@ If we add them first in polynomials, then this is $(a_0 + b_0) + (a_1 + b_1) x$ 
 And then, if we go over by the definition, then this is $\phi(a_0 + b_0) + \phi(a_1 + b_1) y$ \inlinemetanote{writes: $\implies \phi(a_0 + b_0) + \phi(a_1 + b_1) y$}, right?
 \end{speech}
 
-\begin{speech}[00:14:25 - 00:16:30]
+\begin{speech}[00:14:11 - 00:16:41]
 And this, I can now use the homomorphism property of $R$ and write as $\phi(a_0) + \phi(a_1) y + \phi(b_0) + \phi(b_1) y$ \inlinemetanote{writes: $= \phi(a_0) + \phi(a_1) y + \phi(b_0) + \phi(b_1) y$}. I don't know if this is really worth doing all out, but...
 
 And that, at the end, is $\hat{\phi}(a_0 + a_1 x) + \hat{\phi}(b_0 + b_1 x)$ \inlinemetanote{writes: $= \hat{\phi}(a_0 + a_1 x) + \hat{\phi}(b_0 + b_1 x)$}.
@@ -309,7 +309,7 @@ Hence, $\psi = \hat{\phi}$, proving uniqueness.
 
 \subsection{Units in the Polynomial Ring over an Integral Domain}
 
-\begin{speech}[00:16:30 - 00:18:16]
+\begin{speech}[00:16:46 - 00:18:16]
 \inlinemetanote{erases the lower board}
 
 So, let's think about... We know that if you have rings, you can think about their units. So, we can ask: What are the units in a polynomial ring? That's a very reasonable question. And that question actually turns out to have some wrinkles.
@@ -326,7 +326,7 @@ Yeah?
 \end{speech}
 
 \begin{student}[Student Question]
-If there is an element in $R$, you can plug it in and then it goes to zero?
+There exists an element in $R$ to plug in, and then it goes to zero...
 \end{student}
 
 \begin{speech}[00:18:21 - 00:18:25]
@@ -405,10 +405,10 @@ And how are you going to use this condition?
 So, we have the general form of $f$ and $g$, and if we multiply them, then the term with the highest power...
 \end{student}
 
-\begin{speech}[00:20:45 - 00:22:05]
+\begin{speech}[00:20:45 - 00:21:56]
 Yeah, this is the right answer. When you multiply polynomials --- and as I said, you must have had some years of experience multiplying polynomials, and you should not forget these years of experience --- if you multiply polynomials, in the middle is a complicated mess of things: you have to add up all the things, it's some complicated mess. But there are two terms which are very simple.
 
-If you want the constant polynomial of the product, that's the product of the constants, right? \inlinemetanote{writes: $\operatorname{Const}(fg) = a_0 b_0$}
+If you want the constant polynomial (i.e., the constant term) of the product, that's the product of the constants, right? \inlinemetanote{writes: $\operatorname{Const}(fg) = a_0 b_0$}
 
 And if you want the highest term in the product, that's the product of the highest terms. \inlinemetanote{writes \qt{highest term $=$}}
 
@@ -432,7 +432,7 @@ When multiplying $f(x)$ and $g(x)$, the extremal coefficients take an uncomplica
 \end{align}
 \end{content}
 
-\begin{speech}[00:22:05 - 00:23:22]
+\begin{speech}[00:21:56 - 00:23:22]
 ...the highest term comes from the highest term of $f$ times the highest term of $g$.
 
 So, if I write it like this, when I take this highest term... Usually when they write polynomials --- but you have to be careful about the conventions and the convention of whatever author you're reading --- the typical thing is when you write a polynomial like this, you could say $a_n$ is not zero \inlinemetanote{writes: $a_n \neq 0$}, because if it were zero, then you wouldn't have written it. So, it's kind of standard that when you write a polynomial like this, the highest term you say is not zero, because as I said, if it were zero, you didn't have to write it.
@@ -614,7 +614,7 @@ The formal power series ring is equipped with a ring structure $(R[[x]], +, \cdo
 \end{itemize}
 \end{content}
 
-\begin{speech}[00:29:00 - 00:30:25]
+\begin{speech}[00:29:00 - 00:30:12]
 More complicated is: how do you multiply power series?
 
 Again, that's a definition, by the way: \inlinemetanote{writes: $\sum_{i=0}^\infty a_i x^i \cdot \sum_{i=0}^\infty b_i x^i \stackrel{\text{def}}{=}$}.
@@ -647,12 +647,12 @@ Notice that to determine any individual coefficient $c_k$ of the product, only t
 \end{steps}
 \end{content}
 
-\begin{speech}[00:30:25 - 00:31:28]
+\begin{speech}[00:30:12 - 00:31:28]
 That is a ring. So, is it a ring? Well, then you have to check.
 
-Formally, you have to check all the axioms. The specific axiom that probably you don't see in your head immediately, unless you've thought about it, is... Like, it's kind of obvious this is associative, commutative, everything, because all we're doing is component-wise; really nothing's happening here.
+Formally, you have to check all the axioms. The specific axiom that probably you don't see in your head immediately, unless you've thought about it, is... Like, it's kind of obvious this (i.e., the addition) is associative, commutative, everything, because all we're doing is component-wise; really nothing's happening here.
 
-This one may be more interesting if you haven't thought about it: this is somehow a slightly strange rule that tells you how to get the new power series from the old power series. You have to check that this is associative, et cetera.
+This one (i.e., the multiplication) may be more interesting if you haven't thought about it: this is somehow a slightly strange rule that tells you how to get the new power series from the old power series. You have to check that this is associative, et cetera.
 
 Commutative is kind of obvious, even though, you know, I've broken the symmetry here; but if you think about it, that's kind of clear that it's commutative. But then you have to check it's associative. And, you know, formally you have to check it, unless somehow you already know that it's true.
 
@@ -701,7 +701,7 @@ Anyway, if you have not encountered these before, you should make yourself comfo
 
 \subsection{Units in the Formal Power Series Ring}
 
-\begin{speech}[00:32:38 - 00:35:07]
+\begin{speech}[00:32:38 - 00:35:17]
 So, let's try to ask this question: What are the units of this ring? \inlinemetanote{writes \qt{What are unit $R[[x]]$?}}
 
 So, again, that means we start with a particular power series $f$: $a_0 + a_1 x + a_2 x^2 + \dots$ \inlinemetanote{writes: $f = a_0 + a_1 x + a_2 x^2 + \dots$}.
@@ -751,7 +751,7 @@ a_0 b_0 = 1 \implies a_0 = \operatorname{Const}(f) \in \operatorname{Unit}(R).
 Thus, a necessary condition for $f(x)$ to be invertible in $R[[x]]$ is that its constant term $a_0$ is a unit in the base ring $R$.
 \end{content}
 
-\begin{speech}[00:35:07 - 00:36:51]
+\begin{speech}[00:35:17 - 00:36:51]
 Of course, it's also true that the constants --- if we take the units of $R$ --- sit inside the units of the power series \inlinemetanote{writes: $\operatorname{Unit}(R) \subset \operatorname{Unit}(R[[x]])$}, by just this unit $a$ going to the constant power series $a$ \inlinemetanote{writes: $a \mapsto a$}. That's also true, right?
 
 So, the same question as above: Is this an equality?
@@ -809,7 +809,7 @@ Is that clear? Whenever I think about this, $y$ is now the constant power series
 
 And who knows what I get here, but I know one thing: it starts with $1$, because when I multiply by a constant power series, it just multiplies all these by $y$, right? So, whatever it is, it starts with $1$, and then it's $(a_1 y) x$ \inlinemetanote{writes: $= 1 + (a_1 y) x + (a_2 y) x^2 + \dots$} --- $y$ is an element of the ring, it has nothing to do with $x$ --- $(a_2 y) x^2$, and so on.
 
-Okay, so, the first step is: I use the fact it's a unit, I multiply by something in $R$ and make this $1$.
+Okay, so, the first step is: I use the fact it's a unit, I multiply by something in $R$ and make this (i.e., the constant term) $1$.
 \end{speech}
 
 \begin{content}[Step 1: Normalization to Constant Term 1]

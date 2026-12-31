@@ -14,7 +14,7 @@ This lecture investigates the transition from commutative rings to fields and po
 
 \section{Review: The Group of Units of a Ring}
 
-\begin{speech}[00:00:00 - 00:01:40]
+\begin{speech}[00:00:00 - 00:01:52]
 Okay, so, we start. About the quiz: as I said, I'm very much pro-guessing in mathematics --- you're never penalized for getting the wrong answer. Lycka said that there was some implementation problem and some people were penalized for getting the right answer, and she's going to fix that.
 
 If you think the quiz was too easy, too hard, or too medium, tell us. As I said, I've never gone through this quiz thing before.
@@ -51,7 +51,7 @@ The lecturer changes his own notation here. Week~2 wrote $\mathcal{U}_R$ for the
 
 \subsection{Units in the Integers and the Gaussian Integers}
 
-\begin{speech}[00:01:40 - 00:02:45]
+\begin{speech}[00:01:52 - 00:02:32]
 We'd seen this --- I just review, but you know this: if you take $\mathbb{Z}$, \inlinemetanote{writes: $\mathbb{Z} \to \text{Units } \{\pm 1\}$} the units are $\pm 1$. And I said this many times, but maybe since I didn't actually ever give a proof: \inlinemetanote{writes: $\mathbb{Z}[i] \to \text{Units } \{\pm 1, \pm i\}$} the units are $\pm 1, \pm i$ (Recall: \cref{exer:units-gaussian-integers}).
 
 If you're taking complex analysis, you should be able to prove this. But let's actually write a proof; I don't think I ever wrote the proof for this.
@@ -61,7 +61,7 @@ So, proof. \inlinemetanote{writes \qt{Proof}} This is proof that these are the o
 Proof: let $a + bi \in \mathbb{Z}[i]$ be a unit. \inlinemetanote{writes \qt{Let $a + bi \in \mathbb{Z}[i]$ be a unit.}}
 \end{speech}
 
-\begin{speech}[00:02:45 - 00:03:55]
+\begin{speech}[00:02:32 - 00:03:55]
 When I write this, of course that means that $a$ and $b$ are integers, okay? \inlinemetanote{writes: $(a, b \in \mathbb{Z})$} That's what this being in there means.
 
 All right, so, then there exists somebody else, $c + di$, also here, \inlinemetanote{writes: Then $\exists \, c + di \in \mathbb{Z}[i]$} such that $(a+bi)(c+di) = 1$. \inlinemetanote{writes: s.t. $(a+bi)(c+di) = 1$} And this is multiplication of complex numbers. The whole idea of the proof is understanding multiplication of complex numbers.
@@ -267,7 +267,7 @@ Yeah, $p - 1$. And why is that?
 \end{speech}
 
 \begin{student}[Student Answer]
-Because any number less than $p$ is coprime to $p$.
+Because any number less than $p$... because $p$ is a prime.
 \end{student}
 
 \begin{speech}[00:12:22 - 00:13:48]
@@ -367,7 +367,7 @@ So, I start with this: I take any possible field --- maybe a field that I might 
 
 Then I claim... \inlinemetanote{writes \qt{Then I claim $\exists ! \, g$}} The typical way you write this is with a diagram: this is $f$, then I claim there exists a unique $g$... So, this is $\mathbb{Z}$ sitting inside $\mathbb{Q}$, and here there exists a unique $g$ \inlinemetanote{draws diagram with $\mathbb{Z} \to \mathbb{Q}$, $\mathbb{Z} \to F$, and dashed arrow $\mathbb{Q} \to F$ labeled $g$} such that $g$ is an injective homomorphism of fields. \inlinemetanote{writes \qt{such that $g$ is inj. hom of fields}}
 
-And the diagram commutes, meaning I can take an integer here and go here, or I consider it in $\mathbb{Q}$ and go this way. We would say the diagram commutes: if you have $x$ here, I can get to here going straight across, or I can go inside $\mathbb{Q}$ and come around, so, that would say that $f(x) = g(x)$. \inlinemetanote{writes \qt{s.t. $\forall x \in \mathbb{Z}, \, f(x) = g(x)$}}
+And the diagram commutes, meaning I can take an integer here and go here (i.e., directly, by $f$), or I consider it in $\mathbb{Q}$ and go this way (i.e., by $g$). We would say the diagram commutes: if you have $x$ here, I can get to here going straight across, or I can go inside $\mathbb{Q}$ and come around, so, that would say that $f(x) = g(x)$. \inlinemetanote{writes \qt{s.t. $\forall x \in \mathbb{Z}, \, f(x) = g(x)$}}
 \end{speech}
 
 \begin{content}[Universal Property of the Rational Field]
@@ -424,13 +424,13 @@ Because $f(x)$ is in the field $F$, and $f(y)$ is in the field $F$, and I want t
 \end{speech}
 
 \begin{student}[Student Answer]
-Because $F$ is a field and we chose... $y \ne 0$.
+Because $F$ is a field, and we just used that $f$ goes from $\mathbb{Z}$ to $F$...
 \end{student}
 
 \begin{speech}[00:21:58 - 00:23:11]
 Yeah, but you have to check --- and this is the whole thing, which is that you have to check. This is legal so long as $f(y) \neq 0$. \inlinemetanote{writes \qt{legal as long as $f(y) \neq 0$}} And why is $f(y)$ not zero? It's because $f$ is injective, and $y \neq 0$. \inlinemetanote{writes \qt{and this is because $f$ is injective and $y \neq 0$}} That's actually using this thing here. So, this is legal. Is that clear?
 
-And as was implicit in the answer, we will often write this as that, \inlinemetanote{writes: $= \frac{f(x)}{f(y)}$} because it's charming to do that. And in a field, if you see this, all that means is that the fellow downstairs can be put upstairs by multiplicative inverse. And you're only legally allowed to write it if you know this is not zero --- just like in normal arithmetic, you can't divide by zero.
+And as was implicit in the answer, we will often write this as that, \inlinemetanote{writes: $= \frac{f(x)}{f(y)}$} because it's charming to do that. And in a field, if you see this, all that means is that the fellow downstairs can be put upstairs by multiplicative inverse. And you're only legally allowed to write it if you know this (i.e., $f(y)$) is not zero --- just like in normal arithmetic, you can't divide by zero.
 
 When we write this, it means various things: it means in particular this one's not zero, and you can put it up here, and you can put it on either side, it doesn't matter because our fields are commutative. Okay?
 \end{speech}
@@ -486,7 +486,7 @@ Why would this be the case? Yeah?
 We could rearrange...
 \end{student}
 
-\begin{speech}[00:27:52 - 00:28:57]
+\begin{speech}[00:28:00 - 00:28:57]
 Well, you have to say what this means. What does this mean? This goes to the heart of the issue about whether you learned the rational numbers correctly, and the answer is: this means \inlinemetanote{points to $\frac{x_1}{y_1} = \frac{x_2}{y_2}$ and writes below: $x_1 y_2 = x_2 y_1$} that $x_1 y_2 = x_2 y_1$. It means nothing more or less than that; it just actually means that.
 
 So, if we start with this, we have this equation: \inlinemetanote{writes: $x_1 y_2 - x_2 y_1 = 0$ in the integers} $x_1 y_2 - x_2 y_1 = 0$ in the integers. That's what this means.
@@ -771,7 +771,7 @@ We need to define when $(x_1, y_1)$ is equivalent to $(x_2, y_2)$. \inlinemetano
 $x_1 y_2 = x_2 y_1$.
 \end{student}
 
-\begin{speech}[00:41:05 - 00:43:24]
+\begin{speech}[00:41:05 - 00:43:30]
 Okay, very good. This is the definition: \inlinemetanote{writes: $\stackrel{\text{def}}{\iff} x_1 y_2 = x_2 y_1$} it's just exactly what you do with integer arithmetic. If you have a fraction, you say they're equal if $x_1 y_2 = x_2 y_1$, okay? That's the definition. There's nothing more or less than that --- that's the whole definition.
 
 And it's motivated by the integers. It's very important for this definition that this is only about $R$. \inlinemetanote{writes \qt{only about $R$}} This whole discussion starts with $R$, so, we can only say things that are about $R$.
@@ -801,7 +801,7 @@ Crucially, formula \eqref{eq:equiv-relation-formula} involves only multiplicatio
 \end{steps}
 \end{content}
 
-\begin{speech}[00:43:24 - 00:45:05]
+\begin{speech}[00:43:30 - 00:45:05]
 The first is: if I take $(x_1, y_1)$, this is equivalent to $(x_1, y_1)$. \inlinemetanote{writes: $(x_1, y_1) \equiv (x_1, y_1)$} And why is this? Because by definition this is equal to $x_1 y_1 = x_1 y_1$, \inlinemetanote{writes: $\iff x_1 y_1 = x_1 y_1$ \checkmark} so, we're very happy about that. There was nothing to do here.
 
 You also have to check the symmetric property: that if we have $(x_1, y_1) \equiv (x_2, y_2)$, then the other way around is fine, and it'll just be the same equation. There's nothing to check about that.
@@ -860,7 +860,7 @@ As an object, it's this formal object. And then there was this proposal, which w
 Here we have to prove the transitive property. And so, we start with: what do we have? We have that equivalence, so, if we translate that into equations, it says $x_1 y_2 = x_2 y_1$ --- and you have to be very careful with the subscripts, otherwise you'll confuse yourself: \inlinemetanote{writes: $x_1 y_2 = x_2 y_1$} $x_1 y_2 = x_2 y_1$. And then what we also have here is $x_2 y_3 = x_3 y_2$. \inlinemetanote{writes: $x_2 y_3 = x_3 y_2$}
 \end{speech}
 
-\begin{speech}[00:47:20 - 00:48:40]
+\begin{speech}[00:47:08 - 00:48:40]
 And what we want, \inlinemetanote{writes \qt{Want}} we want this thing, which is $x_1 y_3 = x_3 y_1$. \inlinemetanote{writes: $x_1 y_3 = x_3 y_1$}
 
 The puzzling thing about this is: we have these quadratic equations and we need to get another quadratic equation. It seems a little bit unfortunate, because you might think you have to do some linear algebra with quadratic equations, and that's not going to work --- you're not going to get a new quadratic equation from these.
@@ -868,12 +868,12 @@ The puzzling thing about this is: we have these quadratic equations and we need 
 The correct answer is we're supposed to multiply here. The clever thing is to multiply the top equation by $y_3$ \inlinemetanote{writes \qt{mult. by $y_3$}} --- $y_3$ is what we want. So, we get $x_1 y_2 y_3 = x_2 y_1 y_3$. \inlinemetanote{writes: $x_1 y_2 y_3 = x_2 y_1 y_3$}
 
 This is kind of good: we see the $x_1 y_3$ here. Can you see what we have to do next? This is actually algebra. What?
-\inlinemetanote{inaudible answer from a student}
-Yeah, you could do that, but why don't we just take this $y_2 y_3$ here and use this equation? It's the same thing. So, we take the $y_2 y_3$ and use this equation to flip them. This is all about subscripts, and I should just tell you that subscripts have always been difficult for me. Do you accept that? Because I just took this and flipped them using this equation. \inlinemetanote{writes \qt{$x_3 y_1 y_2$} under $x_2 y_1 y_3$}
+\inlinemetanote{a student: \qt{We multiply the second one by $y_1$...}}
+Yeah, you could do that, but why don't we just take this $y_2 y_3$ (i.e., $x_2 y_3$) here and use this equation? It's the same thing. So, we take the $y_2 y_3$ (i.e., $x_2 y_3$) and use this equation to flip them. This is all about subscripts, and I should just tell you that subscripts have always been difficult for me. Do you accept that? Because I just took this and flipped them using this equation. \inlinemetanote{writes \qt{$x_3 y_1 y_2$} under $x_2 y_1 y_3$}
 \end{speech}
 
 \begin{speech}[00:48:40 - 00:50:02]
-Now what do we do? Well, we have here $x_1 y_3$ --- that looks pretty good --- and we have $y_3 y_1$, but they're both multiplied by $y_2$, right?
+Now what do we do? Well, we have here $x_1 y_3$ --- that looks pretty good --- and we have $y_3 y_1$ (i.e., $x_3 y_1$), but they're both multiplied by $y_2$, right?
 
 Now we use the fact that in these pairs, the second one is always born non-zero: to be in this set, the second one has to be non-zero. And this is an integral domain. So, we have this equation --- this one equals that one --- and then we use the integral domain property. \inlinemetanote{writes \qt{use int. domain}}
 
@@ -986,7 +986,7 @@ No, the set $S$ was very precisely defined on a previous board: $S$ is equal to 
 And this is an element of $S$ because $1 \neq 0$; and $1 \neq 0$ because $R$ is an integral domain, and an integral domain is by definition not the zero ring. That's the full logic --- that's the full logical certificate if you want it.
 \end{speech}
 
-\begin{speech}[00:54:22 - 00:56:32]
+\begin{speech}[00:54:22 - 00:55:48]
 Still, we'd like more: we'd like this to be an injection. Is $i$ injective? \inlinemetanote{writes \qt{Is $i$ injective?}}
 
 This means: when are $(r, 1)$ and $(\hat{r}, 1)$ in the same equivalence class of $S$? \inlinemetanote{writes \qt{When are $(r, 1)$ and $(\hat{r}, 1)$ in the same equiv. class of $S$?}} That's what injectivity is about, right?
@@ -1038,7 +1038,7 @@ For the pair $(r, 1)$ to belong to $S$, the denominator must satisfy $1 \ne 0$. 
 
 \subsection{Definition of Zero, One, and Addition on \texorpdfstring{$F$}{F}}
 
-\begin{speech}[00:56:33 - 00:58:40]
+\begin{speech}[00:55:48 - 00:58:40]
 This is just the beginning of the story. $R$ already is born with (i.e., comes with) all of the data: $R$, $+$, multiplication, $0, 1$. \inlinemetanote{writes: $R, +, \cdot, 0, 1$} We need to define all the structures on $F$ and show this is a homomorphism also. \inlinemetanote{draws arrow to $F$, gestures, and pushes the upper chalkboard up to reveal the lower board}
 We have to start talking about all the structures for $F$ as a field. And for many of them we don't have any choice: the zero in $F$ has to correspond to the zero in $R$ for it to be a homomorphism. So, the zero in $F$ has to be $(0, 1)$, \inlinemetanote{writes \qt{Zero in $F$ has to be $(0, 1)$}} okay? Also, the unit in $F$ has to be $(1, 1)$, \inlinemetanote{writes \qt{unit in $F$ has to be $(1, 1)$}} because it has to correspond to the unit in $R$ by the rule of getting $R$ to $F$. We don't really have any choice in this matter.
 
@@ -1050,7 +1050,7 @@ That's the problem. How are we going to define this? What do you think? Tell me.
 \end{speech}
 
 \begin{student}[Student Answer]
-$x_1 y_2 + x_2 y_1$ over $y_1 y_2$.
+$x_1 y_2$ plus...
 \end{student}
 
 \begin{speech}[00:58:43 - 01:00:01]
@@ -1067,7 +1067,7 @@ We have here: this guy is non-zero, that guy is non-zero, and that implies the p
 
 \subsection{Well-Definedness of Addition}
 
-\begin{speech}[01:00:01 - 01:02:20]
+\begin{speech}[01:00:01 - 01:02:29]
 That's the easy part. The hard part is: you have to check that while this is a definition on $S$, it's well-defined on equivalence classes.
 
 That means if I trade this person for another one in the same equivalence class, and I trade this for another person in the same equivalence class, the result has to be in the same equivalence class. Is that clear? That's the check of rational arithmetic --- the check that I claim you should have done in school to understand the rational numbers.
@@ -1131,7 +1131,7 @@ The lecture checks the denominator and leaves the independence of the representa
 
 \subsection{Definition and Well-Definedness of Multiplication on \texorpdfstring{$F$}{F}}
 
-\begin{speech}[01:02:20 - 01:03:18]
+\begin{speech}[01:02:29 - 01:03:18]
 Also you have to do it with multiplication. \inlinemetanote{washes the chalkboard to the left} Multiplication is a bit easier --- that was the most painful one.
 
 Also define multiplication, \inlinemetanote{writes \qt{Also define $\cdot$}} which is $(x_1, y_1) \cdot (x_2, y_2)$ \inlinemetanote{writes: $(x_1, y_1) \cdot (x_2, y_2) \stackrel{\text{def}}{=}$} --- it will surprise no one that this is $(x_1 x_2, y_1 y_2)$, okay? \inlinemetanote{writes: $(x_1 x_2, y_1 y_2)$} That's the definition.
@@ -1150,7 +1150,7 @@ And now we just multiply them together! These are what we know, and having these
 
 And that equation is exactly the certificate that these things are in the same equivalence class, okay? \inlinemetanote{draws double arrow $\iff$ and checkmark} This implies that.
 
-So, this shows that if I pick different equivalence classes here, the result doesn't matter. This one I did completely, because it's easy: all you do is multiply. For the other one, you have to do the kind of tricks we were doing before, where you have to clear the denominators, etc. You can do that, so to speak, on your own time.
+So, this shows that if I pick different equivalence classes here (i.e., different representatives of the same classes), the result doesn't matter. This one I did completely, because it's easy: all you do is multiply. For the other one, you have to do the kind of tricks we were doing before, where you have to clear the denominators, etc. You can do that, so to speak, on your own time.
 \end{speech}
 
 \subsection{Compatibility of the Operations with the Canonical Embedding}
@@ -1328,7 +1328,7 @@ Do you have a proposal for what that is? Yeah?
 \end{speech}
 
 \begin{student}[Student Answer]
-$\mathbb{Q}$ adjoined $i$.
+Just $\mathbb{Q}$ adjoin $i$?
 \end{student}
 
 \begin{speech}[01:10:46 - 01:11:22]
@@ -1357,7 +1357,7 @@ So, what is the field of fractions of this integral domain? Yeah?
 $\mathbb{Q}$.
 \end{student}
 
-\begin{speech}[01:12:33 - 01:13:22]
+\begin{speech}[01:12:33 - 01:13:19]
 Also $\mathbb{Q}$. \inlinemetanote{writes: $\mathbb{Q}$}
 
 Nothing says it can't be $\mathbb{Q}$. It certainly sits inside $\mathbb{Q}$, and everything in $\mathbb{Q}$ is a ratio of numbers here --- it's already a ratio of numbers here. So, it's just $\mathbb{Q}$! If you go through this definition, you get $\mathbb{Q}$.
@@ -1437,7 +1437,7 @@ It is well-defined: $(r, s) \equiv (r', s')$ means $r s' = r' s$, hence $r s^{-1
 Textbooks usually write the field $\mathbb{Q}[i]$ of these notes as $\mathbb{Q}(i)$, and the ring $\mathbb{Z}_{1/3}$ as $\mathbb{Z}[\frac{1}{3}]$. The proof of \cref{thm:universal-property-q} carries over verbatim from $\mathbb{Z} \subset \mathbb{Q}$ to any integral domain $R$ and its canonical embedding $\iota \colon R \hookrightarrow \operatorname{Frac}(R)$, $r \mapsto \frac{r}{1}$: for every injective ring homomorphism $f \colon R \hookrightarrow K$ into a field $K$, there exists a unique ring homomorphism $g \colon \operatorname{Frac}(R) \to K$ with $g \circ \iota = f$, given by $g\bigl(\frac{r}{s}\bigr) = f(r) f(s)^{-1}$ (which is injective because $\operatorname{Frac}(R)$ is a field). Applied to the inclusion $\mathbb{Z}[i] \hookrightarrow \mathbb{Q}[i]$, it gives the map $\Phi$ of the proof after \cref{ex:frac-gaussian-integers}.
 \end{aiNote}
 
-\begin{speech}[01:13:22 - 01:14:49]
+\begin{speech}[01:13:32 - 01:14:49]
 Now a stranger question: what happens if... well, yeah.
 \inlinemetanote{washes the board}
 You know, on the business of guessing, once I was in a conference, and the conference had some math researchers and some high school teachers. At dinner I was sitting next to some teachers, and I was trying to explain to them my theory of how you should teach children math. And the outcome was that they wanted me disbarred from academics! \inlinemetanote{laughter}
@@ -1453,7 +1453,7 @@ What do you think the field of fractions is going to be here? Yeah?
 \end{speech}
 
 \begin{student}[Student Answer]
-$R$ itself.
+Isn't it just $R$ itself?
 \end{student}
 
 \begin{speech}[01:15:28 - 01:16:00]
@@ -1714,7 +1714,7 @@ So, if you want to be on the formal side, polynomials are these lists of coeffic
 So, is this essentially like... how should I call it... like with the Cantor diagonalization, where you go along a diagonal...
 \end{student}
 
-\begin{speech}[01:29:05 - 01:29:40]
+\begin{speech}[01:29:05 - 01:29:34]
 Yeah, you do this thing. \inlinemetanote{gestures diagonal grouping} That's what you're saying? Yeah, that's what you do. That's how you multiply polynomials.
 
 This is the same rule as you'd get here. Look: if you take the linear term, how do you get an $x$ here? You have to take $x$ times a constant --- those are the two ways to get the $x$. So, you get this rule.
@@ -1787,7 +1787,7 @@ The formula $c_k = \sum_{i=0}^k a_i b_{k-i}$ exactly mirrors:
 
 \subsection{Conclusion of the Lecture}
 
-\begin{speech}[01:29:40 - 01:30:00]
+\begin{speech}[01:29:34 - 01:30:00]
 That's the ring; we're going to talk about it more next time. It's a little bit of a subtle matter, and it's good to make sure you completely understand it. Given a ring, there's a polynomial ring. A polynomial is actually just a list of coefficients. It's very helpful to think about the polynomial that way, because that's how you normally think about it, and you won't go wrong thinking about it that way.
 
 Okay, we'll stop. \inlinemetanote{students applaud}

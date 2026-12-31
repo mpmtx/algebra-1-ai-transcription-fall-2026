@@ -240,7 +240,7 @@ It is called the \newterm{field of Laurent series}: when $R = K$ is a field, it 
 
 \subsection{Formal Laurent Series with Finitely Many Negative Powers}
 
-\begin{speech}[00:10:48 - 00:12:45]
+\begin{speech}[00:10:48 - 00:12:56]
 Have you seen Laurent series already in the complex analysis class? No? All right, well, we'll see.
 
 So, you won't go wrong if you think about it this way --- that's the definition, that's how we constructed it. But there's another way, which is why it's called the field of Laurent series. So, what is a Laurent series? A Laurent series is a power series where you are allowed to have finitely many negative coefficients (i.e., negative powers), that's the definition.
@@ -276,7 +276,7 @@ where $N \in \mathbb{Z}$ and $a_n \in R$ for all $n \ge -N$. That is, $f(x)$ con
 \end{example}
 \end{content}
 
-\begin{speech}[00:12:45 - 00:14:25]
+\begin{speech}[00:12:56 - 00:14:25]
 And you'll find: if you have only finitely many, you can add them, and when you add them, you'll still only have finitely many because two of them only had finitely many. When you multiply them, the lowest term now --- you know, if I multiply this with something with lowest term $-7$ \inlinemetanote{writes: $x^{-7}$}, its lowest term will be $x^{-19}$ --- so, it will still have only finitely many. Is that clear?
 
 And here's the great thing: if you're non-zero here, you can divide. That's why the Laurent series turns out to be a field. And this is something you should think about. We discussed this last time. So, if you have a power series... maybe I just say this, because this is maybe now departing a little bit from the course, but it is the case that if I take this field of Laurent series, \inlinemetanote{writes \qt{field of Laurent series}} this is isomorphic to $R((x))$, \inlinemetanote{writes: $\cong R((x))$} the field of fractions of the power series. And what you have to show there is: if you have Laurent series, you can divide. That's the interesting thing.
@@ -504,7 +504,7 @@ Consequently, no non-zero element of $R$ belongs to $\ker(f)$. Since $0 \in \ker
 \end{proof}
 \end{content}
 
-\begin{speech}[00:25:38 - 00:26:43]
+\begin{speech}[00:25:38 - 00:26:39]
 The other way around is: suppose the kernel of $f$ is zero, \inlinemetanote{writes: Suppose $\ker(f) = 0$} and as I said, it's just standard to use both things, depending on what you want to emphasize.
 
 Suppose the kernel of $f$ is zero; then let $f(a) = f(b)$. \inlinemetanote{writes: let $f(a) = f(b)$} We're assuming it's zero, and then we pick two elements $a, b$ in the ring that go to the same place.
@@ -537,7 +537,7 @@ Thus, $f$ is injective, completing the proof of \cref{prop:injective-kernel}.
 
 \end{proofWrapper}
 
-\begin{speech}[00:26:43 - 00:28:05]
+\begin{speech}[00:26:51 - 00:28:05]
 So, we want now... for this linear algebra picture, we've recovered all the pieces except this one, \inlinemetanote{pushes up the lower blackboard and points at $\faktor{V}{\ker(\phi)} \cong \operatorname{Im}(\phi)$ on the upper board} which says that $V \bmod$ the kernel is the image, and we now want to recover that. And for that, we need a construction.
 
 And there was a construction already in linear algebra you needed, which was the notion of a quotient vector space, which is, if you remember that, it's going to be very helpful.
@@ -547,7 +547,7 @@ The idea of a math education is that, actually, you're not allowed to forget any
 
 \section{The Construction of Quotient Rings}
 
-\begin{speech}[00:28:05 - 00:29:59]
+\begin{speech}[00:28:05 - 00:29:46]
 Okay, so, the task at hand is to understand this quotient. And now we do this not just for the kernel --- we'll get back to the kernel --- but for any ideal. So, we let $I$ in $R$ be an ideal. \inlinemetanote{writes on the lower left board: Let $I \subset R$ be an ideal}
 
 And now, this is the main construction for this week: we will construct the quotient ring. \inlinemetanote{writes: we will construct the quotient ring} So, that's the name: quotient ring. And the symbol is $R \bmod I$. \inlinemetanote{writes \qt{$\faktor{R}{I}$} and circles it} That's the symbol. So, we have to construct it.
@@ -580,7 +580,7 @@ To endow the quotient $\faktor{R}{I}$ with a complete ring structure, we must ri
 
 \subsection{Step 1: The Underlying Set and Equivalence Relation Modulo an Ideal}
 
-\begin{speech}[00:29:59 - 00:31:57]
+\begin{speech}[00:29:46 - 00:31:57]
 Step 1: What is the set $R \bmod I$? And here the notation is totally standard. We have $I$ and $R$, $R \bmod I$. Everybody uses just this notation. What is the set? And this should, now if you remember linear algebra, that should help you now.
 
 So, the step for this is: we define an equivalence relation \inlinemetanote{writes: We define an equivalence relation $\equiv$} on $R$. Sometimes this equivalence relation could be denoted by this, but you have to carry around a lot of stuff, so, I'm just going to leave that $I$ out. Going to define an equivalence relation on $R$.
@@ -707,7 +707,7 @@ Many textbooks call the set $x + I$ a \emph{coset} of $I$. The lecture does not 
 
 \subsection{Step 2 \& 3: Distinguished Elements and the Well-Definedness of Addition}
 
-\begin{speech}[00:37:33 - 00:39:08]
+\begin{speech}[00:37:33 - 00:39:21]
 All right, so, since we've defined the set, we need to now define addition. So, let's do the zero and one. First, we define zero in $R \bmod I$: \inlinemetanote{writes: $0 \in \faktor{R}{I}$, Def: $0 = \bar{0}$} $0$ is equal to $\bar{0}$, okay? Because this is the equivalence class of zero. Zeros are always called zeros.
 
 So, that's the zero here: it's the equivalence class of zero, which is not a surprise. And similarly, the definition of one is: it's the equivalence class of one. \inlinemetanote{writes: Def: $1 = \bar{1}$} So, now we have at least this $R \bmod I$, and we have some distinguished elements: zero, one.
@@ -734,7 +734,7 @@ For any two equivalence classes $\bar{x}, \bar{y} \in \faktor{R}{I}$, their sum 
 \end{definition}
 \end{content}
 
-\begin{speech}[00:39:08 - 00:40:48]
+\begin{speech}[00:39:21 - 00:40:56]
 So, that's the definition, and as I said, to read it, you have to concentrate on what's being defined in this whole thing. This is being defined; that was already previously known, because it was in $R$. All right? So, this whole equation is a definition of plus, and it's not a full definition, because you have to check it's well-defined, because these things could have different names. So, that's kind of a pain.
 
 So, let's check it's well-defined. \inlinemetanote{writes: Let us check $+$ is well defined in $\faktor{R}{I}$} What could we do? We could have $\bar{x}$ is equal to some $\overline{x'}$, \inlinemetanote{writes: $\bar{x} = \overline{x'}$} where $x'$ is equal to $x + i$, \inlinemetanote{writes: $x' = x + i$} where $i$ is in $I$. \inlinemetanote{writes: $i \in I$} So, we could have just had a different name for the same equivalence class. And if we had a different name, what we know is that it will just be some shift of $x$ by $I$, because if they're in the same equivalence class, their difference is an element of $I$ --- that's by definition. Okay?
@@ -744,7 +744,7 @@ Similarly for $y$, we could have a different name here: \inlinemetanote{writes: 
 So, now we have to test that this definition is the same. We already have the formula for the names $x$ and $y$, so, let's try to see what happened if we use these names. We better get the same answer.
 \end{speech}
 
-\begin{speech}[00:40:48 - 00:42:05]
+\begin{speech}[00:40:56 - 00:42:05]
 If we use these names, this definition would give us $\overline{x'} + \overline{y'}$; \inlinemetanote{writes: $\overline{x'} + \overline{y'} = \overline{x' + y'}$} then we use the formulas for $x' + y'$, and then I regroup them --- so, this is... well, okay, maybe I don't... \inlinemetanote{writes: $= \overline{x+i+y+j}$} $x + i$, $y + j$, and then I regroup it: $x + y + i + j$, \inlinemetanote{writes: $= \overline{x+y+(i+j)}$} but now $i + j$ has to be in the ideal $I$ because $I$ is closed under addition.
 
 And so, this equivalence class is actually the same as that equivalence class, because it's the equivalence class of the same thing shifted by an element of $I$.
@@ -783,7 +783,7 @@ The lecture leaves this to the students. Since addition is well-defined, associa
 \end{proof}
 \end{content}
 
-\begin{speech}[00:42:05 - 00:43:13]
+\begin{speech}[00:42:05 - 00:42:47]
 Then formally, we have to show... now I've defined addition and the zero, you have to now formally check this addition is associative, and that zero plays the role of a zero, and there's additive inverses, and I leave all of this to you.
 
 But there is multiplication, and that's worth doing carefully, because so far we have not used the multiplicative part of the hypothesis on the ideal, and it comes out now, and it's kind of crucial. So, I will try to do this carefully, maybe after the break, but let me just say for...
@@ -791,14 +791,14 @@ But there is multiplication, and that's worth doing carefully, because so far we
 
 \subsection{Step 4: Multiplication and the Crucial Role of the Ideal Absorption Property}
 
-\begin{speech}[00:43:13 - 00:45:11]
+\begin{speech}[00:42:59 - 00:45:11]
 The next step is define multiplication on $R \bmod I$. \inlinemetanote{writes: Define $\cdot$ on $\faktor{R}{I}$:} That means if we have this $x$, it's exactly as before, we need to define this: \inlinemetanote{writes: $\bar{x} \cdot \bar{y} \underset{\text{DEF}}{=} \overline{xy}$} and this is going to be the answer, this is the definition. And how are you going to define it? You don't know... you only know how to do one thing to define things. So, you really have no choice except this. Okay? I could put the dot there too if I want.
 
 This just says that if I want to multiply two equivalence classes, I take one element of one equivalence class, another element of the other equivalence class, I multiply them in the ring, and then take the resulting equivalence class. Is that clear?
 
 And so, then I have to prove this is well-defined. \inlinemetanote{writes: Prove well defined:}
 
-So, I use the same different choices for $x, x'$. Suppose I have... if I pick these different names, \inlinemetanote{writes: $\overline{x'} \cdot \overline{y'} \stackrel{\text{def}}{=} \overline{x' \cdot y'}$} and I use the definition, then I get... and then I use their formulas: $(x + i)(y + j)$, \inlinemetanote{writes: $= \overline{(x+i)(y+j)}$} and when I multiply them out, this is the crucial part: if I multiply them out, I get... sorry, there's no primes here, I get $x y$, and then I get $i \cdot y + j \cdot x$ --- it's commutative, so, I can write it either way --- plus $i j$. \inlinemetanote{writes: $\overline{x y + i y + j x + i j}$}
+So, I use the same different choices for $x, x'$. Suppose I have... if I pick these different names, \inlinemetanote{writes: $\overline{x'} \cdot \overline{y'} \stackrel{\text{def}}{=} \overline{x' \cdot y'}$} and I use the definition, then I get... and then I use their formulas: $(x + i)(y + j)$, \inlinemetanote{writes: $= \overline{(x' + i)(y' + j)}$, with the primes left on by mistake} and when I multiply them out, this is the crucial part: if I multiply them out, I get... sorry, there's no primes here \inlinemetanote{wipes the primes away}, I get $x y$, and then I get $i \cdot y + j \cdot x$ --- it's commutative, so, I can write it either way --- plus $i j$. \inlinemetanote{writes: $\overline{x y + i y + j x + i j}$}
 
 This is with one name, I get that; with the other name, I get this, and the difference is this. So, the only way this is well-defined is if this whole thing is in $I$. \inlinemetanote{underlines $i y + j x + i j$ and writes \qt{is in $I$}} That's the only way it could be well-defined.
 
@@ -1088,7 +1088,7 @@ So, we'd have to show, for example, $\bar{f}(\bar{0})$... well, what is this? We
 Well, we also have to show $\bar{f}(\bar{x} + \bar{y}) = \bar{f}(\bar{x}) + \bar{f}(\bar{y})$. \inlinemetanote{writes: $\bar{f}(\bar{x} + \bar{y}) = \bar{f}(\bar{x}) + \bar{f}(\bar{y})$} We also have to show this. And now you just have to expand these sides completely, and if you do that, you'll get a chain like this, more or less similar to that, and you'll find that it's compatible with the definition. Okay, so, expand yourself. \inlinemetanote{writes \qt{expand yourself}} As I said, you'll get a chain where...
 \end{speech}
 
-\begin{speech}[01:00:17 - 01:01:57]
+\begin{speech}[01:00:17 - 01:01:45]
 That's the additive structure. Then you also have to show that $\bar{f}$ respects the multiplicative structure: \inlinemetanote{writes: Check $\bar{f}(\bar{x} \cdot \bar{y}) \overset{?}{=} \bar{f}(\bar{x}) \cdot \bar{f}(\bar{y})$}
 
 Check this, and if we do that, this is defined to be... first we have the definition of the product, that's this, \inlinemetanote{writes: $\bar{f}(\overline{x y})$} and then this is the definition of $\bar{f}$, that's $f(x y)$, \inlinemetanote{writes: $= f(x y)$} and if we expand this side, this is $f(x) \cdot f(y)$. \inlinemetanote{writes: $= f(x) f(y)$} So, you see, and that's true because $f$ is a homomorphism. \inlinemetanote{writes: True because $f$ is hom $R \to S$.}
@@ -1096,7 +1096,7 @@ Check this, and if we do that, this is defined to be... first we have the defini
 So, true because $f$ was born a homomorphism (i.e., $f$ is a homomorphism by assumption). Okay.
 \end{speech}
 
-\begin{speech}[01:01:57 - 01:02:41]
+\begin{speech}[01:01:45 - 01:02:41]
 So, you have to concentrate with the bars, but really the proofs of this is just unraveling definitions.
 
 So, that's the first step in the proof. I remind you here: we have this $R \xrightarrow{f} S$, \inlinemetanote{writes: $f \colon R \to S$} and the kernel of $f$ is my ideal, \inlinemetanote{writes: $\ker(f) \subset R$} and we've defined this $\bar{f}$ from $R \bmod$ the kernel of $f$ to $S$. \inlinemetanote{writes: $\bar{f} \colon \faktor{R}{\ker(f)} \to S$} Okay? And this is a homomorphism, \inlinemetanote{writes: is a hom} meaning that we know this is a ring --- that was the first part of this class --- we've defined $\bar{f}$, and then the claim is that's a ring homomorphism.
@@ -1240,7 +1240,7 @@ So, those are the three steps. You have to define $\bar{f}$, you show it's surje
 So, that's an admittedly confusing state of affairs, but you have to somehow come to terms with that.
 \end{speech}
 
-\begin{speech}[01:07:47 - 01:09:13]
+\begin{speech}[01:07:38 - 01:09:13]
 So, I say it in words because it's confusing. We start with $f$ from $R$ to $S$. This has a kernel, which we call the kernel of $f$, \inlinemetanote{writes \qt{$f \colon R \to S$} and \qt{This has kernel $\ker(f)$}} which could be anything --- maybe zero, maybe not, could be anything in the world.
 
 Then from this, we make $\bar{f}$ from $R \bmod \ker(f)$ to $S$ --- well, it goes to the image of $f$, that subring inside $S$. \inlinemetanote{writes: $\bar{f} \colon \faktor{R}{\ker(f)} \to \operatorname{Im}(f) \subset S$} So, we study this, and the last step is that the kernel of $\bar{f}$...
@@ -1287,7 +1287,7 @@ Heuristically, the kernel of $f$ has been quotiented out by itself (the next lec
 
 \section{Ideals Generated by Elements}
 
-\begin{speech}[01:10:37 - 01:12:08]
+\begin{speech}[01:10:37 - 01:11:56]
 So, let's do an example.
 
 Maybe I have some room here, I can say: one of the things to think about rings and their ideals and quotient rings is that we need to have some way of writing down ideals, otherwise we can't have too much fun with examples.
@@ -1297,7 +1297,7 @@ A standard way of writing an ideal is: let $x_1$ to $x_n$ be elements of the rin
 Then if you have some list of elements in $R$, the standard notation is you put parentheses around them, and you define an ideal. This is the definition of this: it is the ideal defined by this equation, \inlinemetanote{writes: then $(x_1, \dots, x_n) \subset R$ is the ideal defined by} so, I have to just tell you who is in this ideal: this is equal to those elements that are of the form $a_1 x_1$... in language you could say this is $R$-linear combinations of these elements: $a_n x_n$, where the $a_i$'s are in $R$. \inlinemetanote{writes: $(x_1, \dots, x_n) = \{ a_1 x_1 + \dots + a_n x_n \mid a_i \in R \}$} So, this is a particular set.
 \end{speech}
 
-\begin{speech}[01:12:08 - 01:13:39]
+\begin{speech}[01:11:56 - 01:13:39]
 As I said, you could say in language: they're $R$-linear combinations of the $x_i$. \inlinemetanote{writes: $R$-linear combs. of the $x_i$} Other language is that this is the ideal generated by the $x_i$. That's also language used: ideal generated by the $x_i$. \inlinemetanote{writes: ideal generated by the $x_i$}
 
 Those are two different ways to express the same thing. And it's just this set. So, in order for you to accept that this is an ideal, you have to show that... well, zero's here --- of course zero's here if I take all these elements to be zero. You have to show if something is here, then its minus is here --- I just flip all the signs of all the $a_i$'s. You have to show if something's here, when I add it to something else, it's still here --- and then I just add the coefficients of the linear combination. And finally, I have to show the multiplicative property: if something's here and I multiply it by an $r$, then it's still there --- but view that $r$ as a scalar, and it just multiplies all these coefficients. Okay?
@@ -1392,7 +1392,7 @@ But to be an integral domain says that if these are zero... you know, what if on
 That would be like... their difference to zero would be a multiple of $x^2 + 1$, but if you multiply $x^2 + 1$ by a polynomial, it always...
 \end{student}
 
-\begin{speech}[01:17:43 - 01:18:56]
+\begin{speech}[01:17:43 - 01:18:41]
 Okay, that's the correct argument. So, now, this is the beginning to say it's no, then we have to show that $x + i$ is not equal to zero, and $x - i$ is not equal to zero. \inlinemetanote{writes: But $\overline{x+i} \neq \bar{0}$ and $\overline{x-i} \neq \bar{0}$}
 
 If we have these three statements --- that equals zero, the product was zero, and they're both not equal to zero --- then it's not an integral domain. You agree with that?
@@ -1439,7 +1439,7 @@ Since $\overline{x + i}$ and $\overline{x - i}$ are non-zero elements whose prod
 
 \subsection{The Quotient \texorpdfstring{$\faktor{\mathbb{Q}[x]}{(x^2+1)}$}{Q[x]/(x\texttwosuperior+1)} and the Gaussian Rationals}
 
-\begin{speech}[01:18:56 - 01:20:11]
+\begin{speech}[01:18:41 - 01:20:10]
 What about this one? \inlinemetanote{writes: $\faktor{\mathbb{Q}[x]}{(x^2+1)}$}
 
 This is kind of cutting closer to what this class is about, actually. Is this an integral domain?
@@ -1453,7 +1453,7 @@ It doesn't look like it immediately here, but I will try to give you a proof in 
 There's a lot of ways to prove it, and I said a certain part of the class is about such things called field extensions. And if you take the successor in the spring, that's like entirely about this kind of stuff --- at least Galois theory, etc. But it's a very good example to think about.
 \end{speech}
 
-\begin{speech}[01:20:11 - 01:20:56]
+\begin{speech}[01:20:17 - 01:20:56]
 So far, the only thing you're supposed to understand is that the argument proposed for the complex numbers does not work here. But let's try to find an argument that does work, that's related to this lecture.
 
 In some sense, that question is kind of like searching for the complex numbers. Because $x^2 + 1$, you know the roots, so, somehow built into that question is this quest for the complex numbers.
@@ -1661,7 +1661,7 @@ How could that be? $r$ is a linear polynomial, the remainder is a linear polynom
 \end{speech}
 
 \begin{student}[Student Answer]
-Both coefficients must be zero.
+It's the zero polynomial.
 \end{student}
 
 \begin{speech}[01:29:20 - 01:30:14]

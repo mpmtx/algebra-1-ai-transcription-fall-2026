@@ -313,7 +313,7 @@ Two words are easy to mix up. \emph{Abelian} refers to the addition ($a + b = b 
 \begin{speech}[00:09:45 - 00:11:32]
 So, then there's a bunch of things to say at the beginning: some basic properties \inlinemetanote{writes: Basic Properties}. And these are all in the books, but in these axioms, there are lots of things that you're familiar with from the integers and arithmetic that are not in the axioms. Like, one question is: what happens if I take $0 \times a$ \inlinemetanote{writes: $0 \cdot a$}? Because $0$ is an object that lives on the additive side (i.e., it is defined through the addition, as its neutral element), and I'm multiplying it, so it's on the multiplicative side. You can wonder what this is, and you can imagine what the answer is going to be.
 
-To prove it --- if we're going to formally prove it --- you, of course, have to use the distributive law. The distributive law is the only thing that relates the addition to the multiplication. So, we're going to try to prove this, and to start, we know we have to use the distributive law somewhere. One way to start is we can write this as $(0 + 0) \times a$ \inlinemetanote{writes: $= (0+0) \cdot a$}. We have not used the distributive law yet; this uses the fact that $0 + 0 = 0$, which is the neutral part of the group law. And now we use the distributive law \inlinemetanote{writes: $= (0 \cdot a) + (0 \cdot a)$}: $(0 \cdot a) + (0 \cdot a)$.
+To prove it --- if we're going to formally prove it --- you, of course, have to use the distributive law. The distributive law is the only thing that relates the addition to the multiplication. So, we're going to try to prove this, and to start, we know we have to use the distributive law somewhere. One way to start is we can write this as $(0 + 0) \times a$ \inlinemetanote{writes: $= (0+0) \cdot a$}. We have not used the distributive law yet; this uses the fact that $0 + 0 = 0$, which is the neutral part of the group law. And now we use the distributive law \inlinemetanote{writes: $= (0 \cdot a) + (0 \cdot a)$}.
 
 Okay. And now we're happy, because we have this equation, and then we go back to using the additive properties, which is the left cancellation --- the additive inverse, okay? So, now we can cancel \inlinemetanote{cancels $0 \cdot a$ on both sides with chalk}, and we happily see that $0 = 0 \times a$ \inlinemetanote{writes \qt{$0 = 0 \cdot a$} and draws a chalk box around it}, which is, of course, the basic law of arithmetic. It's not an axiom, but it follows immediately from the axioms, which is why it's not an axiom. You could actually just put it as an axiom, it wouldn't hurt anybody, but... Okay.
 \end{speech}
@@ -439,7 +439,7 @@ Going beyond the lecture: the ring axioms (\cref{def:ring}) already write $-a$ f
 
 \subsection{Integer Multiples and the Canonical Map \texorpdfstring{$\mathbb{Z} \to R$}{Z -> R}}
 
-\begin{speech}[00:15:05 - 00:17:10]
+\begin{speech}[00:15:05 - 00:17:21]
 Another convention about a ring is: I said that if I have $a$ as an element of the ring \inlinemetanote{writes: $a \in R$}, $-a$ \inlinemetanote{writes: $-a \in R$} we just write as $-a$, and by definition $-a$ is just $(-1) \times a$, and it's a canonical element of the ring.
 
 There's something else: we can also look at $a + a$ \inlinemetanote{writes: $a + a$}, and this is defined as $2a$ \inlinemetanote{writes: $= 2a$}. You can take $a + a + a$ \inlinemetanote{writes: $a + a + a$} $n$ times \inlinemetanote{draws an underbrace labeled $n$}; this is what this term $na$ is defined to be \inlinemetanote{writes: $= na$}.
@@ -502,7 +502,7 @@ This map $\phi \colon \mathbb{Z} \to R$ requires absolutely no choices: it is en
 \section{Ring Homomorphisms}
 \subsection{Standing Convention: Commutativity and Units}
 
-\begin{speech}[00:17:10 - 00:18:44]
+\begin{speech}[00:17:21 - 00:18:44]
 Let $R_1$ and $R_2$ be two rings \inlinemetanote{writes: let $R_1$ and $R_2$ be two rings}.
 
 Now, maybe I'll say a little bit more about these rings. For this class, as I said, if I consider totally abstract rings --- like totally arbitrary rings here \inlinemetanote{points to ring axioms on the upper left board} --- I have not assumed the multiplication is commutative. For a lot of things we don't, and sometimes we do, but when I say \qt{rings} in this class from now on, I will mean a ring that has commutative multiplication \inlinemetanote{writes: Ring: commutative mult.} and always has a unit: $1$ \inlinemetanote{writes: unit $1$}.
@@ -814,7 +814,7 @@ The lecture states this without proof. For $a, b \in \mathbb{Z}$, the operations
 \section{The Kernel of a Ring Homomorphism and Ideals}
 \subsection{Definition of the Kernel}
 
-\begin{speech}[00:30:49 - 00:32:06]
+\begin{speech}[00:30:57 - 00:32:06]
 There are lots of interesting examples; I'm not going to get to them all today. But I want to say that \inlinemetanote{pushes up the lower board} for homomorphisms, like for vector spaces, whenever you have one, you can consider the kernel and the image. \inlinemetanote{erases the board that came down: the definition of a ring homomorphism and the proof of $f(0)=0$} And it turns out, in a maybe surprising way, that for ring theory, the notion of the kernel turns out to be much more important than the notion of the image.
 
 In linear algebra, if you have a homomorphism between two vector spaces --- did you use the word \qt{homomorphism}? You could also say \qt{linear transformation}; both those words are used --- if you have a linear transformation between two vector spaces, there's the notion of its kernel (those are the elements that go to zero) and the notion of its image. And they're both subvector spaces. In linear algebra, these things are kind of on similar footing. But in ring theory, when you have a homomorphism, there's again the kernel and the image. So, we will start with the kernel first; probably next time we'll say a little bit about the image.
@@ -833,7 +833,7 @@ Multiples of $n$.
 \end{student}
 
 \begin{speech}[00:32:57 - 00:33:17]
-Yeah. The kernel here is exactly all multiples of $n$, and this is often denoted $n\mathbb{Z}$ \inlinemetanote{writes \qt{$n\mathbb{Z}$} under $\ker(f)$}. This is equal to the set of multiples of $n$ \inlinemetanote{writes: $\subset$ mults of $n$}. That's the kernel.
+Yeah. The kernel here is exactly all multiples of $n$, and this is often denoted $n\mathbb{Z}$ \inlinemetanote{writes \qt{$n\mathbb{Z}$} under $\ker(f)$}. This is equal to the set of multiples of $n$ \inlinemetanote{writes: $\leftarrow$ mults of $n$}. That's the kernel.
 \end{speech}
 
 \begin{content}[Definition of the Kernel of a Ring Homomorphism]
@@ -1022,7 +1022,7 @@ Hence, $\ker(f)$ satisfies all axioms of an ideal.
 \subsection{Ideals in a Field}
 
 \begin{speech}[00:39:13 - 00:40:05]
-What are its ideals? What are the ideals of a field? Because a field is a ring, so it has the notion of ideals. Every abstract concept of a ring, we can apply to a field, because a field is a particular type of ring: it's a ring where we have multiplicative inverses for non-zero elements. So, what could be an ideal here? What are the ideals?
+What are the ideals of a field? Because a field is a ring, so it has the notion of ideals. Every abstract concept of a ring, we can apply to a field, because a field is a particular type of ring: it's a ring where we have multiplicative inverses for non-zero elements. So, what could be an ideal here? What are the ideals?
 
 I'll start with one simple thing: if I just take $I = \{0\}$ \inlinemetanote{writes: $I = \{0\}$}. Then zero is in $I$. It is an abelian subgroup just by itself, because $0 + 0 = 0$, and everything... you know, zero is sufficient unto itself \inlinemetanote{laughter}, let us say. And it has this multiplicative property, because if I multiply by anybody, it stays zero. So, zero is always an ideal.
 

@@ -39,7 +39,7 @@ Let $G$ be a finite group of order $n = p^k m$, where $p$ is a prime and $(p, m)
 As in the earlier lectures, $\subset$ is the board's sign for subsets and subgroups (Week 4, \cref{not:subset-board}).
 \end{aiNote}
 
-\begin{speech}[00:01:49 - 00:02:55]
+\begin{speech}[00:01:49 - 00:03:02]
 So, we can answer this because it gives an example of a different group action we didn't have. So, we have $G$ here, we've picked our $p$, so the set of $p$-Sylow subgroups equals $V$, so this $V$ is the set of all subgroups, say $S$ in $G$, where $S$ has size $p^k$ \inlinemetanote{writes \qt{$G$}, \qt{$p$-Sylow subgrps}, \qt{$\implies V = \{$}, and \qt{$S \subset G \mid |S| = p^k \}$}}.
 
 This is a finite set, and I want to count the number. So, this question is: what is the cardinality of this \inlinemetanote{writes: $|V| = ?$}?
@@ -70,7 +70,7 @@ The number $|V|$ of $p$-Sylow subgroups of $G$ satisfies:
 
 \begin{proofWrapper}[Proof of \cref{thm:sylow-iv}]
 
-\begin{speech}[00:02:55 - 00:04:36]
+\begin{speech}[00:03:02 - 00:04:36]
 So, I want to prove this now: proof \inlinemetanote{writes: Proof:}. We start with a $p$-Sylow subgroup, with one of them \inlinemetanote{writes: Start with $P \in V$}. So, we have the subgroup $P$ inside $G$ where the order is $p^k$ \inlinemetanote{writes \qt{$P \subset G$} and \qt{$|P| = p^k$}}. Okay?
 
 And now we're going to act on this set $V$. So, the idea in all of these Sylows is picking the right group action. Here's the idea: $G$ acts on $V$ by conjugation, meaning that if I have an element of $G$, and I have a $Q$ --- so this is an element of the group and this is a $p$-Sylow subgroup --- then I can define the action to be $g Q g^{-1}$, which is a new $p$-Sylow subgroup, or maybe new, who says \inlinemetanote{writes \qt{Idea:}, \qt{$G \curvearrowright V$ by conjug.}, \qt{$\phi(g, Q) = g Q g^{-1}$}, and \qt{$G$}, \qt{$V$}, \qt{$V$} under $g$, $Q$ and $g Q g^{-1}$, each with a small arrow pointing up}.
@@ -381,13 +381,13 @@ For the $3$-cycles, the elements of $S_4$ that commute with $(123)$ form the sub
 
 \end{proofWrapper}
 
-\begin{speech}[00:20:42 - 00:21:38]
+\begin{speech}[00:20:42 - 00:20:57]
 So, that's the non-brute-force way. And if you understand this argument, you can prove something else, which is kind of crucial for Algebra $2$, which I mention here \inlinemetanote{raises the $A_4$ board and erases the lower board}.
 \end{speech}
 
 \section{Simple Groups and the Simplicity of \texorpdfstring{$A_5$}{A5}}
 
-\begin{speech}[00:21:38 - 00:22:28]
+\begin{speech}[00:21:29 - 00:22:28]
 So, here we were lucky because we were searching for any subgroup, it just happened that a subgroup of order $6$ had to be normal, so we could use properties of normal subgroups, which is easier to handle.
 
 So, the natural generalization of this argument --- let's do it for $A_5$. It's a definition: $G$ is a simple --- it's a definition of this term, \newterm{simple} --- finite group, well let's just say doesn't have to be finite, simple group, and this is the definition: $G$ has no non-trivial normal subgroups \inlinemetanote{writes \qt{Def.}, \qt{$G$ is a simple} (underlined), \qt{finite}, then erases \qt{finite} and writes \qt{group}, a vertical double arrow marked \qt{def}, and \qt{$G$ has no nontrivial Normal Subgroups.}}.
@@ -879,7 +879,7 @@ the fundamental algebraic problem is to solve the polynomial equation:
 \]
 \end{content}
 
-\begin{speech}[00:49:35 - 00:51:15]
+\begin{speech}[00:49:35 - 00:50:59]
 Okay, so, let us think about how to organize that.
 
 So, it could be that if $f$ factors, so that means $f$ is equal to $g_1$ times $g_2$, where these are polynomials \inlinemetanote{writes \qt{If $f$ factors in $k[x]$}, \qt{$f = g_1 \cdot g_2$}, and \qt{poly.} below $g_1 \cdot g_2$}. That has to do with this unique factorization, and we have thought about factorization and we know that some polynomials factor, some don't.
@@ -897,7 +897,7 @@ f(\alpha) = 0 \iff g_1(\alpha) \cdot g_2(\alpha) = 0 \iff \text{either } g_1(\al
 This reduces the problem of solving $f(\alpha) = 0$ to solving the equations for $g_1$ and $g_2$, each of which has strictly lower degree.
 \end{content}
 
-\begin{speech}[00:51:15 - 00:52:35]
+\begin{speech}[00:51:04 - 00:52:35]
 So, this means --- this is a very elementary idea which is, you know, already in any form of high school you went to: if you're trying to solve a polynomial and the polynomial factors, factor it, and try to find a root of one of the factors.
 
 So, this means we should restrict to the case where $f$ is irreducible \inlinemetanote{writes and underlines \qt{irreducible}: This means we should restrict to case where $f$ is irreducible.}. This is using the language of unique factorization: $f$ is irreducible, that means $f$ does not factor. So, the first thing to do, we only think about polynomials which are irreducible, because if they're reducible, we would reduce them and try to solve one of the pieces.
@@ -918,17 +918,17 @@ By factoring, we restrict attention to the case where $f \in k[x]$ is \newterm{i
 \begin{speech}[00:52:35 - 00:53:36]
 Something else --- so, do you remember this term \qt{irreducible}?
 
-Something else is that we could try to solve a polynomial that's linear, like $c_1 x + c_2$ \inlinemetanote{writes: $f = c_1 x + c_2$}. Then we'd have to solve this: $c_1 \alpha + c_2 = 0$, where these $c_1$ and $c_2$ are in our field \inlinemetanote{writes \qt{$c_1 \alpha + c_2 = 0$} and \qt{$c_1, c_2 \in k$}}. This is also silly, because this is linear algebra \inlinemetanote{writes \qt{lin alg} below $c_1 \alpha + c_2 = 0$}.
+Something else is that we could try to solve a polynomial that's linear, like $c_1 x + c_2$ \inlinemetanote{writes: $f = c_1 x + c_2$}. Then we'd have to solve this: $c_1 \alpha + c_2 = 0$, where these $c_1$ and $c_2$ are in our field \inlinemetanote{writes \qt{$c_1 x + c_2 = 0$} and \qt{$c_1, c_2 \in k$}}. This is also silly, because this is linear algebra \inlinemetanote{writes \qt{lin alg} below $c_1 x + c_2 = 0$}.
 
 We know this, that either it has infinitely many solutions or it has a solution. We're not worried about solving linear polynomials. So, the interesting case --- although it's okay, this is still irreducible \inlinemetanote{adds \qt{irr} above $f = c_1 x + c_2$} --- the interesting case for us will be: case is $f$ is irreducible and the degree of $f$ is at least $2$ \inlinemetanote{writes: Interesting case is: $f$ is irr, and $\operatorname{dg}(f) \ge 2$}.
 
 But this \qt{$f$ is irreducible} in degree $1$ will be contained in the theory, although we just don't have many questions about it, because we know how to solve linear. All right?
 \end{speech}
 
-\begin{speech}[00:53:36 - 00:54:37]
+\begin{speech}[00:53:36 - 00:54:42]
 So, all of this is saying that, all right, if we're interested in solving, we have this field $k$, I have a polynomial $f \in k[x]$, and I will just start at the beginning that $f$ is irreducible, and usually degree of $f$ is at least $2$ \inlinemetanote{draws vertical divider lines and writes \qt{$k$}, \qt{$f \in k[x]$}, \qt{$f$ is irr.}, and \qt{(usually $\operatorname{dg}(f) \ge 2$)}}. And one more condition, which is very standard, is that $f$ is monic, because, you know, if you're trying to solve the polynomial, you can divide by the leading coefficient and make it monic, it doesn't matter \inlinemetanote{writes: $f$ is monic}. So, these are just kind of standard. If I'm trying to solve... Okay, so...
 
-And it is a fact that you can't always solve. This is a fact that you grow up with, it's some sad fact you learn at some point in your life: you cannot always solve these polynomials.
+And it is a fact that you can't always solve. This is a fact that you grow up with, it's some sad fact you learn at some point in your life: you cannot always solve these polynomials. So, this was basically some kind of review of the notation, but...
 \end{speech}
 
 \begin{content}[Standard Setup for Root-Finding]
@@ -948,7 +948,7 @@ All right, so, if you ever find this, here's the first proposition: that if $f$ 
 
 So, this is something we proved before. This uses --- I'm not going to prove it again --- this uses the division algorithm \inlinemetanote{writes \qt{Div alg for $k[x]$} after a large opening parenthesis}.
 
-Do you remember this argument? Maybe I should write it: you write $f$ is equal to some $g$ times $(x - a)$ --- this is the division algorithm --- plus $f(a)$ \inlinemetanote{writes: $f = g \cdot (x - \alpha) + f(\alpha)$}. When you do the division algorithm here, the remainder is a constant, and that constant has to be $f(a)$. So, if this (i.e., $f(a)$) is zero, is if and only if $x - a$ divides $f$. Okay?
+Do you remember this argument? Maybe I should write it: you write $f$ is equal to some $g$ times $(x - \alpha)$ --- this is the division algorithm --- plus $f(\alpha)$ \inlinemetanote{writes: $f = g \cdot (x - \alpha) + f(\alpha)$}. When you do the division algorithm here, the remainder is a constant, and that constant has to be $f(\alpha)$. So, if this (i.e., $f(\alpha)$) is zero, is if and only if $x - \alpha$ divides $f$. Okay?
 \end{speech}
 
 \begin{content}[Roots and Divisibility by Linear Factors]
@@ -1095,7 +1095,7 @@ Indeed, $1 \in (f)$ would mean $1 = f \cdot q$ for some $q \in k[x]$, making $f$
 \textbf{Condition 2 (Maximality):} Whenever $I \subset k[x]$ is an ideal with $(f) \subset I \subset k[x]$, either $I = (f)$ or $I = k[x]$.
 \end{content}
 
-\begin{speech}[01:05:54 - 01:08:17]
+\begin{speech}[01:05:54 - 01:07:54]
 So, how do we prove this? We need to prove this, so suppose $(f) \subset I \subset k[x]$ \inlinemetanote{writes: Suppose $(f) \subset I \subset k[x]$}.
 
 But what we know: since $k[x]$ is a $\mathrm{PID}$, this implies that $I$ is actually generated by one element, because it's a principal ideal domain \inlinemetanote{writes \qt{Since $k[x]$ is a PID} and \qt{$\implies I = (g)$}}.
@@ -1128,7 +1128,7 @@ Therefore, $(f)$ is a maximal ideal of $k[x]$, and consequently $K = \faktor{k[x
 
 \end{proofWrapper}
 
-\begin{speech}[01:08:17 - 01:09:07]
+\begin{speech}[01:07:54 - 01:09:07]
 The first step is to understand for this granting of the wish that this $\faktor{k[x]}{(f)}$ is a field. It's born a ring (i.e., it is constructed as a quotient ring), but since it's maximal, it's a field. So, that's one.
 
 Okay. The second thing --- see, it's all going to be very simple and almost tautological, and you're going to regret you made this wish \inlinemetanote{erases the lower chalkboard}.
@@ -1303,10 +1303,10 @@ As the lecturer emphasizes, encountering an irreducible polynomial $f \in k[x]$ 
 
 \subsection{Uniqueness of the Extension: \texorpdfstring{$K \cong k(\beta)$}{K iso k(beta)}}
 
-\begin{speech}[01:18:26 - 01:19:02]
+\begin{speech}[01:18:26 - 01:19:13]
 But you could say that... you could tell the \emph{Wunschgeist} that, \qt{Okay, I admit this is kind of correct, but it's so tautological, it seems like a waste of a wish.}
 
-And before we go to the second wish, the retort to that is that not only does this answer the original question, but it is in fact the \emph{only} answer to the original question. That's the second part, that's the second theorem which I'll explain. That there is no other answer to this wish, it's only this.
+And before we go to the second wish, the retort to that is that not only does this answer the original question, but it is in fact the \emph{only} answer to the original question. That's the second part, that's the second theorem which I'll explain. That there is no other answer to this wish, it's only this. And I'll explain that in a moment... or maybe more precisely, in a sense it is only this.
 \end{speech}
 
 \begin{speech}[01:19:37 - 01:21:05]
@@ -1314,7 +1314,7 @@ If you view it as, all right, that's the dialogue with the genie, you could say,
 
 And the theorem is the following: Theorem: we start always with $k$ is our ground field, $f$ irreducible \inlinemetanote{writes \qt{Thm:}, \qt{$k$ field}, and \qt{$f \in k[x]$ irr.}}.
 
-Then suppose we have an extension, a field extension $F$ over $k$ --- so, this is a field extension, I could write it here if you want, field extension, so they're both fields, $k$ is a subfield of $F$ --- where there exists an element here such that $f$ of $\beta$ is zero \inlinemetanote{writes \qt{Suppose we have extension}, draws $F$ over $k$ connected by a vertical line, and writes \qt{field extension} above $F$, \qt{where $\exists \beta \in F$}, and \qt{s.t.\ $f(\beta) = 0$}}.
+Then suppose we have an extension, a field extension $F$ over $k$ --- so, this is a field extension, I could write it here if you want, field extension, so they're both fields, $k$ is a subfield of $F$ --- where there exists an element here (i.e., $\beta \in F$) such that $f$ of $\beta$ is zero \inlinemetanote{writes \qt{Suppose we have extension}, draws $F$ over $k$ connected by a vertical line, and writes \qt{field extension} above $F$, \qt{where $\exists \beta \in F$}, and \qt{s.t.\ $f(\beta) = 0$}}.
 
 This is the hypothesis of the theorem --- I haven't finished the conclusion, but the hypothesis: suppose you found some other field that's an extension of $k$, such that in that field the polynomial you're trying to solve has a root. Okay? So, this is kind of the general case. This is like considering every possible way you could have done it. The answer here (i.e., earlier) was just one way, it was the field big $K$, but this is: we consider every possible way.
 \end{speech}
@@ -1344,7 +1344,7 @@ k(\beta) := \bigcap_{\substack{L \subset F \text{ subfield} \\ k \subset L, \; \
 \end{steps}
 \end{content}
 
-\begin{speech}[01:22:43 - 01:24:23]
+\begin{speech}[01:22:43 - 01:24:48]
 So, this is the conclusion: then there exists a canonical isomorphism $\phi$ from our $K$ --- that's the one that was the first one --- and this is a subfield (i.e., $k$ is a subfield of both), to this subfield \inlinemetanote{writes \qt{Then $\exists$ canonical isom.\ $\phi \colon$} and draws the triangle diagram with $K \xrightarrow{\sim} k(\beta)$ at top and $k$ below}.
 
 I have to prove this theorem, but the statement is a little complicated, so we will discuss it a little bit. The idea here is: this theorem is supposed to explain why there's no other construction than what you were given at the beginning, this big field. The idea was that you suppose you find any field where I have a root. This field has this subfield which just contains $k$ and $\beta$, and it's the smallest thing that contains that. That thing has to be isomorphic to the original construction. There's no other possibility.
@@ -1352,6 +1352,8 @@ I have to prove this theorem, but the statement is a little complicated, so we w
 I mean, of course this $F$ could be bigger --- that's of course true --- but the minimal elements in $F$ that are a subfield that contains $k$ and $\beta$, that has to be just the one that's given. There's no other possibility.
 
 So, this is the sense in the claim that the original answer --- this is the only solution to the problem \inlinemetanote{writes \qt{This is the sense}, \qt{in the claim}, and \qt{$K \ni \alpha$} over \qt{$k$} and \qt{only soln}}. Let's see if I have time to prove it. Probably.
+
+The proof of this is also entirely tautological.
 \end{speech}
 
 \begin{content}[Statement of the Uniqueness Theorem]
@@ -1539,7 +1541,7 @@ Then the final thing is what's the image \inlinemetanote{writes $\bar{\phi}$ abo
 
 Well, the image has to be a field, is a subfield, because this is a field, and the homomorphic images of fields have to be fields, so it's a subfield \inlinemetanote{writes \qt{$\operatorname{Im}(\bar{\phi}) \subset F$} and \qt{is a subfield}}. And it sits in between: this is the image, it's a subfield that sits in between, and it contains $\beta$ \inlinemetanote{draws a tower $F$ over $\operatorname{Im}(\bar{\phi})$ over $k$ and writes \qt{$\ni \beta$} next to $\operatorname{Im}(\bar{\phi})$}.
 
-And now the claim is this is the smallest subfield that contains that and $\beta$, and the reason for that is the only thing in this field are polynomials in $k$ and $\beta$ --- that's it, because that's just the image of this, are polynomials in $k$ and $\beta$, so polynomials in $\beta$ with coefficients $k$. So, that means that the image is the smallest subfield \inlinemetanote{writes: $\operatorname{Im}(\phi) = k(\beta)$}.
+And now the claim is this is the smallest subfield that contains that (i.e., $k$) and $\beta$, and the reason for that is the only thing in this field are polynomials in $k$ and $\beta$ --- that's it, because that's just the image of this, are polynomials in $k$ and $\beta$, so polynomials in $\beta$ with coefficients $k$. So, that means that the image is the smallest subfield \inlinemetanote{writes: $\operatorname{Im}(\phi) = k(\beta)$}.
 \end{speech}
 
 \begin{content}[Identifying the Image with \texorpdfstring{$k(\beta)$}{k(beta)}]
