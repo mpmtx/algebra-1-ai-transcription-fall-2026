@@ -562,7 +562,7 @@ So, Step 1... there's a lot of steps, and as usual, I don't do all of them... \i
 \begin{content}[The Quotient Ring Construction: Roadmap]
 Let $R$ be a commutative ring with identity $1$, and let $I \subset R$ be an ideal. Our objective is to construct a new ring:
 \begin{equation}\label{eq:quotient-ring-symbol}
-\faktor{R}{I} = (\faktor{R}{I}, +, \cdot, 0_{\faktor{R}{I}}, 1_{\faktor{R}{I}}),
+\faktor{R}{I} = \left(\faktor{R}{I}, +, \cdot, 0_{\faktor{R}{I}}, 1_{\faktor{R}{I}}\right),
 \end{equation}
 called the \newterm{quotient ring} (or residue class ring) of $R$ modulo $I$.
 
@@ -907,7 +907,7 @@ Okay, so, are there any questions about this?
 \begin{theorem}[The Quotient Ring \texorpdfstring{$(\faktor{R}{I}, +, \cdot, \bar{0}, \bar{1})$}{(R/I, +, ., 0, 1)}]\label[theorem]{thm:quotient-ring-structure}
 Let $R$ be a commutative ring with identity, and let $I \subset R$ be an ideal. The quintuple:
 \begin{equation}\label{eq:quotient-ring-quintuple}
-(\faktor{R}{I}, +, \cdot, \bar{0}, \bar{1})
+\left(\faktor{R}{I}, +, \cdot, \bar{0}, \bar{1}\right)
 \end{equation}
 equipped with the operations on classes:
 \[
@@ -1013,9 +1013,9 @@ Anyway, so, the point: we have to show this is well-defined. \inlinemetanote{wri
 \end{speech}
 
 \begin{speech}[00:55:09 - 00:56:41]
-So, what does that mean? If we take another name with somebody else in the equivalence class, it satisfies this equation; \inlinemetanote{writes: $x' = x + i, \ i \in \ker(f), \ \bar{x'} = \bar{x}$} then we must check that $\bar{f}$ of this is equal to $\bar{f}$ of that. \inlinemetanote{writes: We must check $\bar{f}(\bar{x'}) = \bar{f}(\bar{x})$} We have to check it.
+So, what does that mean? If we take another name with somebody else in the equivalence class, it satisfies this equation; \inlinemetanote{writes: $x' = x + i, \ i \in \ker(f), \ \overline{x'} = \bar{x}$} then we must check that $\bar{f}$ of this is equal to $\bar{f}$ of that. \inlinemetanote{writes: We must check $\bar{f}(\overline{x'}) = \bar{f}(\bar{x})$} We have to check it.
 
-Well, let's see. What is this? $\bar{f}$ of this --- here we use the definition --- that's $f$ of $x'$, \inlinemetanote{writes: $\bar{f}(\bar{x'}) \stackrel{\text{def}}{=} f(x')$} and then we use the definition of $x'$, that's $f$ of $x + i$. \inlinemetanote{writes: $= f(x + i)$} Okay, now what do we do?
+Well, let's see. What is this? $\bar{f}$ of this --- here we use the definition --- that's $f$ of $x'$, \inlinemetanote{writes: $\bar{f}(\overline{x'}) \stackrel{\text{def}}{=} f(x')$} and then we use the definition of $x'$, that's $f$ of $x + i$. \inlinemetanote{writes: $= f(x + i)$} Okay, now what do we do?
 
 I should have said here very carefully that $i$ is in the kernel. \inlinemetanote{adds $i \in \ker(f)$} Yeah, so, what do we do here? Well, maybe you should expand this as $f(x) + f(i)$, \inlinemetanote{writes: $= f(x) + f(i)$} because $f$ itself is a homomorphism. Now $i$ is in the kernel, so, this is equal to $f(x)$, \inlinemetanote{writes: $= f(x)$} because $f(i)$ is zero. \inlinemetanote{writes \qt{$f(i) = 0$} underneath} And that's what we wanted, right? And this is equal to $\bar{f}$ of $\bar{x}$. \inlinemetanote{writes: $= \bar{f}(\bar{x})$} Okay, yeah.
 \end{speech}
@@ -1025,7 +1025,7 @@ Don't you need to first show that $\bar{f}$ is a homomorphism, because we are us
 \end{student}
 
 \begin{speech}[00:56:55 - 00:57:33]
-No, I'm just showing it's well-defined. I only want to show this is that. \inlinemetanote{points at $\bar{f}(\bar{x'}) = \bar{f}(\bar{x})$}
+No, I'm just showing it's well-defined. I only want to show this is that. \inlinemetanote{points at $\bar{f}(\overline{x'}) = \bar{f}(\bar{x})$}
 
 All this $f$ stuff is fine, because $f$ is a homomorphism. Remember that? There, $f$ is a homomorphism. \inlinemetanote{points at the top board}
 

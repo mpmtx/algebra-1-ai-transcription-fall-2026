@@ -278,7 +278,7 @@ g_1 \circ f = g_2 \circ f \implies g_1 = g_2.
 \end{content}
 
 \begin{aiNote}[Beyond the Lecture: Epimorphisms Need Not Be Surjective]
-The lecturer says that for the examples we know, epimorphism means surjectivity. This holds in $\mathbf{Set}$, $\mathbf{Grp}$ and $\mathbf{Vect}_K$, but not in $\mathbf{Ring}$: the inclusion $\iota \colon \mathbb{Z} \hookrightarrow \mathbb{Q}$ is an epimorphism without being surjective. Indeed, if $g_1, g_2 \colon \mathbb{Q} \to R$ are ring homomorphisms with $g_1 \circ \iota = g_2 \circ \iota$, then for $b \neq 0$ the element $g_k(b)$ is invertible with inverse $g_k(\frac{1}{b})$, so $g_1(\frac{a}{b}) = g_1(a) \, g_1(b)^{-1} = g_2(a) \, g_2(b)^{-1} = g_2(\frac{a}{b})$. For monomorphisms the slogan is safe: in $\mathbf{Set}$, $\mathbf{Grp}$, $\mathbf{Ring}$ and $\mathbf{Vect}_K$ they are exactly the injective homomorphisms. In particular, $\iota$ is both a monomorphism and an epimorphism in $\mathbf{Ring}$ without being an isomorphism: there is no ring homomorphism $\mathbb{Q} \to \mathbb{Z}$ at all, since $\frac{1}{2}$ would have to go to an inverse of $2$ in $\mathbb{Z}$.
+The lecturer says that for the examples we know, epimorphism means surjectivity. This holds in $\mathbf{Set}$, $\mathbf{Grp}$ and $\mathbf{Vect}_K$, but not in $\mathbf{Ring}$: the inclusion $\iota \colon \mathbb{Z} \hookrightarrow \mathbb{Q}$ is an epimorphism without being surjective. Indeed, if $g_1, g_2 \colon \mathbb{Q} \to R$ are ring homomorphisms with $g_1 \circ \iota = g_2 \circ \iota$, then for $b \neq 0$ the element $g_k(b)$ is invertible with inverse $g_k\left(\frac{1}{b}\right)$, so $g_1\left(\frac{a}{b}\right) = g_1(a) \, g_1(b)^{-1} = g_2(a) \, g_2(b)^{-1} = g_2\left(\frac{a}{b}\right)$. For monomorphisms the slogan is safe: in $\mathbf{Set}$, $\mathbf{Grp}$, $\mathbf{Ring}$ and $\mathbf{Vect}_K$ they are exactly the injective homomorphisms. In particular, $\iota$ is both a monomorphism and an epimorphism in $\mathbf{Ring}$ without being an isomorphism: there is no ring homomorphism $\mathbb{Q} \to \mathbb{Z}$ at all, since $\frac{1}{2}$ would have to go to an inverse of $2$ in $\mathbb{Z}$.
 \end{aiNote}
 
 \begin{aiNote}[Beyond the Lecture: The Opposite Category]
@@ -326,7 +326,7 @@ In the ring of residue classes modulo $6$ (\cref{def:residue-class-ring}), denot
 \end{align*}
 However, their product in the ring is:
 \[
-\bar{2} \cdot \bar{3} = \overline{2 \cdot 3} = \bar{6} = \bar{0} \in \mathbb{Z}/6\mathbb{Z}.
+\bar{2} \cdot \bar{3} = \overline{2 \cdot 3} = \bar{6} = \bar{0} \in \faktor{\mathbb{Z}}{6\mathbb{Z}}.
 \]
 \end{example}
 
@@ -559,12 +559,12 @@ The proposition specifies $m \in \mathbb{Z}_{>0}$. Let us examine the boundary c
 \begin{itemize}
     \item \textbf{Case $m = 1$:} The ideal is $1\mathbb{Z} = \mathbb{Z}$. The quotient ring is the zero ring:
     \[
-    \mathbb{Z}/1\mathbb{Z} \cong \{0\},
+    \faktor{\mathbb{Z}}{1\mathbb{Z}} \cong \{0\},
     \]
     where $\bar{1} = \bar{0}$. Since the definition of an integral domain explicitly requires $R \neq \{0\}$, $\mathbb{Z}/1\mathbb{Z}$ is \emph{not} an integral domain. This perfectly matches the number-theoretic convention that $1$ is not a prime number.
     \item \textbf{Case $m = 0$:} The zero ideal is $0\mathbb{Z} = \{0\}$. The quotient ring (in the general sense of \cref{def:quotient-ring-w4wed}, Week~4; \cref{def:residue-class-ring} asks for $n \ge 1$) is canonically isomorphic to the integers:
     \[
-    \mathbb{Z}/0\mathbb{Z} \cong \mathbb{Z}.
+    \faktor{\mathbb{Z}}{0\mathbb{Z}} \cong \mathbb{Z}.
     \]
     The integers $\mathbb{Z}$ are the prototypical integral domain.
 \end{itemize}
@@ -854,7 +854,7 @@ Consider the quotient ring $\faktor{\mathbb{Z}}{7\mathbb{Z}}$. The elements of t
 Since $7$ is a prime number, every non-zero residue class $\bar{x} \in \{\bar{1}, \bar{2}, \bar{3}, \bar{4}, \bar{5}, \bar{6}\}$ satisfies $\operatorname{GCD}(x, 7) = 1$. The zero class $\bar{0}$ is not coprime to $7$ (since $\operatorname{GCD}(0, 7) = 7 \neq 1$, or for example $14 \equiv 0 \pmod 7$ where $\operatorname{GCD}(14, 7) = 7$).
 Consequently, the group of units is:
 \begin{equation}\label{eq:units-z7z-set}
-\operatorname{Unit}(\faktor{\mathbb{Z}}{7\mathbb{Z}}) = \{\bar{1}, \bar{2}, \bar{3}, \bar{4}, \bar{5}, \bar{6}\}.
+\operatorname{Unit}\left(\faktor{\mathbb{Z}}{7\mathbb{Z}}\right) = \{\bar{1}, \bar{2}, \bar{3}, \bar{4}, \bar{5}, \bar{6}\}.
 \end{equation}
 The order of the unit group is $|\operatorname{Unit}(\faktor{\mathbb{Z}}{7\mathbb{Z}})| = 6$.
 \end{example}
@@ -981,14 +981,14 @@ Okay, let's stop. \inlinemetanote{lecture concludes; students applaud}
 \begin{proposition}[Cyclic Group Isomorphism]\label[proposition]{prop:z7z-cyclic-isomorphism}
 The multiplicative group of units $(\operatorname{Unit}(\faktor{\mathbb{Z}}{7\mathbb{Z}}), \cdot, \bar{1})$ is isomorphic to the additive cyclic group $(\faktor{\mathbb{Z}}{6\mathbb{Z}}, +, \bar{0})$:
 \begin{equation}\label{eq:z7z-isom-group}
-(\operatorname{Unit}(\faktor{\mathbb{Z}}{7\mathbb{Z}}), \cdot, \bar{1}) \cong (\faktor{\mathbb{Z}}{6\mathbb{Z}}, +, \bar{0}).
+\left(\operatorname{Unit}\left(\faktor{\mathbb{Z}}{7\mathbb{Z}}\right), \cdot, \bar{1}\right) \cong \left(\faktor{\mathbb{Z}}{6\mathbb{Z}}, +, \bar{0}\right).
 \end{equation}
 \end{proposition}
 
 \begin{proof}
 Let $a = \bar{3} \in \operatorname{Unit}(\faktor{\mathbb{Z}}{7\mathbb{Z}})$. We define the mapping $\Phi \colon \operatorname{Unit}(\faktor{\mathbb{Z}}{7\mathbb{Z}}) \to \faktor{\mathbb{Z}}{6\mathbb{Z}}$ by sending powers of the generator $a$ to their integer exponents modulo $6$:
 \begin{align*}
-    \Phi \colon \operatorname{Unit}(\faktor{\mathbb{Z}}{7\mathbb{Z}}) &\to \faktor{\mathbb{Z}}{6\mathbb{Z}}, \\
+    \Phi \colon \operatorname{Unit}\left(\faktor{\mathbb{Z}}{7\mathbb{Z}}\right) &\to \faktor{\mathbb{Z}}{6\mathbb{Z}}, \\
     \bar{1} = a^0 &\mapsto \bar{0}, \\
     \bar{3} = a^1 &\mapsto \bar{1}, \\
     \bar{2} = a^2 &\mapsto \bar{2}, \\
@@ -1037,7 +1037,7 @@ Hence, $\Phi$ is a group homomorphism. Because $\Phi$ maps the generator $a$ of 
 \end{center}
 
 \begin{steps}[Disambiguating Residue Class Notations Across Groups]
-The bar notation $\bar{\cdot}$ operates over two distinct moduli in this isomorphism:
+The bar notation $\bar{x}$ operates over two distinct moduli in this isomorphism:
 \begin{itemize}
     \item In the domain $(\operatorname{Unit}(\faktor{\mathbb{Z}}{7\mathbb{Z}}), \cdot)$, bars denote residue classes modulo $7$ under multiplication: $\bar{x} = x + 7\mathbb{Z}$.
     \item In the codomain $(\faktor{\mathbb{Z}}{6\mathbb{Z}}, +)$, bars denote residue classes modulo $6$ under addition: $\bar{k} = k + 6\mathbb{Z}$.

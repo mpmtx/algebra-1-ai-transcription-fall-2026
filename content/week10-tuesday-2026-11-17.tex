@@ -722,7 +722,7 @@ From the group action $\phi \colon \faktor{\mathbb{Z}}{p^k\mathbb{Z}} \times \wi
     \node[anchor=south east, inner sep=0.15cm, figGray] at (-1.26, 1.23) {$\widehat{T}$};
     \node[anchor=south west, inner sep=0.15cm, figGray] at (1.26, 1.23) {$|\widehat{T}| = n$};
     \path (2.4, 0) -- (4.8, 0) node[midway, auto, swap, align=center, font=\small, inner sep=0.15cm] {I get\\canonically};
-    \node[inner sep=0.2cm] at (6.2, 0) {$\faktor{\mathbb{Z}}{p^k\mathbb{Z}} \times T \to T$};
+    \node[anchor=west, inner sep=0.15cm] at (4.8, 0) {$\faktor{\mathbb{Z}}{p^k\mathbb{Z}} \times T \to T$};
 \end{tikzpicture}
 \end{center}
 
@@ -1443,7 +1443,7 @@ Substituting $\#\text{fixed pts} = m$ into \eqref{eq:binomial-mod-p-fixed-pts} g
 \]
 By our initial decomposition $n = p^k m$ in \eqref{eq:n-pk-m-decomp}, all powers of $p$ were factored out of $n$, so $p \nmid m$, i.e.,
 \[
-m \neq 0 \bmod p \qquad \bigl(\text{formally, } \binom{n}{p^k} \equiv m \not\equiv 0 \pmod{p}\bigr).
+m \neq 0 \bmod p \qquad \left(\text{formally, } \binom{n}{p^k} \equiv m \not\equiv 0 \pmod{p}\right).
 \]
 Hence, $p \nmid \binom{n}{p^k}$, completing the proof of \cref{clm:binomial-nondivisibility}.
 \end{content}

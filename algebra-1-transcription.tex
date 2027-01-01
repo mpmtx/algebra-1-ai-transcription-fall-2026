@@ -76,6 +76,145 @@
 % Setzt global "Week" anstelle von "Chapter" (angepasst an english)
 \addto\captionsenglish{\renewcommand{\chaptername}{Week}}
 
+% --- QUOTIENTS AND BRACKETS (2027-01-01) ---
+% \faktor{R}{I} is stacked in displayed formulas only. In running text, headings, tables and figures it is printed as
+% R/I with a plain slash, because the stacked form is taller than the line and pushed the lines apart. In a quotient of
+% quotients such as (R/K)/J, the inner ones always have the plain slash.
+\NewCommandCopy{\displayfaktor}{\faktor}
+\newcommand*{\inlinefaktor}[2]{#1/{#2}}
+\DeclareRobustCommand*{\faktor}[2]{\mathchoice
+  {{\let\faktor\inlinefaktor \displayfaktor{#1}{#2}}}%
+  {\inlinefaktor{#1}{#2}}{\inlinefaktor{#1}{#2}}{\inlinefaktor{#1}{#2}}}
+% \left( ... \right) goes around content that is taller than plain brackets. mleftright gives it the spacing of plain
+% brackets (no gap after a function name, as in \phi\left(\frac{1}{y}\right)). \delimiterfactor says how much of the
+% content (in thousandths) a bracket has to cover before the next size is taken: with 800 in running text and 780 in
+% displayed formulas instead of TeX's 901, the brackets grow in smaller jumps.
+\usepackage{mleftright}
+\mleftright
+\delimiterfactor=800
+\everydisplay\expandafter{\the\everydisplay \delimiterfactor=780 }
+
+% --- LONGER BARS, HATS AND TILDES (2027-01-01) ---
+% The accents \bar, \hat and \tilde of the Palatino math font have one short length for all letters, and \widehat knows only
+% three. Here, they fit their letter: \bar{x}, \bar{12}, \hat{K}, \tilde{\phi}. Twice the same accent, as in \hat{\hat{r}},
+% gives two of the same length, one above the other.
+%
+% The bar is the macro \widebar by Hendrik Vogt (tex.stackexchange.com). It follows the slant of the letter and is, at each
+% end, shorter than the letter by a tenth of its width (the 10 in "\divide\@tempdima 10"; a larger number makes the bars
+% longer).
+\makeatletter
+% \accent@twice{\hat}{argument}{A}{B}: A if the argument is again \hat{...}, with its letter in \accent@letter; else B
+\newcommand*\accent@twice[2]{\accent@split#2\@empty\@empty\accent@end#1}
+\def\accent@split#1#2#3\accent@end#4{%
+  \def\accent@letter{#2}\def\reserved@a{#1\relax#3}\def\reserved@b{#4\relax\@empty\@empty}%
+  \ifx\reserved@a\reserved@b \expandafter\@firstoftwo \else \expandafter\@secondoftwo \fi}
+\let\save@mathaccent\mathaccent
+\newcommand*\if@single[3]{%
+  \setbox0\hbox{${\mathaccent"0362{#1}}^H$}%
+  \setbox2\hbox{${\mathaccent"0362{\kern0pt#1}}^H$}%
+  \ifdim\ht0=\ht2 #3\else #2\fi}
+\newcommand*\rel@kern[1]{\kern#1\dimexpr\macc@kerna}
+\newcommand*\widebar[1]{\@ifnextchar^{{\wide@bar{#1}{0}}}{\wide@bar{#1}{1}}}
+\newcommand*\wide@bar[2]{\if@single{#1}{\wide@bar@{#1}{#2}{1}}{\wide@bar@{#1}{#2}{2}}}
+\newcommand*\wide@bar@[3]{%
+  \begingroup
+  \def\mathaccent##1##2{%
+    \let\mathaccent\save@mathaccent
+    \if#32 \let\macc@nucleus\first@char \fi
+    \setbox\z@\hbox{$\macc@style{\macc@nucleus}_{}$}%
+    \setbox\tw@\hbox{$\macc@style{\macc@nucleus}{}_{}$}%
+    \dimen@\wd\tw@
+    \advance\dimen@-\wd\z@
+    \divide\dimen@ 3
+    \@tempdima\wd\tw@
+    \advance\@tempdima-\scriptspace
+    \divide\@tempdima 10
+    \advance\dimen@-\@tempdima
+    \ifdim\dimen@>\z@ \dimen@0pt\fi
+    \rel@kern{0.6}\kern-\dimen@
+    \if#31
+      \bar@line{\rel@kern{-0.6}\kern\dimen@\macc@nucleus\rel@kern{0.4}\kern\dimen@}%
+      \advance\dimen@0.4\dimexpr\macc@kerna
+      \let\final@kern#2%
+      \ifdim\dimen@<\z@ \let\final@kern1\fi
+      \if\final@kern1 \kern-\dimen@\fi
+    \else
+      \bar@line{\rel@kern{-0.6}\kern\dimen@#1}%
+    \fi
+  }%
+  \macc@depth\@ne
+  \let\math@bgroup\@empty \let\math@egroup\macc@set@skewchar
+  \mathsurround\z@ \frozen@everymath{\mathgroup\macc@group\relax}%
+  \macc@set@skewchar\relax
+  \let\mathaccentV\macc@nested@a
+  \if#31
+    \macc@nested@a\relax111{#1}%
+  \else
+    \def\gobble@till@marker##1\endmarker{}%
+    \futurelet\first@char\gobble@till@marker#1\endmarker
+    \ifcat\noexpand\first@char A\else
+      \def\first@char{}%
+    \fi
+    \macc@nested@a\relax111{\first@char}%
+  \fi
+  \endgroup
+}
+\let\bar@line\overline
+\newcommand*\bar@lines[1]{\overline{\overline{#1}}}
+\DeclareRobustCommand*{\bar}[1]{\accent@twice\bar{#1}%
+  {{\let\bar@line\bar@lines \expandafter\widebar\expandafter{\accent@letter}}}{\widebar{#1}}}
+% Hats and tildes are a tenth shorter than the letter at each end, too (the .8 below), but never shorter than the accent of
+% the font. The hat is drawn, with about the line width of the bars; the tilde is the one of the font, stretched. The letter
+% itself is set as usual, so its indices and exponents stay where they are without the accent. \widehat and \widetilde do
+% the same as \hat and \tilde.
+\newdimen\fit@width \newdimen\fit@skew \newdimen\fit@raise \newdimen\fit@em
+\newcount\fit@factor
+% \fit@accent{number of accents}{\hat}{drawing macro}{letter}
+\newcommand*\fit@accent[4]{\accent@twice{#2}{#4}%
+  {\expandafter\fit@again\expandafter{\accent@letter}{#1}{#2}{#3}}{\mathpalette{\fit@place{#1}#3}{#4}{#4}}}
+\newcommand*\fit@again[4]{\fit@accent{\numexpr#2+1\relax}{#3}{#4}{#1}}
+% the accents in a box of width zero, in front of the letter: #1 number, #2 drawing macro, #3 math style, #4 letter
+\newcommand*\fit@place[4]{\hbox to \z@{%
+  \macc@set@skewchar\relax
+  \setbox\z@\hbox{$\m@th#3#4\@empty{}\macc@skewchar$}%
+  \setbox\tw@\hbox{$\m@th#3#4\@empty\macc@skewchar$}%
+  \fit@skew\dimexpr\wd\tw@-\wd\z@\relax
+  \setbox\z@\hbox{$\m@th#3#4$}%
+  \let\reserved@a\textfont
+  \ifx#3\scriptstyle \let\reserved@a\scriptfont \fi
+  \ifx#3\scriptscriptstyle \let\reserved@a\scriptscriptfont \fi
+  \fit@em\fontdimen6\reserved@a\tw@
+  \fit@raise\dimexpr\ht\z@-\fontdimen5\reserved@a\tw@\relax
+  \ifdim\fit@raise<\z@ \fit@raise\z@ \fi
+  \kern\dimexpr.5\wd\z@+.8\fit@skew\relax
+  \fit@width.8\wd\z@
+  \setbox\tw@\hbox to \z@{\hss#2#3\hss}%
+  \count@#1\relax
+  \loop \raise\fit@raise\copy\tw@
+    \advance\count@\m@ne \ifnum\count@>\z@ \advance\fit@raise.165\fit@em \repeat
+  \hss}}
+\newcommand*\fit@bp[1]{\strip@pt\dimexpr(#1)*7200/7227\relax\space}
+\newcommand*\fit@hat[1]{%
+  \ifdim\fit@width<.31\fit@em \fit@width.31\fit@em \fi
+  \fit@skew\dimexpr.04\fit@width-.016\fit@em\relax % a wide hat is a little higher
+  \ifdim\fit@skew<\z@ \fit@skew\z@ \fi
+  \vbox to \dimexpr.69\fit@em+\fit@skew\relax{\vss\hbox to \z@{\pgfsys@invoke{q
+    \fit@bp{-.5\fit@width}\fit@bp{.535\fit@em}m
+    \fit@bp{\z@}\fit@bp{.633\fit@em+\fit@skew}l
+    \fit@bp{.5\fit@width}\fit@bp{.535\fit@em}l
+    \fit@bp{.5\fit@width+.012\fit@em}\fit@bp{.571\fit@em}l
+    \fit@bp{\z@}\fit@bp{.69\fit@em+\fit@skew}l
+    \fit@bp{-.5\fit@width-.012\fit@em}\fit@bp{.571\fit@em}l h f Q}\hss}}}
+\newcommand*\fit@tilde[1]{%
+  \fit@factor\numexpr\fit@width*1000/\dimexpr.33\fit@em\relax\relax
+  \ifnum\fit@factor<1000 \fit@factor1000 \fi
+  \scalebox{\strip@pt\dimexpr\fit@factor sp*65536/1000\relax}[1]{$\m@th#1\mathchar"047E$}}
+\DeclareRobustCommand*{\hat}[1]{\fit@accent1\hat\fit@hat{#1}}
+\DeclareRobustCommand*{\tilde}[1]{\fit@accent1\tilde\fit@tilde{#1}}
+\DeclareRobustCommand*{\widehat}[1]{\hat{#1}}
+\DeclareRobustCommand*{\widetilde}[1]{\tilde{#1}}
+\makeatother
+
 % ==========================================
 % GLOBAL COLOR PALETTE & VARIABLES
 % ==========================================

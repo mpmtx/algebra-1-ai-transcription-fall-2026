@@ -45,7 +45,7 @@ Going beyond the lecture: Gauss proved a form of the key lemma on primitive poly
 \begin{speech}[00:00:47 - 00:02:16]
 So, the first thing to note, which is not about the proof, it's just about examples \inlinemetanote{writes: Examples}: that if you know this result, then you can take any UFD you want, like $\mathbb{Z}$ is a UFD, so this result implies if I take the polynomial ring in one variable, or two variables, or any number of variables \inlinemetanote{writes \qt{$\mathbb{Z}$} and \qt{$\implies \mathbb{Z}[x], \mathbb{Z}[x, y], \dots$}} --- you can just keep applying this one after the other \inlinemetanote{points at \cref{thm:ufd-polynomial-ring-w7tue} on the board} --- that these are all UFDs.
 
-And also --- these are kind of the standard classical examples --- if I take the finite field $\mathbb{Z} \bmod p\mathbb{Z}$: every field is a UFD, so that means I take polynomials in finite fields, these, however many variables you want, as long as it's finitely many \inlinemetanote{writes \qt{$\mathbb{F}_p = \faktor{\mathbb{Z}}{p\mathbb{Z}}$} and \qt{$\implies \faktor{\mathbb{Z}}{p\mathbb{Z}}[x, y, z, \dots]$}}. These obey all the factorization rules that you are familiar with for the integers. The idea of: you have a polynomial, there's unique factorization into prime polynomials, and just whatever you remember about the integers --- not every single statement, but the parts about unique factorization --- they apply here.
+And also --- these are kind of the standard classical examples --- if I take the finite field $\mathbb{Z} \bmod p\mathbb{Z}$: every field is a UFD, so that means I take polynomials in finite fields, these, however many variables you want, as long as it's finitely many \inlinemetanote{writes \qt{$\mathbb{F}_p = \faktor{\mathbb{Z}}{p\mathbb{Z}}$} and \qt{$\implies (\faktor{\mathbb{Z}}{p\mathbb{Z}})[x, y, z, \dots]$}}. These obey all the factorization rules that you are familiar with for the integers. The idea of: you have a polynomial, there's unique factorization into prime polynomials, and just whatever you remember about the integers --- not every single statement, but the parts about unique factorization --- they apply here.
 
 And the other classical examples: you take the fields $\mathbb{Q}, \mathbb{C}, \mathbb{R}$, these are like the classical examples \inlinemetanote{writes \qt{$\mathbb{Q}, \mathbb{C}, \mathbb{R}$} and \qt{$\implies \mathbb{Q}[x, y, z]$}}. And one of the aspects of this course is that, if you see these rings --- there's a huge study of these rings, and this course is only the very beginning of this study --- but at least you'll know that you can factor things, and the rules of factorization work like in integers.
 \end{speech}
@@ -62,7 +62,7 @@ Applying \cref{thm:ufd-polynomial-ring-w7tue} iteratively to standard UFDs yield
     are all UFDs.
     \item \textbf{Polynomials over Finite Fields:} For any prime $p$, the finite field $\mathbb{F}_p = \faktor{\mathbb{Z}}{p\mathbb{Z}}$ is a field (\cref{prop:z-mod-m-domain}) and hence a UFD, so
     \[
-    \mathbb{F}_p = \faktor{\mathbb{Z}}{p\mathbb{Z}} \implies \faktor{\mathbb{Z}}{p\mathbb{Z}}[x, y, z, \dots]
+    \mathbb{F}_p = \faktor{\mathbb{Z}}{p\mathbb{Z}} \implies \left(\faktor{\mathbb{Z}}{p\mathbb{Z}}\right)[x, y, z, \dots]
     \]
     is a UFD in any finite number of variables.
     \item \textbf{Polynomials over $\mathbb{Q}$, $\mathbb{C}$, $\mathbb{R}$:} The fields $\mathbb{Q}, \mathbb{C}, \mathbb{R}$ are UFDs, so polynomial rings such as
@@ -101,7 +101,7 @@ The ring of Gaussian integers $\mathbb{Z}[i]$ (\cref{def:gaussian-integers}) pos
 \end{content}
 
 \begin{aiNote}[Beyond the Lecture: Why \texorpdfstring{$\mathbb{Z}[i]$}{Z[i]} is a Euclidean Domain]
-The Euclidean norm on $\mathbb{Z}[i]$ is $N(a + bi) := a^2 + b^2$ for $a, b \in \mathbb{Z}$. Given $\alpha, \beta \in \mathbb{Z}[i]$ with $\beta \neq 0$, writing $\alpha/\beta = u + vi \in \mathbb{Q}[i]$ ($u, v \in \mathbb{Q}$) and rounding $u, v$ to the nearest integers $m, n \in \mathbb{Z}$ gives $q := m + ni \in \mathbb{Z}[i]$ and $r := \alpha - q\beta$ with $N(r) \le \bigl(\frac{1}{4} + \frac{1}{4}\bigr) N(\beta) = \frac{1}{2} N(\beta) < N(\beta)$. Hence, $\mathbb{Z}[i]$ is Euclidean, therefore a PID, and therefore a UFD.
+The Euclidean norm on $\mathbb{Z}[i]$ is $N(a + bi) := a^2 + b^2$ for $a, b \in \mathbb{Z}$. Given $\alpha, \beta \in \mathbb{Z}[i]$ with $\beta \neq 0$, writing $\alpha/\beta = u + vi \in \mathbb{Q}[i]$ ($u, v \in \mathbb{Q}$) and rounding $u, v$ to the nearest integers $m, n \in \mathbb{Z}$ gives $q := m + ni \in \mathbb{Z}[i]$ and $r := \alpha - q\beta$ with $N(r) \le \left(\frac{1}{4} + \frac{1}{4}\right) N(\beta) = \frac{1}{2} N(\beta) < N(\beta)$. Hence, $\mathbb{Z}[i]$ is Euclidean, therefore a PID, and therefore a UFD.
 \end{aiNote}
 
 \subsection{Formal Power Series over a Field \texorpdfstring{$k[[x]]$}{k[[x]]}}

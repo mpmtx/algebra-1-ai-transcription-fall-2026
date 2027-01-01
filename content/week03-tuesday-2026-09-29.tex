@@ -212,7 +212,7 @@ First of all, let's do $10$. What is this? Well, the answer is $4$ --- you just 
 \begin{proposition}[Units in the Residue Class Ring]\label[proposition]{prop:units-mod-m-w3}
 Let $m \in \mathbb{Z}_{\ge 2}$. The group of units of the residue class ring $\faktor{\mathbb{Z}}{m\mathbb{Z}}$ (frequently denoted by $(\faktor{\mathbb{Z}}{m\mathbb{Z}})^*$ or $R^*$ for general rings) consists of those residue classes whose representatives are coprime to $m$ (on the board: $(x, m) = 1$):
 \begin{equation}\label{eq:units-mod-m}
-(\faktor{\mathbb{Z}}{m\mathbb{Z}})^* = \operatorname{Unit}(\faktor{\mathbb{Z}}{m\mathbb{Z}}) = \{ \bar{x} \in \faktor{\mathbb{Z}}{m\mathbb{Z}} \mid \operatorname{GCD}(x, m) = 1 \}.
+\left(\faktor{\mathbb{Z}}{m\mathbb{Z}}\right)^* = \operatorname{Unit}\left(\faktor{\mathbb{Z}}{m\mathbb{Z}}\right) = \left\{ \bar{x} \in \faktor{\mathbb{Z}}{m\mathbb{Z}} \;\middle|\; \operatorname{GCD}(x, m) = 1 \right\}.
 \end{equation}
 \end{proposition}
 
@@ -225,7 +225,7 @@ Consider the ring $\faktor{\mathbb{Z}}{10\mathbb{Z}} = \{ \bar{0}, \bar{1}, \bar
 \end{itemize}
 The remaining coprime residue classes form the group of units:
 \[
-(\faktor{\mathbb{Z}}{10\mathbb{Z}})^* = \{ \bar{1}, \bar{3}, \bar{7}, \bar{9} \}.
+\left(\faktor{\mathbb{Z}}{10\mathbb{Z}}\right)^* = \{ \bar{1}, \bar{3}, \bar{7}, \bar{9} \}.
 \]
 This is an abelian group of order $4$ under multiplication modulo $10$. For instance, the inverse of $\bar{3}$ is $\bar{7}$, since:
 \[
@@ -286,7 +286,7 @@ So, we have to take away $p - 1$, so, the answer is $p^2 - p$. \inlinemetanote{w
 \begin{definition}[Euler's Totient Function]\label[definition]{def:eulers-totient}
 The \newterm{Euler totient function} (or Euler's $\phi$-function) $\phi \colon \mathbb{Z}_{\ge 1} \to \mathbb{Z}_{\ge 1}$ is defined as the order of the group of units of $\faktor{\mathbb{Z}}{m\mathbb{Z}}$:
 \begin{equation}\label{eq:totient-def}
-\phi(m) \stackrel{\text{def}}{=} |(\faktor{\mathbb{Z}}{m\mathbb{Z}})^*| = \#\{ x \in \{0, 1, \dots, m-1\} \mid \operatorname{GCD}(x, m) = 1 \}.
+\phi(m) \stackrel{\text{def}}{=} \left|\left(\faktor{\mathbb{Z}}{m\mathbb{Z}}\right)^*\right| = \#\{ x \in \{0, 1, \dots, m-1\} \mid \operatorname{GCD}(x, m) = 1 \}.
 \end{equation}
 \end{definition}
 
@@ -457,7 +457,7 @@ The inverse $f(y)^{-1}$ exists in $F$ if and only if $f(y) \ne 0_F$:
 We managed to prove... But is this a definition? The answer is, of course, not: all you did was pick a particular name of this, and you gave a definition. You have to check that all the names give the same definition. That's the business about the rational numbers, which no one ever thinks about --- and it's better not to think about it, but unfortunately today we have to think about it.
 \inlinemetanote{moves to the lower board to erase and write}
 
-What do we have to do? \inlinemetanote{writes \qt{We are done with the Def of $g$}} We are done with the definition of $g$. But we must further check that if $x_1/y_1 = x_2/y_2$, \inlinemetanote{writes \qt{We must check that if $\frac{x_1}{y_1} = \frac{x_2}{y_2}$}} then $g(x_1/y_1) = g(x_2/y_2)$. \inlinemetanote{writes \qt{then $g(\frac{x_1}{y_1}) = g(\frac{x_2}{y_2})$}}
+What do we have to do? \inlinemetanote{writes \qt{We are done with the Def of $g$}} We are done with the definition of $g$. But we must further check that if $x_1/y_1 = x_2/y_2$, \inlinemetanote{writes \qt{We must check that if $\frac{x_1}{y_1} = \frac{x_2}{y_2}$}} then $g(x_1/y_1) = g(x_2/y_2)$. \inlinemetanote{writes \qt{then $g\left(\frac{x_1}{y_1}\right) = g\left(\frac{x_2}{y_2}\right)$}}
 
 You understand we have to check this, because that's the slipperiness of the rational numbers: they don't have a unique name.
 \end{speech}
@@ -625,7 +625,7 @@ establishing \eqref{eq:g-unit}. Thus, $g$ is a field homomorphism.
 \end{proof}
 
 \begin{proof}[Extension and Uniqueness (beyond the lecture)]
-The lecture proves existence only (\qt{the whole claim is existence}). The map $g$ extends $f$: for $x \in \mathbb{Z}$, $g(\frac{x}{1}) = f(x) f(1)^{-1} = f(x)$, since $f(1) = 1_F$. For uniqueness, let $\psi \colon \mathbb{Q} \to F$ be any field homomorphism with $\psi(x) = f(x)$ for all $x \in \mathbb{Z}$. For $y \neq 0$, $\psi(y) \, \psi(\frac{1}{y}) = \psi(1) = 1_F$, so $\psi(\frac{1}{y}) = f(y)^{-1}$, and therefore
+The lecture proves existence only (\qt{the whole claim is existence}). The map $g$ extends $f$: for $x \in \mathbb{Z}$, $g\left(\frac{x}{1}\right) = f(x) f(1)^{-1} = f(x)$, since $f(1) = 1_F$. For uniqueness, let $\psi \colon \mathbb{Q} \to F$ be any field homomorphism with $\psi(x) = f(x)$ for all $x \in \mathbb{Z}$. For $y \neq 0$, $\psi(y) \, \psi\left(\frac{1}{y}\right) = \psi(1) = 1_F$, so $\psi\left(\frac{1}{y}\right) = f(y)^{-1}$, and therefore
 \[
 \psi\left(\frac{x}{y}\right) = \psi(x) \, \psi\left(\frac{1}{y}\right) = f(x) f(y)^{-1} = g\left(\frac{x}{y}\right).
 \]
@@ -1434,7 +1434,7 @@ It is well-defined: $(r, s) \equiv (r', s')$ means $r s' = r' s$, hence $r s^{-1
 \end{content}
 
 \begin{aiNote}[{Beyond the Lecture: Textbook Notation and the Universal Property of $\operatorname{Frac}(R)$}]
-Textbooks usually write the field $\mathbb{Q}[i]$ of these notes as $\mathbb{Q}(i)$, and the ring $\mathbb{Z}_{1/3}$ as $\mathbb{Z}[\frac{1}{3}]$. The proof of \cref{thm:universal-property-q} carries over verbatim from $\mathbb{Z} \subset \mathbb{Q}$ to any integral domain $R$ and its canonical embedding $\iota \colon R \hookrightarrow \operatorname{Frac}(R)$, $r \mapsto \frac{r}{1}$: for every injective ring homomorphism $f \colon R \hookrightarrow K$ into a field $K$, there exists a unique ring homomorphism $g \colon \operatorname{Frac}(R) \to K$ with $g \circ \iota = f$, given by $g\bigl(\frac{r}{s}\bigr) = f(r) f(s)^{-1}$ (which is injective because $\operatorname{Frac}(R)$ is a field). Applied to the inclusion $\mathbb{Z}[i] \hookrightarrow \mathbb{Q}[i]$, it gives the map $\Phi$ of the proof after \cref{ex:frac-gaussian-integers}.
+Textbooks usually write the field $\mathbb{Q}[i]$ of these notes as $\mathbb{Q}(i)$, and the ring $\mathbb{Z}_{1/3}$ as $\mathbb{Z}\left[\frac{1}{3}\right]$. The proof of \cref{thm:universal-property-q} carries over verbatim from $\mathbb{Z} \subset \mathbb{Q}$ to any integral domain $R$ and its canonical embedding $\iota \colon R \hookrightarrow \operatorname{Frac}(R)$, $r \mapsto \frac{r}{1}$: for every injective ring homomorphism $f \colon R \hookrightarrow K$ into a field $K$, there exists a unique ring homomorphism $g \colon \operatorname{Frac}(R) \to K$ with $g \circ \iota = f$, given by $g\left(\frac{r}{s}\right) = f(r) f(s)^{-1}$ (which is injective because $\operatorname{Frac}(R)$ is a field). Applied to the inclusion $\mathbb{Z}[i] \hookrightarrow \mathbb{Q}[i]$, it gives the map $\Phi$ of the proof after \cref{ex:frac-gaussian-integers}.
 \end{aiNote}
 
 \begin{speech}[01:13:32 - 01:14:49]

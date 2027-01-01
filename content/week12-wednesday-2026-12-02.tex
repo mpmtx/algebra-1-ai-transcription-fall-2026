@@ -3,7 +3,7 @@
 \begin{overview}[Course Content Overview]
 This lecture transitions from general polynomial extension theory to a complete classification of finite fields:
 \begin{itemize}
-    \item \textbf{Recap of the Three Wishes ($\boxed{\mathrm{W1}}$--$\boxed{\mathrm{W3}}$):} Adjoining a root of an irreducible polynomial via $K = \faktor{k[x]}{(f)}$, splitting a general polynomial completely in its splitting field $E$, and factoring all polynomials over $k$ simultaneously in an algebraic closure $\overline{k}$.
+    \item \textbf{Recap of the Three Wishes ($\boxed{\mathrm{W1}}$--$\boxed{\mathrm{W3}}$):} Adjoining a root of an irreducible polynomial via $K = \faktor{k[x]}{(f)}$, splitting a general polynomial completely in its splitting field $E$, and factoring all polynomials over $k$ simultaneously in an algebraic closure $\bar{k}$.
     \item \textbf{Existence of Finite Fields of Order $p^n$:} Constructing $E$ as the splitting field of $f = x^{p^n} - x$ over $\mathbb{F}_p$ and using the formal derivative criterion to show $f$ has $p^n$ distinct roots.
     \item \textbf{Field Structure and Classification:} Proving that the root set $S$ contains $\mathbb{F}_p$ and is closed under field operations (so $E = S$ and $|E| = p^n$), and showing via Lagrange's theorem that every field of order $p^n$ is isomorphic to $E$.
     \item \textbf{Landscape of Fields and $\mathbb{F}_4$:} Contrasting continuous fields ($\mathbb{R}, \mathbb{C}, \mathbb{C}(x)$), algebraic number fields ($\mathbb{Q}, \mathbb{Q}(i)$), and finite fields ($\mathbb{F}_{p^n} = \mathbb{F}_q$), and constructing $\mathbb{F}_4 \cong \faktor{\mathbb{F}_2[x]}{(x^2 + x + 1)}$ explicitly.
@@ -87,13 +87,13 @@ And then, of course, wishes always come in threes, so there's a third wish. So, 
 
 So, the first one is we have $f$ irreducible, we want to find a root. That's the most modest. Here, we have $f$ is any polynomial, we want to factor it completely. And then the most greedy is we want to take any polynomial and factor that completely.
 
-And this direction leads to a theory, which is the theory of what's called... the answer to this --- there was an answer there, an answer here --- the answer here is what's called the \newterm{algebraic closure} \inlinemetanote{writes \qt{$\implies \overline{k}$ over $k$} and \qt{alg. closure}}. And the theory here is exactly as in the first two. Yeah?
+And this direction leads to a theory, which is the theory of what's called... the answer to this --- there was an answer there, an answer here --- the answer here is what's called the \newterm{algebraic closure} \inlinemetanote{writes \qt{$\implies \bar{k}$ over $k$} and \qt{alg. closure}}. And the theory here is exactly as in the first two. Yeah?
 \end{speech}
 
 \begin{content}[Third Wish: Factoring All Polynomials]
 \begin{itemize}
     \item \textbf{Setup ($\boxed{\mathrm{W3}}$):} Given a ground field $k$, we want to factor \emph{all} polynomials $f \in k[x]$ simultaneously in a single extension field.
-    \item \textbf{Result:} This leads to an extension $\overline{k}$ over $k$, the \newterm{algebraic closure} of $k$.
+    \item \textbf{Result:} This leads to an extension $\bar{k}$ over $k$, the \newterm{algebraic closure} of $k$.
 \end{itemize}
 \end{content}
 
@@ -112,7 +112,7 @@ Okay, so, today I wanted to make some comments... So, let's first do this applic
 \end{speech}
 
 \begin{content}[Summary of the Three Wishes]
-Completing the overview of $\boxed{\mathrm{W3}}$, the algebraic closure $\overline{k}$ over $k$ also satisfies existence and uniqueness up to $k$-isomorphism ($+$ Uniqueness), and will be covered next Tuesday ($\boxed{\text{NEXT TUES}}$) by Jeremy Feusi.
+Completing the overview of $\boxed{\mathrm{W3}}$, the algebraic closure $\bar{k}$ over $k$ also satisfies existence and uniqueness up to $k$-isomorphism ($+$ Uniqueness), and will be covered next Tuesday ($\boxed{\text{NEXT TUES}}$) by Jeremy Feusi.
 
 \begin{center}
 \begin{tabularx}{\linewidth}{@{}l l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
@@ -121,7 +121,7 @@ Completing the overview of $\boxed{\mathrm{W3}}$, the algebraic closure $\overli
     \midrule
     $\boxed{\mathrm{W1}}$ & $f \in k[x]$ irreducible & Find one root ($f(\alpha) = 0$) & $K = \faktor{k[x]}{(f)}$ over $k$ ($+$~Uniqueness) \\ \addlinespace
     $\boxed{\mathrm{W2}}$ & Any $f \in k[x]$ & Factor $f$ completely: $\prod_{i=1}^d (x - \alpha_i)$ & Splitting field $E$ over $k$ ($+$~Uniqueness) \\ \addlinespace
-    $\boxed{\mathrm{W3}}$ & Ground field $k$ & Factor all $f \in k[x]$ & Algebraic closure $\overline{k}$ over $k$ ($+$~Uniqueness) \\
+    $\boxed{\mathrm{W3}}$ & Ground field $k$ & Factor all $f \in k[x]$ & Algebraic closure $\bar{k}$ over $k$ ($+$~Uniqueness) \\
     \bottomrule
 \end{tabularx}
 \end{center}
@@ -132,7 +132,7 @@ Completing the overview of $\boxed{\mathrm{W3}}$, the algebraic closure $\overli
 \subsection{Constructing Finite Fields via Splitting Fields}
 
 \begin{speech}[00:06:53 - 00:08:48]
-So, the first question is: what finite fields do you know? And what has come up in this class is what we've been calling $\mathbb{F}_p$, or sometimes with an $F$ blackboard bold, and this is $\mathbb{Z} \bmod p\mathbb{Z}$ \inlinemetanote{writes: $\mathbb{F}_p = \bigl(\faktor{\mathbb{Z}}{p\mathbb{Z}}, +, \cdot, 0, 1\bigr)$}. And this is a field: it has addition, multiplication, $0, 1$, and it's a field because this is a prime, $p$ is prime \inlinemetanote{writes: $p$ prime}. So, we've seen that before.
+So, the first question is: what finite fields do you know? And what has come up in this class is what we've been calling $\mathbb{F}_p$, or sometimes with an $F$ blackboard bold, and this is $\mathbb{Z} \bmod p\mathbb{Z}$ \inlinemetanote{writes: $\mathbb{F}_p = (\faktor{\mathbb{Z}}{p\mathbb{Z}}, +, \cdot, 0, 1)$}. And this is a field: it has addition, multiplication, $0, 1$, and it's a field because this is a prime, $p$ is prime \inlinemetanote{writes: $p$ prime}. So, we've seen that before.
 
 We would like to construct... we can wonder about whether there are more fields, or how to think about finite fields in general. And this, the middle one \inlinemetanote{points at the W2 column on the upper board}, really gives us some nice way to think about it. Meaning that here is a field, $\mathbb{F}_p$, so that's our ground field, $k = \mathbb{F}_p$ \inlinemetanote{writes: $k = \mathbb{F}_p$}. And the second construction, this $\mathbf{W2}$ --- this Wish $2$ --- is a remarkable thing. All I do is I pick any polynomial here. I can easily write a polynomial \inlinemetanote{writes: $f \in \mathbb{F}_p[x]$}.
 
@@ -144,7 +144,7 @@ Well, you could say: why don't I use $\mathbf{W1}$? $\mathbf{W1}$ also produces 
 \begin{content}[Prime Fields and Applying \texorpdfstring{$\mathrm{W2}$}{W2} over \texorpdfstring{$\mathbb{F}_p$}{F\_p}]
 We begin with the known finite fields of prime order:
 \[
-\mathbb{F}_p := \bigl(\faktor{\mathbb{Z}}{p\mathbb{Z}}, +, \cdot, 0, 1\bigr), \qquad p \text{ prime}.
+\mathbb{F}_p := \left(\faktor{\mathbb{Z}}{p\mathbb{Z}}, +, \cdot, 0, 1\right), \qquad p \text{ prime}.
 \]
 Setting the ground field to $k := \mathbb{F}_p$ and choosing \emph{any} polynomial $f \in \mathbb{F}_p[x]$, the splitting field construction $\boxed{\mathrm{W2}}$ produces an extension field $E$ over $\mathbb{F}_p$, namely the splitting field of $f \in \mathbb{F}_p[x]$.
 
@@ -821,7 +821,7 @@ Writing $\alpha := \bar{x}$ and $\beta := \bar{x} + 1$, the characteristic-$2$ i
 
 \begin{overview}[Summary of Key Concepts]
 \begin{itemize}
-    \item \textbf{The Three Polynomial Wishes ($\boxed{\mathrm{W1}}$--$\boxed{\mathrm{W3}}$):} Adjoining a single root of an irreducible polynomial $f \in k[x]$ via $K = \faktor{k[x]}{(f)}$, factoring any $f \in k[x]$ completely in a splitting field $E$ over $k$, and factoring all polynomials over $k$ in the algebraic closure $\overline{k}$ (to be covered next lecture), each with uniqueness up to $k$-isomorphism.
+    \item \textbf{The Three Polynomial Wishes ($\boxed{\mathrm{W1}}$--$\boxed{\mathrm{W3}}$):} Adjoining a single root of an irreducible polynomial $f \in k[x]$ via $K = \faktor{k[x]}{(f)}$, factoring any $f \in k[x]$ completely in a splitting field $E$ over $k$, and factoring all polynomials over $k$ in the algebraic closure $\bar{k}$ (to be covered next lecture), each with uniqueness up to $k$-isomorphism.
     \item \textbf{Formal Derivative and Repeated Roots (\cref{def:formal-derivative}, \cref{prop:repeated-root-criterion}):} The algebraic derivative $\frac{d}{dx} \colon k[x] \to k[x]$ obeys the Leibniz rule (\cref{prop:leibniz-rule}); if $f \in E[x]$ has a repeated root $\gamma \in E$, then $(x - \gamma)$ divides both $f$ and $f'$.
     \item \textbf{Construction and Classification of Finite Fields (\cref{thm:finite-field-classification}):} For any prime $p$ and $n \ge 1$, the polynomial $f = x^{p^n} - x \in \mathbb{F}_p[x]$ has formal derivative $f' = -1$, so it has $p^n$ distinct roots $S$ in its splitting field $E$. Because $\mathbb{F}_p \subset S$ and $S$ is closed under $+$, $\cdot$, $-$, and multiplicative inverses, minimality of $E$ forces $E = S$ and $|E| = p^n$. Conversely, any field $F$ of order $p^n$ contains $\mathbb{F}_p$ and consists entirely of roots of $x^{p^n} - x$, hence $F \cong E$.
     \item \textbf{Three Families of Fields and $\mathbb{F}_4$ (\cref{ex:field-f4}):} Continuous fields ($\mathbb{R}, \mathbb{C}, \mathbb{C}(x)$), algebraic number fields ($\mathbb{Q}, \mathbb{Q}(i)$), and finite fields ($\mathbb{F}_p, \mathbb{F}_{p^n} = \mathbb{F}_q$); in particular, the unique $4$-element field $\mathbb{F}_4$ can be realized both as the splitting field of $x^4 - x$ over $\mathbb{F}_2$ and as $\faktor{\mathbb{F}_2[x]}{(x^2 + x + 1)}$.

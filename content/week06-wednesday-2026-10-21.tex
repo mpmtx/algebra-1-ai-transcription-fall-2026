@@ -305,12 +305,12 @@ p \mid C(fg).
 \]
 By \cref{exer:irred-prime-ufd}, because $R$ is a UFD, the irreducible element $p$ generates a prime ideal $(p) \subset R$. Consequently, the quotient ring:
 \[
-R / (p)
+\faktor{R}{(p)}
 \]
 is an integral domain (\cref{prop:quotient-integral-domain-prime}).
 The quotient map $R \to R / (p)$ (\cref{def:canonical-quotient-map}) induces a ring homomorphism on polynomial rings (by the universal property, \cref{thm:universal-property-polynomial-ring}, sending $x \mapsto x$; it reduces every coefficient):
 \begin{align*}
-\phi \colon R[x] &\to (R/(p))[x], \\
+\phi \colon R[x] &\to \left(\faktor{R}{(p)}\right)[x], \\
 \sum_{j=0}^m c_j x^j &\mapsto \sum_{j=0}^m \overline{c_j} x^j.
 \end{align*}
 Since $R/(p)$ is an integral domain, the polynomial ring $(R/(p))[x]$ is likewise an integral domain (\cref{thm:domain-poly-power-series}).
@@ -320,7 +320,7 @@ Applying $\phi$ to the product $fg$ and using the ring homomorphism property yie
 \]
 Because $p \mid C(fg)$, the prime $p$ divides every coefficient of $fg$. Therefore, every coefficient of $fg$ maps to $0$ in $R/(p)$, which implies:
 \[
-\phi(fg) = 0 \in (R/(p))[x].
+\phi(fg) = 0 \in \left(\faktor{R}{(p)}\right)[x].
 \]
 Thus, in the integral domain $(R/(p))[x]$, we have:
 \[

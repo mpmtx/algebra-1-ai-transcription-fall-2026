@@ -77,7 +77,7 @@ x &\longmapsto \bar{x}, \qquad \text{so that } q(x) = \bar{x}. \nonumber
 \end{content}
 
 \begin{aiNote}[Notation Conventions in the Lecture]
-Many algebra textbooks write $G_1 / \ker(f)$ inline for quotients, $\le$ for subgroups, $\trianglelefteq$ (or $\triangleleft$) for normal subgroups, and $\pi$ for the canonical quotient map. Throughout this lecture, the lecturer writes quotients as slanted fractions $\faktor{G_1}{\ker(f)}$, subgroups and normal subgroups with $\subset$ accompanied by text, the quotient map as $q$, the sign map as $\operatorname{Sign}$, the identity map as $\operatorname{Id}$, and conjugation by $z$ as $c_z$; we preserve the lecture's board notation.
+On the board, quotients are slanted fractions, with $G_1$ above and $\ker(f)$ below the stroke. These notes print them like this in displayed formulas and as $\faktor{G_1}{\ker(f)}$ in running text. Many algebra textbooks write $\le$ for subgroups, $\trianglelefteq$ (or $\triangleleft$) for normal subgroups, and $\pi$ for the canonical quotient map. Throughout this lecture, the lecturer writes subgroups and normal subgroups with $\subset$ accompanied by text, the quotient map as $q$, the sign map as $\operatorname{Sign}$, the identity map as $\operatorname{Id}$, and conjugation by $z$ as $c_z$; we preserve the lecture's board notation.
 \end{aiNote}
 
 \begin{speech}[00:02:40 - 00:03:49]
@@ -91,7 +91,7 @@ Okay. And it was crucial --- it was a point from yesterday --- it was crucial th
 \begin{insight}[Two Roles of the Same Equivalence Relation]
 The equivalence relation $\sim_H$ defined by a subgroup $H \subset G$ serves two distinct purposes across group theory:
 \begin{enumerate}[label=\textbf{(\arabic*)}]
-    \item \textbf{Counting in finite groups (Lagrange's Theorem):} For any subgroup $H$ of a finite group $G$, the equivalence classes $xH$ split $G$ into disjoint subsets of size $|H|$ each. This needs \emph{no normality} and yields $|G| = \bigl|\faktor{G}{H}\bigr| \cdot |H|$ (\cref{thm:lagrange}).
+    \item \textbf{Counting in finite groups (Lagrange's Theorem):} For any subgroup $H$ of a finite group $G$, the equivalence classes $xH$ split $G$ into disjoint subsets of size $|H|$ each. This needs \emph{no normality} and yields $|G| = |\faktor{G}{H}| \cdot |H|$ (\cref{thm:lagrange}).
     \item \textbf{Building a new group (quotient groups):} To multiply classes via $\overline{x} \cdot \overline{y} = \overline{xy}$ (or $(xH)(yH) = (xy)H$), the product must not depend on the chosen representatives, which requires $H$ to be a \emph{normal} subgroup. Here finiteness plays no role.
 \end{enumerate}
 \end{insight}
@@ -620,7 +620,7 @@ This defines a nontrivial automorphism of $\faktor{\mathbb{Z}}{n\mathbb{Z}}$ whi
 \end{example}
 
 \begin{proof}[Why \texorpdfstring{$\psi$}{psi} Is a Non-Inner Automorphism (beyond the lecture)]
-The lecture leaves this check to the students (\qt{I leave this to you}). Because addition in $\faktor{\mathbb{Z}}{n\mathbb{Z}}$ is commutative, $\psi(x + y) = -(x + y) = (-x) + (-y) = \psi(x) + \psi(y)$, so $\psi$ is a homomorphism, and $\psi \circ \psi = \operatorname{Id}$ makes it bijective; hence $\psi \in \operatorname{Aut}\bigl(\faktor{\mathbb{Z}}{n\mathbb{Z}}\bigr)$. Meanwhile, since $\faktor{\mathbb{Z}}{n\mathbb{Z}}$ is abelian, every inner automorphism is the identity (\cref{obs:conjugation-abelian}), giving $\operatorname{Im}(\operatorname{Conj}) = \{\operatorname{Id}\}$. For $n \ge 3$, $\psi(\bar{1}) = \overline{-1} \neq \bar{1}$, so $\psi \neq \operatorname{Id}$ cannot lie in $\operatorname{Im}(\operatorname{Conj})$. (By contrast, for $n = 1, 2$, $-x \equiv x \pmod n$, so $\psi$ coincides with $\operatorname{Id}$.)
+The lecture leaves this check to the students (\qt{I leave this to you}). Because addition in $\faktor{\mathbb{Z}}{n\mathbb{Z}}$ is commutative, $\psi(x + y) = -(x + y) = (-x) + (-y) = \psi(x) + \psi(y)$, so $\psi$ is a homomorphism, and $\psi \circ \psi = \operatorname{Id}$ makes it bijective; hence $\psi \in \operatorname{Aut}(\faktor{\mathbb{Z}}{n\mathbb{Z}})$. Meanwhile, since $\faktor{\mathbb{Z}}{n\mathbb{Z}}$ is abelian, every inner automorphism is the identity (\cref{obs:conjugation-abelian}), giving $\operatorname{Im}(\operatorname{Conj}) = \{\operatorname{Id}\}$. For $n \ge 3$, $\psi(\bar{1}) = \overline{-1} \neq \bar{1}$, so $\psi \neq \operatorname{Id}$ cannot lie in $\operatorname{Im}(\operatorname{Conj})$. (By contrast, for $n = 1, 2$, $-x \equiv x \pmod n$, so $\psi$ coincides with $\operatorname{Id}$.)
 \end{proof}
 
 \begin{question}[Normality of Inner Automorphisms]\label[question]{q:inn-normal}

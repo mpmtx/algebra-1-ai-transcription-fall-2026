@@ -5,7 +5,7 @@ In the final lecture of the course, we complete the proof of the classification 
 \begin{itemize}
     \item \textbf{Setup and Basis Form:} Reformulating the classification of a finitely generated $R$-module $M$ as the geometry of a submodule $S \subset F = R^n$ with $\faktor{F}{S} \cong M$, illustrated over $R = \mathbb{Z}$, and stating the aligned basis theorem (\cref{thm:aligned-basis}).
     \item \textbf{Existence Proof:} Completing the induction step on $n = \operatorname{rk}(F)$ using the triple $(a_1, \hat{e}_1, e_1)$ and the homomorphism $\mu \colon F \to R$ from the previous lecture to split $F = R e_1 \oplus \ker(\mu)$ and $S = R \hat{e}_1 \oplus (\ker(\mu) \cap S)$, apply the induction hypothesis, and deduce $a_1 \mid a_2$ from the maximality of $I_1 = (a_1)$.
-    \item \textbf{Uniqueness and Prime-Power Table:} Stating existence and uniqueness up to units in quotient-sum form (\cref{thm:classification-pid}), reformulating the decomposition via the Chinese Remainder Theorem as a finitely supported prime-power multiplicity table, and sketching uniqueness using the $\faktor{R}{qR}$-vector-space dimensions $\dim_{\faktor{R}{qR}}\bigl(\faktor{q^r M}{q^{r+1} M}\bigr)$.
+    \item \textbf{Uniqueness and Prime-Power Table:} Stating existence and uniqueness up to units in quotient-sum form (\cref{thm:classification-pid}), reformulating the decomposition via the Chinese Remainder Theorem as a finitely supported prime-power multiplicity table, and sketching uniqueness using the $\faktor{R}{qR}$-vector-space dimensions $\dim_{\faktor{R}{qR}}(\faktor{q^r M}{q^{r+1} M})$.
     \item \textbf{Jordan Normal Form:} Viewing a complex linear endomorphism $T \colon \mathbb{C}^n \to \mathbb{C}^n$ as a finitely generated $\mathbb{C}[x]$-module via $p(x) \cdot v = p(T) v$ to recover its decomposition into lower Jordan blocks.
 \end{itemize}
 \end{overview}
@@ -559,7 +559,7 @@ Collecting equal summands from the Chinese Remainder decomposition, every finite
 \end{tabular}
 \end{center}
 
-An entry $m_{p, j}$ in row $p$ and column $j$ records how often $\faktor{R}{p^j R}$ occurs as a direct summand of $M$. For instance, the $6$ in row $p_2$, column $3$ means that $M$ contains the summand $\bigl(\faktor{R}{p_2^3}\bigr)^6$:
+An entry $m_{p, j}$ in row $p$ and column $j$ records how often $\faktor{R}{p^j R}$ occurs as a direct summand of $M$. For instance, the $6$ in row $p_2$, column $3$ means that $M$ contains the summand $(\faktor{R}{p_2^3})^6$:
 \[
 M \cong R^k \oplus \left(\faktor{R}{p_2^3}\right)^6 \oplus \cdots.
 \]
@@ -580,7 +580,7 @@ And you say, what does $M$ mod $qM$ do? This is a vector space \inlinemetanote{w
 And you could say, what is this number in this table? Well, since $q$ is relatively prime to all the other ones, what that number does, it only looks at this line \inlinemetanote{draws a horizontal rectangle around row $q$ of the table}. Meaning this construction $M / qM$ will kill all the things not in that line (i.e., those summands become $0$). And what it will do in this line, it'll turn out it'll add up all the numbers --- so this is $3, 4$ \inlinemetanote{writes $3$ and $4$ in columns $1$ and $2$ of row $q$} --- it'll add up all the numbers in this line. So, it'll take the infinite part $k$, and then add numbers in the line \inlinemetanote{writes: $+ \text{add numbers in line}$}. So, this is something that doesn't depend on the presentation that gives you information about these numbers.
 \end{speech}
 
-\begin{content}[First Invariant: \texorpdfstring{$\dim_{\faktor{R}{qR}} \bigl(\faktor{M}{qM}\bigr)$}{dim (M / qM)}]
+\begin{content}[First Invariant: \texorpdfstring{$\dim_{\faktor{R}{qR}} (\faktor{M}{qM})$}{dim (M / qM)}]
 To prove uniqueness of the table, fix any prime $q \in R$. Because $R$ is a PID and $q$ is prime, the quotient ring $\faktor{R}{qR}$ is a field (by the argument of \cref{clm:quotient-is-field}). For any $R$-module $M$, the quotient $\faktor{M}{qM}$ is annihilated by $q$, making it a vector space over $\faktor{R}{qR}$ whose dimension depends only on the isomorphism class of $M$.
 
 We look at each summand of $M$:
@@ -608,7 +608,7 @@ So, when you multiply this one by $q$, it kills the first one. So, this will giv
 But the idea is that if you just calculate the dimensions of these vector spaces \inlinemetanote{writes: $\dim_{\faktor{R}{qR}} \faktor{q^r M}{q^{r+1} M}$} --- if you calculate the dimensions over this field, which has nothing to do with the presentation --- this is a set of numbers, and this set of numbers uniquely determines this table as $q$ varies. So, I leave that to you to think about. It's kind of fun, but it's mostly bookkeeping.
 \end{speech}
 
-\begin{content}[Higher Invariants: \texorpdfstring{$\dim_{\faktor{R}{qR}}\bigl(\faktor{q^r M}{q^{r+1} M}\bigr)$}{dim (q^r M / q^(r+1) M)}]
+\begin{content}[Higher Invariants: \texorpdfstring{$\dim_{\faktor{R}{qR}}(\faktor{q^r M}{q^{r+1} M})$}{dim (q^r M / q^(r+1) M)}]
 In general, for each integer $r \ge 0$, the quotient $q^r M / q^{r+1} M$ is a vector space over $\faktor{R}{qR}$ whose dimension depends only on the isomorphism class of $M$. Again, we look at each summand:
 \begin{itemize}
     \item The free summand $R^k$ contributes $k$, because $q^r R / q^{r+1} R \cong R / qR$.
@@ -736,7 +736,7 @@ The board has the lower Jordan block, with the $1$'s below the diagonal. In the 
     \item \textbf{Aligned Basis Form (\cref{thm:aligned-basis}):} There exist a basis $e_1, \dots, e_n$ of $F$ and an integer $0 \le m \le n$ such that $F = R e_1 \oplus \dots \oplus R e_n$ and $S = I_1 e_1 \oplus \dots \oplus I_m e_m$, where $I_i = (a_i)$ are nonzero principal ideals with $a_1 \mid a_2 \mid \dots \mid a_m$.
     \item \textbf{Existence Proof by Induction on $n$:} Using the data $(a_1, \hat{e}_1, e_1)$ and the homomorphism $\mu \colon F \to R$ from the previous lecture (with $I_1 = (a_1) = \mu(S)$ maximal in $\{ \phi(S) \}_{\phi \in \operatorname{Hom}_R(F, R)}$, $\mu(\hat{e}_1) = a_1$, and $a_1 e_1 = \hat{e}_1$), cancellation gives $\mu(e_1) = 1$, yielding the compatible splittings $F = R e_1 \oplus \ker(\mu)$ (\cref{clm:split-F}) and $S = R \hat{e}_1 \oplus (\ker(\mu) \cap S)$ (\cref{clm:split-S}). Applying the induction hypothesis to $(\ker(\mu) \cap S) \subset \ker(\mu)$ gives $e_2, \dots, e_n$ and $a_2 \mid \dots \mid a_m$, and applying $\gamma := \mathrm{pr}_1 + \mathrm{pr}_2$ gives $I_1 \subset \gamma(S)$, hence $I_1 = \gamma(S)$ and $a_1 \mid a_2$.
     \item \textbf{Quotient-Sum Classification (\cref{thm:classification-pid}):} Every finitely generated $R$-module decomposes as $M \cong \faktor{R}{a_1 R} \oplus \dots \oplus \faktor{R}{a_m R} \oplus R^k$ with nonzero non-units $a_1 \mid \dots \mid a_m$; the integers $k, m$ are unique, and the elements $a_i$ are unique up to units.
-    \item \textbf{Chinese Remainder Reformulation and Uniqueness Sketch:} Factoring each $a_i$ into prime powers encodes $M$ by its free rank $k$ and a finitely supported infinite-by-infinite multiplicity table $(m_{p, j})$ of summands $\faktor{R}{p^j R}$. For each prime $q$, the $\faktor{R}{qR}$-vector-space dimensions $\dim_{\faktor{R}{qR}}\bigl(\faktor{q^r M}{q^{r+1} M}\bigr)$ ($r \ge 0$) are invariants of $M$ equal to $k + \sum_{j \ge r+1} m_{q, j}$, determining the table and $k$.
+    \item \textbf{Chinese Remainder Reformulation and Uniqueness Sketch:} Factoring each $a_i$ into prime powers encodes $M$ by its free rank $k$ and a finitely supported infinite-by-infinite multiplicity table $(m_{p, j})$ of summands $\faktor{R}{p^j R}$. For each prime $q$, the $\faktor{R}{qR}$-vector-space dimensions $\dim_{\faktor{R}{qR}}(\faktor{q^r M}{q^{r+1} M})$ ($r \ge 0$) are invariants of $M$ equal to $k + \sum_{j \ge r+1} m_{q, j}$, determining the table and $k$.
     \item \textbf{Jordan Normal Form:} Making $\mathbb{C}^n$ a finitely generated $\mathbb{C}[x]$-module via $p(x) \cdot v = p(T) v$ for a $\mathbb{C}$-linear endomorphism $T \colon \mathbb{C}^n \to \mathbb{C}^n$ forces $k = 0$ and splits $\mathbb{C}^n$ into blocks $\faktor{\mathbb{C}[x]}{(x - \lambda)^e \mathbb{C}[x]}$. In the basis $1, (x - \lambda), \dots, (x - \lambda)^{e-1}$, the action of $x$ (i.e., $T$) is given by a lower Jordan block with $\lambda$ on the diagonal and $1$'s on the subdiagonal.
 \end{itemize}
 \end{overview}

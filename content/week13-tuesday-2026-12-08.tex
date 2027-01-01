@@ -60,7 +60,7 @@ Thus, no finite extension of $\mathbb{F}_p$ can have a cardinality that is not a
 \end{content}
 
 \begin{aiNote}[Notation of the Guest Lecture: \texorpdfstring{$F/k$}{F/k} and \texorpdfstring{$F^\times$}{F*}]
-The guest lecturer writes a field extension $k \subset F$ as $F/k$, read \qt{$F$ over $k$} (on the board with a vertical bar, $F \,|\, k$, a common variant), and a tower of extensions $k \subset F \subset E$ as $E/F/k$; the slash does not denote a quotient. The earlier lectures write $k \subset F$ and draw towers vertically (see also the note on $K/k$ in Week~11). The group of units of a field $F$, that is $F \setminus \{0\}$ under multiplication, is written $F^\times$ here, $F^*$ in the next lecture, and $\mathcal{U}_F$ in the earlier lectures.
+The guest lecturer writes a field extension $k \subset F$ as $F/k$, read \qt{$F$ over $k$} (on the board with a vertical bar, $F \,|\, k$, a common variant), and a tower of extensions $k \subset F \subset E$ as $E/F/k$; here, the slash does not denote a quotient, unlike in $\faktor{R}{I}$. The earlier lectures write $k \subset F$ and draw towers vertically (see also the note on $K/k$ in Week~11). The group of units of a field $F$, that is $F \setminus \{0\}$ under multiplication, is written $F^\times$ here, $F^*$ in the next lecture, and $\mathcal{U}_F$ in the earlier lectures.
 \end{aiNote}
 
 \begin{speech}[00:03:24 - 00:05:22]
@@ -119,7 +119,7 @@ One immediate upgrade from this inequality: well, all of the orders of $\alpha$,
 \label[proposition]{prop:fpn-cyclic}
 The multiplicative group $\mathbb{F}_{p^n}^\times$ is cyclic, that is:
 \[
-\mathbb{F}_{p^n}^\times \cong \mathbb{Z}/(p^n - 1)\mathbb{Z}.
+\mathbb{F}_{p^n}^\times \cong \faktor{\mathbb{Z}}{(p^n - 1)\mathbb{Z}}.
 \]
 \end{proposition}
 
@@ -874,7 +874,7 @@ Earlier in the lecture (i.e., earlier in the course) you showed that every non-z
 There exists a maximal ideal $m \subset R$ such that $I \subset m$.
 \end{claim}
 \begin{proof}
-Since $1 \notin I$, the quotient ring $\faktor{R}{I}$ is a non-zero commutative ring with unity. By the theorem proved earlier in the course (every non-zero commutative ring with $1$ has at least one maximal ideal, \cref{thm:krulls-theorem-maximal-ideals}), $\faktor{R}{I}$ possesses a maximal ideal $\overline{m} \subset \faktor{R}{I}$. Let $\pi \colon R \to \faktor{R}{I}$ be the canonical projection map, and set $m := \pi^{-1}(\overline{m})$. By the correspondence theorem for ideals, $m$ is a maximal ideal of $R$ containing $\ker(\pi) = I$.
+Since $1 \notin I$, the quotient ring $\faktor{R}{I}$ is a non-zero commutative ring with unity. By the theorem proved earlier in the course (every non-zero commutative ring with $1$ has at least one maximal ideal, \cref{thm:krulls-theorem-maximal-ideals}), $\faktor{R}{I}$ possesses a maximal ideal $\bar{m} \subset \faktor{R}{I}$. Let $\pi \colon R \to \faktor{R}{I}$ be the canonical projection map, and set $m := \pi^{-1}(\bar{m})$. By the correspondence theorem for ideals, $m$ is a maximal ideal of $R$ containing $\ker(\pi) = I$.
 \end{proof}
 \end{content}
 
